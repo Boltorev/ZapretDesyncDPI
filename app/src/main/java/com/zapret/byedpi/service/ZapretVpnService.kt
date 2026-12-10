@@ -1,4 +1,4 @@
-﻿package com.zapret.byedpi.service
+package com.zapret.byedpi.service
 
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -38,6 +38,9 @@ import com.zapret.byedpi.core.VpnState
 import com.zapret.byedpi.telegram.TelegramPrefs
 import com.zapret.byedpi.telegram.TelegramProxyService
 import com.zapret.byedpi.util.NotificationHelper
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import java.io.File
 import java.io.IOException
 import java.net.InetSocketAddress
@@ -290,7 +293,7 @@ class ZapretVpnService : VpnService() {
     // -----------------------------------------------------------------------
 
     private fun startNativeTunnel() {
-        Thread { startNativeTunnelBlocking() }.start()
+        CoroutineScope(Dispatchers.IO).launch { startNativeTunnelBlocking() }
     }
 
     private fun startNativeTunnelBlocking() {
@@ -298,7 +301,7 @@ class ZapretVpnService : VpnService() {
             val pfd = establishTunnel()
             tunnel = pfd
             val setRc = NativeEngine.nativeSetService(this)
-            AppLog.i(TAG, "NativeEngine setService rc=$setRc protect(-1)=${NativeEngine.nativeProtectFd(-1)}")
+            AppLog.i(TAG, "NativeEngine setService rc=$setRc")
             Thread {
                 Thread.sleep(6000)
                 AppLog.i(TAG, "NativeEngine protect calls=${NativeEngine.nativeProtectCalls()} lastOk=${NativeEngine.nativeProtectLastOk()}")
