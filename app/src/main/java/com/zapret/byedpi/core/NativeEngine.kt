@@ -1,5 +1,7 @@
 ﻿package com.zapret.byedpi.core
 
+import android.net.VpnService
+
 /**
  * Stage-2 JNI surface. The arm64 cdylib is built from `dpi-engine/crates/dpi-jni`.
  * First-flight writing and VpnService.protect callback are wired by the
@@ -10,9 +12,13 @@ object NativeEngine {
         System.loadLibrary("dpi_jni")
     }
 
+    external fun nativeSetService(service: VpnService): Int
     external fun nativeStart(config: String): Int
     external fun nativeStop(): Int
     external fun nativeUpdateConfig(config: String): Int
     external fun nativeProtectFd(fd: Int): Int
     external fun nativeIsRunning(): Int
+    external fun nativeProtectCalls(): Int
+    external fun nativeProtectLastOk(): Int
 }
+
