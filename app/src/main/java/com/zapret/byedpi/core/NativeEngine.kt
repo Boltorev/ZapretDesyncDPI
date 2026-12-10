@@ -1,4 +1,4 @@
-﻿package com.zapret.byedpi.core
+package com.zapret.byedpi.core
 
 import android.net.VpnService
 
@@ -20,5 +20,6 @@ object NativeEngine {
     external fun nativeIsRunning(): Int
     external fun nativeProtectCalls(): Int
     external fun nativeProtectLastOk(): Int
+    external fun nativeSendTrace(): String
 }
 

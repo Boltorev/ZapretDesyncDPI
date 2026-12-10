@@ -305,6 +305,7 @@ class ZapretVpnService : VpnService() {
             Thread {
                 Thread.sleep(6000)
                 AppLog.i(TAG, "NativeEngine protect calls=${NativeEngine.nativeProtectCalls()} lastOk=${NativeEngine.nativeProtectLastOk()}")
+                AppLog.i(TAG, "NativeEngine sendTrace=${NativeEngine.nativeSendTrace()}")
             }.start()
             val config = """
                 schema = 1
@@ -383,6 +384,12 @@ class ZapretVpnService : VpnService() {
         stopping = false
         stopEnqueued.set(false)
         DnsResolver.clear()
+        // startForegroundService() has a 5 s deadline. Enter foreground before
+        // any strategy logging or native/legacy engine setup.
+        if (!startForegroundOrFail()) {
+            starting = false
+            return
+        }
         if (Prefs.getBool("engine.native", false)) {
             startNativeTunnel()
             return
@@ -422,11 +429,6 @@ class ZapretVpnService : VpnService() {
         // Р С• Р С—РЎР‚Р С•РЎв‚¬Р В»Р С•Р в„– Р Р…Р ВµРЎС“Р Т‘Р В°РЎвЂЎР Вµ Р Р…Р Вµ Р Т‘Р С•Р В»Р В¶Р Р…Р С• Р Р†Р С‘РЎРѓР ВµРЎвЂљРЎРЉ Р Р† РЎв‚¬РЎвЂљР С•РЎР‚Р С”Р Вµ. Р вЂўРЎРѓР В»Р С‘ Р С—Р С•Р С—РЎвЂ№РЎвЂљР С”Р В° РЎРѓР Р…Р С•Р Р†Р В°
         // Р С—РЎР‚Р С•Р Р†Р В°Р В»Р С‘РЎвЂљРЎРѓРЎРЏ РІР‚вЂќ Р Р…Р С‘Р В¶Р Вµ Р С•Р С—РЎС“Р В±Р В»Р С‘Р С”РЎС“Р ВµР С РЎРѓР Р†Р ВµР В¶Р ВµР Вµ.
         NotificationHelper.clearProblem(this, NotificationHelper.Target.VPN)
-
-        if (!startForegroundOrFail()) {
-            starting = false
-            return
-        }
 
         engineExecutor.execute { startEngineBlocking() }
     }
