@@ -108,6 +108,12 @@ class AutoRotator(
                     if (result.ok) {
                         AutoStateStore.resetFails(key)
                         AppLog.d("Auto", "$key: $host OK")
+                    } else if (result.isServiceNeutral) {
+                        AppLog.w(
+                            "Auto",
+                            "$key: $host ${result.failure} — сбой движка/порта, " +
+                                "счётчик сервиса не увеличен (${result.detail})"
+                        )
                     } else if (result.isNetworkProblem) {
                         // Это не ошибка стратегии. Менять split/disorder бессмысленно,
                         // пока не появится DNS/маршрут.

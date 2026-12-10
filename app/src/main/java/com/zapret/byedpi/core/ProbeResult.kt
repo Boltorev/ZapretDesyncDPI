@@ -11,7 +11,13 @@ enum class ProbeFailure {
 
     /** TLS-рукопожатие прошло, но данных в ответе нет — типичный признак DPI. */
     NO_DATA,
-    HTTP
+    HTTP,
+
+    /** Локальный SOCKS-порт не принял соединение: это сбой движка/порта, не стратегии. */
+    LOCAL_PROXY_REFUSED,
+
+    /** Движок штатно перезапускается; ожидание не является отказом сервиса. */
+    ENGINE_RESTARTING
 }
 
 data class ProbeResult(
@@ -22,6 +28,14 @@ data class ProbeResult(
 ) {
     val isNetworkProblem: Boolean
         get() = failure == ProbeFailure.DNS || failure == ProbeFailure.ROUTE
+
+    /**
+     * Не увеличивает счётчик отказов сервиса и не запускает ротацию:
+     * локальный отказ порта или штатный restart движка — оркестрация, не DPI.
+     */
+    val isServiceNeutral: Boolean
+        get() = failure == ProbeFailure.LOCAL_PROXY_REFUSED ||
+            failure == ProbeFailure.ENGINE_RESTARTING
 
     /**
      * NO_DATA тоже считается провалом стратегии, а не сети: рукопожатие

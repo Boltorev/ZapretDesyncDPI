@@ -368,6 +368,10 @@ class ByeDpiProcess(
         val lower = message.lowercase()
         return when {
             t is UnknownHostException -> ProbeResult.fail(ProbeFailure.DNS, message)
+            lower.contains("restarting") || lower.contains("engine restart") ->
+                ProbeResult.fail(ProbeFailure.ENGINE_RESTARTING, message)
+            lower.contains("econnrefused") || lower.contains("connection refused") ->
+                ProbeResult.fail(ProbeFailure.LOCAL_PROXY_REFUSED, message)
             t is SocketTimeoutException -> ProbeResult.fail(ProbeFailure.TIMEOUT, message)
             lower.contains("unreachable") ||
                 lower.contains("no route") ||
