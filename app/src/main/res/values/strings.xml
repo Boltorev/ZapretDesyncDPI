@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Общие -->
+    <string name="app_name">ByeDPI Zapret</string>
+    <string name="app_subtitle">Обход DPI на Android · движок ByeDPI</string>
+    <!-- Заголовок -->
+
+    <string name="value_none">—</string>
+    <string name="value_zero">0</string>
+    <string name="number_format">%1$d</string>
+
+    <!-- Большая кнопка -->
+    <string name="power_button_description_off">Включить VPN</string>
+    <string name="power_button_description_on">Выключить VPN</string>
+    <string name="power_label_off">ВЫКЛЮЧЕНО</string>
+    <string name="power_label_starting">ЗАПУСК…</string>
+    <string name="power_label_running">РАБОТАЕТ</string>
+    <string name="power_label_stopping">ОСТАНОВКА…</string>
+    <string name="power_label_error">ОШИБКА</string>
+    <string name="power_hint_off">Нажмите, чтобы включить VPN</string>
+    <string name="power_hint_starting">Проверяем стратегии и создаём туннель…</string>
+    <string name="power_hint_running">VPN активен · трафик идёт через ByeDPI</string>
+    <string name="power_hint_stopping">Закрываем туннель…</string>
+    <string name="power_hint_error">Не удалось запустить VPN. Подробности в журнале.</string>
+
+    <!-- Карточка состояния -->
+    <string name="state_card_title">СОСТОЯНИЕ</string>
+    <string name="state_vpn">VPN</string>
+    <string name="state_tun">TUN-интерфейс</string>
+    <string name="state_engine">Движок</string>
+    <string name="state_socks">SOCKS5</string>
+    <string name="state_traffic">Трафик</string>
+    <string name="state_preset">Пресет</string>
+    <string name="state_rotations">Ротаций</string>
+    <string name="state_uptime">В работе</string>
+    <string name="state_value_stopped">Остановлен</string>
+    <string name="state_value_starting">Запуск…</string>
+    <string name="state_value_running">Работает</string>
+    <string name="state_value_stopping">Остановка…</string>
+    <string name="state_value_error">Ошибка</string>
+
+    <!-- Пояснение -->
+    <string name="traffic_format">↓ %1$s · ↑ %2$s</string>
+
+    <!-- Журнал -->
+    <string name="log_title">ЖУРНАЛ</string>
+    <string name="log_clear">Очистить</string>
+    <string name="log_export">Скачать</string>
+    <string name="log_export_success">Логи сохранены</string>
+    <string name="log_export_error">Не удалось сохранить логи</string>
+    <string name="log_empty">Пока нет событий</string>
+
+    <!-- Версия и обновления -->
+    <string name="version_label">Версия %1$s</string>
+    <string name="update_available">Доступна новая версия %1$s — нажмите, чтобы обновиться</string>
+
+    <!-- Подвал -->
+    <string name="footer">ByeDPI 0.17.3 · hev 2.20.0 · TG WS Proxy</string>
+
+    <!-- Уведомление foreground-службы -->
+    <string name="notification_channel_name">Состояние VPN</string>
+    <string name="notification_channel_description">Постоянное уведомление о работе VPN-туннеля</string>
+    <string name="notification_text_starting">Создаём VPN-туннель…</string>
+    <string name="notification_text_running">VPN активен · пресет %1$s</string>
+    <string name="notification_text_error">Ошибка: %1$s</string>
+    <string name="notification_text_stopping">Останавливаем туннель…</string>
+    <string name="notification_text_stopped">Обход DPI выключен</string>
+    <string name="notification_action_stop">Остановить</string>
+
+    <!-- Уведомления о проблемах и событиях -->
+    <string name="problem_channel_name">Проблемы VPN</string>
+    <string name="problem_channel_description">Сообщения об ошибках и сбоях в работе</string>
+    <string name="problem_title">Проблема</string>
+    <string name="proxy_problem_channel_name">Проблемы Telegram-прокси</string>
+    <string name="proxy_problem_channel_description">Ошибки и сбои WS-прокси</string>
+    <string name="proxy_problem_title">Проблема Telegram-прокси</string>
+    <string name="event_strategy_changed">Стратегия: %1$s · вариант %2$d</string>
+    <string name="event_network_restarted">Перезапуск после смены сети</string>
+    <string name="telegram_no_clients">Telegram не подключается к прокси — проверьте, что он добавлен в Telegram</string>
+    <string name="telegram_port_dead">Прокси не слушает порт %1$d</string>
+    <string name="telegram_cf_switched">Канал Cloudflare переключён, прокси перезапущен</string>
+
+    <!-- Ошибки и разрешения -->
+    <string name="vpn_permission_denied">Без разрешения VPN туннель создать нельзя.</string>
+    <string name="vpn_prepare_error">Не удалось запросить разрешение VPN: %1$s</string>
+
+    <!-- Этап 4: настройки -->
+    <string name="settings_title">НАСТРОЙКИ</string>
+    <string name="settings_subtitle">Приложения и домены</string>
+    <string name="apps_title">Приложения</string>
+    <string name="domains_title">Домены</string>
+    <string name="log_open">Открыть</string>
+
+    <string name="app_list_title">Приложения в VPN</string>
+    <string name="app_list_subtitle">Какие приложения направлять в туннель</string>
+    <string name="app_list_search">Поиск приложения…</string>
+    <string name="app_mode_all">Все приложения</string>
+    <string name="app_mode_only">Только выбранные</string>
+    <string name="app_mode_except">Все, кроме выбранных</string>
+    <string name="app_list_save">Сохранить</string>
+    <string name="app_list_saved">Правила сохранены</string>
+    <string name="app_list_restart">Правила применятся после перезапуска VPN</string>
+    <string name="app_list_only_empty">Выберите хотя бы одно приложение для режима «Только выбранные»</string>
+    <string name="app_list_count">Выбрано: %1$d · всего: %2$d</string>
+    <string name="app_list_loading">Загружаем приложения…</string>
+    <string name="app_list_empty">Приложения не найдены</string>
+
+    <string name="domains_title_full">Свои домены</string>
+    <string name="domains_subtitle">По одному домену на строку. Для них включается split по первому байту, даже если это не YouTube или Discord.</string>
+    <string name="domains_hint">example.com\nsub.example.org</string>
+    <string name="domains_save">Сохранить</string>
+    <string name="domains_saved">Сохранено доменов: %1$d</string>
+    <string name="domains_example">Пример</string>
+    <string name="domains_clear">Очистить</string>
+    <string name="domains_count">Доменов: %1$d</string>
+    <string name="domains_restart">Список применятся после перезапуска VPN</string>
+    <string name="vpn_restarting">Перезапускаем VPN…</string>
+
+    <string name="log_title_full">Журнал</string>
+    <string name="log_search">Поиск по журналу…</string>
+    <string name="log_level_all">Все уровни</string>
+    <string name="log_level_debug">DEBUG</string>
+    <string name="log_level_info">INFO</string>
+    <string name="log_level_warn">WARN</string>
+    <string name="log_level_error">ERROR</string>
+    <string name="log_copy">Копировать</string>
+    <string name="log_copied">Журнал скопирован</string>
+    <string name="log_clear_confirm">Очистить журнал?</string>
+    <string name="log_count">Записей: %1$d из %2$d</string>
+    <string name="log_empty_filter">Нет записей по фильтру</string>
+
+    <!-- Telegram WS proxy -->
+    <string name="telegram_title">Telegram WS-прокси</string>
+    <string name="telegram_state_label">СОСТОЯНИЕ</string>
+    <string name="telegram_cf">Cloudflare fallback</string>
+    <string name="telegram_cf_hint">Если пинг высокий, выключите fallback и перезапустите прокси. Если Telegram перестанет подключаться — включите обратно.</string>
+    <string name="telegram_cf_changed">Перезапустите прокси, чтобы применить</string>
+    <string name="telegram_subtitle">Локальный MTProto → WebSocket. Применяется к Telegram на этом устройстве.</string>
+    <string name="telegram_start">Запустить</string>
+    <string name="telegram_stop">Остановить</string>
+    <string name="telegram_apply">Применить в Telegram</string>
+    <string name="telegram_copy">Копировать ссылку</string>
+    <string name="telegram_status_off">Остановлен</string>
+    <string name="telegram_status_starting">Запускается…</string>
+    <string name="telegram_status_running">Работает на 127.0.0.1:%1$d</string>
+    <string name="telegram_status_error">Ошибка: %1$s</string>
+    <string name="telegram_secret">Секрет: %1$s</string>
+    <string name="telegram_not_running">Сначала запустите WS-прокси</string>
+    <string name="telegram_link_copied">Ссылка скопирована</string>
+    <string name="telegram_starting">Запуск Telegram WS-прокси…</string>
+    <string name="telegram_running">127.0.0.1:%1$d</string>
+    <string name="telegram_error">Ошибка: %1$s</string>
+    <string name="telegram_error_native">libtgwsproxy недоступна для этой ABI</string>
+    <string name="telegram_channel_name">Telegram WS-прокси</string>
+    <string name="telegram_channel_label">КАНАЛ</string>
+    <string name="telegram_channel_tls">Cloudflare TLS 443</string>
+    <string name="telegram_channel_http">Cloudflare HTTP 80</string>
+    <string name="telegram_channel_direct">напрямую через WS</string>
+    <string name="telegram_channel_none">канал не выбран</string>
+    <string name="telegram_channel_tls_short">TLS 443</string>
+    <string name="telegram_channel_http_short">HTTP 80</string>
+    <string name="telegram_channel_unknown">Сейчас: канал не выбран</string>
+    <string name="telegram_channel_current">Сейчас: %1$s</string>
+    <string name="telegram_channel_probing">Сейчас: %1$s · подбираю канал…</string>
+    <string name="telegram_channel_switched">Канал переключён на %1$s, прокси перезапущен</string>
+    <string name="telegram_channel_applied">Канал выбран для этой сети</string>
+    <string name="telegram_channel_auto_hint">Канал подбирается автоматически под вашу сеть: на мобильном интернете обычно проходит TLS 443, на домашнем Wi-Fi — HTTP 80. Если канал перестал отдавать данные, приложение само переключится на второй. Ручной выбор запоминается для этой сети.</string>
+    <string name="telegram_running_channel">127.0.0.1:%1$d · %2$s</string>
+    <string name="telegram_channel_description">Локальный MTProto-прокси Telegram</string>
+    <string name="telegram_hint">Нажмите «Применить в Telegram» и подтвердите прокси. Если Telegram не открылся — скопируйте ссылку и добавьте вручную: Настройки → Данные и память → Прокси.</string>
+
+    <!-- Нижняя навигация -->
+    <string name="nav_home">Главная</string>
+    <string name="nav_telegram">Telegram</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="nav_logs">Логи</string>
+
+
+    <!-- Плитки в шторке -->
+    <string name="tile_vpn_label">Обход DPI</string>
+    <string name="tile_vpn_state_on">Обход включён</string>
+    <string name="tile_vpn_state_off">Обход выключен</string>
+    <string name="tile_proxy_label">TG-прокси</string>
+    <string name="tile_proxy_state_on">Прокси включён</string>
+    <string name="tile_proxy_state_off">Прокси выключен</string>
+
+    <!-- Автозапуск -->
+    <string name="autostart_title">АВТОЗАПУСК</string>
+    <string name="autostart_hint">Что включать после перезагрузки телефона. По умолчанию ничего — включите только то, что нужно вам.</string>
+    <string name="autostart_vpn">Обход (VPN) при загрузке</string>
+    <string name="autostart_proxy">Telegram-прокси при загрузке</string>
+    <string name="autostart_vpn_failed">Автозапуск: нет разрешения VPN. Откройте приложение и включите обход один раз.</string>
+    <string name="autostart_proxy_failed">Автозапуск: не удалось поднять Telegram-прокси</string>
+
+    <!-- Резервная копия -->
+    <string name="backup_title">РЕЗЕРВНАЯ КОПИЯ</string>
+    <string name="backup_hint">Пресет, правила приложений, свои домены и настройки Telegram — в один файл. Пригодится при переходе на новый телефон.</string>
+    <string name="backup_export">Сохранить в файл</string>
+    <string name="backup_import">Загрузить из файла</string>
+    <string name="backup_export_ok">Настройки сохранены</string>
+    <string name="backup_export_fail">Не удалось сохранить настройки</string>
+    <string name="backup_import_ok">Настройки загружены</string>
+    <string name="backup_import_fail">Файл не подошёл или повреждён</string>
+    <string name="backup_import_confirm">Заменить текущие настройки содержимым файла? Свои домены тоже будут заменены.</string>
+
+    <!-- Проверка обхода -->
+    <string name="checkup_title">ПРОВЕРКА ОБХОДА</string>
+    <string name="checkup_hint">Проверим сеть, VPN, Telegram-прокси и откроем тестовые сайты. Занимает несколько секунд.</string>
+    <string name="checkup_button">Проверить обход</string>
+    <string name="checkup_running">Проверяем сеть и сайты…</string>
+    <string name="checkup_copy">Скопировать</string>
+    <string name="checkup_copied">Отчёт скопирован</string>
+    <string name="checkup_ok">Обход работает</string>
+    <string name="checkup_fail">Не удалось выполнить проверку</string>
+
+    <!-- Оптимизация батареи -->
+    <string name="battery_title">ФОНОВАЯ РАБОТА</string>
+    <string name="battery_hint">Система ограничивает работу приложения в фоне: обход может отключаться сам. Разрешите работу без оптимизации батареи.</string>
+    <string name="battery_button">Разрешить работу в фоне</string>
+    <string name="battery_dismiss">Скрыть</string>
+
+    <!-- Сторонний VPN (блокировщик рекламы и подобные) -->
+    <string name="vpn_conflict_title">СТОРОННИЙ VPN</string>
+    <string name="vpn_conflict_hint">Включён сторонний VPN (%1$s). Пока он работает, обход и Telegram-прокси могут не работать. Отключите его и попробуйте снова.</string>
+    <string name="vpn_conflict_hint_generic">Включён сторонний VPN. Пока он работает, обход и Telegram-прокси могут не работать. Отключите его и попробуйте снова.</string>
+    <string name="vpn_conflict_always_on">Для другого приложения включён Always-on VPN (%1$s). Пока он включён, обход не сможет поднять свой туннель — отключите Always-on VPN в настройках VPN.</string>
+    <string name="vpn_conflict_always_on_generic">Для другого приложения включён Always-on VPN. Пока он включён, обход не сможет поднять свой туннель — отключите Always-on VPN в настройках VPN.</string>
+    <string name="vpn_conflict_button">Настройки VPN</string>
+    <string name="vpn_conflict_no_settings">Не удалось открыть настройки VPN — откройте их вручную</string>
+    <string name="vpn_conflict_blocked">Похоже, запуску мешает сторонний VPN (%1$s). Отключите его (и Always-on VPN для него) и нажмите «Подключить» снова.</string>
+    <string name="vpn_conflict_blocked_generic">Похоже, запуску мешает сторонний VPN. Отключите его (и Always-on VPN для него) и нажмите «Подключить» снова.</string>
+    <string name="vpn_conflict_revoked">Обход отключён: включился сторонний VPN (%1$s). Отключите его и включите обход снова.</string>
+    <string name="vpn_conflict_revoked_generic">Обход отключён: включился сторонний VPN. Отключите его и включите обход снова.</string>
+    <string name="telegram_conflict_hint">Сторонний VPN (%1$s) мешает прокси: соединения с Cloudflare не проходят. Отключите его и перезапустите прокси.</string>
+    <string name="telegram_conflict_hint_generic">Сторонний VPN мешает прокси: соединения с Cloudflare не проходят. Отключите его и перезапустите прокси.</string>
+
+    <!-- Язык -->
+    <string name="language_title">ЯЗЫК</string>
+    <string name="language_hint">По умолчанию — язык системы. Можно выбрать принудительно.</string>
+    <string name="language_system">Как в системе</string>
+    <string name="language_ru">Русский</string>
+    <string name="language_en">English</string>
+    <string name="language_zh">中文</string>
+    <string name="checkup_cancel">Отменить</string>
+    <!-- Действия в уведомлении -->
+    <string name="notification_action_restart">Перезапустить</string>
+    <string name="notification_action_logs">Журнал</string>
+    <string name="notification_action_channel">Сменить канал</string>
+    <string name="language_save">Сохранить язык</string>
+    <string name="language_saved">Язык сохранён</string>
+
+    <!-- FAQ на главном экране -->
+    <string name="faq_button">FAQ</string>
+    <string name="faq_title">Что это за приложение</string>
+    <string name="faq_text">Это не анониматор и не VPN-сервис.\n\n• IP-адрес не меняется: сайты, банки и сервисы видят ваш настоящий адрес и страну.\n• Трафик не идёт через чужие серверы: обход работает прямо на телефоне.\n• Приложение обходит DPI-блокировки провайдера (YouTube, Discord, Telegram и т. п.), но не запреты по IP или геолокации.\n• Telegram-прокси тоже локальный: он переупаковывает трафик в WebSocket и не скрывает IP.\n\nИгры Supercell (Clash of Clans, Clash Royale, Brawl Stars)\nДля них включается отдельный DNS dns.nullsproxy.com: он подменяет адрес игрового сервера на прокси Null\'s Proxy. Это единственное исключение: игровой трафик идёт через прокси Null\'s Team (Швейцария/Нидерланды), поэтому в бою возможен повышенный пинг. Игры должны оставаться внутри VPN — иначе DNS не применится.\n\nЧего приложение не делает: не меняет страну и IP, не обходит блокировки по IP, не защищает от слежки сайтов и не заменяет полноценный VPN.</string>
+
+    <!-- Сеть и DNS -->
+    <string name="network_title">СЕТЬ И DNS</string>
+    <string name="supercell_dns_title">DNS для игр Supercell</string>
+    <string name="supercell_dns_hint">Clash of Clans, Clash Royale и Brawl Stars подключаются через dns.nullsproxy.com — без настройки Private DNS в телефоне. Если «Персональный DNS» уже включён с другим сервером, выключите его: иначе система обойдёт подмену. Игры должны оставаться внутри VPN.</string>
+    <string name="supercell_dns_saved">DNS для Supercell обновлён. Перезапустите обход, чтобы применить.</string>
+    <string name="proxy_bypass_title">Telegram-прокси через обход DPI</string>
+    <string name="proxy_bypass_hint">Маршрут прокси через туннель. На части сетей Cloudflare через обход не открывается — если при включённом VPN прокси перестал работать, выключите эту настройку.</string>
+    <string name="proxy_bypass_saved">Режим прокси сохранён. Перезапустите обход и прокси.</string>
+    <string name="telegram_needs_vpn">Прокси работает без обхода DPI. На заблокированных сетях включите «Обход DPI»: прокси ходит к Cloudflare через туннель.</string>
+
+    <!-- Автопилот -->
+    <string name="autopilot_title">АВТОПИЛОТ</string>
+    <string name="autopilot_hint">Сам определит, что блокирует сеть, и подберёт обход.</string>
+    <string name="autopilot_open">Открыть автопилот</string>
+    <string name="autopilot_run">Запустить автопилот</string>
+    <string name="autopilot_apply">Применить рекомендацию</string>
+    <string name="autopilot_clear">Сбросить</string>
+    <string name="autopilot_back">Назад</string>
+    <string name="autopilot_status_idle">Готов к проверке.</string>
+    <string name="autopilot_status_running">Проверяем…</string>
+    <string name="autopilot_progress_network">Проверяем сеть…</string>
+    <string name="autopilot_progress_dns">Проверяем DNS…</string>
+    <string name="autopilot_progress_services">Проверяем сервисы…</string>
+    <string name="autopilot_progress_testing">Тестируем %1$s…</string>
+    <string name="autopilot_progress_done">Готово.</string>
+    <string name="autopilot_diag_vpn_off">Обход выключен — включите VPN и запустите автопилот.</string>
+    <string name="autopilot_diag_dns">Похоже на проблему DNS: имена не разрешаются. Проверьте DNS/Private DNS.</string>
+    <string name="autopilot_diag_route">Сеть не пускает даже по IP: похоже на блокировку маршрута/оператора.</string>
+    <string name="autopilot_diag_media">API YouTube работает, а медиа — нет. Рекомендуется TLS-record для медиа.</string>
+    <string name="autopilot_diag_partial">Часть сервисов открывается, часть — нет. Нужны per-host правила.</string>
+    <string name="autopilot_diag_ok">Всё проверенное открывается. Можно оставить как есть.</string>
+    <string name="autopilot_preset">Пресет: %1$s</string>
+    <string name="autopilot_diag_ip_block">Похоже на блокировку по IP: TCP до серверов не открывается. DPI-обход тут не поможет — нужен внешний прокси/VPN.</string>
+    <string name="autopilot_diag_sni">TCP и TLS без SNI проходят, а с настоящим SNI — нет. Это фильтрация по SNI; нужен split/disorder/fake.</string>
+    <string name="autopilot_diag_strategy">Сеть пускает напрямую, а через обход — нет. Проблема в стратегии/ciadpi; Автопилот подберёт вариант.</string>
+    <string name="autopilot_diag_unknown">Не удалось однозначно определить причину. Попробуйте другой пресет.</string>
+    <string name="autopilot_recommend">Рекомендация: %1$s</string>
+    <string name="autopilot_forced">Принудительно: %1$s</string>
+    <string name="autopilot_not_forced">Автопилот ещё не применялся.</string>
+    <string name="autopilot_checks_title">ПРОВЕРКИ</string>
+    <string name="autopilot_network">Сеть: %1$s</string>
+    <string name="autopilot_last_check">Последняя проверка: %1$s</string>
+    <string name="autopilot_apply_done">Рекомендация сохранена. Перезапускаю обход…</string>
+    <string name="autopilot_clear_done">Принудительная стратегия сброшена.</string>
+    <string name="autopilot_no_vpn">Сначала включите обход на главном экране.</string>
+    <string name="autopilot_main_hint">Автопилот: %1$s</string>
+
+    <!-- Таблица Автопилота по доменам -->
+    <string name="autopilot_services_title">СЕРВИСЫ</string>
+    <string name="autopilot_diagnostics_title">ДИАГНОСТИКА</string>
+    <string name="autopilot_col_domain">Домен</string>
+    <string name="autopilot_col_http">HTTP</string>
+    <string name="autopilot_col_tls12">TLS 1.2</string>
+    <string name="autopilot_col_tls13">TLS 1.3</string>
+    <string name="autopilot_col_rtt">RTT</string>
+    <string name="autopilot_status_ok">OK</string>
+    <string name="autopilot_status_fail">FAIL</string>
+    <string name="autopilot_status_timeout">TIMEOUT</string>
+    <string name="autopilot_status_unsup">UNSUP</string>
+    <string name="autopilot_verdict_ok">OK</string>
+    <string name="autopilot_verdict_partial">ЧАСТИЧНО</string>
+    <string name="autopilot_verdict_fail">FAIL</string>
+    <string name="autopilot_service_youtube">YouTube</string>
+    <string name="autopilot_service_discord">Discord</string>
+    <string name="autopilot_service_x">X</string>
+    <string name="autopilot_service_meta">Meta</string>
+    <string name="autopilot_service_verdict">%1$s — %2$s (%3$d/%4$d)</string>
+    <string name="autopilot_service_table_title">%1$s · критичные %2$d/%3$d</string>
+    <string name="autopilot_media_info">media · инфо</string>
+    <string name="autopilot_report_empty">Нет данных: запустите автопилот.</string>
+    <string name="autopilot_progress_service">Проверяем %1$s…</string>
+
+    <!-- Ручной пресет -->
+    <string name="autopilot_manual_title">ПРЕСЕТ</string>
+    <string name="autopilot_preset_choose">Выбрать пресет</string>
+    <string name="autopilot_preset_title">Пресет обхода</string>
+    <string name="autopilot_preset_auto">Авто (рекомендация автопилота)</string>
+    <string name="autopilot_preset_manual_active">Ручной режим: %1$s · авто-ротация отключена</string>
+    <string name="autopilot_preset_auto_active">Авто: автоподбор и ротация включены</string>
+    <string name="autopilot_preset_applied">Пресет выбран: %1$s</string>
+    <string name="autopilot_preset_empty">Этот пресет ещё не применён — сначала запустите автопилот.</string>
+    <string name="autopilot_reset_done">Возвращено к автоматике.</string>
+    <string name="main_preset_manual">%1$s (ручной)</string>
+
+    <string name="autopilot_progress_final">Проверяем собранную стратегию…</string>
+    <string name="autopilot_applied_auto">Автопилот применил: %1$s</string>
+    <string name="main_preset_change">Изменить</string>
+
+    <string name="autopilot_diag_show">Показать</string>
+    <string name="autopilot_diag_hide">Скрыть</string>
+
+    <string name="autopilot_services_hint">Текущий пресет</string>
+    <string name="autopilot_tuned">Подобрано: %1$s</string>
+
+    <string name="autopilot_check_current">Проверить текущий пресет</string>
+
+    <string name="autopilot_check_failed">Проверка не удалась: сеть нестабильна. Таблица не обновлена.</string>
+
+    <string name="domains_builtin">Встроенный чёрный список: %1$d доменов (без desync, уже включён)</string>
+
+</resources>
