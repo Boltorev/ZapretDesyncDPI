@@ -173,9 +173,20 @@ object LogExporter {
             }
             appendLine()
 
-            appendLine("=== Кандидаты стратегий ===")
+            appendLine("=== Кандидаты стратегий (фактические runtime-аргументы) ===")
+            val protectPath = File(context.filesDir, "ciadpi-protect.sock").absolutePath
+            val quicPath = File(context.filesDir, "quic_initial.bin").absolutePath
+            appendLine("socks_port=${EngineConfig.SOCKS_PORT}")
             EngineConfig.strategies().forEach { strategy ->
-                appendLine("${strategy.name}: ${EngineConfig.argsPreview(strategy)}")
+                appendLine(
+                    "${strategy.name}: " +
+                        EngineConfig.argsPreview(
+                            strategy,
+                            protectPath = protectPath,
+                            quicFakePath = quicPath,
+                            socksPort = EngineConfig.SOCKS_PORT
+                        )
+                )
             }
             appendLine()
 

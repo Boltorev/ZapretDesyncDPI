@@ -313,6 +313,18 @@ class ZapretVpnService : VpnService() {
             "Старт. Кандидаты стратегий: " +
                 EngineConfig.strategies().joinToString { it.name }
         )
+        EngineConfig.strategies().forEach { strategy ->
+            AppLog.i(
+                TAG,
+                "Кандидат ${strategy.name} runtime: " +
+                    EngineConfig.argsPreview(
+                        strategy,
+                        protectPath = File(filesDir, "ciadpi-protect.sock").absolutePath,
+                        quicFakePath = File(filesDir, "quic_initial.bin").absolutePath,
+                        socksPort = EngineConfig.SOCKS_PORT
+                    )
+            )
+        }
 
         // Новая попытка запуска отменяет старую ошибку: красное уведомление
         // о прошлой неудаче не должно висеть в шторке. Если попытка снова
