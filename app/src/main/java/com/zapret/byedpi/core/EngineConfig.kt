@@ -92,6 +92,7 @@ object EngineConfig {
         // Discord CDN, X media и т.п. Старый статический список оставлен
         // как PER_HOST_YT_LEGACY (в кандидатах не участвует).
         hostRoutedStrategy(),
+        hostRoutedStrategy(autoMode = "torst").copy(name = "PER_HOST_YT_AUTO_TORST"),
         Strategy(
             name = "PER_HOST_YT_LEGACY",
             options = listOf(
@@ -470,7 +471,8 @@ object EngineConfig {
         xIndex: Int = 0,
         xMediaIndex: Int = 0,
         metaIndex: Int = 0,
-        userHosts: List<String> = emptyList()
+        userHosts: List<String> = emptyList(),
+        autoMode: String = "none"
     ): Strategy {
         val media = mediaVariants[mediaIndex.mod(mediaVariants.size)]
         val api = apiVariants[apiIndex.mod(apiVariants.size)]
@@ -484,7 +486,7 @@ object EngineConfig {
             options += "-H"
             options += ":$name"
             options += opts
-            options += "--auto=none"
+            options += "--auto=$autoMode"
         }
 
         /*
@@ -505,7 +507,7 @@ object EngineConfig {
             options += "t"
             options += "-V"
             options += "443"
-            options += "--auto=none"
+            options += "--auto=$autoMode"
         }
 
         /*
@@ -561,10 +563,10 @@ object EngineConfig {
             options += "-H"
             options += ":" + userHosts.joinToString(" ")
             options += listOf("-s", "1")
-            options += "--auto=none"
+            options += "--auto=$autoMode"
         }
 
-        options += listOf("-s", "1+s", "-d", "1+s")
+        options += listOf("-s", "1+s", "-d", "1+s", "--auto=$autoMode")
 
         return Strategy("PER_HOST_YT", options)
     }
