@@ -1,4 +1,4 @@
-package com.zapret.byedpi.util
+﻿package com.zapret.byedpi.util
 
 import android.content.Context
 import android.net.Uri
@@ -23,24 +23,26 @@ import java.io.RandomAccessFile
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
- * Собирает диагностический отчёт и сохраняет его через SAF
- * (ActivityResultContracts.CreateDocument), без разрешений на хранилище.
+ * РЎРѕР±РёСЂР°РµС‚ РґРёР°РіРЅРѕСЃС‚РёС‡РµСЃРєРёР№ РѕС‚С‡С‘С‚ Рё СЃРѕС…СЂР°РЅСЏРµС‚ РµРіРѕ С‡РµСЂРµР· SAF
+ * (ActivityResultContracts.CreateDocument), Р±РµР· СЂР°Р·СЂРµС€РµРЅРёР№ РЅР° С…СЂР°РЅРёР»РёС‰Рµ.
  *
- * В отчёт попадает:
- *  - устройство и версия приложения;
- *  - текущее состояние VPN, выбранный пресет/движок;
- *  - проверка загрузки hev и статистика TUN;
- *  - список нативных библиотек;
- *  - полный AppLog (до 500 строк) и хвосты ciadpi.log / hev.log.
+ * Р’ РѕС‚С‡С‘С‚ РїРѕРїР°РґР°РµС‚:
+ *  - СѓСЃС‚СЂРѕР№СЃС‚РІРѕ Рё РІРµСЂСЃРёСЏ РїСЂРёР»РѕР¶РµРЅРёСЏ;
+ *  - С‚РµРєСѓС‰РµРµ СЃРѕСЃС‚РѕСЏРЅРёРµ VPN, РІС‹Р±СЂР°РЅРЅС‹Р№ РїСЂРµСЃРµС‚/РґРІРёР¶РѕРє;
+ *  - РїСЂРѕРІРµСЂРєР° Р·Р°РіСЂСѓР·РєРё hev Рё СЃС‚Р°С‚РёСЃС‚РёРєР° TUN;
+ *  - СЃРїРёСЃРѕРє РЅР°С‚РёРІРЅС‹С… Р±РёР±Р»РёРѕС‚РµРє;
+ *  - РїРѕР»РЅС‹Р№ AppLog (РґРѕ 500 СЃС‚СЂРѕРє) Рё С…РІРѕСЃС‚С‹ ciadpi.log / hev.log.
  */
 object LogExporter {
     private const val MAX_TAIL_BYTES = 300_000
 
     /**
-     * Имя файла отчёта. Версия приложения в имени нужна, чтобы по присланному
-     * логу сразу было понятно, на какой сборке он снят:
+     * РРјСЏ С„Р°Р№Р»Р° РѕС‚С‡С‘С‚Р°. Р’РµСЂСЃРёСЏ РїСЂРёР»РѕР¶РµРЅРёСЏ РІ РёРјРµРЅРё РЅСѓР¶РЅР°, С‡С‚РѕР±С‹ РїРѕ РїСЂРёСЃР»Р°РЅРЅРѕРјСѓ
+     * Р»РѕРіСѓ СЃСЂР°Р·Сѓ Р±С‹Р»Рѕ РїРѕРЅСЏС‚РЅРѕ, РЅР° РєР°РєРѕР№ СЃР±РѕСЂРєРµ РѕРЅ СЃРЅСЏС‚:
      * `zapret-log-0.6.5-20261128-202725.txt`.
      */
     fun suggestFileName(): String {
@@ -55,16 +57,16 @@ object LogExporter {
         "unknown"
     }
 
-    fun write(context: Context, uri: Uri): Boolean {
-        return try {
+    suspend fun write(context: Context, uri: Uri): Boolean = withContext(Dispatchers.IO) {
+        return@withContext try {
             val report = buildReport(context)
             context.contentResolver.openOutputStream(uri, "w")?.use { stream ->
                 stream.write(report.toByteArray(Charsets.UTF_8))
                 stream.flush()
-            } ?: return false
+            } ?: return@withContext false
             true
         } catch (t: Throwable) {
-            AppLog.e("LogExporter", "Не удалось сохранить отчёт: ${t.message}", t)
+            AppLog.e("LogExporter", "РќРµ СѓРґР°Р»РѕСЃСЊ СЃРѕС…СЂР°РЅРёС‚СЊ РѕС‚С‡С‘С‚: ${t.message}", t)
             false
         }
     }
@@ -74,16 +76,16 @@ object LogExporter {
         val stats = HevBridge.statsOrNull()
 
         return buildString {
-            appendLine("ZapretByeDPI — диагностический отчёт")
+            appendLine("ZapretByeDPI вЂ” РґРёР°РіРЅРѕСЃС‚РёС‡РµСЃРєРёР№ РѕС‚С‡С‘С‚")
             appendLine("generated: ${Date()}")
             appendLine()
 
-            appendLine("=== Приложение ===")
+            appendLine("=== РџСЂРёР»РѕР¶РµРЅРёРµ ===")
             appendLine("package: ${context.packageName}")
             appendLine("version: ${appVersion(context)}")
             appendLine()
 
-            appendLine("=== Устройство ===")
+            appendLine("=== РЈСЃС‚СЂРѕР№СЃС‚РІРѕ ===")
             appendLine("manufacturer: ${Build.MANUFACTURER}")
             appendLine("model: ${Build.MODEL}")
             appendLine("android: ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})")
@@ -91,14 +93,14 @@ object LogExporter {
             appendLine()
 
             val diagnostics = NetworkDiagnostics.check(context)
-            appendLine("=== Сеть ===")
+            appendLine("=== РЎРµС‚СЊ ===")
             appendLine("network: ${diagnostics.network}")
             appendLine("dns: ${diagnostics.dns}")
             appendLine("route: ${diagnostics.route}")
             appendLine("ok: ${diagnostics.ok}")
             appendLine()
 
-            appendLine("=== Состояние VPN ===")
+            appendLine("=== РЎРѕСЃС‚РѕСЏРЅРёРµ VPN ===")
             appendLine("phase: ${state.phase}")
             appendLine("preset: ${state.presetName} (prefs=${Prefs.presetName})")
             appendLine("engine: ${state.engineLabel}")
@@ -128,7 +130,7 @@ object LogExporter {
             appendLine("autopilot.services:")
             val autopilotReports = ReportCodec.decode(AutopilotStore.lastRows())
             if (autopilotReports.isEmpty()) {
-                appendLine("  (нет данных)")
+                appendLine("  (РЅРµС‚ РґР°РЅРЅС‹С…)")
             } else {
                 ReportCodec.readable(autopilotReports).lineSequence()
                     .filter { it.isNotBlank() }
@@ -165,7 +167,7 @@ object LogExporter {
                 appendLine("tun stats: tx_packets=${stats[0]} tx_bytes=${stats[1]} " +
                     "rx_packets=${stats[2]} rx_bytes=${stats[3]}")
             } else {
-                appendLine("tun stats: нет данных (hev не запущен или не загрузился)")
+                appendLine("tun stats: РЅРµС‚ РґР°РЅРЅС‹С… (hev РЅРµ Р·Р°РїСѓС‰РµРЅ РёР»Рё РЅРµ Р·Р°РіСЂСѓР·РёР»СЃСЏ)")
             }
             appendLine("nativeLibraryDir: ${context.applicationInfo.nativeLibraryDir}")
             listNativeLibs(context)?.forEach { (name, size) ->
@@ -173,7 +175,7 @@ object LogExporter {
             }
             appendLine()
 
-            appendLine("=== Кандидаты стратегий (фактические runtime-аргументы) ===")
+            appendLine("=== РљР°РЅРґРёРґР°С‚С‹ СЃС‚СЂР°С‚РµРіРёР№ (С„Р°РєС‚РёС‡РµСЃРєРёРµ runtime-Р°СЂРіСѓРјРµРЅС‚С‹) ===")
             val protectPath = File(context.filesDir, "ciadpi-protect.sock").absolutePath
             val quicPath = File(context.filesDir, "quic_initial.bin").absolutePath
             appendLine("socks_port=${EngineConfig.SOCKS_PORT}")
@@ -190,7 +192,7 @@ object LogExporter {
             }
             appendLine()
 
-            appendLine("=== Файлы приложения ===")
+            appendLine("=== Р¤Р°Р№Р»С‹ РїСЂРёР»РѕР¶РµРЅРёСЏ ===")
             for (name in listOf("ciadpi.log", "hev.log", "ciadpi-protect.sock")) {
                 val file = File(context.filesDir, name)
                 appendLine("$name: exists=${file.exists()} size=${if (file.isFile) file.length() else "-"}")
@@ -203,25 +205,25 @@ object LogExporter {
             }
             appendLine()
 
-            appendLine("=== ciadpi.log (хвост) ===")
+            appendLine("=== ciadpi.log (С…РІРѕСЃС‚) ===")
             appendLine(readTail(File(context.filesDir, "ciadpi.log")))
             appendLine()
 
-            appendLine("=== hev.log (хвост) ===")
+            appendLine("=== hev.log (С…РІРѕСЃС‚) ===")
             appendLine(readTail(File(context.filesDir, "hev.log")))
             appendLine()
 
             /*
-             * Нативные логи libtgwsproxy. Библиотека пишет и в stderr, и в
-             * logcat с тегом TgWsProxy; Android отдаёт приложению только его
-             * собственные записи. Если производитель это запрещает — секция
-             * просто останется пустой, на работу это не влияет.
+             * РќР°С‚РёРІРЅС‹Рµ Р»РѕРіРё libtgwsproxy. Р‘РёР±Р»РёРѕС‚РµРєР° РїРёС€РµС‚ Рё РІ stderr, Рё РІ
+             * logcat СЃ С‚РµРіРѕРј TgWsProxy; Android РѕС‚РґР°С‘С‚ РїСЂРёР»РѕР¶РµРЅРёСЋ С‚РѕР»СЊРєРѕ РµРіРѕ
+             * СЃРѕР±СЃС‚РІРµРЅРЅС‹Рµ Р·Р°РїРёСЃРё. Р•СЃР»Рё РїСЂРѕРёР·РІРѕРґРёС‚РµР»СЊ СЌС‚Рѕ Р·Р°РїСЂРµС‰Р°РµС‚ вЂ” СЃРµРєС†РёСЏ
+             * РїСЂРѕСЃС‚Рѕ РѕСЃС‚Р°РЅРµС‚СЃСЏ РїСѓСЃС‚РѕР№, РЅР° СЂР°Р±РѕС‚Сѓ СЌС‚Рѕ РЅРµ РІР»РёСЏРµС‚.
              *
-             * Именно здесь видно, почему прокси не работает у оператора:
-             * «CF fail ...», «handshake 429», «ws tls fail ...», «все CF домены
-             * недоступны».
+             * РРјРµРЅРЅРѕ Р·РґРµСЃСЊ РІРёРґРЅРѕ, РїРѕС‡РµРјСѓ РїСЂРѕРєСЃРё РЅРµ СЂР°Р±РѕС‚Р°РµС‚ Сѓ РѕРїРµСЂР°С‚РѕСЂР°:
+             * В«CF fail ...В», В«handshake 429В», В«ws tls fail ...В», В«РІСЃРµ CF РґРѕРјРµРЅС‹
+             * РЅРµРґРѕСЃС‚СѓРїРЅС‹В».
              */
-            appendLine("=== TgWsProxy (logcat, хвост) ===")
+            appendLine("=== TgWsProxy (logcat, С…РІРѕСЃС‚) ===")
             appendLine(readNativeLog())
         }
     }
@@ -232,7 +234,7 @@ object LogExporter {
         null -> "auto"
     }
 
-    /** Best-effort чтение нативного лога: `logcat -d -s TgWsProxy`. */    private fun readNativeLog(maxLines: Int = 600): String {
+    /** Best-effort С‡С‚РµРЅРёРµ РЅР°С‚РёРІРЅРѕРіРѕ Р»РѕРіР°: `logcat -d -s TgWsProxy`. */    private fun readNativeLog(maxLines: Int = 600): String {
         return try {
             val process = ProcessBuilder(
                 "logcat", "-d", "-v", "time", "-s", "TgWsProxy"
@@ -241,12 +243,12 @@ object LogExporter {
             process.waitFor()
             val lines = output.lines().filter { it.isNotBlank() }
             if (lines.isEmpty()) {
-                "(нет записей TgWsProxy: logcat недоступен или прокси не запускался)"
+                "(РЅРµС‚ Р·Р°РїРёСЃРµР№ TgWsProxy: logcat РЅРµРґРѕСЃС‚СѓРїРµРЅ РёР»Рё РїСЂРѕРєСЃРё РЅРµ Р·Р°РїСѓСЃРєР°Р»СЃСЏ)"
             } else {
                 lines.takeLast(maxLines).joinToString("\n")
             }
         } catch (t: Throwable) {
-            "(logcat недоступен: ${t.message})"
+            "(logcat РЅРµРґРѕСЃС‚СѓРїРµРЅ: ${t.message})"
         }
     }
 
@@ -272,7 +274,7 @@ object LogExporter {
     }
 
     private fun readTail(file: File, maxBytes: Int = MAX_TAIL_BYTES): String {
-        if (!file.isFile) return "(файла нет)"
+        if (!file.isFile) return "(С„Р°Р№Р»Р° РЅРµС‚)"
         return try {
             val length = file.length()
             val start = (length - maxBytes).coerceAtLeast(0L)
@@ -284,7 +286,9 @@ object LogExporter {
                 String(buffer, Charsets.UTF_8)
             }
         } catch (t: Throwable) {
-            "(ошибка чтения: ${t.message})"
+            "(РѕС€РёР±РєР° С‡С‚РµРЅРёСЏ: ${t.message})"
         }
     }
 }
+
+
