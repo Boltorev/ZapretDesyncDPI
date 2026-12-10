@@ -21,5 +21,6 @@ object NativeEngine {
     external fun nativeProtectCalls(): Int
     external fun nativeProtectLastOk(): Int
     external fun nativeSendTrace(): String
+    external fun nativeLastRule(): String
 }
 

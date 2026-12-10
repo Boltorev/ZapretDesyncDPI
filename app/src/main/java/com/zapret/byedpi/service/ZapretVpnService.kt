@@ -1,4 +1,4 @@
-﻿package com.zapret.byedpi.service
+package com.zapret.byedpi.service
 
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -317,6 +317,7 @@ default = [{ type = "split", pos = 1 }]"""
                 Thread.sleep(6000)
                 AppLog.i(TAG, "NativeEngine protect calls=${NativeEngine.nativeProtectCalls()} lastOk=${NativeEngine.nativeProtectLastOk()}")
                 AppLog.i(TAG, "NativeEngine sendTrace=${NativeEngine.nativeSendTrace()}")
+                AppLog.i(TAG, "NativeEngine lastRule=${NativeEngine.nativeLastRule()}")
             }.start()
             val config = """
                 schema = 1
