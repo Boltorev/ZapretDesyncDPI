@@ -349,23 +349,31 @@ default = [{ type = "split", pos = 1 }]"""
             probe.start()
             probe.join(6000)
             if (!ready.get()) throw EngineException("native SOCKS5 did not start on 1080")
-            val socks = Tun2Socks()
-            socks.onStopped = { code -> onEngineFailed("hev Р В Р’В Р вЂ™Р’В·Р В Р’В Р вЂ™Р’В°Р В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’ВµР В Р Р‹Р В РІР‚С™Р В Р Р‹Р Р†РІР‚С™Р’В¬Р В Р’В Р РЋРІР‚ВР В Р’В Р вЂ™Р’В»Р В Р Р‹Р В РЎвЂњР В Р Р‹Р В Р РЏ Р В Р Р‹Р В РЎвЂњР В Р’В Р вЂ™Р’В°Р В Р’В Р РЋР’В (code=$code)") }
-            socks.start(
-                pfd.fd,
-                EngineConfig.tun2SocksConfig(
-                    filesDir,
-                    if (SupercellDns.enabled()) supercellMapDns else emptyMap()
+            val nativeTun = Prefs.getBool("engine.native_tun", false)
+            if (nativeTun) {
+                if (NativeEngine.nativeStartTun(pfd.fd) != 0) {
+                    throw EngineException("nativeStartTun failed")
+                }
+                AppLog.i(TAG, "native TUN active (hev disabled)")
+            } else {
+                val socks = Tun2Socks()
+                socks.onStopped = { code -> onEngineFailed("hev завершился (code=$code)") }
+                socks.start(
+                    pfd.fd,
+                    EngineConfig.tun2SocksConfig(
+                        filesDir,
+                        if (SupercellDns.enabled()) supercellMapDns else emptyMap()
+                    )
                 )
-            )
-            tun2Socks = socks
-            Thread.sleep(200)
-            if (!socks.isRunning) throw EngineException("hev Р В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’Вµ Р В Р’В Р вЂ™Р’В·Р В Р’В Р вЂ™Р’В°Р В Р’В Р РЋРІР‚вЂќР В Р Р‹Р РЋРІР‚СљР В Р Р‹Р В РЎвЂњР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚ВР В Р’В Р вЂ™Р’В»Р В Р Р‹Р В РЎвЂњР В Р Р‹Р В Р РЏ")
+                tun2Socks = socks
+                Thread.sleep(200)
+                if (!socks.isRunning) throw EngineException("hev не запустился")
+            }
             VpnRuntime.update {
                 it.copy(
                     phase = VpnPhase.RUNNING,
                     presetName = "NATIVE",
-                    engineLabel = "rust + hev",
+                    engineLabel = if (nativeTun) "rust tun" else "rust + hev",
                     tunName = VpnConfig.TUN_NAME,
                     startedAt = System.currentTimeMillis(),
                     errorMessage = null,

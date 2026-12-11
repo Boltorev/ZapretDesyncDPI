@@ -14,6 +14,7 @@ object NativeEngine {
 
     external fun nativeSetService(service: VpnService): Int
     external fun nativeStart(config: String): Int
+    external fun nativeStartTun(fd: Int): Int
     external fun nativeStop(): Int
     external fun nativeUpdateConfig(config: String): Int
     external fun nativeProtectFd(fd: Int): Int
@@ -28,6 +29,8 @@ object NativeEngine {
     external fun nativeUdpProtect(): String
     external fun nativeUdpProbe(): String
 }
+
+
 
 
 
