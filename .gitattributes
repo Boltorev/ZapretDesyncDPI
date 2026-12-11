@@ -3,3 +3,11 @@ app/src/main/jni/** linguist-vendored
 app/src/main/jniLibs/** linguist-vendored
 dpi-engine/target/** -linguist-detectable
 dpi-engine/baseline/** linguist-documentation
+
+# All C sources in this tree are vendored (hev-socks5-tunnel / tgwsproxy).
+*.c linguist-vendored
+*.h linguist-vendored
+*.s linguist-vendored
+*.S linguist-vendored
+*.cc linguist-vendored
+*.cpp linguist-vendored
