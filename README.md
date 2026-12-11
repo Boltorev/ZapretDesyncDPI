@@ -1,66 +1,72 @@
 # ZapretDesyncDPI
 
-Продвинутый обход DPI на собственном нативном движке **RustRoute**.
-Полная независимость от сторонних бинарников, поддержка десинхронизации
-TCP и QUIC.
+> Продвинутый обход DPI на Android. Собственный нативный движок **RustRoute** на Rust.
 
-Приложение работает на телефоне, без root, аккаунтов и подписок. Трафик
-идёт через локальный TUN и нативный Rust-движок, а не через чужой
-VPN-сервер.
+## ⚠️ Важное примечание для пользователей ZapretByeDPI
 
-## ⚠️ Важное примечание для пользователей старой версии
+Это **новое приложение**, а не обновление поверх старого. Движок переписан
+с нуля на Rust (RustRoute). Рекомендуется:
 
-**ZapretDesyncDPI — это новое приложение, а не обновление старого
-ZapretByeDPI.** Движок переписан с нуля, Application ID и подпись другие.
-
-- Старую версию рекомендуется удалить перед установкой новой.
-- Старые настройки, SharedPreferences и история из старого приложения
-  не переносятся: новый продукт начинает с чистого листа.
-- Приложение можно установить рядом со старым, но одновременно
-  использовать два VPN нельзя — выберите один.
+1. Удалить старую версию ZapretByeDPI (`com.zapret.byedpi`) с устройства.
+2. Скачать и установить этот APK.
+3. Настройки не переносятся — это чистый старт для новой архитектуры.
 
 ## Возможности
 
-- одна кнопка подключения;
-- нативный Rust-движок: планировщик TCP, OOB/split/disorder, TLS
-  reassembly;
-- QUIC UDP relay, fake Initial и десинхронизация Initial;
-- YouTube, Discord, X (Twitter) и другие хосты;
-- per-app VPN и списки доменов;
-- журнал и экспорт диагностики;
-- Telegram MTProto→WS прокси — отдельная вкладка.
+- 🔒 **Полностью нативный движок RustRoute** — никаких сторонних C-бинарников
+  (ByeDPI/ciadpi удалены)
+- 🛡️ **Desync TCP**: OOB, Split, Disorder, Fake, TLS Record Fragmentation
+- 🎥 **QUIC/UDP**: нативная десинхронизация Initial-пакетов (YouTube,
+  Chrome QUIC) — 11 фейковых Initial перед реальным (паритет с ciadpi `-K u -a 11`)
+- 🔄 **Hot-swap стратегий**: смена стратегии без разрыва активных соединений
+- 🧠 **Умный автоподбор**: таксономия ошибок, per-host память с TTL,
+  HEDGE_GATE для проблемных хостов
+- 📦 **Оптимизированная сборка**: LTO, strip, opt-level="z"
 
-## Архитектура
+## Как это работает
 
 ```
-App -> VpnService (TUN)
-    -> hev-socks5-tunnel
-    -> native Rust engine (SOCKS5)
-    -> target
+App → VpnService (TUN) → hev-socks5-tunnel → RustRoute (SOCKS5) → Target
+                                              ↑
+                              TCP desync + QUIC fake replay
 ```
 
-`hev-socks5-tunnel` остаётся TUN-транспортом. `libdpi_jni.so` — нативный
-Rust-движок. Legacy ciadpi/ByeDPI из проекта удалён.
+RustRoute принимает SOCKS5-соединения, применяет десинк-примитивы к TCP
+(разбиение ClientHello, OOB-байт, фейки) и подменяет QUIC Initial-пакеты
+на 11 фейковых + реальный.
 
-## Сборка
+## Установка
 
-```bash
-cd app
-./gradlew assembleDebug
-```
+1. Скачайте APK из раздела **Releases** (выберите под вашу архитектуру).
+2. Разрешите установку из неизвестных источников.
+3. Установите APK.
+4. Запустите приложение, нажмите «Подключиться».
+5. Разрешите VPN-соединение.
 
-Для нативного движка требуется Android NDK 27 и Rust target
-`aarch64-linux-android`.
+## Какой APK выбрать
 
-## Статус
+- **arm64-v8a** — для большинства современных Android-устройств (рекомендуется)
+- **armeabi-v7a** — для старых 32-битных устройств
+- **x86_64** — для эмуляторов и некоторых планшетов
+- **x86** — для старых эмуляторов
+- **universal** — все архитектуры в одном APK (большой размер)
 
-- Stage 3 (TCP/QUIC native+hev): **CLOSED**.
-- Stage 4 native TUN: **DEFERRED** по ограничению Android VpnService/kernel
-  на текущем устройстве.
-- Релиз нового продукта пока не опубликован.
+Если не знаете, что выбрать — берите **universal** или **arm64-v8a**.
+
+## Для разработчиков
+
+- Rust-ядро: `dpi-engine/` (workspace: `dpi-core`, `dpi-jni`, `dpi-sim`)
+- Android-приложение: `app/`
+- Сборка: `./gradlew assembleRelease`
+- Rust-тесты: `cargo test --workspace`
+- ADR: `dpi-engine/docs/`
 
 ## Лицензия
 
-См. [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) и лицензии
-компонентов. Проект использует hev-socks5-tunnel, AndroidX/Material и
-другие открытые компоненты; их лицензии сохраняются.
+MIT. См. [`LICENSE`](LICENSE) и [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+## Благодарности
+
+- Проект [zapret](https://github.com/bol-van/zapret) — вдохновение
+- [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel) — TUN-to-SOCKS5 мост
+- Сообществу за тестирование

@@ -24,3 +24,8 @@ Thumbs.db
 
 # Логи
 *.log
+
+# release signing (never commit)
+keystore/
+keystore.properties
+release-notes.md
