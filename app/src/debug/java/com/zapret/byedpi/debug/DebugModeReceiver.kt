@@ -33,6 +33,12 @@ class DebugModeReceiver : BroadcastReceiver() {
         }
         val rc = NativeEngine.nativeUpdateConfig(cfg)
         AppLog.i("DebugMode", "mode=$mode rc=$rc hosts=${NativeEngine.nativeConfigHosts()}")
+        Thread {
+            repeat(6) {
+                Thread.sleep(2000)
+                AppLog.i("DebugMode", "connection=${NativeEngine.nativeConnectionTrace()}")
+            }
+        }.start()
     }
 
     private fun rule(name: String, host: String, kind: String): String = """
