@@ -1,0 +1,128 @@
+﻿Stage4 native TUN first run 2026-12-11T21:48:44.6074296+08:00
+Chrome com.android.chrome opened https://example.com in native_tun mode.
+Log: "native TUN active (hev disabled)".
+Log: "NativeEngine protect calls=0 lastOk=0".
+No dpi-tun read/accept logs; no TCP parity data.
+Status: first canary not passing; startup/plumbing unresolved.
+
+## Follow-up: trust/route control and TUN traffic
+
+HEV control (engine.native=true, engine.native_tun=false), Chrome:
+  protect calls=23, sendTrace present -> Chrome traffic reaches hev/native
+  SOCKS. So VPN/per-app routing is not the missing piece.
+
+Native TUN (engine.native_tun=true), Chrome:
+  dpi-tun: run start fd=211, dup fd=217
+  dpi-tun: read 76/60/64/1278 bytes (IPv4 TCP/UDP)
+  dpi-tun: tcp accept 172.217.112.4:443, 1.1.1.1:853, ...
+  NativeEngine protect calls=5 lastOk=1
+  Chrome screenshot: blank page / ERR_NETWORK_CHANGED after reload.
+  No successful page, no hev parity measurement.
+
+Status: TUN plumbing now reaches packets, TCP accept and protect, but first
+host has not completed; canary not accepted. Next: inspect SOCKS handshake/
+copy_bidirectional and Chrome reload after VPN stability.
+
+## Stable-reload attempt (Chrome, native TUN)
+
+VPN started, waited 12 s, Chrome force-stopped, then opened
+https://example.com. TUN logged only the initial 76-byte IPv6 packet; no
+further IPv4 TCP/UDP reads, no `connect target`, no `socks connect`, no page.
+protect calls=0. A fresh URL also produced no packets.
+
+This means on this run Chrome did not send traffic into the native TUN at all;
+the bridge handshake path was not reached, so connect/send/recv logs are empty.
+The previous run did show reads + tcp accept + protect=5, so the behavior is
+intermittent (likely Chrome network transition/per-app timing), not yet a
+stable canary.
+
+## Chrome first-run after pm clear
+
+`pm clear com.android.chrome`, VPN started, waited, then opened
+https://example.com/?fresh=1. TUN logged only one 76-byte IPv6 packet;
+no IPv4 TCP/UDP, no tcp accept, no connect/socks/send/recv. Chrome stayed on
+the splash spinner. Clearing data did not produce IPv4 traffic.
+
+## Non-Chrome minimal test (Xiaomi browser / YouTube)
+
+Stopped Chrome. Native TUN active, then launched:
+- com.mi.globalbrowser -> https://example.com
+- com.google.android.youtube -> https://www.youtube.com
+
+TUN read only:
+  76 bytes v6 proto=0 dst=? hdr=6000000000240001fe80... (IPv6 router solicitation)
+No IPv4 TCP/UDP, no tcp accept, no connect/socks/send/recv.
+protect calls=0.
+
+`adb shell curl` is not used: shell traffic bypasses VpnService. The app-based
+test is the valid one. No TCP host passed; bridge was never reached.
+
+## Exact TUN hex (non-Chrome)
+
+read 76 bytes v6 proto=0 dst=? hdr=
+6000000000240001fe80000000000000070842461ebb6b6e
+ff0200000000000000000000000000163a000502000001
+008f0031680000000104000000ff020000
+
+Only IPv6 router solicitation; no IPv4 frames. This was reproduced with both
+Xiaomi browser and YouTube after VPN stabilization.
+
+## In-app TCP probe (no Chrome)
+
+Added debug receiver `DebugTcpProbeReceiver` and included the app itself in
+the VPN (`engine.native_tun_self=true`) so its socket is a real VPN client.
+
+Probe: TCP connect to 1.1.1.1:443.
+
+```
+TcpProbe: probe start
+TcpProbe: direct ip 1.1.1.1
+TcpProbe: failed to connect ... from /10.10.10.10 ... after 8000ms
+```
+
+TUN logged only the initial 76-byte IPv6 router solicitation; no IPv4 SYN
+reached `dpi-tun`, no tcp accept, no bridge logs. `ip route` shows:
+`default dev tun0 table 1330`, source 10.10.10.10.
+
+This isolates the current failure to VPN IPv4 forwarding into the native TUN
+reader (or TUN fd read), not Chrome and not the bridge.
+
+## TUN fd / route checks
+
+`ip rule`/`ip route get` from the device:
+  default dev tun0 table 1330
+  1.1.1.1 dev tun0 table 1330 src 10.10.10.10 uid 2000
+`ip addr`: tun0 inet 10.10.10.10/32.
+
+In-app TCP probe from 10.10.10.10 to 1.1.1.1:443 still produced only the
+76-byte IPv6 RS on dpi-tun; no IPv4 SYN, no tcp accept, no bridge logs.
+The VPN IPv4 route exists and the app source is the TUN address, but the
+native TUN reader never sees the IPv4 packet.
+
+## All-in-one diagnostics (createTunnel/read/smoltcp/protect)
+
+createTunnel: addr=10.10.10.10/32 route=0.0.0.0/0 ipv6=false
+fd flags before=0x20802 after=0x20002 (O_NONBLOCK cleared)
+netstack build: tcp=true udp=true mtu=1500 ipv4+ipv6 stack
+read 76 bytes v6 proto=0 ... hdr=6000000000240001fe80... (IPv6 RS only)
+In-app probe 1.1.1.1:443 from 10.10.10.10 -> timeout
+udpProbe fd=3 protected=true response=61 from=8.8.8.8:53
+
+Thus: builder/route correct; TUN fd blocking; netstack IPv4+IPv6; protect
+external UDP works. IPv4 SYN never appears in read(), so smoltcp is not at
+fault -- the packet does not reach the TUN reader.
+
+## Poll-based reader (all checks in one run)
+
+createTunnel: addr=10.10.10.10/32 route=0.0.0.0/0 ipv6=false
+fd flags: before=0x20802 after=0x20002
+reader thread start fd=233
+poll revents=0x1
+read 76 bytes v6 ... (IPv6 RS)
+... no further poll/read; in-app probe to 1.1.1.1 from 10.10.10.10 timed out
+udpProbe: protected=true response=61 from 8.8.8.8:53
+
+The poll loop is alive and woke on the first packet; no IPv4 packet is ever
+queued on the TUN fd. builder/route/fd/smoltcp/protect are all correct, so the
+remaining failure is VpnService/kernel IPv4 delivery to this fd, not the code
+inside the reader.

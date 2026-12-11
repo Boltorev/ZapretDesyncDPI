@@ -1,0 +1,110 @@
+[
+  {
+    "file": "real_quic_chrome_v1_1048_truncated.bin",
+    "first24_hex": "cb00000001081048cb64d3b960ef000044d0aede44e3139e",
+    "dcid_off": 6,
+    "dcid_len": 8,
+    "dcid_recalc": "1048cb64d3b960ef",
+    "frame_index": null,
+    "timestamp": null,
+    "src_port": null,
+    "dst_port": null,
+    "exact_pcap_match": false
+  },
+  {
+    "file": "real_quic_chrome_v1_1048cb64d3b9.bin",
+    "first24_hex": "cb00000001081048cb64d3b960ef000044d0aede44e3139e",
+    "dcid_off": 6,
+    "dcid_len": 8,
+    "dcid_recalc": "1048cb64d3b960ef",
+    "frame_index": 480,
+    "timestamp": 1796889342.343308,
+    "src_port": 65471,
+    "dst_port": 443,
+    "exact_pcap_match": true
+  },
+  {
+    "file": "real_quic_chrome_v1_2943753dc9a7.bin",
+    "first24_hex": "cd00000001082943753dc9a7a5fa000044d0d7b6ffc13ace",
+    "dcid_off": 6,
+    "dcid_len": 8,
+    "dcid_recalc": "2943753dc9a7a5fa",
+    "frame_index": 11,
+    "timestamp": 1796889341.775008,
+    "src_port": 64348,
+    "dst_port": 443,
+    "exact_pcap_match": true
+  },
+  {
+    "file": "real_quic_chrome_v1_61eca992426c.bin",
+    "first24_hex": "c5000000010861eca992426c015e0040460080cb87cc188e",
+    "dcid_off": 6,
+    "dcid_len": 8,
+    "dcid_recalc": "61eca992426c015e",
+    "frame_index": 242,
+    "timestamp": 1796889342.126817,
+    "src_port": 51784,
+    "dst_port": 443,
+    "exact_pcap_match": true
+  },
+  {
+    "file": "real_quic_chrome_v1_78e79846bbf3.bin",
+    "first24_hex": "c3000000010878e79846bbf379840000449eb2e21b4d8bcc",
+    "dcid_off": 6,
+    "dcid_len": 8,
+    "dcid_recalc": "78e79846bbf37984",
+    "frame_index": 0,
+    "timestamp": 1796889341.7730749,
+    "src_port": 64348,
+    "dst_port": 443,
+    "exact_pcap_match": true
+  },
+  {
+    "file": "real_quic_chrome_v1_a442b8e8fb58.bin",
+    "first24_hex": "ca0000000108a442b8e8fb589bab000044d0764ab6a6153d",
+    "dcid_off": 6,
+    "dcid_len": 8,
+    "dcid_recalc": "a442b8e8fb589bab",
+    "frame_index": 1922,
+    "timestamp": 1796889343.0672219,
+    "src_port": 57319,
+    "dst_port": 443,
+    "exact_pcap_match": true
+  },
+  {
+    "file": "real_quic_chrome_v1_e442b8e8fb58.bin",
+    "first24_hex": "c00000000108e442b8e8fb589bab000044d0977b84151303",
+    "dcid_off": 6,
+    "dcid_len": 8,
+    "dcid_recalc": "e442b8e8fb589bab",
+    "frame_index": 1992,
+    "timestamp": 1796889343.1696448,
+    "src_port": 57319,
+    "dst_port": 443,
+    "exact_pcap_match": true
+  },
+  {
+    "file": "real_quic_chrome_v1_e943753dc9a7.bin",
+    "first24_hex": "c80000000108e943753dc9a7a5fa000044d0e56821b371e8",
+    "dcid_off": 6,
+    "dcid_len": 8,
+    "dcid_recalc": "e943753dc9a7a5fa",
+    "frame_index": 45,
+    "timestamp": 1796889341.876695,
+    "src_port": 64348,
+    "dst_port": 443,
+    "exact_pcap_match": true
+  },
+  {
+    "file": "real_quic_chrome_v1_f048cb64d3b9.bin",
+    "first24_hex": "cf0000000108f048cb64d3b960ef000044d0e6944434b715",
+    "dcid_off": 6,
+    "dcid_len": 8,
+    "dcid_recalc": "f048cb64d3b960ef",
+    "frame_index": 1030,
+    "timestamp": 1796889342.4700038,
+    "src_port": 65471,
+    "dst_port": 443,
+    "exact_pcap_match": true
+  }
+]

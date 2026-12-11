@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "label": "ciadpi",
+  "proxy": "127.0.0.1:1080",
+  "mode": "probe",
+  "runs": 1,
+  "atyp": "both",
+  "control_host": "pbs.twimg.com",
+  "control": {
+    "atyp": "domain",
+    "outcome": "ok",
+    "transport_ok": true,
+    "http_status": 400,
+    "t_socks_connect_ms": 279.46,
+    "t_dns_ms": 15.36,
+    "t_tls_first_byte_ms": 509.51,
+    "t_first_app_byte_ms": 660.0,
+    "ttfb_ms": 660.0,
+    "failure_phase": null,
+    "error_type": null,
+    "error": null,
+    "attempt": 0
+  },
+  "hosts": [
+    "api.x.com"
+  ],
+  "results": [
+    {
+      "host": "api.x.com",
+      "atyp_modes": [
+        "ipv4",
+        "domain"
+      ],
+      "attempts": [
+        {
+          "atyp": "ipv4",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 404,
+          "t_socks_connect_ms": 242.66,
+          "t_dns_ms": 70.08,
+          "t_tls_first_byte_ms": 440.16,
+          "t_first_app_byte_ms": 891.07,
+          "ttfb_ms": 891.07,
+          "failure_phase": null,
+          "error_type": null,
+          "error": null,
+          "attempt": 1
+        },
+        {
+          "atyp": "domain",
+          "outcome": "upstream_timeout",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 0.43,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "failure_phase": "connect",
+          "error_type": "TimeoutError",
+          "error": "TimeoutError: timed out",
+          "elapsed_ms": 8007.31,
+          "attempt": 1
+        }
+      ],
+      "by_atyp": {
+        "ipv4": {
+          "attempts": 1,
+          "successes": 1,
+          "transport_successes": 1,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 0,
+            "upstream_timeout": 0,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        },
+        "domain": {
+          "attempts": 1,
+          "successes": 0,
+          "transport_successes": 0,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 0,
+            "upstream_timeout": 1,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "successes": 1,
+      "transport_successes": 1,
+      "success_rate": 0.5,
+      "transport_success_rate": 0.5,
+      "t_socks_connect_p50_ms": 242.66,
+      "t_dns_p50_ms": 0.43,
+      "t_tls_first_byte_p50_ms": 440.16,
+      "t_first_app_byte_p50_ms": 891.07,
+      "ttfb_p50_ms": 891.07,
+      "ttfb_p95_ms": 891.07,
+      "errors": {
+        "tcp_reset": 0,
+        "tls_failure": 0,
+        "upstream_timeout": 1,
+        "proxy_failure": 0,
+        "local_proxy_refused": 0,
+        "target_refused": 0,
+        "dns_failure": 0,
+        "no_route": 0,
+        "target_down": 0,
+        "unknown": 0
+      }
+    }
+  ],
+  "generated_epoch_ms": 1797006794462,
+  "timing_note": "t_socks_connect_ms starts before SOCKS5 TCP connect; t_dns_ms is a separate local resolver lookup; t_tls_first_byte_ms is handshake completion (first TLS server byte); t_first_app_byte_ms is the first HTTP response byte. transport_success counts TLS completion + application bytes even for HTTP 5xx."
+}

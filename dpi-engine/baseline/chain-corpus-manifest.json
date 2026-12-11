@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "desktop_files": 28,
+  "baseline_ciadpi_files": 3,
+  "single_oracle_source_files": 10,
+  "chain_source_files": 28,
+  "chain_raw_rows": 673,
+  "chain_unique_keys": 197,
+  "chain_unique_hosts": 156,
+  "baseline_raw_rows": 643,
+  "baseline_unique_keys": 113,
+  "desktop_added_raw": 30,
+  "desktop_added_unique": 185,
+  "dedup_explanation": "25 additional Desktop logs overlap the 3 baseline ciadpi logs; +30 raw rows, 12 overlapping unique keys, +185 new unique (host,offset) keys.",
+  "overlap_unique_keys": 12
+}

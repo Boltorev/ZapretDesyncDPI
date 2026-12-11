@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "label": "google-ab-oob-pass3",
+  "proxy": "127.0.0.1:1080",
+  "mode": "probe",
+  "runs": 3,
+  "atyp": "both",
+  "control_host": "api.x.com",
+  "control": {
+    "atyp": "domain",
+    "outcome": "ok",
+    "transport_ok": true,
+    "http_status": 404,
+    "t_socks_connect_ms": 143.18,
+    "t_dns_ms": 11.02,
+    "t_tls_first_byte_ms": 318.75,
+    "t_first_app_byte_ms": 580.52,
+    "ttfb_ms": 580.52,
+    "failure_phase": null,
+    "error_type": null,
+    "error": null,
+    "attempt": 0
+  },
+  "hosts": [
+    "www.google.com"
+  ],
+  "results": [
+    {
+      "host": "www.google.com",
+      "atyp_modes": [
+        "ipv4",
+        "domain"
+      ],
+      "attempts": [
+        {
+          "atyp": "ipv4",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 200,
+          "t_socks_connect_ms": 158.54,
+          "t_dns_ms": 0.48,
+          "t_tls_first_byte_ms": 359.13,
+          "t_first_app_byte_ms": 647.63,
+          "ttfb_ms": 647.63,
+          "failure_phase": null,
+          "error_type": null,
+          "error": null,
+          "attempt": 1
+        },
+        {
+          "atyp": "ipv4",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 200,
+          "t_socks_connect_ms": 156.85,
+          "t_dns_ms": 0.4,
+          "t_tls_first_byte_ms": 360.79,
+          "t_first_app_byte_ms": 502.35,
+          "ttfb_ms": 502.35,
+          "failure_phase": null,
+          "error_type": null,
+          "error": null,
+          "attempt": 2
+        },
+        {
+          "atyp": "ipv4",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 200,
+          "t_socks_connect_ms": 155.39,
+          "t_dns_ms": 0.65,
+          "t_tls_first_byte_ms": 372.23,
+          "t_first_app_byte_ms": 517.79,
+          "ttfb_ms": 517.79,
+          "failure_phase": null,
+          "error_type": null,
+          "error": null,
+          "attempt": 3
+        },
+        {
+          "atyp": "domain",
+          "outcome": "upstream_timeout",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": 162.56,
+          "t_dns_ms": 8.56,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "failure_phase": "tls",
+          "error_type": "TimeoutError",
+          "error": "TimeoutError: _ssl.c:1064: The handshake operation timed out",
+          "elapsed_ms": 8199.13,
+          "attempt": 1
+        },
+        {
+          "atyp": "domain",
+          "outcome": "upstream_timeout",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": 187.2,
+          "t_dns_ms": 4.18,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "failure_phase": "tls",
+          "error_type": "TimeoutError",
+          "error": "TimeoutError: _ssl.c:1064: The handshake operation timed out",
+          "elapsed_ms": 8208.58,
+          "attempt": 2
+        },
+        {
+          "atyp": "domain",
+          "outcome": "upstream_timeout",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": 138.8,
+          "t_dns_ms": 3.52,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "failure_phase": "tls",
+          "error_type": "TimeoutError",
+          "error": "TimeoutError: _ssl.c:1064: The handshake operation timed out",
+          "elapsed_ms": 8159.11,
+          "attempt": 3
+        }
+      ],
+      "by_atyp": {
+        "ipv4": {
+          "attempts": 3,
+          "successes": 3,
+          "transport_successes": 3,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 0,
+            "upstream_timeout": 0,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        },
+        "domain": {
+          "attempts": 3,
+          "successes": 0,
+          "transport_successes": 0,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 0,
+            "upstream_timeout": 3,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "successes": 3,
+      "transport_successes": 3,
+      "success_rate": 0.5,
+      "transport_success_rate": 0.5,
+      "t_socks_connect_p50_ms": 156.85,
+      "t_dns_p50_ms": 0.65,
+      "t_tls_first_byte_p50_ms": 360.79,
+      "t_first_app_byte_p50_ms": 517.79,
+      "ttfb_p50_ms": 517.79,
+      "ttfb_p95_ms": 647.63,
+      "errors": {
+        "tcp_reset": 0,
+        "tls_failure": 0,
+        "upstream_timeout": 3,
+        "proxy_failure": 0,
+        "local_proxy_refused": 0,
+        "target_refused": 0,
+        "dns_failure": 0,
+        "no_route": 0,
+        "target_down": 0,
+        "unknown": 0
+      }
+    }
+  ],
+  "generated_epoch_ms": 1796979157541,
+  "timing_note": "t_socks_connect_ms starts before SOCKS5 TCP connect; t_dns_ms is a separate local resolver lookup; t_tls_first_byte_ms is handshake completion (first TLS server byte); t_first_app_byte_ms is the first HTTP response byte. transport_success counts TLS completion + application bytes even for HTTP 5xx."
+}

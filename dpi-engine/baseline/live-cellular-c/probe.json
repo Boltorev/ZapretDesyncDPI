@@ -1,0 +1,778 @@
+{
+  "schema": 1,
+  "label": "cellular-c",
+  "proxy": "127.0.0.1:37663",
+  "mode": "probe",
+  "runs": 3,
+  "atyp": "both",
+  "control_host": "api.x.com",
+  "control": {
+    "atyp": "domain",
+    "outcome": "ok",
+    "transport_ok": true,
+    "http_status": 404,
+    "t_socks_connect_ms": 206.49,
+    "t_dns_ms": 11.96,
+    "t_tls_first_byte_ms": 369.51,
+    "t_first_app_byte_ms": 605.8,
+    "ttfb_ms": 605.8,
+    "error": null,
+    "attempt": 0
+  },
+  "hosts": [
+    "api.x.com",
+    "youtubei.googleapis.com",
+    "discord.com",
+    "pbs.twimg.com",
+    "redirector.googlevideo.com"
+  ],
+  "results": [
+    {
+      "host": "api.x.com",
+      "atyp_modes": [
+        "ipv4",
+        "domain"
+      ],
+      "attempts": [
+        {
+          "atyp": "ipv4",
+          "outcome": "no_route",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 1.36,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "OSError: [Errno 101] SOCKS5 target unreachable, rep=4",
+          "elapsed_ms": 3045.14,
+          "attempt": 1
+        },
+        {
+          "atyp": "ipv4",
+          "outcome": "no_route",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 4.25,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "OSError: [Errno 101] SOCKS5 target unreachable, rep=4",
+          "elapsed_ms": 3051.45,
+          "attempt": 2
+        },
+        {
+          "atyp": "ipv4",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 404,
+          "t_socks_connect_ms": 308.57,
+          "t_dns_ms": 107.85,
+          "t_tls_first_byte_ms": 511.29,
+          "t_first_app_byte_ms": 787.31,
+          "ttfb_ms": 787.31,
+          "error": null,
+          "attempt": 3
+        },
+        {
+          "atyp": "domain",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 404,
+          "t_socks_connect_ms": 120.01,
+          "t_dns_ms": 0.37,
+          "t_tls_first_byte_ms": 289.7,
+          "t_first_app_byte_ms": 760.99,
+          "ttfb_ms": 760.99,
+          "error": null,
+          "attempt": 1
+        },
+        {
+          "atyp": "domain",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 404,
+          "t_socks_connect_ms": 159.35,
+          "t_dns_ms": 0.42,
+          "t_tls_first_byte_ms": 325.65,
+          "t_first_app_byte_ms": 599.51,
+          "ttfb_ms": 599.51,
+          "error": null,
+          "attempt": 2
+        },
+        {
+          "atyp": "domain",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 404,
+          "t_socks_connect_ms": 160.35,
+          "t_dns_ms": 0.34,
+          "t_tls_first_byte_ms": 344.35,
+          "t_first_app_byte_ms": 605.82,
+          "ttfb_ms": 605.82,
+          "error": null,
+          "attempt": 3
+        }
+      ],
+      "by_atyp": {
+        "ipv4": {
+          "attempts": 3,
+          "successes": 1,
+          "transport_successes": 1,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 0,
+            "upstream_timeout": 0,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 2,
+            "target_down": 0,
+            "unknown": 0
+          }
+        },
+        "domain": {
+          "attempts": 3,
+          "successes": 3,
+          "transport_successes": 3,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 0,
+            "upstream_timeout": 0,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "successes": 4,
+      "transport_successes": 4,
+      "success_rate": 0.6667,
+      "transport_success_rate": 0.6667,
+      "t_socks_connect_p50_ms": 160.35,
+      "t_dns_p50_ms": 0.42,
+      "t_tls_first_byte_p50_ms": 344.35,
+      "t_first_app_byte_p50_ms": 760.99,
+      "ttfb_p50_ms": 760.99,
+      "ttfb_p95_ms": 787.31,
+      "errors": {
+        "tcp_reset": 0,
+        "tls_failure": 0,
+        "upstream_timeout": 0,
+        "proxy_failure": 0,
+        "local_proxy_refused": 0,
+        "target_refused": 0,
+        "dns_failure": 0,
+        "no_route": 2,
+        "target_down": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "host": "youtubei.googleapis.com",
+      "atyp_modes": [
+        "ipv4",
+        "domain"
+      ],
+      "attempts": [
+        {
+          "atyp": "ipv4",
+          "outcome": "upstream_timeout",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 4.6,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "TimeoutError: The read operation timed out",
+          "elapsed_ms": 8351.38,
+          "attempt": 1
+        },
+        {
+          "atyp": "ipv4",
+          "outcome": "upstream_timeout",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 0.45,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "TimeoutError: The read operation timed out",
+          "elapsed_ms": 8388.87,
+          "attempt": 2
+        },
+        {
+          "atyp": "ipv4",
+          "outcome": "upstream_timeout",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 3.77,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "TimeoutError: The read operation timed out",
+          "elapsed_ms": 8379.21,
+          "attempt": 3
+        },
+        {
+          "atyp": "domain",
+          "outcome": "upstream_timeout",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 5.57,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "TimeoutError: The read operation timed out",
+          "elapsed_ms": 8421.29,
+          "attempt": 1
+        },
+        {
+          "atyp": "domain",
+          "outcome": "upstream_timeout",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 8.26,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "TimeoutError: The read operation timed out",
+          "elapsed_ms": 8430.27,
+          "attempt": 2
+        },
+        {
+          "atyp": "domain",
+          "outcome": "upstream_timeout",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 0.68,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "TimeoutError: The read operation timed out",
+          "elapsed_ms": 8347.71,
+          "attempt": 3
+        }
+      ],
+      "by_atyp": {
+        "ipv4": {
+          "attempts": 3,
+          "successes": 0,
+          "transport_successes": 0,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 0,
+            "upstream_timeout": 3,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        },
+        "domain": {
+          "attempts": 3,
+          "successes": 0,
+          "transport_successes": 0,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 0,
+            "upstream_timeout": 3,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "successes": 0,
+      "transport_successes": 0,
+      "success_rate": 0.0,
+      "transport_success_rate": 0.0,
+      "t_socks_connect_p50_ms": null,
+      "t_dns_p50_ms": 3.77,
+      "t_tls_first_byte_p50_ms": null,
+      "t_first_app_byte_p50_ms": null,
+      "ttfb_p50_ms": null,
+      "ttfb_p95_ms": null,
+      "errors": {
+        "tcp_reset": 0,
+        "tls_failure": 0,
+        "upstream_timeout": 6,
+        "proxy_failure": 0,
+        "local_proxy_refused": 0,
+        "target_refused": 0,
+        "dns_failure": 0,
+        "no_route": 0,
+        "target_down": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "host": "discord.com",
+      "atyp_modes": [
+        "ipv4",
+        "domain"
+      ],
+      "attempts": [
+        {
+          "atyp": "ipv4",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 200,
+          "t_socks_connect_ms": 184.66,
+          "t_dns_ms": 5.28,
+          "t_tls_first_byte_ms": 361.67,
+          "t_first_app_byte_ms": 506.69,
+          "ttfb_ms": 506.69,
+          "error": null,
+          "attempt": 1
+        },
+        {
+          "atyp": "ipv4",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 200,
+          "t_socks_connect_ms": 118.37,
+          "t_dns_ms": 0.42,
+          "t_tls_first_byte_ms": 289.81,
+          "t_first_app_byte_ms": 486.04,
+          "ttfb_ms": 486.04,
+          "error": null,
+          "attempt": 2
+        },
+        {
+          "atyp": "ipv4",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 200,
+          "t_socks_connect_ms": 149.17,
+          "t_dns_ms": 0.52,
+          "t_tls_first_byte_ms": 322.22,
+          "t_first_app_byte_ms": 541.8,
+          "ttfb_ms": 541.8,
+          "error": null,
+          "attempt": 3
+        },
+        {
+          "atyp": "domain",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 200,
+          "t_socks_connect_ms": 123.7,
+          "t_dns_ms": 0.46,
+          "t_tls_first_byte_ms": 292.94,
+          "t_first_app_byte_ms": 468.74,
+          "ttfb_ms": 468.74,
+          "error": null,
+          "attempt": 1
+        },
+        {
+          "atyp": "domain",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 200,
+          "t_socks_connect_ms": 139.67,
+          "t_dns_ms": 0.59,
+          "t_tls_first_byte_ms": 313.16,
+          "t_first_app_byte_ms": 469.92,
+          "ttfb_ms": 469.92,
+          "error": null,
+          "attempt": 2
+        },
+        {
+          "atyp": "domain",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 200,
+          "t_socks_connect_ms": 147.86,
+          "t_dns_ms": 0.37,
+          "t_tls_first_byte_ms": 317.13,
+          "t_first_app_byte_ms": 500.02,
+          "ttfb_ms": 500.02,
+          "error": null,
+          "attempt": 3
+        }
+      ],
+      "by_atyp": {
+        "ipv4": {
+          "attempts": 3,
+          "successes": 3,
+          "transport_successes": 3,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 0,
+            "upstream_timeout": 0,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        },
+        "domain": {
+          "attempts": 3,
+          "successes": 3,
+          "transport_successes": 3,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 0,
+            "upstream_timeout": 0,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "successes": 6,
+      "transport_successes": 6,
+      "success_rate": 1.0,
+      "transport_success_rate": 1.0,
+      "t_socks_connect_p50_ms": 139.67,
+      "t_dns_p50_ms": 0.46,
+      "t_tls_first_byte_p50_ms": 313.16,
+      "t_first_app_byte_p50_ms": 486.04,
+      "ttfb_p50_ms": 486.04,
+      "ttfb_p95_ms": 541.8,
+      "errors": {
+        "tcp_reset": 0,
+        "tls_failure": 0,
+        "upstream_timeout": 0,
+        "proxy_failure": 0,
+        "local_proxy_refused": 0,
+        "target_refused": 0,
+        "dns_failure": 0,
+        "no_route": 0,
+        "target_down": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "host": "pbs.twimg.com",
+      "atyp_modes": [
+        "ipv4",
+        "domain"
+      ],
+      "attempts": [
+        {
+          "atyp": "ipv4",
+          "outcome": "tls_failure",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 4.1,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)",
+          "elapsed_ms": 197.86,
+          "attempt": 1
+        },
+        {
+          "atyp": "ipv4",
+          "outcome": "tls_failure",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 0.39,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)",
+          "elapsed_ms": 208.25,
+          "attempt": 2
+        },
+        {
+          "atyp": "ipv4",
+          "outcome": "tls_failure",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 0.45,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)",
+          "elapsed_ms": 197.44,
+          "attempt": 3
+        },
+        {
+          "atyp": "domain",
+          "outcome": "tls_failure",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 0.47,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)",
+          "elapsed_ms": 200.37,
+          "attempt": 1
+        },
+        {
+          "atyp": "domain",
+          "outcome": "tls_failure",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 0.42,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)",
+          "elapsed_ms": 180.64,
+          "attempt": 2
+        },
+        {
+          "atyp": "domain",
+          "outcome": "tls_failure",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 0.48,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)",
+          "elapsed_ms": 196.65,
+          "attempt": 3
+        }
+      ],
+      "by_atyp": {
+        "ipv4": {
+          "attempts": 3,
+          "successes": 0,
+          "transport_successes": 0,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 3,
+            "upstream_timeout": 0,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        },
+        "domain": {
+          "attempts": 3,
+          "successes": 0,
+          "transport_successes": 0,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 3,
+            "upstream_timeout": 0,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "successes": 0,
+      "transport_successes": 0,
+      "success_rate": 0.0,
+      "transport_success_rate": 0.0,
+      "t_socks_connect_p50_ms": null,
+      "t_dns_p50_ms": 0.45,
+      "t_tls_first_byte_p50_ms": null,
+      "t_first_app_byte_p50_ms": null,
+      "ttfb_p50_ms": null,
+      "ttfb_p95_ms": null,
+      "errors": {
+        "tcp_reset": 0,
+        "tls_failure": 6,
+        "upstream_timeout": 0,
+        "proxy_failure": 0,
+        "local_proxy_refused": 0,
+        "target_refused": 0,
+        "dns_failure": 0,
+        "no_route": 0,
+        "target_down": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "host": "redirector.googlevideo.com",
+      "atyp_modes": [
+        "ipv4",
+        "domain"
+      ],
+      "attempts": [
+        {
+          "atyp": "ipv4",
+          "outcome": "upstream_timeout",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 9.74,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "TimeoutError: _ssl.c:1064: The handshake operation timed out",
+          "elapsed_ms": 8230.17,
+          "attempt": 1
+        },
+        {
+          "atyp": "ipv4",
+          "outcome": "upstream_timeout",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 0.46,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "TimeoutError: _ssl.c:1064: The handshake operation timed out",
+          "elapsed_ms": 8192.92,
+          "attempt": 2
+        },
+        {
+          "atyp": "ipv4",
+          "outcome": "upstream_timeout",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 0.43,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "TimeoutError: _ssl.c:1064: The handshake operation timed out",
+          "elapsed_ms": 8321.88,
+          "attempt": 3
+        },
+        {
+          "atyp": "domain",
+          "outcome": "upstream_timeout",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 0.6,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "TimeoutError: _ssl.c:1064: The handshake operation timed out",
+          "elapsed_ms": 8276.42,
+          "attempt": 1
+        },
+        {
+          "atyp": "domain",
+          "outcome": "upstream_timeout",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 4.28,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "TimeoutError: _ssl.c:1064: The handshake operation timed out",
+          "elapsed_ms": 8288.41,
+          "attempt": 2
+        },
+        {
+          "atyp": "domain",
+          "outcome": "upstream_timeout",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 4.32,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "TimeoutError: _ssl.c:1064: The handshake operation timed out",
+          "elapsed_ms": 8289.31,
+          "attempt": 3
+        }
+      ],
+      "by_atyp": {
+        "ipv4": {
+          "attempts": 3,
+          "successes": 0,
+          "transport_successes": 0,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 0,
+            "upstream_timeout": 3,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        },
+        "domain": {
+          "attempts": 3,
+          "successes": 0,
+          "transport_successes": 0,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 0,
+            "upstream_timeout": 3,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "successes": 0,
+      "transport_successes": 0,
+      "success_rate": 0.0,
+      "transport_success_rate": 0.0,
+      "t_socks_connect_p50_ms": null,
+      "t_dns_p50_ms": 0.6,
+      "t_tls_first_byte_p50_ms": null,
+      "t_first_app_byte_p50_ms": null,
+      "ttfb_p50_ms": null,
+      "ttfb_p95_ms": null,
+      "errors": {
+        "tcp_reset": 0,
+        "tls_failure": 0,
+        "upstream_timeout": 6,
+        "proxy_failure": 0,
+        "local_proxy_refused": 0,
+        "target_refused": 0,
+        "dns_failure": 0,
+        "no_route": 0,
+        "target_down": 0,
+        "unknown": 0
+      }
+    }
+  ],
+  "generated_epoch_ms": 1796892030498,
+  "timing_note": "t_socks_connect_ms starts before SOCKS5 TCP connect; t_dns_ms is a separate local resolver lookup; t_tls_first_byte_ms is handshake completion (first TLS server byte); t_first_app_byte_ms is the first HTTP response byte. transport_success counts TLS completion + application bytes even for HTTP 5xx."
+}

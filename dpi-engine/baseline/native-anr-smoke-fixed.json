@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "label": "native-anr-smoke-fixed",
+  "proxy": "127.0.0.1:1080",
+  "mode": "probe",
+  "runs": 2,
+  "atyp": "both",
+  "control_host": "www.google.com",
+  "control": {
+    "atyp": "domain",
+    "outcome": "ok",
+    "transport_ok": true,
+    "http_status": 200,
+    "t_socks_connect_ms": 130.3,
+    "t_dns_ms": 16.73,
+    "t_tls_first_byte_ms": 281.29,
+    "t_first_app_byte_ms": 398.29,
+    "ttfb_ms": 398.29,
+    "error": null,
+    "attempt": 0
+  },
+  "hosts": [
+    "example.com"
+  ],
+  "results": [
+    {
+      "host": "example.com",
+      "atyp_modes": [
+        "ipv4",
+        "domain"
+      ],
+      "attempts": [
+        {
+          "atyp": "ipv4",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 200,
+          "t_socks_connect_ms": 197.85,
+          "t_dns_ms": 94.56,
+          "t_tls_first_byte_ms": 347.73,
+          "t_first_app_byte_ms": 470.04,
+          "ttfb_ms": 470.04,
+          "error": null,
+          "attempt": 1
+        },
+        {
+          "atyp": "ipv4",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 200,
+          "t_socks_connect_ms": 106.73,
+          "t_dns_ms": 0.49,
+          "t_tls_first_byte_ms": 252.48,
+          "t_first_app_byte_ms": 338.83,
+          "ttfb_ms": 338.83,
+          "error": null,
+          "attempt": 2
+        },
+        {
+          "atyp": "domain",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 200,
+          "t_socks_connect_ms": 102.46,
+          "t_dns_ms": 0.43,
+          "t_tls_first_byte_ms": 833.72,
+          "t_first_app_byte_ms": 979.63,
+          "ttfb_ms": 979.63,
+          "error": null,
+          "attempt": 1
+        },
+        {
+          "atyp": "domain",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 200,
+          "t_socks_connect_ms": 118.58,
+          "t_dns_ms": 0.42,
+          "t_tls_first_byte_ms": 235.7,
+          "t_first_app_byte_ms": 338.5,
+          "ttfb_ms": 338.5,
+          "error": null,
+          "attempt": 2
+        }
+      ],
+      "by_atyp": {
+        "ipv4": {
+          "attempts": 2,
+          "successes": 2,
+          "transport_successes": 2,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 0,
+            "upstream_timeout": 0,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        },
+        "domain": {
+          "attempts": 2,
+          "successes": 2,
+          "transport_successes": 2,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 0,
+            "upstream_timeout": 0,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "successes": 4,
+      "transport_successes": 4,
+      "success_rate": 1.0,
+      "transport_success_rate": 1.0,
+      "t_socks_connect_p50_ms": 118.58,
+      "t_dns_p50_ms": 0.49,
+      "t_tls_first_byte_p50_ms": 347.73,
+      "t_first_app_byte_p50_ms": 470.04,
+      "ttfb_p50_ms": 470.04,
+      "ttfb_p95_ms": 979.63,
+      "errors": {
+        "tcp_reset": 0,
+        "tls_failure": 0,
+        "upstream_timeout": 0,
+        "proxy_failure": 0,
+        "local_proxy_refused": 0,
+        "target_refused": 0,
+        "dns_failure": 0,
+        "no_route": 0,
+        "target_down": 0,
+        "unknown": 0
+      }
+    }
+  ],
+  "generated_epoch_ms": 1796914603025,
+  "timing_note": "t_socks_connect_ms starts before SOCKS5 TCP connect; t_dns_ms is a separate local resolver lookup; t_tls_first_byte_ms is handshake completion (first TLS server byte); t_first_app_byte_ms is the first HTTP response byte. transport_success counts TLS completion + application bytes even for HTTP 5xx."
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "not_proven",
+  "reason": "healthy pbs had attempts=1, gated=false; no hedge was executed. 15/18 cannot be attributed to hedging without attempts=2/gated=true/sent_loser_bytes>0 per connection.",
+  "connections": [
+    {
+      "source": "hedged-service2.json",
+      "host": "pbs.twimg.com",
+      "hedge_on": true,
+      "attempts": 2,
+      "gated": true,
+      "sent_winner": 2216,
+      "sent_loser_bytes": 2216,
+      "outcome": "2/2 ok (earlier run)"
+    },
+    {
+      "source": "hedge-gate.json",
+      "host": "pbs.twimg.com",
+      "hedge_on": true,
+      "attempts": 1,
+      "gated": false,
+      "sent_winner": 600,
+      "sent_loser_bytes": 0,
+      "outcome": "4/4 ok (healthy, hedge not run)"
+    }
+  ],
+  "baseline_note": "hedge_off=0/18 in the reviewer report is not reproducible from the artifacts in this workspace; no 15/18 artifact exists here."
+}

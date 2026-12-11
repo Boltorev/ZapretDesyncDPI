@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "target": "tls_and_quic",
+  "sanitizer": "address",
+  "target_triple": "x86_64-pc-windows-msvc",
+  "toolchain": "nightly-x86_64-pc-windows-msvc",
+  "compiler": "MSVC 14.44 + Windows SDK 10.0.26100",
+  "short_run": {
+    "elapsed_seconds": 61,
+    "runs": 498523,
+    "exec_per_sec": 8172,
+    "coverage_edges": 876,
+    "features": 1725,
+    "corpus_units": 196,
+    "crashes": 0,
+    "artifacts": 0,
+    "peak_rss_mb": 512
+  },
+  "cmin_initial": {
+    "input_files": 233,
+    "output_files": 155,
+    "coverage_edges": 887,
+    "features": 1732
+  },
+  "long_run": {
+    "elapsed_seconds": 301,
+    "runs": 2213512,
+    "exec_per_sec": 7353,
+    "coverage_edges": 888,
+    "features": 1815,
+    "corpus_units": 180,
+    "new_units_added": 119,
+    "crashes": 0,
+    "artifacts": 0,
+    "peak_rss_mb": 716
+  },
+  "cmin_final": {
+    "input_files": 258,
+    "output_files": 168,
+    "coverage_edges": 902,
+    "features": 1822
+  }
+}

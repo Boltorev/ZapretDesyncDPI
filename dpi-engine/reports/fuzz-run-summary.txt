@@ -1,0 +1,12 @@
+"\023\000\000\000\000\000\000\000" # Uses: 613
+"\001\000\000\000\000\000\000\005" # Uses: 593
+"\001\000\000\000\000\000\000U" # Uses: 529
+"YJ3k" # Uses: 385
+"\377\377\377\011" # Uses: 296
+###### End of recommended dictionary. ######
+Done 498523 runs in 61 second(s)
+stat::number_of_executed_units: 498523
+stat::average_exec_per_sec:     8172
+stat::new_units_added:          687
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              512

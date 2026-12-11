@@ -1,0 +1,14 @@
+{
+  "swap_at_ms": 6000.38,
+  "swap_rc": 0,
+  "download_bytes": 12583070,
+  "download_max_gap_ms": 76.11999999999989,
+  "download_error": null,
+  "bytes_after_swap": 6029312,
+  "monitor_samples": 684,
+  "monitor_failures": 0,
+  "monitor_max_ms": 30.83,
+  "download_stdout": [
+    "download bytes=12583070 error=None"
+  ]
+}

@@ -1,0 +1,19 @@
+schema = 1
+name = "L_sni_drop"
+description = "SNI-based DPI drop is reproducible and classified as TCP reset."
+seed = 1012
+
+[hosts."discord.com"]
+ips = ["162.159.140.229"]
+
+[[rules]]
+host = "discord.com"
+ip = "162.159.140.229"
+kind = "sni_drop"
+contains = "discord"
+
+[[checks]]
+check = "exchange"
+host = "discord.com"
+strategy = "split"
+expect = "tcp_reset"

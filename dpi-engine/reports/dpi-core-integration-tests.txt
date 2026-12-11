@@ -1,0 +1,37 @@
+cargo :     Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s
+строка:1 знак:562
++ ... ure-Object; cargo test -p dpi-core --test connection_corpus --test fl ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (    Finished `t...get(s) in 0.13s:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+     Running tests\connection_corpus.rs (target\debug\build\dpi-core/9048526192bbe22a\out\connection_corpus-9048526192b
+be22a.exe)
+retry_token_and_pn_offsets_are_recorded: test
+
+1 test, 0 benchmarks
+     Running tests\flight_corpus.rs (target\debug\build\dpi-core/e3ec30a9db6595f7\out\flight_corpus-e3ec30a9db6595f7.ex
+e)
+flight_corpus_keeps_six_connections_and_order: test
+
+1 test, 0 benchmarks
+     Running tests\fuzz_smoke.rs (target\debug\build\dpi-core/3ac9c28e52d7f6b2\out\fuzz_smoke-3ac9c28e52d7f6b2.exe)
+parsers_survive_structured_and_random_input: test
+
+1 test, 0 benchmarks
+     Running tests\oracle_table.rs (target\debug\build\dpi-core/f768844e007cf6ef\out\oracle_table-f768844e007cf6ef.exe)
+ciadpi_oracle_deltas_match_plan: test
+
+1 test, 0 benchmarks
+     Running tests\quic_4tuple.rs (target\debug\build\dpi-core/1b45388b35e3eb39\out\quic_4tuple-1b45388b35e3eb39.exe)
+four_tuple_flights_keep_all_frames_and_order: test
+
+1 test, 0 benchmarks
+     Running tests\quic_retry.rs (target\debug\build\dpi-core/4e23967a2c294bd2\out\quic_retry-4e23967a2c294bd2.exe)
+changed_scid_fails_retry_integrity: test
+local_retry_flight_has_token_and_pn1: test
+repeated_retry_guard: test
+retry_integrity_accepts_positive: test
+wrong_token_fails_aead: test
+
+5 tests, 0 benchmarks

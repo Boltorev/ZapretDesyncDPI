@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "host": "download.thinkbroadband.com",
+  "path": "/10MB.zip",
+  "duration_ms": 10000.0,
+  "http_status": 403,
+  "bytes_total": 542,
+  "chunks": 1,
+  "first_chunk_ms": 1058.08,
+  "last_chunk_ms": 1058.08,
+  "end_ms": 9068.49,
+  "max_gap_ms": 1058.08,
+  "stalled_after_ms": 8010.41,
+  "error": "TimeoutError: The read operation timed out",
+  "samples": [
+    {
+      "t_ms": 1058.08,
+      "total": 542
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+cmd :    Compiling dpi-core v0.1.0 (C:\Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\Z
+apretByeDPI\dpi-engine\crates\dpi-core)
+строка:1 знак:741
++ ... dows-msvc tls_and_quic corpus/tls_and_quic"; cmd /c $cmd 2>&1 | Tee-O ...
++                                                  ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (   Compiling dp...rates\dpi-core):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   Compiling dpi-core-fuzz v0.1.0 (C:\Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\Za
+pretByeDPI\dpi-engine\crates\dpi-core\fuzz)
+    Finished `release` profile [optimized + partial debuginfo] target(s) in 4.71s
+    Finished `release` profile [optimized + partial debuginfo] target(s) in 0.17s
+     Running `target\x86_64-pc-windows-msvc\release\tls_and_quic.exe -artifact_prefix=C:\Users\heads\Documents\deepseek
+-harness\default-workspace\_desktop-fix-20261120\ZapretByeDPI\dpi-engine\crates\dpi-core\fuzz\artifacts\tls_and_quic\ -
+merge=1 C:\Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\ZapretByeDPI\dpi-engine\crate
+s\dpi-core\fuzz\.tmpqokYsc\corpus corpus/tls_and_quic`
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 116684864
+INFO: Loaded 1 modules   (3974 inline 8-bit counters): 3974 [00007FF7E849E208, 00007FF7E849F18E), 
+INFO: Loaded 1 PC tables (3974 PCs): 3974 [00007FF7E8447E48,00007FF7E84576A8), 
+MERGE-OUTER: 233 files, 0 in the initial corpus, 0 processed earlier
+MERGE-OUTER: attempt 1
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 117656244
+INFO: Loaded 1 modules   (3974 inline 8-bit counters): 3974 [00007FF7E849E208, 00007FF7E849F18E), 
+INFO: Loaded 1 PC tables (3974 PCs): 3974 [00007FF7E8447E48,00007FF7E84576A8), 
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 1048576 bytes
+MERGE-INNER: using the control file 'C:\Users\heads\AppData\Local\Temp\\libFuzzerTemp.Merge19384.txt'
+MERGE-INNER: 233 total files; 0 processed earlier; will process 233 files now
+#1	pulse  cov: 71 ft: 71 exec/s: 0 rss: 40Mb
+#2	pulse  cov: 72 ft: 72 exec/s: 0 rss: 41Mb
+#4	pulse  cov: 98 ft: 110 exec/s: 0 rss: 41Mb
+#8	pulse  cov: 118 ft: 130 exec/s: 0 rss: 41Mb
+#16	pulse  cov: 132 ft: 153 exec/s: 0 rss: 41Mb
+#32	pulse  cov: 177 ft: 221 exec/s: 0 rss: 41Mb
+#64	pulse  cov: 433 ft: 507 exec/s: 0 rss: 41Mb
+#128	pulse  cov: 690 ft: 1219 exec/s: 0 rss: 42Mb
+#233	DONE   cov: 887 ft: 1732 exec/s: 0 rss: 44Mb
+MERGE-OUTER: successful in 1 attempt(s)
+MERGE-OUTER: the control file has 35434 bytes
+MERGE-OUTER: consumed 0Mb (43Mb rss) to parse the control file
+MERGE-OUTER: 155 new files with 1732 new features added; 887 new coverage edges

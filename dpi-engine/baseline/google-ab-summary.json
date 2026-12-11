@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "host": "www.google.com",
+  "network": "cellular",
+  "variants": {
+    "oob": {
+      "transport": 4,
+      "attempts": 18
+    },
+    "google": {
+      "transport": 6,
+      "attempts": 18
+    }
+  }
+}

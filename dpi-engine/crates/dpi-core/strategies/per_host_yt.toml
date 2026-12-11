@@ -1,0 +1,21 @@
+schema = 1
+name = "per_host_yt"
+position_policy = "auto"
+default = [
+  { type = "split", pos = 1 },
+]
+
+[hosts.".discord.com"]
+primitives = [{ type = "oob", pos = 3 }]
+
+[hosts.".twimg.com"]
+primitives = [{ type = "oob", pos = 3 }]
+
+[hosts."pbs.twimg.com"]
+primitives = [{ type = "oob", pos = 3 }]
+
+[hosts."redirector.googlevideo.com"]
+primitives = [{ type = "oob", pos = 3 }]
+
+[hosts.".google.com"]
+primitives = [{ type = "tlsrec", pos = 3 }]

@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "label": "cellular-smoke",
+  "proxy": "127.0.0.1:37663",
+  "mode": "probe",
+  "runs": 1,
+  "atyp": "both",
+  "control_host": "youtubei.googleapis.com",
+  "control": {
+    "atyp": "domain",
+    "outcome": "upstream_timeout",
+    "transport_ok": false,
+    "http_status": null,
+    "t_socks_connect_ms": null,
+    "t_dns_ms": 7.92,
+    "t_tls_first_byte_ms": null,
+    "t_first_app_byte_ms": null,
+    "ttfb_ms": null,
+    "error": "TimeoutError: The read operation timed out",
+    "elapsed_ms": 8364.67,
+    "attempt": 0
+  },
+  "hosts": [
+    "api.x.com"
+  ],
+  "results": [
+    {
+      "host": "api.x.com",
+      "atyp_modes": [
+        "ipv4",
+        "domain"
+      ],
+      "attempts": [
+        {
+          "atyp": "ipv4",
+          "outcome": "no_route",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": null,
+          "t_dns_ms": 10.85,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "error": "OSError: [Errno 101] SOCKS5 target unreachable, rep=4",
+          "elapsed_ms": 3045.09,
+          "attempt": 1
+        },
+        {
+          "atyp": "domain",
+          "outcome": "ok",
+          "transport_ok": true,
+          "http_status": 404,
+          "t_socks_connect_ms": 185.6,
+          "t_dns_ms": 0.55,
+          "t_tls_first_byte_ms": 379.61,
+          "t_first_app_byte_ms": 624.86,
+          "ttfb_ms": 624.86,
+          "error": null,
+          "attempt": 1
+        }
+      ],
+      "by_atyp": {
+        "ipv4": {
+          "attempts": 1,
+          "successes": 0,
+          "transport_successes": 0,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 0,
+            "upstream_timeout": 0,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 1,
+            "target_down": 0,
+            "unknown": 0
+          }
+        },
+        "domain": {
+          "attempts": 1,
+          "successes": 1,
+          "transport_successes": 1,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 0,
+            "upstream_timeout": 0,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "successes": 1,
+      "transport_successes": 1,
+      "success_rate": 0.5,
+      "transport_success_rate": 0.5,
+      "t_socks_connect_p50_ms": 185.6,
+      "t_dns_p50_ms": 0.55,
+      "t_tls_first_byte_p50_ms": 379.61,
+      "t_first_app_byte_p50_ms": 624.86,
+      "ttfb_p50_ms": 624.86,
+      "ttfb_p95_ms": 624.86,
+      "errors": {
+        "tcp_reset": 0,
+        "tls_failure": 0,
+        "upstream_timeout": 0,
+        "proxy_failure": 0,
+        "local_proxy_refused": 0,
+        "target_refused": 0,
+        "dns_failure": 0,
+        "no_route": 1,
+        "target_down": 0,
+        "unknown": 0
+      }
+    }
+  ],
+  "generated_epoch_ms": 1796891591159,
+  "timing_note": "t_socks_connect_ms starts before SOCKS5 TCP connect; t_dns_ms is a separate local resolver lookup; t_tls_first_byte_ms is handshake completion (first TLS server byte); t_first_app_byte_ms is the first HTTP response byte. transport_success counts TLS completion + application bytes even for HTTP 5xx."
+}

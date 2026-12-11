@@ -1,0 +1,12 @@
+schema = 1
+name = "E_nontls_split"
+description = "auto=torst must not invent a split position for non-TLS payloads."
+seed = 1005
+
+[[checks]]
+check = "non_tls"
+path = "../fixtures/tls/garbage.bin"
+
+[[checks]]
+check = "split_heuristic"
+path = "../fixtures/tls/garbage.bin"

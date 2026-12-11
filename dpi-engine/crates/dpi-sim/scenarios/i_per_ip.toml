@@ -1,0 +1,31 @@
+schema = 1
+name = "I_per_ip"
+description = "Different IPs of one host have different outcomes; HTTP 404 is a reachable target (success), 5xx is TargetDown."
+seed = 1009
+
+[hosts."api.x.com"]
+ips = ["172.66.0.227", "162.159.140.229", "162.159.140.230"]
+
+[[rules]]
+host = "api.x.com"
+ip = "172.66.0.227"
+kind = "no_route"
+
+[[rules]]
+host = "api.x.com"
+ip = "162.159.140.229"
+kind = "http_status"
+code = 404
+
+[[rules]]
+host = "api.x.com"
+ip = "162.159.140.230"
+kind = "http_status"
+code = 503
+
+[[checks]]
+check = "per_ip"
+host = "api.x.com"
+strategy = "split"
+expect_successes = 1
+expect_target_down = 1

@@ -1,0 +1,21 @@
+[workspace]
+
+[package]
+name = "dpi-core-fuzz"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+dpi-core = { path = ".." }
+
+[[bin]]
+name = "tls_and_quic"
+path = "fuzz_targets/tls_and_quic.rs"
+test = false
+doc = false
+bench = false

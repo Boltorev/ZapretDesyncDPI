@@ -29,3 +29,6 @@ Thumbs.db
 keystore/
 keystore.properties
 release-notes.md
+
+# local nested engine git metadata (kept out of the app repo)
+dpi-engine/.git.local/

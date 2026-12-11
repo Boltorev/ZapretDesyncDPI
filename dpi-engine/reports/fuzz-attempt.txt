@@ -1,0 +1,79 @@
+cargo :    Compiling generic-array v0.14.7
+строка:1 знак:440
++ ... core\fuzz"; cargo fuzz run -s none tls_and_quic -- -max_total_time=10 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (   Compiling generic-array v0.14.7:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling getrandom v0.4.4
+   Compiling serde v1.0.230
+   Compiling windows-sys v0.61.2
+   Compiling zmij v1.0.23
+   Compiling indexmap v2.14.2
+   Compiling winnow v0.7.15
+   Compiling thiserror v2.0.21
+   Compiling toml_write v0.1.2
+error: failed to run custom build command for `generic-array v0.14.7`
+
+Caused by:
+  process didn't exit successfully: `C:\Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\
+ZapretByeDPI\dpi-engine\crates\dpi-core\fuzz\target\release\build\generic-array/d4f1614e0125f57c\out\build_script_build
+` (exit code: 0xc0000005, STATUS_ACCESS_VIOLATION)
+warning: build failed, waiting for other jobs to finish...
+error: failed to run custom build command for `serde_core v1.0.230`
+
+Caused by:
+  process didn't exit successfully: `C:\Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\
+ZapretByeDPI\dpi-engine\crates\dpi-core\fuzz\target\release\build\serde_core/6a3274913d4edd9f\out\build_script_build` (
+exit code: 0xc0000005, STATUS_ACCESS_VIOLATION)
+error: failed to run custom build command for `quote v1.0.47`
+
+Caused by:
+  process didn't exit successfully: `C:\Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\
+ZapretByeDPI\dpi-engine\crates\dpi-core\fuzz\target\release\build\quote/595c9de907db7275\out\build_script_build` (exit 
+code: 0xc0000005, STATUS_ACCESS_VIOLATION)
+error: failed to run custom build command for `zmij v1.0.23`
+
+Caused by:
+  process didn't exit successfully: `C:\Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\
+ZapretByeDPI\dpi-engine\crates\dpi-core\fuzz\target\release\build\zmij/8a7b1bba0e04c562\out\build_script_build` (exit c
+ode: 0xc0000005, STATUS_ACCESS_VIOLATION)
+error: failed to run custom build command for `getrandom v0.4.4`
+
+Caused by:
+  process didn't exit successfully: `C:\Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\
+ZapretByeDPI\dpi-engine\crates\dpi-core\fuzz\target\release\build\getrandom/27bc6c4956f05d36\out\build_script_build` (e
+xit code: 0xc0000005, STATUS_ACCESS_VIOLATION)
+error: failed to run custom build command for `proc-macro2 v1.0.107`
+
+Caused by:
+  process didn't exit successfully: `C:\Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\
+ZapretByeDPI\dpi-engine\crates\dpi-core\fuzz\target\release\build\proc-macro2/e61251ba45e67eec\out\build_script_build` 
+(exit code: 0xc0000005, STATUS_ACCESS_VIOLATION)
+error: failed to run custom build command for `serde v1.0.230`
+
+Caused by:
+  process didn't exit successfully: `C:\Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\
+ZapretByeDPI\dpi-engine\crates\dpi-core\fuzz\target\release\build\serde/242b1087fccda40e\out\build_script_build` (exit 
+code: 0xc0000005, STATUS_ACCESS_VIOLATION)
+error: dlltool could not create import library with C:\Users\heads\Documents\deepseek-harness\default-workspace\_deskto
+p-fix-20261120\_tmp\mingw\mingw64\bin\dlltool.exe -d C:\Users\heads\Documents\deepseek-harness\default-workspace\_deskt
+op-fix-20261120\ZapretByeDPI\dpi-engine\crates\dpi-core\fuzz\target\x86_64-pc-windows-gnu\release\build\windows-sys/999
+cc24cd5b0393f\out\rustcr4r2ir\api-ms-win-core-handle-l1-1-0.dll_imports.def -D api-ms-win-core-handle-l1-1-0.dll -l C:\
+Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\ZapretByeDPI\dpi-engine\crates\dpi-core\
+fuzz\target\x86_64-pc-windows-gnu\release\build\windows-sys/999cc24cd5b0393f\out\rustcr4r2ir\api-ms-win-core-handle-l1-
+1-0.dll_imports.lib -m i386:x86-64 -f --64 --no-leading-underscore --temp-prefix api-ms-win-core-handle-l1-1-0.dll:
+       
+       C:\Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\_tmp\mingw\mingw64\bin\dlltool
+.exe: Can't open def file: C:\Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\ZapretByeD
+PI\dpi-engine\crates\dpi-core\fuzz\target\x86_64-pc-windows-gnu\release\build\windows-sys/999cc24cd5b0393f\out\rustcr4r
+2ir\api-ms-win-core-handle-l1-1-0.dll_imports.def␍
+       
+
+error: could not compile `windows-sys` (lib) due to 1 previous error
+Error: failed to build fuzz script: "cargo" "build" "--manifest-path" "C:\\Users\\heads\\Documents\\deepseek-harness\\d
+efault-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\crates\\dpi-core\\fuzz\\Cargo.toml" "--target" "x86_
+64-pc-windows-gnu" "--release" "--config" "profile.release.debug=\"line-tables-only\"" "--bin" "tls_and_quic"

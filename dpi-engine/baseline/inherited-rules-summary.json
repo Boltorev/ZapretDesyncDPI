@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "scope": "5 production per_host_yt rules (pilot)",
+  "rules": {
+    "discord.com": {
+      "oob": {
+        "transport": 6,
+        "attempts": 6
+      },
+      "per_host_oob": {
+        "transport": 6,
+        "attempts": 6
+      },
+      "verdict": "neutral"
+    },
+    "pbs.twimg.com": {
+      "oob": {
+        "transport": 6,
+        "attempts": 6
+      },
+      "per_host_oob": {
+        "transport": 6,
+        "attempts": 6
+      },
+      "verdict": "neutral"
+    },
+    "www.twimg.com": {
+      "oob": {
+        "transport": 0,
+        "attempts": 6
+      },
+      "per_host_oob": {
+        "transport": 0,
+        "attempts": 6
+      },
+      "verdict": "inconclusive-network"
+    },
+    "www.google.com": {
+      "oob": {
+        "transport": 4,
+        "attempts": 18
+      },
+      "per_host_tlsrec": {
+        "transport": 6,
+        "attempts": 18
+      },
+      "verdict": "inconclusive"
+    },
+    "redirector.googlevideo.com": {
+      "oob": {
+        "transport": 18,
+        "attempts": 18
+      },
+      "per_host_split_disorder": {
+        "transport": 0,
+        "attempts": 18
+      },
+      "verdict": "regression-first-flight-planner"
+    }
+  }
+}

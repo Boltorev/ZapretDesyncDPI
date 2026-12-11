@@ -1,0 +1,8 @@
+real_quic_chrome_v1_1048cb64d3b9.bin: token_len=0 (expected 0) payload_len=1232 pn_len=4 pn_offset=18
+real_quic_chrome_v1_f048cb64d3b9.bin: token_len=0 (expected 0) payload_len=1232 pn_len=4 pn_offset=18
+real_quic_chrome_v1_2943753dc9a7.bin: token_len=0 (expected 0) payload_len=1232 pn_len=2 pn_offset=18
+real_quic_chrome_v1_e943753dc9a7.bin: token_len=0 (expected 0) payload_len=1232 pn_len=1 pn_offset=18
+real_quic_chrome_v1_a442b8e8fb58.bin: token_len=0 (expected 0) payload_len=1232 pn_len=3 pn_offset=18
+real_quic_chrome_v1_e442b8e8fb58.bin: token_len=0 (expected 0) payload_len=1232 pn_len=1 pn_offset=18
+real_quic_chrome_v1_61eca992426c.bin: token_len=70 (expected 70) payload_len=1161 pn_len=2 pn_offset=89
+real_quic_chrome_v1_78e79846bbf3.bin: token_len=0 (expected 0) payload_len=1182 pn_len=4 pn_offset=18

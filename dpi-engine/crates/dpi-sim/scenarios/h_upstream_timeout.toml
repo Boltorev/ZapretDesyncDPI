@@ -1,0 +1,23 @@
+schema = 1
+name = "H_upstream_timeout"
+description = "The extra SOCKS/hev layer can time out independently of the target."
+seed = 1008
+
+[hosts."discord.com"]
+ips = ["162.159.140.229"]
+
+[[rules]]
+host = "discord.com"
+ip = "162.159.140.229"
+kind = "timeout"
+after_ms = 60000
+
+[[checks]]
+check = "exchange"
+host = "discord.com"
+strategy = "split"
+expect = "upstream_timeout"
+
+[[checks]]
+check = "taxonomy"
+cases = { "io timeout" = "upstream_timeout", "socks5 tunnel write" = "proxy_failure" }

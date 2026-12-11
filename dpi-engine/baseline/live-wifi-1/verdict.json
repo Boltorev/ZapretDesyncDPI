@@ -1,0 +1,53 @@
+{
+    "schema":  1,
+    "attempts":  30,
+    "restart":  {
+                    "downtime_ms":  null,
+                    "note":  "not requested",
+                    "triggered":  false
+                },
+    "hev_log_file":  "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\hev.log",
+    "probe_exit":  0,
+    "port_ready":  true,
+    "probe_file":  "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\probe.json",
+    "runs":  3,
+    "stage":  0,
+    "control_host":  "youtubei.googleapis.com",
+    "device":  {
+                   "serial":  "",
+                   "model":  "22071212AG",
+                   "android":  "15"
+               },
+    "successes":  17,
+    "transport_successes":  17,
+    "hosts":  "api.x.com,youtubei.googleapis.com,discord.com,pbs.twimg.com,redirector.googlevideo.com",
+    "success_rate":  0.5667,
+    "status":  "ok",
+    "logcat_file":  "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\logcat.txt",
+    "transport_success_rate":  0.5667,
+    "atyp":  "both",
+    "control":  {
+                    "atyp":  "domain",
+                    "outcome":  "no_route",
+                    "transport_ok":  false,
+                    "http_status":  null,
+                    "t_socks_connect_ms":  null,
+                    "t_dns_ms":  12.61,
+                    "t_tls_first_byte_ms":  null,
+                    "t_first_app_byte_ms":  null,
+                    "ttfb_ms":  null,
+                    "error":  "OSError: [Errno 101] SOCKS5 target unreachable, rep=4",
+                    "elapsed_ms":  3038.29,
+                    "attempt":  0
+                },
+    "port_source":  "detected_applog",
+    "app":  {
+                "version":  "0.9.30",
+                "package":  "com.zapret.byedpi"
+            },
+    "proxy_port":  42939,
+    "finished_at":  "2026-12-10T16:22:57.6156570+08:00",
+    "started_at":  "2026-12-10T16:21:42.7486598+08:00",
+    "mode":  "adb",
+    "ciadpi_log_file":  "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log"
+}

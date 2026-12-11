@@ -1,0 +1,20 @@
+schema = 1
+name = "M_fingerprint_drop"
+description = "Fingerprint-based drop is a typed TCP reset and must not be mistaken for DNS."
+seed = 1013
+
+[hosts."pbs.twimg.com"]
+ips = ["151.101.0.159"]
+
+[[rules]]
+host = "pbs.twimg.com"
+ip = "151.101.0.159"
+kind = "fingerprint_drop"
+reason = "no GREASE, fixed extension order"
+requires_sni = true
+
+[[checks]]
+check = "exchange"
+host = "pbs.twimg.com"
+strategy = "split"
+expect = "tcp_reset"

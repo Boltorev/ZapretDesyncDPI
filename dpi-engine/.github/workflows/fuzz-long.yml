@@ -1,0 +1,19 @@
+name: fuzz-long
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * 0'
+
+jobs:
+  long-fuzz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - name: Install cargo-fuzz
+        run: cargo install cargo-fuzz --locked
+      - name: Long ASan fuzz (300 s)
+        working-directory: crates/dpi-core/fuzz
+        run: cargo fuzz run tls_and_quic corpus/tls_and_quic -- -max_total_time=300 -print_final_stats=1

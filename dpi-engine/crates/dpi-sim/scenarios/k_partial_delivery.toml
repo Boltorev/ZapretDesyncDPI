@@ -1,0 +1,26 @@
+schema = 1
+name = "K_partial_delivery"
+description = "A truncated fragment is visible as partial data, not silently treated as success."
+seed = 1011
+
+[hosts."pbs.twimg.com"]
+ips = ["151.101.0.159"]
+
+[[rules]]
+host = "pbs.twimg.com"
+ip = "151.101.0.159"
+kind = "partial"
+keep_bytes = 17
+
+[[checks]]
+check = "partial_delivery"
+host = "pbs.twimg.com"
+strategy = "split"
+keep_bytes = 17
+
+[[checks]]
+check = "exchange"
+host = "pbs.twimg.com"
+strategy = "split"
+expect = "partial:17"
+expect_partial_bytes = 17

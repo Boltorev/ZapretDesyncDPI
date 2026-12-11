@@ -1,0 +1,18 @@
+schema = 1
+name = "B_rotation"
+description = "[ORACLE-ONLY] Process restart drops active streams and refuses the port; hot swap must not."
+oracle_only = true
+seed = 1002
+
+[[checks]]
+check = "rotation"
+active_host = "youtubei.googleapis.com"
+active_strategy = "split"
+new_strategy = "fake"
+max_downtime_ms = 0
+expect_active_survives = true
+
+[[checks]]
+check = "taxonomy"
+cases = { "ECONNREFUSED (port 1080)" = "local_proxy_refused", "engine restarting after restart" = "engine_restarting" }
+

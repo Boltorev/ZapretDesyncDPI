@@ -1,0 +1,22 @@
+schema = 1
+name = "C_error_taxonomy"
+description = "Every raw failure class maps to one typed error; restart/local refusal are orchestration, not service failure."
+seed = 1003
+
+[[checks]]
+check = "taxonomy"
+cases = { "socks5: not resolved: api.x.com" = "dns_failure", "sendto: Network is unreachable" = "no_route", "recv: Connection reset by peer" = "tcp_reset", "TLS handshake failure" = "tls_failure", "QUIC Initial dropped" = "quic_failure", "io timeout" = "upstream_timeout", "socks5 tunnel write" = "proxy_failure", "ECONNREFUSED (port 1080)" = "local_proxy_refused", "engine restarting after strategy swap" = "engine_restarting", "ECONNREFUSED on target 443" = "target_refused", "HTTP 503" = "target_down", "offline" = "no_network", "mystery" = "unknown", "16:02:57 DBG ciadpi: SOCKS-host probe api.x.com:443 failed: IO ConnectException: failed to connect to /127.0.0.1 (port 42963) from /127.0.0.1 (port 42150) after 3000ms: isConnected failed: ECONNREFUSED (Connection refused)" = "local_proxy_refused" }
+
+[[checks]]
+# Verbatim ECONNREFUSED line from the 0.9.1 session (the 13:34:27 cascade
+# timestamp comes from a different report and has no ECONNREFUSED text).
+check = "service_counter"
+raw = '16:02:57 DBG ciadpi: SOCKS-host probe api.x.com:443 failed: IO ConnectException: failed to connect to /127.0.0.1 (port 42963) from /127.0.0.1 (port 42150) after 3000ms: isConnected failed: ECONNREFUSED (Connection refused)'
+expect_service_failure = false
+
+[[checks]]
+check = "backoff"
+base_ms = 100
+factor = 2.0
+max_ms = 1000
+attempts = 5

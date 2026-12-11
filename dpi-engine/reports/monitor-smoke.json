@@ -1,0 +1,472 @@
+{
+  "schema": 1,
+  "label": "ciadpi",
+  "proxy": "127.0.0.1:5055",
+  "mode": "monitor",
+  "monitor": {
+    "host": "example.com",
+    "duration_ms": 2000.0,
+    "interval_ms": 20,
+    "samples": [
+      {
+        "t_ms": 0.0,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 50.75,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 71.73,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 92.72,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 113.39,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 134.38,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 155.29,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 176.01,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 196.77,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 217.85,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 238.77,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 259.73,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 280.34,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 301.26,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 322.11,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 343.22,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 364.23,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 397.87,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 418.74,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 439.46,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 460.2,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 481.25,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 502.25,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 522.97,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 543.69,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 564.65,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 585.36,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 606.32,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 627.22,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 660.72,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 681.22,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 701.63,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 722.55,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 753.24,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 774.19,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 795.04,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 816.77,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 837.91,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 858.96,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 879.71,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 900.72,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 921.51,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 942.35,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 962.99,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 983.74,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1017.43,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1038.25,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1058.85,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1079.5,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1100.27,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1121.37,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1142.4,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1172.98,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1205.23,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1226.27,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1247.35,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1268.25,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1288.82,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1331.29,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1351.74,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1372.37,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1393.22,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1413.71,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1434.63,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1455.43,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1476.23,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1516.4,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1537.39,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1558.43,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1579.45,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1600.25,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1621.24,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1641.75,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1662.73,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1683.54,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1719.31,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1739.76,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1760.65,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1781.43,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1801.91,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1822.93,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1843.89,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1864.75,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1885.24,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1905.74,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1926.82,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1947.72,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1968.28,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 1988.95,
+        "ok": true,
+        "outcome": "ok"
+      }
+    ],
+    "samples_total": 89,
+    "failures": 0,
+    "first_failure_ms": null,
+    "recovered_ms": null,
+    "downtime_ms": 0.0,
+    "outcomes": {
+      "local_proxy_refused": 0,
+      "engine_restarting": 0,
+      "target_refused": 0,
+      "tcp_reset": 0,
+      "upstream_timeout": 0,
+      "unknown": 0
+    }
+  },
+  "generated_epoch_ms": 1796889171537
+}

@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "network": "cellular",
+  "host": "redirector.googlevideo.com",
+  "order": [
+    [
+      "oob",
+      "explicit"
+    ],
+    [
+      "explicit",
+      "oob"
+    ],
+    [
+      "oob",
+      "explicit"
+    ]
+  ],
+  "variants": {
+    "oob": {
+      "transport": 18,
+      "attempts": 18,
+      "phases": {
+        "ok": 18
+      }
+    },
+    "explicit": {
+      "transport": 0,
+      "attempts": 18,
+      "phases": {
+        "tls": 18
+      }
+    }
+  },
+  "controls": [
+    {
+      "pass": 1,
+      "mode": "oob",
+      "control": {
+        "outcome": "ok",
+        "transport_ok": true,
+        "t_socks_connect_ms": 332.82,
+        "t_tls_first_byte_ms": 546.13
+      }
+    },
+    {
+      "pass": 1,
+      "mode": "explicit",
+      "control": {
+        "outcome": "ok",
+        "transport_ok": true,
+        "t_socks_connect_ms": 161.86,
+        "t_tls_first_byte_ms": 348.13
+      }
+    },
+    {
+      "pass": 2,
+      "mode": "explicit",
+      "control": {
+        "outcome": "ok",
+        "transport_ok": true,
+        "t_socks_connect_ms": 168.61,
+        "t_tls_first_byte_ms": 382.67
+      }
+    },
+    {
+      "pass": 2,
+      "mode": "oob",
+      "control": {
+        "outcome": "ok",
+        "transport_ok": true,
+        "t_socks_connect_ms": 154.42,
+        "t_tls_first_byte_ms": 326.09
+      }
+    },
+    {
+      "pass": 3,
+      "mode": "oob",
+      "control": {
+        "outcome": "ok",
+        "transport_ok": true,
+        "t_socks_connect_ms": 181.99,
+        "t_tls_first_byte_ms": 370.03
+      }
+    },
+    {
+      "pass": 3,
+      "mode": "explicit",
+      "control": {
+        "outcome": "ok",
+        "transport_ok": true,
+        "t_socks_connect_ms": 175.86,
+        "t_tls_first_byte_ms": 423.54
+      }
+    }
+  ]
+}

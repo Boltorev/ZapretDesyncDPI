@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "network": "wifi",
+  "passes": 3,
+  "hosts": {
+    "pbs.twimg.com": {
+      "transport": 18,
+      "outcome": 18,
+      "attempts": 18
+    },
+    "redirector.googlevideo.com": {
+      "transport": 0,
+      "outcome": 0,
+      "attempts": 18
+    },
+    "api.x.com": {
+      "transport": 18,
+      "outcome": 18,
+      "attempts": 18
+    },
+    "youtubei.googleapis.com": {
+      "transport": 17,
+      "outcome": 17,
+      "attempts": 18
+    },
+    "discord.com": {
+      "transport": 18,
+      "outcome": 18,
+      "attempts": 18
+    }
+  },
+  "total_transport": 71,
+  "total_attempts": 90
+}

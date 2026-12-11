@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "host": "pbs.twimg.com",
+  "window": "single Wi-Fi window, 9 alternating cycles",
+  "variants": {
+    "OOB3": {"attempts": 18, "successes": 18},
+    "PER_HOST_YT": {"attempts": 18, "successes": 0},
+    "PER_HOST_YT_AUTO_TORST": {"attempts": 18, "successes": 0}
+  },
+  "control": "api.x.com ok in all 9 cycles",
+  "verdict": "preset-sensitive, not auto; OOB3 has different pbs rule and no -K/-H groups"
+}

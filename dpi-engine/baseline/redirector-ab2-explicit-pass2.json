@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "label": "redirector-ab2-explicit-pass2",
+  "proxy": "127.0.0.1:1080",
+  "mode": "probe",
+  "runs": 3,
+  "atyp": "both",
+  "control_host": "api.x.com",
+  "control": {
+    "atyp": "domain",
+    "outcome": "ok",
+    "transport_ok": true,
+    "http_status": 404,
+    "t_socks_connect_ms": 168.61,
+    "t_dns_ms": 9.12,
+    "t_tls_first_byte_ms": 382.67,
+    "t_first_app_byte_ms": 654.62,
+    "ttfb_ms": 654.62,
+    "failure_phase": null,
+    "error_type": null,
+    "error": null,
+    "attempt": 0
+  },
+  "hosts": [
+    "redirector.googlevideo.com"
+  ],
+  "results": [
+    {
+      "host": "redirector.googlevideo.com",
+      "atyp_modes": [
+        "ipv4",
+        "domain"
+      ],
+      "attempts": [
+        {
+          "atyp": "ipv4",
+          "outcome": "tls_failure",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": 154.34,
+          "t_dns_ms": 0.55,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "failure_phase": "tls",
+          "error_type": "SSLEOFError",
+          "error": "SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)",
+          "elapsed_ms": 170.24,
+          "attempt": 1
+        },
+        {
+          "atyp": "ipv4",
+          "outcome": "tls_failure",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": 163.5,
+          "t_dns_ms": 0.39,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "failure_phase": "tls",
+          "error_type": "SSLEOFError",
+          "error": "SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)",
+          "elapsed_ms": 178.46,
+          "attempt": 2
+        },
+        {
+          "atyp": "ipv4",
+          "outcome": "tls_failure",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": 185.18,
+          "t_dns_ms": 0.47,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "failure_phase": "tls",
+          "error_type": "SSLEOFError",
+          "error": "SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)",
+          "elapsed_ms": 201.19,
+          "attempt": 3
+        },
+        {
+          "atyp": "domain",
+          "outcome": "tls_failure",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": 186.63,
+          "t_dns_ms": 0.43,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "failure_phase": "tls",
+          "error_type": "SSLEOFError",
+          "error": "SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)",
+          "elapsed_ms": 202.3,
+          "attempt": 1
+        },
+        {
+          "atyp": "domain",
+          "outcome": "tls_failure",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": 198.34,
+          "t_dns_ms": 0.47,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "failure_phase": "tls",
+          "error_type": "SSLEOFError",
+          "error": "SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)",
+          "elapsed_ms": 214.08,
+          "attempt": 2
+        },
+        {
+          "atyp": "domain",
+          "outcome": "tls_failure",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": 182.21,
+          "t_dns_ms": 0.4,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "failure_phase": "tls",
+          "error_type": "SSLEOFError",
+          "error": "SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1082)",
+          "elapsed_ms": 199.7,
+          "attempt": 3
+        }
+      ],
+      "by_atyp": {
+        "ipv4": {
+          "attempts": 3,
+          "successes": 0,
+          "transport_successes": 0,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 3,
+            "upstream_timeout": 0,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        },
+        "domain": {
+          "attempts": 3,
+          "successes": 0,
+          "transport_successes": 0,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 3,
+            "upstream_timeout": 0,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "successes": 0,
+      "transport_successes": 0,
+      "success_rate": 0.0,
+      "transport_success_rate": 0.0,
+      "t_socks_connect_p50_ms": 182.21,
+      "t_dns_p50_ms": 0.43,
+      "t_tls_first_byte_p50_ms": null,
+      "t_first_app_byte_p50_ms": null,
+      "ttfb_p50_ms": null,
+      "ttfb_p95_ms": null,
+      "errors": {
+        "tcp_reset": 0,
+        "tls_failure": 6,
+        "upstream_timeout": 0,
+        "proxy_failure": 0,
+        "local_proxy_refused": 0,
+        "target_refused": 0,
+        "dns_failure": 0,
+        "no_route": 0,
+        "target_down": 0,
+        "unknown": 0
+      }
+    }
+  ],
+  "generated_epoch_ms": 1796978804632,
+  "timing_note": "t_socks_connect_ms starts before SOCKS5 TCP connect; t_dns_ms is a separate local resolver lookup; t_tls_first_byte_ms is handshake completion (first TLS server byte); t_first_app_byte_ms is the first HTTP response byte. transport_success counts TLS completion + application bytes even for HTTP 5xx."
+}

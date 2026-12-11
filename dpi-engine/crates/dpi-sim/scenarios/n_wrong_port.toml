@@ -1,0 +1,9 @@
+schema = 1
+name = "N_wrong_port_false_negative"
+description = "Harness probing the wrong SOCKS port must report ERROR and abort, not FAIL a host strategy."
+seed = 1014
+
+[[checks]]
+check = "wrong_port"
+expected_port = 44283
+probed_port = 1080

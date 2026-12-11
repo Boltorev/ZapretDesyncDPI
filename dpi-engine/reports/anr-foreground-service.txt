@@ -1,0 +1,18 @@
+ANR subject / main-thread trace (latest ANR 22:47:04)
+
+Subject: Context.startForegroundService() did not then call Service.startForeground(): ServiceRecord{4958eb7 u0 com.zapret.byedpi/.service.ZapretVpnService c:com.zapret.byedpi}
+Here are no Binder-related exception messages available.
+
+--- main thread ---
+"main" prio=5 tid=1 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x71da4f58 self=0xb40000766ae5c7b0
+  | sysTid=22275 nice=-10 cgrp=top-app sched=1073741824/0 handle=0x787e5abd28
+  | state=S schedstat=( 1430371004 236227309 1686 ) utm=125 stm=17 core=5 HZ=100
+  | stack=0x7fd656a000-0x7fd656c000 stackSize=8188KB
+  | held mutexes=
+  native: #00 pc 000ca948  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+8) (BuildId: 3b43d1301f686c727bdef2e140de8065)
+  native: #01 pc 00013c80  /system/lib64/libutils.so (android::Looper::pollOnce+208) (BuildId: a30bb4572aefd8dc922080db619b0531)
+  native: #02 pc 0019b00c  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce+44) (BuildId: fc5cf0ef1e78827b2ee468d49c3e73af)
+  native: #03 pc 026ab4e8  /memfd:jit-cache (deleted) (offset 2000000) (art_jni_trampoline+136)
+
+Conclusion: main thread is idle in Looper; ANR is the startForegroundService 5 s deadline, not a blocked main-thread method.

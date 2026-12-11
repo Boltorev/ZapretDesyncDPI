@@ -1,0 +1,18 @@
+{
+  "nfrag": {
+    "transport": 0,
+    "attempts": 8,
+    "files": [
+      "nfrag2-nfrag-2019554949.json",
+      "nfrag2-nfrag-277298772.json"
+    ]
+  },
+  "oob": {
+    "transport": 8,
+    "attempts": 8,
+    "files": [
+      "nfrag2-oob-1012600942.json",
+      "nfrag2-oob-1189671498.json"
+    ]
+  }
+}

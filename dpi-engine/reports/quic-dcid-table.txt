@@ -1,0 +1,8 @@
+real_quic_chrome_v1_1048cb64d3b9.bin: first=0xcb type=0(Initial) version=0x00000001 dcid=1048cb64d3b960ef dcid_len=8 scid= scid_len=0 suffix4=d3b960ef suffix7=48cb64d3b960ef
+real_quic_chrome_v1_f048cb64d3b9.bin: first=0xcf type=0(Initial) version=0x00000001 dcid=f048cb64d3b960ef dcid_len=8 scid= scid_len=0 suffix4=d3b960ef suffix7=48cb64d3b960ef
+real_quic_chrome_v1_2943753dc9a7.bin: first=0xcd type=0(Initial) version=0x00000001 dcid=2943753dc9a7a5fa dcid_len=8 scid= scid_len=0 suffix4=c9a7a5fa suffix7=43753dc9a7a5fa
+real_quic_chrome_v1_e943753dc9a7.bin: first=0xc8 type=0(Initial) version=0x00000001 dcid=e943753dc9a7a5fa dcid_len=8 scid= scid_len=0 suffix4=c9a7a5fa suffix7=43753dc9a7a5fa
+real_quic_chrome_v1_a442b8e8fb58.bin: first=0xca type=0(Initial) version=0x00000001 dcid=a442b8e8fb589bab dcid_len=8 scid= scid_len=0 suffix4=fb589bab suffix7=42b8e8fb589bab
+real_quic_chrome_v1_e442b8e8fb58.bin: first=0xc0 type=0(Initial) version=0x00000001 dcid=e442b8e8fb589bab dcid_len=8 scid= scid_len=0 suffix4=fb589bab suffix7=42b8e8fb589bab
+real_quic_chrome_v1_61eca992426c.bin: first=0xc5 type=0(Initial) version=0x00000001 dcid=61eca992426c015e dcid_len=8 scid= scid_len=0 suffix4=426c015e suffix7=eca992426c015e
+real_quic_chrome_v1_78e79846bbf3.bin: first=0xc3 type=0(Initial) version=0x00000001 dcid=78e79846bbf37984 dcid_len=8 scid= scid_len=0 suffix4=bbf37984 suffix7=e79846bbf37984

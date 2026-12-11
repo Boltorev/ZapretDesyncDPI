@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "network": "cellular",
+  "host": "redirector.googlevideo.com",
+  "after_planner_fix": true,
+  "order": [
+    [
+      "oob",
+      "explicit"
+    ],
+    [
+      "explicit",
+      "oob"
+    ],
+    [
+      "oob",
+      "explicit"
+    ]
+  ],
+  "variants": {
+    "oob": {
+      "transport": 15,
+      "attempts": 18,
+      "phases": {
+        "ok": 15,
+        "tls": 3
+      }
+    },
+    "explicit": {
+      "transport": 0,
+      "attempts": 18,
+      "phases": {
+        "tls": 16,
+        "connect": 2
+      }
+    }
+  },
+  "controls": [
+    {
+      "pass": 1,
+      "mode": "oob",
+      "control": {
+        "outcome": "upstream_timeout",
+        "transport_ok": false,
+        "t_socks_connect_ms": null,
+        "t_tls_first_byte_ms": null,
+        "failure_phase": "connect"
+      }
+    },
+    {
+      "pass": 1,
+      "mode": "explicit",
+      "control": {
+        "outcome": "upstream_timeout",
+        "transport_ok": false,
+        "t_socks_connect_ms": null,
+        "t_tls_first_byte_ms": null,
+        "failure_phase": "connect"
+      }
+    },
+    {
+      "pass": 2,
+      "mode": "explicit",
+      "control": {
+        "outcome": "ok",
+        "transport_ok": true,
+        "t_socks_connect_ms": 296.39,
+        "t_tls_first_byte_ms": 514.04,
+        "failure_phase": null
+      }
+    },
+    {
+      "pass": 2,
+      "mode": "oob",
+      "control": {
+        "outcome": "ok",
+        "transport_ok": true,
+        "t_socks_connect_ms": 294.53,
+        "t_tls_first_byte_ms": 511.57,
+        "failure_phase": null
+      }
+    },
+    {
+      "pass": 3,
+      "mode": "oob",
+      "control": {
+        "outcome": "ok",
+        "transport_ok": true,
+        "t_socks_connect_ms": 190.76,
+        "t_tls_first_byte_ms": 427.33,
+        "failure_phase": null
+      }
+    },
+    {
+      "pass": 3,
+      "mode": "explicit",
+      "control": {
+        "outcome": "ok",
+        "transport_ok": true,
+        "t_socks_connect_ms": 198.29,
+        "t_tls_first_byte_ms": 411.92,
+        "failure_phase": null
+      }
+    }
+  ]
+}

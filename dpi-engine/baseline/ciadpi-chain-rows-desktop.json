@@ -1,0 +1,3401 @@
+{
+  "schema": 1,
+  "logs": [
+    "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+    "C:\\Users\\heads\\Desktop\\zapret-log-0.9.10-20261207-214038 (1).txt",
+    "C:\\Users\\heads\\Desktop\\zapret-log-0.9.12-20261207-221014.txt",
+    "C:\\Users\\heads\\Desktop\\zapret-log-0.9.13-20261207-222637.txt",
+    "C:\\Users\\heads\\Desktop\\zapret-log-0.9.14-20261207-224340.txt",
+    "C:\\Users\\heads\\Desktop\\zapret-log-0.9.16-20261207-233324.txt",
+    "C:\\Users\\heads\\Desktop\\zapret-log-0.9.17-20261207-235529.txt",
+    "C:\\Users\\heads\\Desktop\\zapret-log-0.9.19-20261208-001238.txt",
+    "C:\\Users\\heads\\Desktop\\zapret-log-0.9.20-20261208-091055.txt",
+    "C:\\Users\\heads\\Desktop\\zapret-log-0.9.20-20261208-092157.txt",
+    "C:\\Users\\heads\\Desktop\\zapret-log-0.9.21-20261208-152456.txt",
+    "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+    "C:\\Users\\heads\\Desktop\\zapret-log-0.9.6-20261207-203708.txt",
+    "C:\\Users\\heads\\Desktop\\zapret-log-0.9.7-20261207-205010.txt",
+    "C:\\Users\\heads\\Desktop\\zapret-log-0.9.8-20261207-210614.txt",
+    "C:\\Users\\heads\\Desktop\\zapret-log-0.9.8-20261207-210745.txt",
+    "C:\\Users\\heads\\Desktop\\zapret-log-0.9.9-20261207-212427.txt",
+    "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+    "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.4\\zapret-log-0.7.4-20261202-213339.txt",
+    "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.4.1\\zapret-log-0.7.4.1-20261202-215414.txt",
+    "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+    "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+    "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+    "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+    "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.9.1-20261203-160331.txt",
+    "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.9.1-20261203-160448.txt",
+    "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+    "C:\\Users\\heads\\Desktop\\zapretByeDPI\\\u041b\u043e\u0433\u0438 0.7.1\\zapret-log-0.7.1-20261130-083200.txt"
+  ],
+  "log_count": 28,
+  "rows": [
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "api.samsungcloud.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "firebaseinstallations.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "android.apis.google.com",
+      "sni_offset": 518
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "pagead2.googlesyndication.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "clients4.google.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "www.googleapis.com",
+      "sni_offset": 399
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "android.googleapis.com",
+      "sni_offset": 1659
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "android.googleapis.com",
+      "sni_offset": 139
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "sf16-static.i18n-pglstatp.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "api16-access-ttp.tiktokpangle.us",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "api16-access-wf-sg.pangle.io",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "ms.applovin.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "ohttp-relay-safebrowsing-android.google.fastly-edge.com",
+      "sni_offset": 1682
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "api16-access-ttp.tiktokpangle.us",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "mediation.goog",
+      "sni_offset": 1477
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "api16-dual-event-sg2.pangle.io",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "play-fe.googleapis.com",
+      "sni_offset": 150
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "play-fe.googleapis.com",
+      "sni_offset": 1801
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "d.applovin.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "rt.applovin.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "sf16-static.i18n-pglstatp.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "ms.applovin.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.7.4.5-20261203-141905.txt",
+      "host": "firebaselogging.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 1656
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "sdkconfig.ad.rus.xiaomi.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "pubsub.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "api-h2.tiktokv.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "api-h2.tiktokv.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "bsync16-normal-ycru.tiktokv.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "webcast-frontier16-normal-alisg.tiktokv.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "webcast-frontier22-normal-alisg.tiktokv.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "webcast-frontier16-normal-alisg.tiktokv.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "webcast-frontier22-normal-alisg.tiktokv.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "firebaselogging.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "weatherapi.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "weatherapi.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "reqhfg-launches.appsflyersdk.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "cp-rp16-normal-ycru.tiktokv.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "api-h2.tiktokv.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "log16-platform-ycru.tiktokv.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "api-h2.tiktokv.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "log16-platform-ycru.tiktokv.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "frontier-ru.tiktokv.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "v16m.tiktokcdn.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "p16-common-sign.tiktokcdn.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "v16m.tiktokcdn.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "p16-common-sign.tiktokcdn.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "p16-common-sign.tiktokcdn.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "v16m.tiktokcdn.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "p16-common.tiktokcdn.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "log16-platform-ycru.tiktokv.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "v16m.tiktokcdn.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "api-va.tiktokv.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "v16m.tiktokcdn.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "api-va.tiktokv.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "p19-common-sign.tiktokcdn.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "p16-common-sign.tiktokcdn.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "p16-common-sign.tiktokcdn.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\0.7.3.5\\zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "v16m.tiktokcdn.com",
+      "sni_offset": 133
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "firebase-settings.crashlytics.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "abtest-va-sg.data.mioffice.cn",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "cdn.privacy-mgmt.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "android.apis.google.com",
+      "sni_offset": 215
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "abtest-va-sg.data.mioffice.cn",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "cdn-exp-sg-recommend.pt.xiaomi.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "meet.api.2gis.ru",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "messenger.2gis.ru",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "messenger.2gis.ru",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "clickstream-proxy.api.2gis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "cdn-settings.appsflyersdk.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "launches.appsflyersdk.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "relay-api.eu.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "social-aggregator.api.2gis.ru",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tugc.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "relay-api.eu.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "transport.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "jam.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "transport.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "firebaselogging-pa.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tnc0-normal-alisg.tiktokv.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "api16-normal-ycru.tiktokv.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "oec16-normal-ycru.tiktokv.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "log16-platform-ycru.tiktokv.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "mobile-weather.api.2gis.ru",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tugc.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "advisor.api.2gis.ru",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "cdn-exp-sg-recommend.pt.xiaomi.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tracker-api.vk-analytics.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "hybrid.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "p16-common-sign.tiktokcdn.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "mon-ru.tiktokv.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "relay.api.2gis.ru",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "s1.bss.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "s1.bss.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "s1.bss.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tjam.mis.2gis.ru",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "dns.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "rosenberg.appmetrica.yandex.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "pubsub.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "firebaselogging.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "cdn.privacy-mgmt.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "api.gallery.intl.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "api.gallery.intl.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "connect.rom.miui.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "pubsub.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "v4-android-s02.uss.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "remote-config.api.2gis.ru",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "relay.api.2gis.ru",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "ts.tracker-api.vk-analytics.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "api2.oneme.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tracker-api.vk-analytics.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.oneme.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.oneme.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "report.appmetrica.yandex.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "api.browser.yandex.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.oneme.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.oneme.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "s1.bss.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "cdn.privacy-mgmt.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "api.gallery.intl.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "api.gallery.intl.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "presizer.imgsmail.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "api2.oneme.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "pubsub.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tracker-api.vk-analytics.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.oneme.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "pubsub.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 63
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "catalog.api.2gis.ru",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "voilatile-pa.googleapis.com",
+      "sni_offset": 1418
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "dns.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "dns.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "voilatile-pa.googleapis.com",
+      "sni_offset": 1754
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "s1.bss.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "ru.resolver.msg.global.xiaomi.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.instagram.com",
+      "sni_offset": 61
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.instagram.com",
+      "sni_offset": 61
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.instagram.com",
+      "sni_offset": 61
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.instagram.com",
+      "sni_offset": 61
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.instagram.com",
+      "sni_offset": 61
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.instagram.com",
+      "sni_offset": 61
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "test-gateway.instagram.com",
+      "sni_offset": 61
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.instagram.com",
+      "sni_offset": 61
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.instagram.com",
+      "sni_offset": 61
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.instagram.com",
+      "sni_offset": 61
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.instagram.com",
+      "sni_offset": 61
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "dns.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "app-measurement.com",
+      "sni_offset": 1687
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.instagram.com",
+      "sni_offset": 61
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "googleads.g.doubleclick.net",
+      "sni_offset": 148
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.instagram.com",
+      "sni_offset": 61
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "test-gateway.instagram.com",
+      "sni_offset": 61
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 61
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "test-gateway.instagram.com",
+      "sni_offset": 61
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "googleads.g.doubleclick.net",
+      "sni_offset": 152
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "rosenberg.appmetrica.yandex.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "report.appmetrica.yandex.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "pubsub.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "sdkconfig.rus.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "weatherapi.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "weatherapi.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "voilatile-pa.googleapis.com",
+      "sni_offset": 445
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "beacons5.gvt2.com",
+      "sni_offset": 480
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "android.apis.google.com",
+      "sni_offset": 1779
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "voilatile-pa.googleapis.com",
+      "sni_offset": 199
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "weatherapi.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "dns.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "test-gateway.instagram.com",
+      "sni_offset": 61
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "app-measurement.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "hp-cms.quark.cn",
+      "sni_offset": 543
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "open-cms-api.qwenbrowser.com",
+      "sni_offset": 204
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "auth.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "sg-member.qwen.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "sentry.ozon.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.finance.ozon.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "dns.google",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "dns.google",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "g-api.ekatox.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "launches.appsflyersdk.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "firebase-settings.crashlytics.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "firebase-settings.crashlytics.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.finance.ozon.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.ozon.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.ozon.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "litemsg.ekatox.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "stats.rustore.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "stats.rustore.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "firebase-settings.crashlytics.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "e.mail.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "e.mail.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "e.mail.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.vk.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "finance.ozon.ru",
+      "sni_offset": 225
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.vk.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "sentry.ozon.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "rebus.rustore.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "vkpns.rustore.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "xapi.ozon.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.rustore.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "stats.rustore.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "stats.rustore.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.rustore.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.rustore.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "sentry.ozon.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "stats.rustore.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "ru-v3-global.market.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "ru-v3-global.market.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "tracker-api.vk-analytics.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "stats.rustore.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "backapi.rustore.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "ts.tracker-api.vk-analytics.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "rebus.rustore.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "vkpns.rustore.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.vk.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "e.mail.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "rebus.rustore.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "ip4.tracker-api.vk-analytics.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "xapi.ozon.ru",
+      "sni_offset": 153
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "tracker-api.vk-analytics.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn1.ozone.ru",
+      "sni_offset": 1770
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "io-bank.ozone.ru",
+      "sni_offset": 131
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "check.bank.ozon.ru",
+      "sni_offset": 1682
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "ip4.tracker-api.vk-analytics.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "ts.tracker-api.vk-analytics.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "io-bank.ozone.ru",
+      "sni_offset": 1723
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "io-bank.ozone.ru",
+      "sni_offset": 1745
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "ft-common-ozon-sdk.ozon.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "ft-common-ozon-sdk.ozon.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn1.ozone.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn1.ozone.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.ozon.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "stats.rustore.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "rebus.rustore.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "alt-aj-https.mail.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "alt-aj-https.mail.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "xapi.ozon.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "alt-aj-https.mail.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "alt-aj-https.mail.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "alt-aj-https.mail.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "stats.rustore.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "tracker-api.vk-analytics.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "stats.rustore.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "stats.rustore.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "selfupdate.sberbank.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "stats.rustore.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "stats.rustore.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "certs.t-bank-app.su",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "stats.rustore.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "tracker-api.vk-analytics.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "tmiaf.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "xapi.ozon.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pci.finance.ozon.ru",
+      "sni_offset": 246
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn1.ozone.ru",
+      "sni_offset": 1777
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn2.ozone.ru",
+      "sni_offset": 1798
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn2.ozone.ru",
+      "sni_offset": 1417
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "io-bank.ozone.ru",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "io-bank.ozone.ru",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "io-bank.ozone.ru",
+      "sni_offset": 1745
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "io-bank.ozone.ru",
+      "sni_offset": 1781
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "io-bank.ozone.ru",
+      "sni_offset": 1713
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "io-bank.ozone.ru",
+      "sni_offset": 1650
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "io-bank.ozone.ru",
+      "sni_offset": 1637
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn2.ozone.ru",
+      "sni_offset": 1463
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn2.ozone.ru",
+      "sni_offset": 387
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "xapi.ozon.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn1.ozone.ru",
+      "sni_offset": 1718
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn1.ozone.ru",
+      "sni_offset": 1673
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "xapi.ozon.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "instant-web-r.api.intl.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.ru-game-sdk.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "abtest-va-sg.data.mioffice.cn",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "t14.market.mi-img.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "t14.market.mi-img.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "sf16-static.i18n-pglstatp.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "googleads.g.doubleclick.net",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "www.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "yandex.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "tome.ge",
+      "sni_offset": 1737
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "mediation.goog",
+      "sni_offset": 1735
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api16-access-ttp.tiktokpangle.us",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api16-access-ttp-b.tiktokpangle.us",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn-exp-sg-recommend.pt.xiaomi.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api16-dual-event-sg2.pangle.io",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api16-access-wf-sg.pangle.io",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "yandex.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "report.appmetrica.yandex.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api16-access-ttp.tiktokpangle.us",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "fk-ali-mtgtracking-adx-k8s.rayjump.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "fk-ali-adx-ssp-tk.rayjump.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "assets.mintegral.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "payment.tome.ge",
+      "sni_offset": 138
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.brs.intl.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.brs.intl.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.brs.intl.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.brs.intl.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.brs.intl.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.brs.intl.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.brs.intl.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "abtest-va-sg.data.mioffice.cn",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "sdkconfig.ad.rus.xiaomi.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.brs.intl.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.brs.intl.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.brs.intl.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubsub.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "fundingchoicesmessages.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "browser.cdn.intl.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn-exp-sg-recommend.pt.xiaomi.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api16-access-wf-sg.pangle.io",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api16-access-wf-sg.pangle.io",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api16-access-wf-sg.pangle.io",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api16-access-wf-sg.pangle.io",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "sdkconfig.rus.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "www.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "firebaselogging-pa.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "www.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "www.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "mediation.goog",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "72pz2b.cdn-settings.appsflyersdk.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "auth.kimi.ai",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "sg-ifp.apitd.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "auth.kimi.ai",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "notilo.kimi.ai",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "gator.volces.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "www.kimi.ai",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "www.kimi.ai",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "www.kimi.ai",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "www.kimi.ai",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "www.kimi.ai",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "app-measurement.com",
+      "sni_offset": 1461
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "tab.volces.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "api.brs.intl.miui.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "firebaselogging-pa.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "firebaselogging.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "play-fe.googleapis.com",
+      "sni_offset": 405
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "sdkconfig.rus.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "robinfrontend-pa.googleapis.com",
+      "sni_offset": 1425
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "firebaselogging.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "sdk-api.apptracer.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "vk.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "internal.api.vk.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "internal.api.vk.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "internal.api.vk.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "internal.api.vk.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "internal.api.vk.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "ip4.tracker-api.vk-analytics.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "ts.tracker-api.vk-analytics.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "alt-push-me.mail.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "queuev4.vk.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "vkpns.rustore.ru",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "api.vk.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "api.vk.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "discover-pa.googleapis.com",
+      "sni_offset": 1503
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "statis.ekatox-ru.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "ru-v3-global.market.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "dns.google",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "android-safebrowsing.google.com",
+      "sni_offset": 1440
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "android-safebrowsing.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "pagead2.googlesyndication.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "pagead2.googlesyndication.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "dls.di.atlas.samsung.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "eu-auth2.samsungosp.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "provisioning-use2.mgmt.aibixby.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "pagead2.googlesyndication.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "pagead2.googlesyndication.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "pagead2.googlesyndication.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "pagead2.googlesyndication.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "pagead2.googlesyndication.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "pagead2.googlesyndication.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "queuev4.vk.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "queuev4.vk.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "api.samsungcloud.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "firebaseinstallations.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "android.apis.google.com",
+      "sni_offset": 518
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "pagead2.googlesyndication.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "clients4.google.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "www.googleapis.com",
+      "sni_offset": 399
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "android.googleapis.com",
+      "sni_offset": 1659
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "android.googleapis.com",
+      "sni_offset": 139
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "sf16-static.i18n-pglstatp.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "api16-access-ttp.tiktokpangle.us",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "api16-access-wf-sg.pangle.io",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "ms.applovin.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "ohttp-relay-safebrowsing-android.google.fastly-edge.com",
+      "sni_offset": 1682
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "api16-access-ttp.tiktokpangle.us",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "mediation.goog",
+      "sni_offset": 1477
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "api16-dual-event-sg2.pangle.io",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "play-fe.googleapis.com",
+      "sni_offset": 150
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "play-fe.googleapis.com",
+      "sni_offset": 1801
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "d.applovin.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rt.applovin.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "sf16-static.i18n-pglstatp.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "ms.applovin.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "firebaselogging.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "z-m-gateway.facebook.com",
+      "sni_offset": 95
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "dns.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Desktop\\zapretByeDPI\\zapret-log-20261125-152148.txt",
+      "host": "api.browser.yandex.ru",
+      "sni_offset": 125
+    }
+  ]
+}

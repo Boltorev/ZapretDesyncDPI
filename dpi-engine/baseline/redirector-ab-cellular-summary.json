@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "network": "cellular",
+  "host": "redirector.googlevideo.com",
+  "variants": {
+    "oob": {
+      "transport": 18,
+      "attempts": 18
+    },
+    "explicit": {
+      "transport": 0,
+      "attempts": 18
+    }
+  }
+}

@@ -1,0 +1,9 @@
+Live ciadpi custom -s 5+s -d 9+s (example.com, direct libbyedpi)
+host: example.com (130)
+split: pos=0-135 (135), m: DESYNC_SPLIT
+split: pos=135-139 (4), m: DESYNC_DISORDER
+send: pos=139-1518
+host: example.com (130)
+split: pos=0-135 (135), m: DESYNC_SPLIT
+split: pos=135-139 (4), m: DESYNC_DISORDER
+send: pos=139-1518

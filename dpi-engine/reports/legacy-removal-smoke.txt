@@ -1,0 +1,27 @@
+﻿Legacy ciadpi removal smoke — 2026-12-11
+
+TCP (socks_probe through app SOCKS):
+control api.x.com: ok
+pbs.twimg.com: 4/4 ok (4 transport), atyp=['ipv4','domain'],
+  t_socks=147.25ms t_tls=287.56ms t_app=517.88ms
+
+QUIC / YouTube:
+23:49:15.492 I/MediaCodec: ClientName: com.google.android.youtube
+23:49:15.492 I/MediaCodec: Render: 150 Drop: 7
+23:49:20.537 I/MediaCodec: Render: 151 Drop: 0
+
+No legacy process/log:
+ciadpi_hits=0
+ps -A: only com.zapret.byedpi
+
+APK:
+has_libbyedpi=False
+has_hev=True
+
+Final smoke 2026-12-11:
+TCP: pbs.twimg.com 4/4 ok, api.x.com control ok,
+  t_socks=138.64ms t_tls=282.69ms t_app=522.81ms
+QUIC: YouTube ClientName=com.google.android.youtube,
+  video-debug-dec Render=147 Drop=21
+Legacy: ciadpi_hits=0; APK has_libbyedpi=False, has_hev=True
+Tests: dpi-core 83 passed; dpi-sim 39 passed; Gradle assembleDebug/testDebugUnitTest passed.

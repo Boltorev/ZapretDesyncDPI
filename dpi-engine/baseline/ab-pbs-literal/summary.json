@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "host": "pbs.twimg.com",
+  "design": "literal PER_HOST_YT, two copies differing only --auto",
+  "cycles": 6,
+  "variants": {
+    "PER_HOST_YT": {"auto": "none", "attempts": 18, "successes": 0},
+    "PER_HOST_YT_AUTO_TORST": {"auto": "torst", "attempts": 18, "successes": 0}
+  },
+  "control": "api.x.com ok in all 6 cycles",
+  "verdict": "no auto-only effect; previous OOB3 18/18 was confounded by other preset groups"
+}

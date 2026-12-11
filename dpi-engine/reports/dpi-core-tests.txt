@@ -1,0 +1,47 @@
+cargo :     Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s
+строка:1 знак:416
++ ... t-Location $root; cargo test -p dpi-core --lib -- --list 2>&1 | Tee-O ...
++                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (    Finished `t...get(s) in 0.14s:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+     Running unittests src\lib.rs (target\debug\build\dpi-core/106be971415734b2\out\dpi_core-106be971415734b2.exe)
+backoff::tests::schedule_is_bounded: test
+hotswap::tests::established_snapshot_survives_switch: test
+pipeline::tests::auto_pbs_anchor_writes_from_sni: test
+pipeline::tests::connect_domain_mismatch_uses_sni: test
+pipeline::tests::connect_ip_uses_sni_for_host_rule: test
+pipeline::tests::non_tls_is_split_cancel_unchanged: test
+primitives::tests::auto_position_uses_sni_offset: test
+primitives::tests::disorder_reverses_two_segments: test
+primitives::tests::empty_buffer_is_explicit: test
+primitives::tests::fake_precedes_real_and_is_typed: test
+primitives::tests::fake_ttl_boundaries: test
+primitives::tests::oob_splits_and_marks_second_segment: test
+primitives::tests::rejects_zero_and_out_of_range_positions: test
+primitives::tests::split_preserves_bytes_in_order: test
+primitives::tests::tlsrec_builds_two_valid_records: test
+primitives::tests::tlsrec_rejects_non_tls: test
+primitives::tests::unresolved_position_requires_explicit_fallback: test
+quic::tests::decrypts_all_chrome_initial_fixtures: test
+quic::tests::decrypts_real_chrome_initial: test
+quic::tests::decrypts_rfc9001_client_initial: test
+quic::tests::path_key_index_many_to_many: test
+quic::tests::rejects_short_packet: test
+quic::tests::rfc9001_initial_secrets_match: test
+relay::tests::relays_both_directions: test
+replay::tests::writes_jsonl_without_payload: test
+socks5::tests::parses_domain_connect: test
+strategy::tests::host_rule_selection_is_suffix_aware: test
+strategy::tests::loads_repository_strategy: test
+strategy::tests::rejects_bad_fake_ttl_and_hex: test
+tls::tests::reassembles_split_record: test
+tls::tests::reassembles_two_records: test
+tls::tests::rejects_bad_sni: test
+tls::tests::resolves_sni_offset_inside_record: test
+writer::tests::fake_sets_ttl_writes_and_restores: test
+writer::tests::fake_write_error_restores_ttl: test
+writer::tests::oob_is_set_only_on_second_segment: test
+writer::tests::split_writes_in_plan_order: test
+
+37 tests, 0 benchmarks

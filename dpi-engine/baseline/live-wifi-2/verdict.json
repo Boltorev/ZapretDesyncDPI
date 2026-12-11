@@ -1,0 +1,52 @@
+{
+    "schema":  1,
+    "attempts":  30,
+    "restart":  {
+                    "downtime_ms":  null,
+                    "note":  "not requested",
+                    "triggered":  false
+                },
+    "hev_log_file":  "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\hev.log",
+    "probe_exit":  0,
+    "port_ready":  true,
+    "probe_file":  "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\probe.json",
+    "runs":  3,
+    "stage":  0,
+    "control_host":  "youtubei.googleapis.com",
+    "device":  {
+                   "serial":  "FIHELJQW5L6DQCOV",
+                   "model":  "22071212AG",
+                   "android":  "15"
+               },
+    "successes":  18,
+    "transport_successes":  18,
+    "hosts":  "api.x.com,youtubei.googleapis.com,discord.com,pbs.twimg.com,redirector.googlevideo.com",
+    "success_rate":  0.6,
+    "status":  "ok",
+    "logcat_file":  "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\logcat.txt",
+    "transport_success_rate":  0.6,
+    "atyp":  "both",
+    "control":  {
+                    "atyp":  "domain",
+                    "outcome":  "ok",
+                    "transport_ok":  true,
+                    "http_status":  405,
+                    "t_socks_connect_ms":  111.75,
+                    "t_dns_ms":  8.41,
+                    "t_tls_first_byte_ms":  233.22,
+                    "t_first_app_byte_ms":  429.37,
+                    "ttfb_ms":  429.37,
+                    "error":  null,
+                    "attempt":  0
+                },
+    "port_source":  "detected_applog",
+    "app":  {
+                "version":  "0.9.30",
+                "package":  "com.zapret.byedpi"
+            },
+    "proxy_port":  1080,
+    "finished_at":  "2026-12-10T16:24:10.0444645+08:00",
+    "started_at":  "2026-12-10T16:23:06.9344477+08:00",
+    "mode":  "adb",
+    "ciadpi_log_file":  "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log"
+}

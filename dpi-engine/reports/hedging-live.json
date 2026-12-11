@@ -1,0 +1,164 @@
+{
+  "cycles": 19,
+  "winner": "oob",
+  "winner_bytes": 12601,
+  "loser_bytes": 0,
+  "connections": 38,
+  "connection_multiplier": 2.0,
+  "latency_p50_ms": 655.12,
+  "latency_p95_ms": 731.43,
+  "raw": [
+    {
+      "winner": "oob",
+      "winner_bytes": 683,
+      "winner_latency_ms": 716.65,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    },
+    {
+      "winner": "oob",
+      "winner_bytes": 683,
+      "winner_latency_ms": 665.44,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    },
+    {
+      "winner": "oob",
+      "winner_bytes": 683,
+      "winner_latency_ms": 697.09,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    },
+    {
+      "winner": "oob",
+      "winner_bytes": 651,
+      "winner_latency_ms": 724.64,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    },
+    {
+      "winner": "oob",
+      "winner_bytes": 651,
+      "winner_latency_ms": 670.51,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    },
+    {
+      "winner": "oob",
+      "winner_bytes": 651,
+      "winner_latency_ms": 665.15,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    },
+    {
+      "winner": "oob",
+      "winner_bytes": 643,
+      "winner_latency_ms": 659.82,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    },
+    {
+      "winner": "oob",
+      "winner_bytes": 643,
+      "winner_latency_ms": 501.25,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    },
+    {
+      "winner": "oob",
+      "winner_bytes": 643,
+      "winner_latency_ms": 520.66,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    },
+    {
+      "winner": "oob",
+      "winner_bytes": 683,
+      "winner_latency_ms": 573.8,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    },
+    {
+      "winner": "oob",
+      "winner_bytes": 683,
+      "winner_latency_ms": 554.96,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    },
+    {
+      "winner": "oob",
+      "winner_bytes": 683,
+      "winner_latency_ms": 542.22,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    },
+    {
+      "winner": "oob",
+      "winner_bytes": 683,
+      "winner_latency_ms": 587.04,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    },
+    {
+      "winner": "oob",
+      "winner_bytes": 651,
+      "winner_latency_ms": 725.63,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    },
+    {
+      "winner": "oob",
+      "winner_bytes": 651,
+      "winner_latency_ms": 655.12,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    },
+    {
+      "winner": "oob",
+      "winner_bytes": 651,
+      "winner_latency_ms": 604.04,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    },
+    {
+      "winner": "oob",
+      "winner_bytes": 651,
+      "winner_latency_ms": 422.31,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    },
+    {
+      "winner": "oob",
+      "winner_bytes": 651,
+      "winner_latency_ms": 645.09,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    },
+    {
+      "winner": "oob",
+      "winner_bytes": 683,
+      "winner_latency_ms": 731.43,
+      "loser": "explicit",
+      "loser_bytes": 0,
+      "connections": 2
+    }
+  ]
+}

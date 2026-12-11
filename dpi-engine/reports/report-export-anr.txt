@@ -1,0 +1,7 @@
+Report export ANR check 2026-12-10T22:40:28.8361333+08:00
+ACTIVITY MANAGER LAST ANR (dumpsys activity lastanr)
+  <no ANR has occurred since boot>
+total 1969358
+-rw-rw---- 1 u0_a203 media_rw    614776 2026-12-10 22:40 zapret-log-0.9.30-20261210-224003.txt
+-rw-rw---- 1 u0_a203 media_rw    614249 2026-12-10 22:36 zapret-log-0.9.30-20261210-223622.txt
+anr=0 (logcat grep ANR in com.zapret.byedpi)

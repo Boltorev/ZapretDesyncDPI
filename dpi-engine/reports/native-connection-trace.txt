@@ -1,0 +1,8 @@
+Per-connection writer trace 2026-12-11T16:56:10.0653843+08:00
+12-11 16:56:04.889 I/Zapret/DebugMode(29612): connection=host=redirector.googlevideo.com sni=redirector.googlevideo.com target_ip=142.250.150.198 rule=redirector.googlevideo.com primitives=[split+disorder] sends=[] failure_phase=first-flight error=strategy: invalid strategy: position 131 outside 1..131
+12-11 16:56:06.890 I/Zapret/DebugMode(29612): connection=host=redirector.googlevideo.com sni=redirector.googlevideo.com target_ip=142.250.150.198 rule=redirector.googlevideo.com primitives=[split+disorder] sends=[] failure_phase=first-flight error=strategy: invalid strategy: position 131 outside 1..131
+12-11 16:56:08.891 I/Zapret/DebugMode(29612): connection=host=redirector.googlevideo.com sni=redirector.googlevideo.com target_ip=142.250.150.198 rule=redirector.googlevideo.com primitives=[split+disorder] sends=[] failure_phase=first-flight error=strategy: invalid strategy: position 131 outside 1..131
+OOB example from earlier cellular run:
+host=169.197.117.214 sni=? target_ip=169.197.117.214 rule=<default> primitives=[oob] sends=[send(len=125,oob=true)|send(len=476,oob=false)] failure_phase=ok
+After planner fix (explicit redirector):
+host=redirector.googlevideo.com sni=redirector.googlevideo.com target_ip=64.233.163.100 rule=redirector.googlevideo.com primitives=[split+disorder] sends=[send(len=131,oob=false)|send(len=0,oob=false)|send(len=1402,oob=false)] failure_phase=ok

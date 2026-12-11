@@ -1,0 +1,82 @@
+name: dpi-engine-ci
+
+# The first real device baseline was captured on 2026-12-10. CI itself still
+# does not run a phone; the Windows job only verifies the dry-run path.
+env:
+  STAGE0_STATUS: live-baseline
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Format
+        run: cargo fmt --check
+      - name: Clippy artifact
+        run: cargo clippy --workspace --all-targets -- -D warnings 2>&1 | tee reports/clippy.txt
+      - name: Tests
+        run: cargo test --workspace --all-targets
+      - name: Simulator matrix
+        run: cargo run --quiet -- run-all crates/dpi-sim/scenarios --json reports/verdict.json
+      - name: Upload verdict and clippy
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage0-verdict
+          path: |
+            reports/verdict.json
+            reports/clippy.txt
+
+  quic-retry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install capture dependency
+        run: pip install 'aioquic==1.2.0'
+      - name: Capture local Retry flight
+        run: python tools/quic_retry_capture.py _tmp/quic-retry-ci
+      - name: Verify positive Retry
+        run: python -c "import json; d=json.load(open('_tmp/quic-retry-ci/flight.json')); assert d['positive'] and d['post_retry_initial']['token_len'] > 0"
+
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - name: Install cargo-fuzz
+        run: cargo install cargo-fuzz --locked
+      - name: Fuzz TLS/QUIC parsers
+        working-directory: crates/dpi-core/fuzz
+        run: cargo fuzz run tls_and_quic corpus/tls_and_quic -- -max_total_time=60
+
+  windows-harness:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Python syntax
+        run: python -m py_compile tools/socks_probe.py tools/baseline_from_logs.py tools/restart_download_probe.py tools/extract_quic_initial.py tools/extract_quic_flights.py
+      - name: Text evidence hygiene
+        run: python tools/fix_text_hygiene.py
+      - name: JSON evidence hygiene
+        run: python tools/check_json_reports.py reports crates/dpi-sim/fixtures
+      - name: Harness dry run (no phone)
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools/adb_harness.ps1 -DryRun -OutDir reports/ci-dry-run
+      - name: Clippy artifact via cmd (no PowerShell wrapper)
+        shell: cmd
+        run: cargo clippy --workspace --all-targets -- -D warnings > reports\clippy.txt 2>&1
+      - name: Upload dry-run verdict
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage0-harness-dry-run
+          path: reports/ci-dry-run/verdict.json

@@ -1,0 +1,1230 @@
+{
+  "schema": 1,
+  "tool": "dpi-sim 0.1.0",
+  "total": 14,
+  "passed": 14,
+  "failed": 0,
+  "scenarios": [
+    {
+      "name": "A_dns_failure",
+      "description": "DNS failure must be typed and must not be counted as a strategy failure.",
+      "passed": true,
+      "seed": 1001,
+      "checks": [
+        {
+          "check": "resolve:api.x.com",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "api.x.com -> dns_failure at Resolve: dns Nxdomain for api.x.com after 9 ms",
+          "metrics": {}
+        },
+        {
+          "check": "taxonomy",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "2 raw messages classified",
+          "metrics": {}
+        }
+      ],
+      "exchanges": [],
+      "trace": [
+        {
+          "event": "resolve",
+          "host": "api.x.com",
+          "ips": [],
+          "elapsed_ms": 9
+        }
+      ],
+      "stats": {
+        "resolves": 1,
+        "connects": 0,
+        "success": 0,
+        "failures": 0,
+        "partial": 0
+      },
+      "error": null
+    },
+    {
+      "name": "B_rotation",
+      "description": "[ORACLE-ONLY] Process restart drops active streams and refuses the port; hot swap must not.",
+      "passed": true,
+      "seed": 1002,
+      "checks": [
+        {
+          "check": "rotation",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "legacy: downtime=300ms survived=false strategy=Some(\"fake\"); hot: downtime=0ms survived=true strategy=Some(\"fake\")",
+          "metrics": {
+            "hot_downtime_ms": 0.0,
+            "legacy_downtime_ms": 300.0
+          }
+        },
+        {
+          "check": "taxonomy",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "2 raw messages classified",
+          "metrics": {}
+        }
+      ],
+      "exchanges": [],
+      "trace": [],
+      "stats": {
+        "resolves": 0,
+        "connects": 0,
+        "success": 0,
+        "failures": 0,
+        "partial": 0
+      },
+      "error": null
+    },
+    {
+      "name": "C_error_taxonomy",
+      "description": "Every raw failure class maps to one typed error; restart/local refusal are orchestration, not service failure.",
+      "passed": true,
+      "seed": 1003,
+      "checks": [
+        {
+          "check": "taxonomy",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "14 raw messages classified",
+          "metrics": {}
+        },
+        {
+          "check": "service_failure_counter",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "kind=local_proxy_refused, counts_as_service_failure=false, expect=false",
+          "metrics": {
+            "counts_as_service_failure": 0.0
+          }
+        },
+        {
+          "check": "backoff",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "delays=[100, 200, 400, 800, 1000] monotonic=true capped=true",
+          "metrics": {}
+        }
+      ],
+      "exchanges": [],
+      "trace": [],
+      "stats": {
+        "resolves": 0,
+        "connects": 0,
+        "success": 0,
+        "failures": 0,
+        "partial": 0
+      },
+      "error": null
+    },
+    {
+      "name": "D_tls_fixtures",
+      "description": "Strict parser accepts a valid ClientHello and rejects garbage/truncation/bad SNI without panicking.",
+      "passed": true,
+      "seed": 1004,
+      "checks": [
+        {
+          "check": "tls_fixture:../fixtures/tls/valid.bin",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "sni=Some(\"api.x.com\") cipher_suites=17 exts=14",
+          "metrics": {}
+        },
+        {
+          "check": "tls_fixture:../fixtures/tls/garbage.bin",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "rejected: not a TLS handshake record",
+          "metrics": {}
+        },
+        {
+          "check": "tls_fixture:../fixtures/tls/truncated.bin",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "rejected: truncated input at offset 5",
+          "metrics": {}
+        },
+        {
+          "check": "tls_fixture:../fixtures/tls/bad_sni.bin",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "rejected: bad SNI: invalid byte 0x20 in label \"e    E-freshwork\"",
+          "metrics": {}
+        },
+        {
+          "check": "tls_fixture:../fixtures/tls/no_sni.bin",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "sni=None cipher_suites=17 exts=13",
+          "metrics": {}
+        },
+        {
+          "check": "tls_fixture:../fixtures/tls/real_www.google.com.bin",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "sni=Some(\"www.google.com\") cipher_suites=17 exts=17",
+          "metrics": {}
+        },
+        {
+          "check": "tls_fixture:../fixtures/tls/real_kws4-1.web.telegram.org.bin",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "sni=Some(\"kws4-1.web.telegram.org\") cipher_suites=31 exts=11",
+          "metrics": {}
+        },
+        {
+          "check": "quic_fixture:../fixtures/quic/real_quic_chrome_v1_1048cb64d3b9.bin",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "version=0x1 dcid_len=8 scid_len=0 payload=1232",
+          "metrics": {}
+        },
+        {
+          "check": "quic_fixture:../fixtures/quic/real_quic_chrome_v1_2943753dc9a7.bin",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "version=0x1 dcid_len=8 scid_len=0 payload=1232",
+          "metrics": {}
+        },
+        {
+          "check": "quic_fixture:../fixtures/quic/real_quic_chrome_v1_61eca992426c.bin",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "version=0x1 dcid_len=8 scid_len=0 payload=1161",
+          "metrics": {}
+        },
+        {
+          "check": "quic_fixture:../fixtures/quic/real_quic_chrome_v1_78e79846bbf3.bin",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "version=0x1 dcid_len=8 scid_len=0 payload=1182",
+          "metrics": {}
+        },
+        {
+          "check": "quic_fixture:../fixtures/quic/real_quic_chrome_v1_a442b8e8fb58.bin",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "version=0x1 dcid_len=8 scid_len=0 payload=1232",
+          "metrics": {}
+        },
+        {
+          "check": "quic_fixture:../fixtures/quic/real_quic_chrome_v1_e442b8e8fb58.bin",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "version=0x1 dcid_len=8 scid_len=0 payload=1232",
+          "metrics": {}
+        },
+        {
+          "check": "quic_fixture:../fixtures/quic/real_quic_chrome_v1_e943753dc9a7.bin",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "version=0x1 dcid_len=8 scid_len=0 payload=1232",
+          "metrics": {}
+        },
+        {
+          "check": "quic_fixture:../fixtures/quic/real_quic_chrome_v1_f048cb64d3b9.bin",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "version=0x1 dcid_len=8 scid_len=0 payload=1232",
+          "metrics": {}
+        },
+        {
+          "check": "quic_fixture:../fixtures/quic/derived_quic_chrome_v1_1048_truncated.bin",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "rejected: truncated QUIC packet at offset 18",
+          "metrics": {}
+        }
+      ],
+      "exchanges": [],
+      "trace": [],
+      "stats": {
+        "resolves": 0,
+        "connects": 0,
+        "success": 0,
+        "failures": 0,
+        "partial": 0
+      },
+      "error": null
+    },
+    {
+      "name": "E_nontls_split",
+      "description": "auto=torst must not invent a split position for non-TLS payloads.",
+      "passed": true,
+      "seed": 1005,
+      "checks": [
+        {
+          "check": "non_tls:../fixtures/tls/garbage.bin",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "non-TLS payload: no SNI, no split position",
+          "metrics": {}
+        },
+        {
+          "check": "split_heuristic:../fixtures/tls/garbage.bin",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "split_position=None",
+          "metrics": {}
+        }
+      ],
+      "exchanges": [],
+      "trace": [],
+      "stats": {
+        "resolves": 0,
+        "connects": 0,
+        "success": 0,
+        "failures": 0,
+        "partial": 0
+      },
+      "error": null
+    },
+    {
+      "name": "F_retry_budget",
+      "description": "A tight RST loop must be replaced by bounded exponential backoff.",
+      "passed": true,
+      "seed": 1006,
+      "checks": [
+        {
+          "check": "retry_budget:graph.facebook.com",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "graph.facebook.com/split: bounded=4 attempts in 1500/1000ms, legacy_tight_loop=10000+",
+          "metrics": {}
+        },
+        {
+          "check": "backoff",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "delays=[100, 200, 400, 800, 1000] monotonic=true capped=true",
+          "metrics": {}
+        },
+        {
+          "check": "taxonomy",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "2 raw messages classified",
+          "metrics": {}
+        }
+      ],
+      "exchanges": [],
+      "trace": [],
+      "stats": {
+        "resolves": 0,
+        "connects": 0,
+        "success": 0,
+        "failures": 0,
+        "partial": 0
+      },
+      "error": null
+    },
+    {
+      "name": "G_no_route",
+      "description": "Network-unreachable is NoRoute, not a strategy failure.",
+      "passed": true,
+      "seed": 1007,
+      "checks": [
+        {
+          "check": "exchange:api.x.com",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "api.x.com/split -> no_route status=None ttfb=0ms",
+          "metrics": {}
+        }
+      ],
+      "exchanges": [
+        {
+          "host": "api.x.com",
+          "ip": "0.0.0.0",
+          "strategy": "split",
+          "attempt": 1,
+          "status": null,
+          "ttfb_ms": 0,
+          "bytes_sent": 0,
+          "bytes_received": 0,
+          "partial_bytes": null,
+          "error": {
+            "kind": "no_route",
+            "phase": "connect",
+            "detail": "sendto: Network is unreachable",
+            "retryable": false
+          }
+        }
+      ],
+      "trace": [
+        {
+          "event": "resolve",
+          "host": "api.x.com",
+          "ips": [
+            "172.66.0.227"
+          ],
+          "elapsed_ms": 17
+        },
+        {
+          "event": "connect",
+          "host": "api.x.com",
+          "ip": "172.66.0.227",
+          "strategy": "split",
+          "attempt": 1
+        },
+        {
+          "event": "write",
+          "host": "api.x.com",
+          "fd": 1,
+          "bytes": 282
+        },
+        {
+          "event": "fault",
+          "host": "api.x.com",
+          "ip": "172.66.0.227",
+          "strategy": "split",
+          "rule": "api.x.com:172.66.0.227:\"*\":\"no_route\"",
+          "kind": "no_route"
+        }
+      ],
+      "stats": {
+        "resolves": 1,
+        "connects": 1,
+        "success": 0,
+        "failures": 1,
+        "partial": 0
+      },
+      "error": null
+    },
+    {
+      "name": "H_upstream_timeout",
+      "description": "The extra SOCKS/hev layer can time out independently of the target.",
+      "passed": true,
+      "seed": 1008,
+      "checks": [
+        {
+          "check": "exchange:discord.com",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "discord.com/split -> upstream_timeout status=None ttfb=0ms",
+          "metrics": {}
+        },
+        {
+          "check": "taxonomy",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "2 raw messages classified",
+          "metrics": {}
+        }
+      ],
+      "exchanges": [
+        {
+          "host": "discord.com",
+          "ip": "0.0.0.0",
+          "strategy": "split",
+          "attempt": 1,
+          "status": null,
+          "ttfb_ms": 0,
+          "bytes_sent": 0,
+          "bytes_received": 0,
+          "partial_bytes": null,
+          "error": {
+            "kind": "upstream_timeout",
+            "phase": "handshake",
+            "detail": "io timeout",
+            "retryable": true
+          }
+        }
+      ],
+      "trace": [
+        {
+          "event": "resolve",
+          "host": "discord.com",
+          "ips": [
+            "162.159.140.229"
+          ],
+          "elapsed_ms": 15
+        },
+        {
+          "event": "connect",
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "attempt": 1
+        },
+        {
+          "event": "write",
+          "host": "discord.com",
+          "fd": 1,
+          "bytes": 284
+        },
+        {
+          "event": "fault",
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "rule": "discord.com:162.159.140.229:\"*\":\"timeout\"",
+          "kind": "timeout"
+        }
+      ],
+      "stats": {
+        "resolves": 1,
+        "connects": 1,
+        "success": 0,
+        "failures": 1,
+        "partial": 0
+      },
+      "error": null
+    },
+    {
+      "name": "I_per_ip",
+      "description": "Different IPs of one host have different outcomes; HTTP 404 is a reachable target (success), 5xx is TargetDown.",
+      "passed": true,
+      "seed": 1009,
+      "checks": [
+        {
+          "check": "per_ip:api.x.com",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "api.x.com: 1 ok, 1 target_down across 3 IPs",
+          "metrics": {}
+        }
+      ],
+      "exchanges": [
+        {
+          "host": "api.x.com",
+          "ip": "0.0.0.0",
+          "strategy": "split",
+          "attempt": 1,
+          "status": null,
+          "ttfb_ms": 0,
+          "bytes_sent": 0,
+          "bytes_received": 0,
+          "partial_bytes": null,
+          "error": {
+            "kind": "no_route",
+            "phase": "connect",
+            "detail": "sendto: Network is unreachable",
+            "retryable": false
+          }
+        },
+        {
+          "host": "api.x.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "attempt": 2,
+          "status": 404,
+          "ttfb_ms": 16,
+          "bytes_sent": 282,
+          "bytes_received": 512,
+          "partial_bytes": null,
+          "error": null
+        },
+        {
+          "host": "api.x.com",
+          "ip": "162.159.140.230",
+          "strategy": "split",
+          "attempt": 3,
+          "status": 503,
+          "ttfb_ms": 20,
+          "bytes_sent": 282,
+          "bytes_received": 512,
+          "partial_bytes": null,
+          "error": null
+        }
+      ],
+      "trace": [
+        {
+          "event": "resolve",
+          "host": "api.x.com",
+          "ips": [
+            "172.66.0.227",
+            "162.159.140.229",
+            "162.159.140.230"
+          ],
+          "elapsed_ms": 9
+        },
+        {
+          "event": "resolve",
+          "host": "api.x.com",
+          "ips": [
+            "172.66.0.227",
+            "162.159.140.229",
+            "162.159.140.230"
+          ],
+          "elapsed_ms": 13
+        },
+        {
+          "event": "connect",
+          "host": "api.x.com",
+          "ip": "172.66.0.227",
+          "strategy": "split",
+          "attempt": 1
+        },
+        {
+          "event": "write",
+          "host": "api.x.com",
+          "fd": 1,
+          "bytes": 282
+        },
+        {
+          "event": "fault",
+          "host": "api.x.com",
+          "ip": "172.66.0.227",
+          "strategy": "split",
+          "rule": "api.x.com:172.66.0.227:\"*\":\"no_route\"",
+          "kind": "no_route"
+        },
+        {
+          "event": "resolve",
+          "host": "api.x.com",
+          "ips": [
+            "172.66.0.227",
+            "162.159.140.229",
+            "162.159.140.230"
+          ],
+          "elapsed_ms": 8
+        },
+        {
+          "event": "connect",
+          "host": "api.x.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "attempt": 2
+        },
+        {
+          "event": "write",
+          "host": "api.x.com",
+          "fd": 2,
+          "bytes": 282
+        },
+        {
+          "event": "fault",
+          "host": "api.x.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "rule": "api.x.com:162.159.140.229:\"*\":\"http_status\"",
+          "kind": "http_status"
+        },
+        {
+          "event": "resolve",
+          "host": "api.x.com",
+          "ips": [
+            "172.66.0.227",
+            "162.159.140.229",
+            "162.159.140.230"
+          ],
+          "elapsed_ms": 17
+        },
+        {
+          "event": "connect",
+          "host": "api.x.com",
+          "ip": "162.159.140.230",
+          "strategy": "split",
+          "attempt": 3
+        },
+        {
+          "event": "write",
+          "host": "api.x.com",
+          "fd": 3,
+          "bytes": 282
+        },
+        {
+          "event": "fault",
+          "host": "api.x.com",
+          "ip": "162.159.140.230",
+          "strategy": "split",
+          "rule": "api.x.com:162.159.140.230:\"*\":\"http_status\"",
+          "kind": "http_status"
+        }
+      ],
+      "stats": {
+        "resolves": 4,
+        "connects": 3,
+        "success": 1,
+        "failures": 2,
+        "partial": 0
+      },
+      "error": null
+    },
+    {
+      "name": "J_session_variance",
+      "description": "The same strategy can work in one session and fail in another; success memory needs TTL and per-session evidence.",
+      "passed": true,
+      "seed": 1010,
+      "checks": [
+        {
+          "check": "session_variance:discord.com",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "6 sessions: 3 ok, 3 failed",
+          "metrics": {}
+        }
+      ],
+      "exchanges": [
+        {
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "attempt": 1,
+          "status": null,
+          "ttfb_ms": 18,
+          "bytes_sent": 284,
+          "bytes_received": 0,
+          "partial_bytes": null,
+          "error": {
+            "kind": "tcp_reset",
+            "phase": "handshake",
+            "detail": "recv: Connection reset by peer",
+            "retryable": true
+          }
+        },
+        {
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "attempt": 1,
+          "status": 200,
+          "ttfb_ms": 59,
+          "bytes_sent": 284,
+          "bytes_received": 2048,
+          "partial_bytes": null,
+          "error": null
+        },
+        {
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "attempt": 1,
+          "status": null,
+          "ttfb_ms": 18,
+          "bytes_sent": 284,
+          "bytes_received": 0,
+          "partial_bytes": null,
+          "error": {
+            "kind": "tcp_reset",
+            "phase": "handshake",
+            "detail": "recv: Connection reset by peer",
+            "retryable": true
+          }
+        },
+        {
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "attempt": 1,
+          "status": 200,
+          "ttfb_ms": 121,
+          "bytes_sent": 284,
+          "bytes_received": 2048,
+          "partial_bytes": null,
+          "error": null
+        },
+        {
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "attempt": 1,
+          "status": null,
+          "ttfb_ms": 11,
+          "bytes_sent": 284,
+          "bytes_received": 0,
+          "partial_bytes": null,
+          "error": {
+            "kind": "tcp_reset",
+            "phase": "handshake",
+            "detail": "recv: Connection reset by peer",
+            "retryable": true
+          }
+        },
+        {
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "attempt": 1,
+          "status": 200,
+          "ttfb_ms": 161,
+          "bytes_sent": 284,
+          "bytes_received": 2048,
+          "partial_bytes": null,
+          "error": null
+        }
+      ],
+      "trace": [
+        {
+          "event": "resolve",
+          "host": "discord.com",
+          "ips": [
+            "162.159.140.229"
+          ],
+          "elapsed_ms": 13
+        },
+        {
+          "event": "connect",
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "attempt": 1
+        },
+        {
+          "event": "write",
+          "host": "discord.com",
+          "fd": 1,
+          "bytes": 284
+        },
+        {
+          "event": "fault",
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "rule": "discord.com:162.159.140.229:\"*\":\"tcp_reset\"",
+          "kind": "tcp_reset"
+        },
+        {
+          "event": "resolve",
+          "host": "discord.com",
+          "ips": [
+            "162.159.140.229"
+          ],
+          "elapsed_ms": 16
+        },
+        {
+          "event": "connect",
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "attempt": 1
+        },
+        {
+          "event": "write",
+          "host": "discord.com",
+          "fd": 2,
+          "bytes": 284
+        },
+        {
+          "event": "read",
+          "host": "discord.com",
+          "fd": 2,
+          "bytes": 2048
+        },
+        {
+          "event": "resolve",
+          "host": "discord.com",
+          "ips": [
+            "162.159.140.229"
+          ],
+          "elapsed_ms": 19
+        },
+        {
+          "event": "connect",
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "attempt": 1
+        },
+        {
+          "event": "write",
+          "host": "discord.com",
+          "fd": 3,
+          "bytes": 284
+        },
+        {
+          "event": "fault",
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "rule": "discord.com:162.159.140.229:\"*\":\"tcp_reset\"",
+          "kind": "tcp_reset"
+        },
+        {
+          "event": "resolve",
+          "host": "discord.com",
+          "ips": [
+            "162.159.140.229"
+          ],
+          "elapsed_ms": 14
+        },
+        {
+          "event": "connect",
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "attempt": 1
+        },
+        {
+          "event": "write",
+          "host": "discord.com",
+          "fd": 4,
+          "bytes": 284
+        },
+        {
+          "event": "read",
+          "host": "discord.com",
+          "fd": 4,
+          "bytes": 2048
+        },
+        {
+          "event": "resolve",
+          "host": "discord.com",
+          "ips": [
+            "162.159.140.229"
+          ],
+          "elapsed_ms": 9
+        },
+        {
+          "event": "connect",
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "attempt": 1
+        },
+        {
+          "event": "write",
+          "host": "discord.com",
+          "fd": 5,
+          "bytes": 284
+        },
+        {
+          "event": "fault",
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "rule": "discord.com:162.159.140.229:\"*\":\"tcp_reset\"",
+          "kind": "tcp_reset"
+        },
+        {
+          "event": "resolve",
+          "host": "discord.com",
+          "ips": [
+            "162.159.140.229"
+          ],
+          "elapsed_ms": 8
+        },
+        {
+          "event": "connect",
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "attempt": 1
+        },
+        {
+          "event": "write",
+          "host": "discord.com",
+          "fd": 6,
+          "bytes": 284
+        },
+        {
+          "event": "read",
+          "host": "discord.com",
+          "fd": 6,
+          "bytes": 2048
+        }
+      ],
+      "stats": {
+        "resolves": 6,
+        "connects": 6,
+        "success": 3,
+        "failures": 3,
+        "partial": 0
+      },
+      "error": null
+    },
+    {
+      "name": "K_partial_delivery",
+      "description": "A truncated fragment is visible as partial data, not silently treated as success.",
+      "passed": true,
+      "seed": 1011,
+      "checks": [
+        {
+          "check": "partial:pbs.twimg.com",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "partial_bytes=Some(17)",
+          "metrics": {}
+        },
+        {
+          "check": "exchange:pbs.twimg.com",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "pbs.twimg.com/split -> partial status=None ttfb=14ms",
+          "metrics": {}
+        }
+      ],
+      "exchanges": [
+        {
+          "host": "pbs.twimg.com",
+          "ip": "151.101.0.159",
+          "strategy": "split",
+          "attempt": 1,
+          "status": null,
+          "ttfb_ms": 12,
+          "bytes_sent": 286,
+          "bytes_received": 17,
+          "partial_bytes": 17,
+          "error": null
+        },
+        {
+          "host": "pbs.twimg.com",
+          "ip": "151.101.0.159",
+          "strategy": "split",
+          "attempt": 1,
+          "status": null,
+          "ttfb_ms": 14,
+          "bytes_sent": 286,
+          "bytes_received": 17,
+          "partial_bytes": 17,
+          "error": null
+        }
+      ],
+      "trace": [
+        {
+          "event": "resolve",
+          "host": "pbs.twimg.com",
+          "ips": [
+            "151.101.0.159"
+          ],
+          "elapsed_ms": 19
+        },
+        {
+          "event": "connect",
+          "host": "pbs.twimg.com",
+          "ip": "151.101.0.159",
+          "strategy": "split",
+          "attempt": 1
+        },
+        {
+          "event": "write",
+          "host": "pbs.twimg.com",
+          "fd": 1,
+          "bytes": 286
+        },
+        {
+          "event": "fault",
+          "host": "pbs.twimg.com",
+          "ip": "151.101.0.159",
+          "strategy": "split",
+          "rule": "pbs.twimg.com:151.101.0.159:\"*\":\"partial\"",
+          "kind": "partial"
+        },
+        {
+          "event": "read",
+          "host": "pbs.twimg.com",
+          "fd": 1,
+          "bytes": 17
+        },
+        {
+          "event": "resolve",
+          "host": "pbs.twimg.com",
+          "ips": [
+            "151.101.0.159"
+          ],
+          "elapsed_ms": 11
+        },
+        {
+          "event": "connect",
+          "host": "pbs.twimg.com",
+          "ip": "151.101.0.159",
+          "strategy": "split",
+          "attempt": 1
+        },
+        {
+          "event": "write",
+          "host": "pbs.twimg.com",
+          "fd": 2,
+          "bytes": 286
+        },
+        {
+          "event": "fault",
+          "host": "pbs.twimg.com",
+          "ip": "151.101.0.159",
+          "strategy": "split",
+          "rule": "pbs.twimg.com:151.101.0.159:\"*\":\"partial\"",
+          "kind": "partial"
+        },
+        {
+          "event": "read",
+          "host": "pbs.twimg.com",
+          "fd": 2,
+          "bytes": 17
+        }
+      ],
+      "stats": {
+        "resolves": 2,
+        "connects": 2,
+        "success": 0,
+        "failures": 0,
+        "partial": 2
+      },
+      "error": null
+    },
+    {
+      "name": "L_sni_drop",
+      "description": "SNI-based DPI drop is reproducible and classified as TCP reset.",
+      "passed": true,
+      "seed": 1012,
+      "checks": [
+        {
+          "check": "exchange:discord.com",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "discord.com/split -> tcp_reset status=None ttfb=0ms",
+          "metrics": {}
+        }
+      ],
+      "exchanges": [
+        {
+          "host": "discord.com",
+          "ip": "0.0.0.0",
+          "strategy": "split",
+          "attempt": 1,
+          "status": null,
+          "ttfb_ms": 0,
+          "bytes_sent": 0,
+          "bytes_received": 0,
+          "partial_bytes": null,
+          "error": {
+            "kind": "tcp_reset",
+            "phase": "handshake",
+            "detail": "SNI drop for discord.com",
+            "retryable": true
+          }
+        }
+      ],
+      "trace": [
+        {
+          "event": "resolve",
+          "host": "discord.com",
+          "ips": [
+            "162.159.140.229"
+          ],
+          "elapsed_ms": 17
+        },
+        {
+          "event": "connect",
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "attempt": 1
+        },
+        {
+          "event": "write",
+          "host": "discord.com",
+          "fd": 1,
+          "bytes": 284
+        },
+        {
+          "event": "fault",
+          "host": "discord.com",
+          "ip": "162.159.140.229",
+          "strategy": "split",
+          "rule": "discord.com:162.159.140.229:\"*\":\"sni_drop\"",
+          "kind": "sni_drop"
+        }
+      ],
+      "stats": {
+        "resolves": 1,
+        "connects": 1,
+        "success": 0,
+        "failures": 1,
+        "partial": 0
+      },
+      "error": null
+    },
+    {
+      "name": "M_fingerprint_drop",
+      "description": "Fingerprint-based drop is a typed TCP reset and must not be mistaken for DNS.",
+      "passed": true,
+      "seed": 1013,
+      "checks": [
+        {
+          "check": "exchange:pbs.twimg.com",
+          "passed": true,
+          "verdict": "PASS",
+          "detail": "pbs.twimg.com/split -> tcp_reset status=None ttfb=0ms",
+          "metrics": {}
+        }
+      ],
+      "exchanges": [
+        {
+          "host": "pbs.twimg.com",
+          "ip": "0.0.0.0",
+          "strategy": "split",
+          "attempt": 1,
+          "status": null,
+          "ttfb_ms": 0,
+          "bytes_sent": 0,
+          "bytes_received": 0,
+          "partial_bytes": null,
+          "error": {
+            "kind": "tcp_reset",
+            "phase": "handshake",
+            "detail": "fingerprint drop",
+            "retryable": true
+          }
+        }
+      ],
+      "trace": [
+        {
+          "event": "resolve",
+          "host": "pbs.twimg.com",
+          "ips": [
+            "151.101.0.159"
+          ],
+          "elapsed_ms": 16
+        },
+        {
+          "event": "connect",
+          "host": "pbs.twimg.com",
+          "ip": "151.101.0.159",
+          "strategy": "split",
+          "attempt": 1
+        },
+        {
+          "event": "write",
+          "host": "pbs.twimg.com",
+          "fd": 1,
+          "bytes": 286
+        },
+        {
+          "event": "fault",
+          "host": "pbs.twimg.com",
+          "ip": "151.101.0.159",
+          "strategy": "split",
+          "rule": "pbs.twimg.com:151.101.0.159:\"*\":\"fingerprint_drop\"",
+          "kind": "fingerprint_drop"
+        }
+      ],
+      "stats": {
+        "resolves": 1,
+        "connects": 1,
+        "success": 0,
+        "failures": 1,
+        "partial": 0
+      },
+      "error": null
+    },
+    {
+      "name": "N_wrong_port_false_negative",
+      "description": "Harness probing the wrong SOCKS port must report ERROR and abort, not FAIL a host strategy.",
+      "passed": true,
+      "seed": 1014,
+      "checks": [
+        {
+          "check": "wrong_port_verdict",
+          "passed": true,
+          "verdict": "ERROR",
+          "detail": "ERROR (not FAIL): probed 127.0.0.1:1080, expected SOCKS5 127.0.0.1:44283; LocalProxyRefused must abort the run, not count a host failure",
+          "metrics": {}
+        }
+      ],
+      "exchanges": [],
+      "trace": [],
+      "stats": {
+        "resolves": 0,
+        "connects": 0,
+        "success": 0,
+        "failures": 0,
+        "partial": 0
+      },
+      "error": null
+    }
+  ]
+}

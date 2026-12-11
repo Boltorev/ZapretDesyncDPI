@@ -1,0 +1,178 @@
+cargo :    Compiling dpi-sim v0.1.0 (C:\Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\
+ZapretByeDPI\dpi-engine\crates\dpi-sim)
+строка:1 знак:427
++ ... '; Set-Location $root; cargo fmt; cargo test --workspace 2>&1 | Tee-O ...
++                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (   Compiling dp...crates\dpi-sim):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   Compiling dpi-core v0.1.0 (C:\Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\ZapretB
+yeDPI\dpi-engine\crates\dpi-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.27s
+     Running unittests src\lib.rs (target\debug\build\dpi-core/106be971415734b2\out\dpi_core-106be971415734b2.exe)
+
+running 37 tests
+test backoff::tests::schedule_is_bounded ... ok
+test hotswap::tests::established_snapshot_survives_switch ... ok
+test pipeline::tests::non_tls_is_split_cancel_unchanged ... ok
+test pipeline::tests::auto_pbs_anchor_writes_from_sni ... ok
+test pipeline::tests::connect_domain_mismatch_uses_sni ... ok
+test pipeline::tests::connect_ip_uses_sni_for_host_rule ... ok
+test primitives::tests::fake_precedes_real_and_is_typed ... ok
+test primitives::tests::empty_buffer_is_explicit ... ok
+test primitives::tests::fake_ttl_boundaries ... ok
+test primitives::tests::oob_splits_and_marks_second_segment ... ok
+test primitives::tests::disorder_reverses_two_segments ... ok
+test primitives::tests::auto_position_uses_sni_offset ... ok
+test primitives::tests::rejects_zero_and_out_of_range_positions ... ok
+test primitives::tests::split_preserves_bytes_in_order ... ok
+test primitives::tests::tlsrec_builds_two_valid_records ... ok
+test primitives::tests::tlsrec_rejects_non_tls ... ok
+test primitives::tests::unresolved_position_requires_explicit_fallback ... ok
+test quic::tests::rejects_short_packet ... ok
+test quic::tests::path_key_index_many_to_many ... ok
+test quic::tests::rfc9001_initial_secrets_match ... ok
+test tls::tests::reassembles_split_record ... ok
+test socks5::tests::parses_domain_connect ... ok
+test tls::tests::reassembles_two_records ... ok
+test relay::tests::relays_both_directions ... ok
+test tls::tests::rejects_bad_sni ... ok
+test writer::tests::fake_sets_ttl_writes_and_restores ... ok
+test tls::tests::resolves_sni_offset_inside_record ... ok
+test writer::tests::fake_write_error_restores_ttl ... ok
+test writer::tests::oob_is_set_only_on_second_segment ... ok
+test writer::tests::split_writes_in_plan_order ... ok
+test strategy::tests::rejects_bad_fake_ttl_and_hex ... ok
+test strategy::tests::host_rule_selection_is_suffix_aware ... ok
+test quic::tests::decrypts_real_chrome_initial ... ok
+test strategy::tests::loads_repository_strategy ... ok
+test quic::tests::decrypts_rfc9001_client_initial ... ok
+test replay::tests::writes_jsonl_without_payload ... ok
+test quic::tests::decrypts_all_chrome_initial_fixtures ... ok
+
+test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests\connection_corpus.rs (target\debug\build\dpi-core/9048526192bbe22a\out\connection_corpus-9048526192b
+be22a.exe)
+
+running 1 test
+test retry_token_and_pn_offsets_are_recorded ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\flight_corpus.rs (target\debug\build\dpi-core/e3ec30a9db6595f7\out\flight_corpus-e3ec30a9db6595f7.ex
+e)
+
+running 1 test
+test flight_corpus_keeps_six_connections_and_order ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\fuzz_smoke.rs (target\debug\build\dpi-core/3ac9c28e52d7f6b2\out\fuzz_smoke-3ac9c28e52d7f6b2.exe)
+
+running 1 test
+test parsers_survive_structured_and_random_input ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+     Running tests\oracle_table.rs (target\debug\build\dpi-core/f768844e007cf6ef\out\oracle_table-f768844e007cf6ef.exe)
+
+running 1 test
+test ciadpi_oracle_deltas_match_plan ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests\quic_4tuple.rs (target\debug\build\dpi-core/1b45388b35e3eb39\out\quic_4tuple-1b45388b35e3eb39.exe)
+
+running 1 test
+test four_tuple_flights_keep_all_frames_and_order ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests\quic_retry.rs (target\debug\build\dpi-core/4e23967a2c294bd2\out\quic_retry-4e23967a2c294bd2.exe)
+
+running 5 tests
+test repeated_retry_guard ... ok
+test changed_scid_fails_retry_integrity ... ok
+test wrong_token_fails_aead ... ok
+test retry_integrity_accepts_positive ... ok
+test local_retry_flight_has_token_and_pn1 ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src\lib.rs (target\debug\build\dpi-sim/47a650f0f9795494\out\dpi_sim-47a650f0f9795494.exe)
+
+running 35 tests
+test clock::tests::advances_monotonically ... ok
+test error::tests::restart_and_local_refusal_do_not_count_as_service_failure ... ok
+test error::tests::http_4xx_is_not_a_target_failure ... ok
+test error::tests::strategy_failures_are_classified ... ok
+test error::tests::taxonomy_is_total_and_stable ... ok
+test error::tests::refusal_is_classified_by_destination_tuple ... ok
+test error::tests::transport_failures_are_not_strategy_failures ... ok
+test fault::tests::host_matching_is_exact_and_suffix_aware ... ok
+test fault::tests::zero_probability_never_fires ... ok
+test model::tests::backoff_is_monotonic_and_capped ... ok
+test fault::tests::session_selector_is_deterministic ... ok
+test fixture::tests::generated_hello_is_deterministic ... ok
+test model::tests::circuit_breaker_opens_and_recovers ... ok
+test fixture::tests::generated_hello_round_trips ... ok
+test model::tests::dns_failure_does_not_rotate_strategy ... ok
+test model::tests::engine_restart_waits_instead_of_rotating ... ok
+test model::tests::hedge_picks_fastest_success ... ok
+test model::tests::host_memory_prefers_working_strategy_and_expires ... ok
+test model::tests::hot_swap_preserves_streams_and_downtime ... ok
+test model::tests::legacy_restart_drops_streams_and_refuses_port ... ok
+test model::tests::local_proxy_refusal_does_not_rotate ... ok
+test model::tests::rst_rotates_strategy ... ok
+test prng::tests::chance_is_bounded ... ok
+test prng::tests::hash_is_stable ... ok
+test prng::tests::same_seed_same_sequence ... ok
+test quic::tests::parses_minimal_initial ... ok
+test quic::tests::parses_synthetic_v2_initial_structure ... ok
+test quic::tests::rejects_http_bytes ... ok
+test quic::tests::rejects_truncated_and_non_initial ... ok
+test scenario::tests::expectation_parses_known_kinds ... ok
+test tls::tests::rejects_garbage_without_panicking ... ok
+test tls::tests::parses_valid_client_hello ... ok
+test tls::tests::rejects_invalid_sni ... ok
+test tls::tests::rejects_trailing_bytes ... ok
+test tls::tests::rejects_truncated_record ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (target\debug\build\dpi-sim/6ab75b65f238d701\out\dpi_sim-6ab75b65f238d701.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\parser_no_panic.rs (target\debug\build\dpi-sim/27f46a34e90c4af0\out\parser_no_panic-27f46a34e90c4af0
+.exe)
+
+running 1 test
+test parsers_do_not_panic_on_deterministic_garbage ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests\scenarios.rs (target\debug\build\dpi-sim/b322e44f5c62fef7\out\scenarios-b322e44f5c62fef7.exe)
+
+running 3 tests
+test every_scenario_has_a_check ... ok
+test every_scenario_is_replayable_bit_for_bit ... ok
+test full_scenario_matrix_is_green ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+   Doc-tests dpi_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests dpi_sim
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,37 @@
+{
+  "selection": "all UDP/443 frames for client ports 51784,57319,64348,65471",
+  "connections": [
+    {
+      "connection": "port_57319",
+      "client_port": 57319,
+      "frame_count": 98,
+      "first_initial_frame": 1900,
+      "first_initial_dcid": "78e79846bbf37984",
+      "retry_frame": null
+    },
+    {
+      "connection": "port_65471",
+      "client_port": 65471,
+      "frame_count": 94,
+      "first_initial_frame": 468,
+      "first_initial_dcid": "78e79846bbf37984",
+      "retry_frame": null
+    },
+    {
+      "connection": "port_51784",
+      "client_port": 51784,
+      "frame_count": 1628,
+      "first_initial_frame": 220,
+      "first_initial_dcid": "78e79846bbf37984",
+      "retry_frame": null
+    },
+    {
+      "connection": "port_64348",
+      "client_port": 64348,
+      "frame_count": 258,
+      "first_initial_frame": 0,
+      "first_initial_dcid": "78e79846bbf37984",
+      "retry_frame": null
+    }
+  ]
+}

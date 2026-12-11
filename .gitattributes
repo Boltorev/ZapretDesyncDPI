@@ -1,0 +1,5 @@
+﻿# GitHub language stats: C sources are vendored third-party code.
+app/src/main/jni/** linguist-vendored
+app/src/main/jniLibs/** linguist-vendored
+dpi-engine/target/** -linguist-detectable
+dpi-engine/baseline/** linguist-documentation

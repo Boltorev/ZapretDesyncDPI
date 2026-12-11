@@ -1,0 +1,4 @@
+Wi-Fi native rule trace 2026-12-11T16:20:13.6999103+08:00
+12-11 16:19:54.779 I/Zapret/DebugRules(21898): lastRule=rr1---sn-c5p35a-p3ue.googlevideo.com -> googlevideo.com | target redirector.googlevideo.com -> redirector.googlevideo.com [split+disorder]
+12-11 16:19:56.781 I/Zapret/DebugRules(21898): lastRule=rr1---sn-c5p35a-p3ue.googlevideo.com -> googlevideo.com | target redirector.googlevideo.com -> redirector.googlevideo.com [split+disorder]
+12-11 16:19:58.784 I/Zapret/DebugRules(21898): lastRule=rr1---sn-c5p35a-p3ue.googlevideo.com -> googlevideo.com | target redirector.googlevideo.com -> redirector.googlevideo.com [split+disorder] | target redirector.googlevideo.com -> redirector.googlevideo.com [split+disorder]

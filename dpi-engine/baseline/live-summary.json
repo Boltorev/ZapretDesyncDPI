@@ -1,0 +1,683 @@
+{
+  "schema": 1,
+  "live_adb": true,
+  "device": {
+    "model": "22071212AG",
+    "android": "15",
+    "serial": "FIHELJQW5L6DQCOV"
+  },
+  "app": {
+    "version": "0.9.30"
+  },
+  "networks": {
+    "wifi": {
+      "hosts": {
+        "api.x.com": {
+          "attempts": 18,
+          "successes": 18,
+          "transport_successes": 18,
+          "by_atyp": {
+            "ipv4": {
+              "attempts": 9,
+              "successes": 9,
+              "transport_successes": 9
+            },
+            "domain": {
+              "attempts": 9,
+              "successes": 9,
+              "transport_successes": 9
+            }
+          },
+          "errors": {
+            "ok": 18
+          },
+          "success_rate": 1.0,
+          "transport_success_rate": 1.0,
+          "ttfb_p50_ms": 531.28,
+          "t_socks_p50_ms": 95.13,
+          "t_tls_p50_ms": 229.35
+        },
+        "youtubei.googleapis.com": {
+          "attempts": 18,
+          "successes": 16,
+          "transport_successes": 16,
+          "by_atyp": {
+            "ipv4": {
+              "attempts": 9,
+              "successes": 8,
+              "transport_successes": 8
+            },
+            "domain": {
+              "attempts": 9,
+              "successes": 8,
+              "transport_successes": 8
+            }
+          },
+          "errors": {
+            "no_route": 2,
+            "ok": 16
+          },
+          "success_rate": 0.8889,
+          "transport_success_rate": 0.8889,
+          "ttfb_p50_ms": 496.14,
+          "t_socks_p50_ms": 113.57,
+          "t_tls_p50_ms": 257.05
+        },
+        "discord.com": {
+          "attempts": 18,
+          "successes": 18,
+          "transport_successes": 18,
+          "by_atyp": {
+            "ipv4": {
+              "attempts": 9,
+              "successes": 9,
+              "transport_successes": 9
+            },
+            "domain": {
+              "attempts": 9,
+              "successes": 9,
+              "transport_successes": 9
+            }
+          },
+          "errors": {
+            "ok": 18
+          },
+          "success_rate": 1.0,
+          "transport_success_rate": 1.0,
+          "ttfb_p50_ms": 420.94,
+          "t_socks_p50_ms": 108.57,
+          "t_tls_p50_ms": 231.47
+        },
+        "pbs.twimg.com": {
+          "attempts": 18,
+          "successes": 0,
+          "transport_successes": 0,
+          "by_atyp": {
+            "ipv4": {
+              "attempts": 9,
+              "successes": 0,
+              "transport_successes": 0
+            },
+            "domain": {
+              "attempts": 9,
+              "successes": 0,
+              "transport_successes": 0
+            }
+          },
+          "errors": {
+            "tls_failure": 18
+          },
+          "success_rate": 0.0,
+          "transport_success_rate": 0.0,
+          "ttfb_p50_ms": null,
+          "t_socks_p50_ms": null,
+          "t_tls_p50_ms": null
+        },
+        "redirector.googlevideo.com": {
+          "attempts": 18,
+          "successes": 0,
+          "transport_successes": 0,
+          "by_atyp": {
+            "ipv4": {
+              "attempts": 9,
+              "successes": 0,
+              "transport_successes": 0
+            },
+            "domain": {
+              "attempts": 9,
+              "successes": 0,
+              "transport_successes": 0
+            }
+          },
+          "errors": {
+            "tls_failure": 5,
+            "upstream_timeout": 10,
+            "no_route": 2,
+            "tcp_reset": 1
+          },
+          "success_rate": 0.0,
+          "transport_success_rate": 0.0,
+          "ttfb_p50_ms": null,
+          "t_socks_p50_ms": null,
+          "t_tls_p50_ms": null
+        }
+      },
+      "passes": [
+        {
+          "file": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\probe.json",
+          "label": "ciadpi-adb",
+          "control": {
+            "atyp": "domain",
+            "outcome": "no_route",
+            "transport_ok": false,
+            "http_status": null,
+            "t_socks_connect_ms": null,
+            "t_dns_ms": 12.61,
+            "t_tls_first_byte_ms": null,
+            "t_first_app_byte_ms": null,
+            "ttfb_ms": null,
+            "error": "OSError: [Errno 101] SOCKS5 target unreachable, rep=4",
+            "elapsed_ms": 3038.29,
+            "attempt": 0
+          },
+          "results": [
+            {
+              "host": "api.x.com",
+              "attempts": 6,
+              "successes": 6,
+              "transport_successes": 6,
+              "ttfb_p50_ms": 544.71,
+              "ttfb_p95_ms": 1665.04
+            },
+            {
+              "host": "youtubei.googleapis.com",
+              "attempts": 6,
+              "successes": 5,
+              "transport_successes": 5,
+              "ttfb_p50_ms": 485.88,
+              "ttfb_p95_ms": 667.91
+            },
+            {
+              "host": "discord.com",
+              "attempts": 6,
+              "successes": 6,
+              "transport_successes": 6,
+              "ttfb_p50_ms": 378.79,
+              "ttfb_p95_ms": 610.17
+            },
+            {
+              "host": "pbs.twimg.com",
+              "attempts": 6,
+              "successes": 0,
+              "transport_successes": 0,
+              "ttfb_p50_ms": null,
+              "ttfb_p95_ms": null
+            },
+            {
+              "host": "redirector.googlevideo.com",
+              "attempts": 6,
+              "successes": 0,
+              "transport_successes": 0,
+              "ttfb_p50_ms": null,
+              "ttfb_p95_ms": null
+            }
+          ]
+        },
+        {
+          "file": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\probe.json",
+          "label": "ciadpi-adb",
+          "control": {
+            "atyp": "domain",
+            "outcome": "ok",
+            "transport_ok": true,
+            "http_status": 405,
+            "t_socks_connect_ms": 111.75,
+            "t_dns_ms": 8.41,
+            "t_tls_first_byte_ms": 233.22,
+            "t_first_app_byte_ms": 429.37,
+            "ttfb_ms": 429.37,
+            "error": null,
+            "attempt": 0
+          },
+          "results": [
+            {
+              "host": "api.x.com",
+              "attempts": 6,
+              "successes": 6,
+              "transport_successes": 6,
+              "ttfb_p50_ms": 618.67,
+              "ttfb_p95_ms": 1519.84
+            },
+            {
+              "host": "youtubei.googleapis.com",
+              "attempts": 6,
+              "successes": 6,
+              "transport_successes": 6,
+              "ttfb_p50_ms": 441.17,
+              "ttfb_p95_ms": 606.01
+            },
+            {
+              "host": "discord.com",
+              "attempts": 6,
+              "successes": 6,
+              "transport_successes": 6,
+              "ttfb_p50_ms": 394.99,
+              "ttfb_p95_ms": 605.77
+            },
+            {
+              "host": "pbs.twimg.com",
+              "attempts": 6,
+              "successes": 0,
+              "transport_successes": 0,
+              "ttfb_p50_ms": null,
+              "ttfb_p95_ms": null
+            },
+            {
+              "host": "redirector.googlevideo.com",
+              "attempts": 6,
+              "successes": 0,
+              "transport_successes": 0,
+              "ttfb_p50_ms": null,
+              "ttfb_p95_ms": null
+            }
+          ]
+        },
+        {
+          "file": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\probe.json",
+          "label": "ciadpi-adb",
+          "control": {
+            "atyp": "domain",
+            "outcome": "ok",
+            "transport_ok": true,
+            "http_status": 405,
+            "t_socks_connect_ms": 106.03,
+            "t_dns_ms": 15.39,
+            "t_tls_first_byte_ms": 220.71,
+            "t_first_app_byte_ms": 508.16,
+            "ttfb_ms": 508.16,
+            "error": null,
+            "attempt": 0
+          },
+          "results": [
+            {
+              "host": "api.x.com",
+              "attempts": 6,
+              "successes": 6,
+              "transport_successes": 6,
+              "ttfb_p50_ms": 449.5,
+              "ttfb_p95_ms": 688.93
+            },
+            {
+              "host": "youtubei.googleapis.com",
+              "attempts": 6,
+              "successes": 5,
+              "transport_successes": 5,
+              "ttfb_p50_ms": 754.22,
+              "ttfb_p95_ms": 912.6
+            },
+            {
+              "host": "discord.com",
+              "attempts": 6,
+              "successes": 6,
+              "transport_successes": 6,
+              "ttfb_p50_ms": 470.48,
+              "ttfb_p95_ms": 1381.73
+            },
+            {
+              "host": "pbs.twimg.com",
+              "attempts": 6,
+              "successes": 0,
+              "transport_successes": 0,
+              "ttfb_p50_ms": null,
+              "ttfb_p95_ms": null
+            },
+            {
+              "host": "redirector.googlevideo.com",
+              "attempts": 6,
+              "successes": 0,
+              "transport_successes": 0,
+              "ttfb_p50_ms": null,
+              "ttfb_p95_ms": null
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "attempts": 90,
+        "successes": 52,
+        "transport_successes": 52,
+        "success_rate": 0.5778,
+        "transport_success_rate": 0.5778
+      }
+    },
+    "cellular": {
+      "hosts": {
+        "api.x.com": {
+          "attempts": 18,
+          "successes": 10,
+          "transport_successes": 10,
+          "by_atyp": {
+            "ipv4": {
+              "attempts": 9,
+              "successes": 1,
+              "transport_successes": 1
+            },
+            "domain": {
+              "attempts": 9,
+              "successes": 9,
+              "transport_successes": 9
+            }
+          },
+          "errors": {
+            "no_route": 8,
+            "ok": 10
+          },
+          "success_rate": 0.5556,
+          "transport_success_rate": 0.5556,
+          "ttfb_p50_ms": 629.23,
+          "t_socks_p50_ms": 150.28,
+          "t_tls_p50_ms": 325.65
+        },
+        "youtubei.googleapis.com": {
+          "attempts": 18,
+          "successes": 0,
+          "transport_successes": 0,
+          "by_atyp": {
+            "ipv4": {
+              "attempts": 9,
+              "successes": 0,
+              "transport_successes": 0
+            },
+            "domain": {
+              "attempts": 9,
+              "successes": 0,
+              "transport_successes": 0
+            }
+          },
+          "errors": {
+            "upstream_timeout": 18
+          },
+          "success_rate": 0.0,
+          "transport_success_rate": 0.0,
+          "ttfb_p50_ms": null,
+          "t_socks_p50_ms": null,
+          "t_tls_p50_ms": null
+        },
+        "discord.com": {
+          "attempts": 18,
+          "successes": 18,
+          "transport_successes": 18,
+          "by_atyp": {
+            "ipv4": {
+              "attempts": 9,
+              "successes": 9,
+              "transport_successes": 9
+            },
+            "domain": {
+              "attempts": 9,
+              "successes": 9,
+              "transport_successes": 9
+            }
+          },
+          "errors": {
+            "ok": 18
+          },
+          "success_rate": 1.0,
+          "transport_success_rate": 1.0,
+          "ttfb_p50_ms": 500.02,
+          "t_socks_p50_ms": 149.17,
+          "t_tls_p50_ms": 319.23
+        },
+        "pbs.twimg.com": {
+          "attempts": 18,
+          "successes": 0,
+          "transport_successes": 0,
+          "by_atyp": {
+            "ipv4": {
+              "attempts": 9,
+              "successes": 0,
+              "transport_successes": 0
+            },
+            "domain": {
+              "attempts": 9,
+              "successes": 0,
+              "transport_successes": 0
+            }
+          },
+          "errors": {
+            "tls_failure": 18
+          },
+          "success_rate": 0.0,
+          "transport_success_rate": 0.0,
+          "ttfb_p50_ms": null,
+          "t_socks_p50_ms": null,
+          "t_tls_p50_ms": null
+        },
+        "redirector.googlevideo.com": {
+          "attempts": 18,
+          "successes": 0,
+          "transport_successes": 0,
+          "by_atyp": {
+            "ipv4": {
+              "attempts": 9,
+              "successes": 0,
+              "transport_successes": 0
+            },
+            "domain": {
+              "attempts": 9,
+              "successes": 0,
+              "transport_successes": 0
+            }
+          },
+          "errors": {
+            "upstream_timeout": 18
+          },
+          "success_rate": 0.0,
+          "transport_success_rate": 0.0,
+          "ttfb_p50_ms": null,
+          "t_socks_p50_ms": null,
+          "t_tls_p50_ms": null
+        }
+      },
+      "passes": [
+        {
+          "file": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-cellular-a\\probe.json",
+          "label": "cellular-a",
+          "control": {
+            "atyp": "domain",
+            "outcome": "upstream_timeout",
+            "transport_ok": false,
+            "http_status": null,
+            "t_socks_connect_ms": null,
+            "t_dns_ms": 11.11,
+            "t_tls_first_byte_ms": null,
+            "t_first_app_byte_ms": null,
+            "ttfb_ms": null,
+            "error": "TimeoutError: The read operation timed out",
+            "elapsed_ms": 8487.48,
+            "attempt": 0
+          },
+          "results": [
+            {
+              "host": "api.x.com",
+              "attempts": 6,
+              "successes": 3,
+              "transport_successes": 3,
+              "ttfb_p50_ms": 601.47,
+              "ttfb_p95_ms": 636.67
+            },
+            {
+              "host": "youtubei.googleapis.com",
+              "attempts": 6,
+              "successes": 0,
+              "transport_successes": 0,
+              "ttfb_p50_ms": null,
+              "ttfb_p95_ms": null
+            },
+            {
+              "host": "discord.com",
+              "attempts": 6,
+              "successes": 6,
+              "transport_successes": 6,
+              "ttfb_p50_ms": 500.59,
+              "ttfb_p95_ms": 599.09
+            },
+            {
+              "host": "pbs.twimg.com",
+              "attempts": 6,
+              "successes": 0,
+              "transport_successes": 0,
+              "ttfb_p50_ms": null,
+              "ttfb_p95_ms": null
+            },
+            {
+              "host": "redirector.googlevideo.com",
+              "attempts": 6,
+              "successes": 0,
+              "transport_successes": 0,
+              "ttfb_p50_ms": null,
+              "ttfb_p95_ms": null
+            }
+          ]
+        },
+        {
+          "file": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-cellular-b\\probe.json",
+          "label": "cellular-b",
+          "control": {
+            "atyp": "domain",
+            "outcome": "ok",
+            "transport_ok": true,
+            "http_status": 404,
+            "t_socks_connect_ms": 259.79,
+            "t_dns_ms": 48.08,
+            "t_tls_first_byte_ms": 441.0,
+            "t_first_app_byte_ms": 703.41,
+            "ttfb_ms": 703.41,
+            "error": null,
+            "attempt": 0
+          },
+          "results": [
+            {
+              "host": "api.x.com",
+              "attempts": 6,
+              "successes": 3,
+              "transport_successes": 3,
+              "ttfb_p50_ms": 639.96,
+              "ttfb_p95_ms": 679.29
+            },
+            {
+              "host": "youtubei.googleapis.com",
+              "attempts": 6,
+              "successes": 0,
+              "transport_successes": 0,
+              "ttfb_p50_ms": null,
+              "ttfb_p95_ms": null
+            },
+            {
+              "host": "discord.com",
+              "attempts": 6,
+              "successes": 6,
+              "transport_successes": 6,
+              "ttfb_p50_ms": 477.52,
+              "ttfb_p95_ms": 554.66
+            },
+            {
+              "host": "pbs.twimg.com",
+              "attempts": 6,
+              "successes": 0,
+              "transport_successes": 0,
+              "ttfb_p50_ms": null,
+              "ttfb_p95_ms": null
+            },
+            {
+              "host": "redirector.googlevideo.com",
+              "attempts": 6,
+              "successes": 0,
+              "transport_successes": 0,
+              "ttfb_p50_ms": null,
+              "ttfb_p95_ms": null
+            }
+          ]
+        },
+        {
+          "file": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-cellular-c\\probe.json",
+          "label": "cellular-c",
+          "control": {
+            "atyp": "domain",
+            "outcome": "ok",
+            "transport_ok": true,
+            "http_status": 404,
+            "t_socks_connect_ms": 206.49,
+            "t_dns_ms": 11.96,
+            "t_tls_first_byte_ms": 369.51,
+            "t_first_app_byte_ms": 605.8,
+            "ttfb_ms": 605.8,
+            "error": null,
+            "attempt": 0
+          },
+          "results": [
+            {
+              "host": "api.x.com",
+              "attempts": 6,
+              "successes": 4,
+              "transport_successes": 4,
+              "ttfb_p50_ms": 760.99,
+              "ttfb_p95_ms": 787.31
+            },
+            {
+              "host": "youtubei.googleapis.com",
+              "attempts": 6,
+              "successes": 0,
+              "transport_successes": 0,
+              "ttfb_p50_ms": null,
+              "ttfb_p95_ms": null
+            },
+            {
+              "host": "discord.com",
+              "attempts": 6,
+              "successes": 6,
+              "transport_successes": 6,
+              "ttfb_p50_ms": 486.04,
+              "ttfb_p95_ms": 541.8
+            },
+            {
+              "host": "pbs.twimg.com",
+              "attempts": 6,
+              "successes": 0,
+              "transport_successes": 0,
+              "ttfb_p50_ms": null,
+              "ttfb_p95_ms": null
+            },
+            {
+              "host": "redirector.googlevideo.com",
+              "attempts": 6,
+              "successes": 0,
+              "transport_successes": 0,
+              "ttfb_p50_ms": null,
+              "ttfb_p95_ms": null
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "attempts": 90,
+        "successes": 28,
+        "transport_successes": 28,
+        "success_rate": 0.3111,
+        "transport_success_rate": 0.3111
+      }
+    }
+  },
+  "restart": {
+    "monitor": {
+      "samples_total": 798,
+      "failures": 1,
+      "first_failure_ms": 3449.08,
+      "recovered_ms": 3961.77,
+      "downtime_ms": 512.69,
+      "outcomes": {
+        "local_proxy_refused": 1,
+        "engine_restarting": 0,
+        "target_refused": 0,
+        "tcp_reset": 0,
+        "upstream_timeout": 0,
+        "unknown": 0
+      }
+    },
+    "download": {
+      "bytes_total": 325510,
+      "chunks": 93,
+      "max_gap_ms": 771.3,
+      "stalled_after_ms": 100.75,
+      "http_status": 200,
+      "error": null
+    }
+  },
+  "manual_button_run": true,
+  "manual_button_log": "16:46:16.321 I/Zapret/MainActivity: \u041f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044c \u043d\u0430\u0436\u0430\u043b \u00ab\u0412\u044b\u043a\u043b\u044e\u0447\u0438\u0442\u044c\u00bb; 16:46:16.985 VPN \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d",
+  "notes": [
+    "Wi-Fi: three harness passes, each with dual ATYP and 3 runs per ATYP.",
+    "Cellular: three direct-probe passes on the stable app port; the app was in manual mode.",
+    "The restart measurement used the debug-only broadcast receiver. Monitor downtime 512.69 ms; active download continued to 325510 bytes, so socket buffering cannot be excluded."
+  ]
+}

@@ -1,0 +1,11 @@
+python : WARNING: No libpcap provider available ! pcap won't be used
+строка:1 знак:253
++ ... pi-engine"; python "$root\tools\crosscheck_4tuple_scapy.py" "$W\_tmp\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: No lib...p won't be used:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+57319: flight idx=1900 -> scapy frame 1901, sport=57319, dcid=78e79846bbf37984 OK
+65471: flight idx=468 -> scapy frame 469, sport=65471, dcid=78e79846bbf37984 OK
+51784: flight idx=220 -> scapy frame 221, sport=51784, dcid=78e79846bbf37984 OK
+64348: flight idx=0 -> scapy frame 1, sport=64348, dcid=78e79846bbf37984 OK

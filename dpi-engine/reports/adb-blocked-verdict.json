@@ -1,0 +1,12 @@
+{
+    "mode":  "adb",
+    "started_at":  "2026-12-10T16:16:20.2668502+08:00",
+    "adb":  "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\_android_sdk\\platform-tools\\adb.exe",
+    "finished_at":  "2026-12-10T16:16:20.3406538+08:00",
+    "hosts":  "api.x.com,youtubei.googleapis.com,discord.com,pbs.twimg.com",
+    "reason":  "adb devices returned no attached device.",
+    "runs":  3,
+    "schema":  1,
+    "status":  "blocked_no_device",
+    "stage":  0
+}

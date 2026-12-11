@@ -1,0 +1,3226 @@
+{
+  "schema": 1,
+  "logs": [
+    "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+    "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+    "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log"
+  ],
+  "log_count": 3,
+  "rows": [
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "www.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "api.brs.intl.miui.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "mcc.russia.inf.miui.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "jupiter.rus.sys.miui.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "jupiter.rus.sys.miui.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "ru.resolver.msg.global.xiaomi.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "play.googleapis.com",
+      "sni_offset": 153
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "www.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "xgapromomanager-pa.googleapis.com",
+      "sni_offset": 1660
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "xgapromomanager-pa.googleapis.com",
+      "sni_offset": 1697
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "xgapromomanager-pa.googleapis.com",
+      "sni_offset": 435
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "searchlabspartnerservice-pa.googleapis.com",
+      "sni_offset": 1796
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "www.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "www.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "pubsub.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "firebase-settings.crashlytics.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "app-measurement.com",
+      "sni_offset": 1483
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "app-measurement.com",
+      "sni_offset": 1742
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 1664
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "googleads.g.doubleclick.net",
+      "sni_offset": 1807
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 536
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "quark.sm.cn",
+      "sni_offset": 223
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "s2.zimgs.cn",
+      "sni_offset": 450
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "g.alicdn.com",
+      "sni_offset": 152
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "at.alicdn.com",
+      "sni_offset": 207
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "m.quark.cn",
+      "sni_offset": 224
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "ucdc.upaas.quark.cn",
+      "sni_offset": 221
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "b.quark.cn",
+      "sni_offset": 238
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "image.quark.cn",
+      "sni_offset": 465
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "unet.qwen.com",
+      "sni_offset": 519
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "souti-ims.sm.cn",
+      "sni_offset": 145
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "kkimgs.yisou.com",
+      "sni_offset": 394
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "cdn.sm.cn",
+      "sni_offset": 460
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "aippt.quark.cn",
+      "sni_offset": 159
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "e.cdn.myquark.cn",
+      "sni_offset": 233
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "content-produce.quark.cn",
+      "sni_offset": 504
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "vt.quark.cn",
+      "sni_offset": 402
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 193
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "hp-cms.quark.cn",
+      "sni_offset": 274
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "pushdevice.qwen.com",
+      "sni_offset": 168
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "auth.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "unet.qwen.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "open-cms-api.qwenbrowser.com",
+      "sni_offset": 254
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "sg-member.qwen.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dw-data-channel-sg.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "acs.m.taobao.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 200
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 354
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "gjapplog.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "app-measurement.com",
+      "sni_offset": 1803
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 492
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "s2.zimgs.cn",
+      "sni_offset": 281
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "m.quark.cn",
+      "sni_offset": 136
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "vt.quark.cn",
+      "sni_offset": 550
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "quark.sm.cn",
+      "sni_offset": 266
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "kkimgs.yisou.com",
+      "sni_offset": 546
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "content-produce.quark.cn",
+      "sni_offset": 349
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "at.alicdn.com",
+      "sni_offset": 391
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "g.alicdn.com",
+      "sni_offset": 521
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "image.quark.cn",
+      "sni_offset": 224
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "open-cms-api.qwenbrowser.com",
+      "sni_offset": 563
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "b.quark.cn",
+      "sni_offset": 138
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "souti-ims.sm.cn",
+      "sni_offset": 251
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "pushdevice.qwen.com",
+      "sni_offset": 549
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 581
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "unet.qwen.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "aippt.quark.cn",
+      "sni_offset": 535
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "cdn.sm.cn",
+      "sni_offset": 356
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "e.cdn.myquark.cn",
+      "sni_offset": 475
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "gjapplog.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "acs.m.taobao.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 517
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "gjapplog.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 530
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "at.alicdn.com",
+      "sni_offset": 504
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 158
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "app-measurement.com",
+      "sni_offset": 1499
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 473
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "gjapplog.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "applog.lc.quark.cn",
+      "sni_offset": 442
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "audid-api.taobao.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "unpm-upaas.quark.cn",
+      "sni_offset": 131
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 196
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 440
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 693
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "app-measurement.com",
+      "sni_offset": 1499
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 255
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "gjapplog.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "unpm-upaas.quark.cn",
+      "sni_offset": 583
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "gjapplog.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 160
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "unpm-upaas.quark.cn",
+      "sni_offset": 131
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 677
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 416
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "unpm-upaas.quark.cn",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 202
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 278
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 262
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 448
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "unpm-upaas.quark.cn",
+      "sni_offset": 225
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 536
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 481
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 539
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 221
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "app.adjust.io",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 475
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 209
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 529
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 487
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 136
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 188
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "app.adjust.io",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "api.x.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "unpm-upaas.quark.cn",
+      "sni_offset": 240
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "api.x.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 689
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-1\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "www.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "api.brs.intl.miui.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "mcc.russia.inf.miui.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "jupiter.rus.sys.miui.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "jupiter.rus.sys.miui.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "ru.resolver.msg.global.xiaomi.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "play.googleapis.com",
+      "sni_offset": 153
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "www.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "xgapromomanager-pa.googleapis.com",
+      "sni_offset": 1660
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "xgapromomanager-pa.googleapis.com",
+      "sni_offset": 1697
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "xgapromomanager-pa.googleapis.com",
+      "sni_offset": 435
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "searchlabspartnerservice-pa.googleapis.com",
+      "sni_offset": 1796
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "www.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "www.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "pubsub.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "firebase-settings.crashlytics.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "app-measurement.com",
+      "sni_offset": 1483
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "app-measurement.com",
+      "sni_offset": 1742
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 1664
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "googleads.g.doubleclick.net",
+      "sni_offset": 1807
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 536
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "quark.sm.cn",
+      "sni_offset": 223
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "s2.zimgs.cn",
+      "sni_offset": 450
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "g.alicdn.com",
+      "sni_offset": 152
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "at.alicdn.com",
+      "sni_offset": 207
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "m.quark.cn",
+      "sni_offset": 224
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "ucdc.upaas.quark.cn",
+      "sni_offset": 221
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "b.quark.cn",
+      "sni_offset": 238
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "image.quark.cn",
+      "sni_offset": 465
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "unet.qwen.com",
+      "sni_offset": 519
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "souti-ims.sm.cn",
+      "sni_offset": 145
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "kkimgs.yisou.com",
+      "sni_offset": 394
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "cdn.sm.cn",
+      "sni_offset": 460
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "aippt.quark.cn",
+      "sni_offset": 159
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "e.cdn.myquark.cn",
+      "sni_offset": 233
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "content-produce.quark.cn",
+      "sni_offset": 504
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "vt.quark.cn",
+      "sni_offset": 402
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 193
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "hp-cms.quark.cn",
+      "sni_offset": 274
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "pushdevice.qwen.com",
+      "sni_offset": 168
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "auth.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "unet.qwen.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "open-cms-api.qwenbrowser.com",
+      "sni_offset": 254
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "sg-member.qwen.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dw-data-channel-sg.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "acs.m.taobao.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 200
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 354
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "gjapplog.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "app-measurement.com",
+      "sni_offset": 1803
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 492
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "s2.zimgs.cn",
+      "sni_offset": 281
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "m.quark.cn",
+      "sni_offset": 136
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "vt.quark.cn",
+      "sni_offset": 550
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "quark.sm.cn",
+      "sni_offset": 266
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "kkimgs.yisou.com",
+      "sni_offset": 546
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "content-produce.quark.cn",
+      "sni_offset": 349
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "at.alicdn.com",
+      "sni_offset": 391
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "g.alicdn.com",
+      "sni_offset": 521
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "image.quark.cn",
+      "sni_offset": 224
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "open-cms-api.qwenbrowser.com",
+      "sni_offset": 563
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "b.quark.cn",
+      "sni_offset": 138
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "souti-ims.sm.cn",
+      "sni_offset": 251
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "pushdevice.qwen.com",
+      "sni_offset": 549
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 581
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "unet.qwen.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "aippt.quark.cn",
+      "sni_offset": 535
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "cdn.sm.cn",
+      "sni_offset": 356
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "e.cdn.myquark.cn",
+      "sni_offset": 475
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "gjapplog.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "acs.m.taobao.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 517
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "gjapplog.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 530
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "at.alicdn.com",
+      "sni_offset": 504
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 158
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "app-measurement.com",
+      "sni_offset": 1499
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 473
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "gjapplog.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "applog.lc.quark.cn",
+      "sni_offset": 442
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "audid-api.taobao.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "unpm-upaas.quark.cn",
+      "sni_offset": 131
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 196
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 440
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 693
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "app-measurement.com",
+      "sni_offset": 1499
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 255
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "gjapplog.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "unpm-upaas.quark.cn",
+      "sni_offset": 583
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "gjapplog.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 160
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "unpm-upaas.quark.cn",
+      "sni_offset": 131
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 677
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 416
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "unpm-upaas.quark.cn",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 202
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 278
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 262
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 448
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "unpm-upaas.quark.cn",
+      "sni_offset": 225
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 536
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 481
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 539
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 221
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "app.adjust.io",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 475
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 209
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 529
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 487
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 136
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 188
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "app.adjust.io",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "api.x.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "unpm-upaas.quark.cn",
+      "sni_offset": 240
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "api.x.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 689
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-2\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "www.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "api.brs.intl.miui.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "mcc.russia.inf.miui.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "jupiter.rus.sys.miui.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "jupiter.rus.sys.miui.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "ru.resolver.msg.global.xiaomi.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "play.googleapis.com",
+      "sni_offset": 153
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "www.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "xgapromomanager-pa.googleapis.com",
+      "sni_offset": 1660
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "xgapromomanager-pa.googleapis.com",
+      "sni_offset": 1697
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "xgapromomanager-pa.googleapis.com",
+      "sni_offset": 435
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "searchlabspartnerservice-pa.googleapis.com",
+      "sni_offset": 1796
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "www.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "www.google.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "pubsub.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "firebase-settings.crashlytics.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "app-measurement.com",
+      "sni_offset": 1483
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "app-measurement.com",
+      "sni_offset": 1742
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 1664
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "googleads.g.doubleclick.net",
+      "sni_offset": 1807
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 536
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "quark.sm.cn",
+      "sni_offset": 223
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "s2.zimgs.cn",
+      "sni_offset": 450
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "g.alicdn.com",
+      "sni_offset": 152
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "at.alicdn.com",
+      "sni_offset": 207
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "m.quark.cn",
+      "sni_offset": 224
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "ucdc.upaas.quark.cn",
+      "sni_offset": 221
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "b.quark.cn",
+      "sni_offset": 238
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "image.quark.cn",
+      "sni_offset": 465
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "unet.qwen.com",
+      "sni_offset": 519
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "souti-ims.sm.cn",
+      "sni_offset": 145
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "kkimgs.yisou.com",
+      "sni_offset": 394
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "cdn.sm.cn",
+      "sni_offset": 460
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "aippt.quark.cn",
+      "sni_offset": 159
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "e.cdn.myquark.cn",
+      "sni_offset": 233
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "content-produce.quark.cn",
+      "sni_offset": 504
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "vt.quark.cn",
+      "sni_offset": 402
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 193
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "hp-cms.quark.cn",
+      "sni_offset": 274
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "pushdevice.qwen.com",
+      "sni_offset": 168
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "auth.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "unet.qwen.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "open-cms-api.qwenbrowser.com",
+      "sni_offset": 254
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "sg-member.qwen.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dw-data-channel-sg.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "acs.m.taobao.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 200
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 354
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "gjapplog.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "app-measurement.com",
+      "sni_offset": 1803
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 492
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "s2.zimgs.cn",
+      "sni_offset": 281
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "m.quark.cn",
+      "sni_offset": 136
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "vt.quark.cn",
+      "sni_offset": 550
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "quark.sm.cn",
+      "sni_offset": 266
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "kkimgs.yisou.com",
+      "sni_offset": 546
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "content-produce.quark.cn",
+      "sni_offset": 349
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "at.alicdn.com",
+      "sni_offset": 391
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "g.alicdn.com",
+      "sni_offset": 521
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "image.quark.cn",
+      "sni_offset": 224
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "open-cms-api.qwenbrowser.com",
+      "sni_offset": 563
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "b.quark.cn",
+      "sni_offset": 138
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "souti-ims.sm.cn",
+      "sni_offset": 251
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "pushdevice.qwen.com",
+      "sni_offset": 549
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 581
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "unet.qwen.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "aippt.quark.cn",
+      "sni_offset": 535
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "cdn.sm.cn",
+      "sni_offset": 356
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "e.cdn.myquark.cn",
+      "sni_offset": 475
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "gjapplog.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "acs.m.taobao.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 517
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "gjapplog.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 530
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "at.alicdn.com",
+      "sni_offset": 504
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 158
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "app-measurement.com",
+      "sni_offset": 1499
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 473
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "gjapplog.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "applog.lc.quark.cn",
+      "sni_offset": 442
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "audid-api.taobao.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "unpm-upaas.quark.cn",
+      "sni_offset": 131
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 196
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 440
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 693
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "app-measurement.com",
+      "sni_offset": 1499
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 255
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "gjapplog.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "unpm-upaas.quark.cn",
+      "sni_offset": 583
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "gjapplog.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 160
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "unpm-upaas.quark.cn",
+      "sni_offset": 131
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 677
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 416
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "unpm-upaas.quark.cn",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "play.googleapis.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "app.adjust.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 202
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 278
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 262
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 448
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "unpm-upaas.quark.cn",
+      "sni_offset": 225
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 536
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 481
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 539
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 221
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "app.adjust.io",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 475
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 209
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 529
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 487
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 127
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 136
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "dns.alidns.com",
+      "sni_offset": 188
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "app.adjust.io",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "px-intl.ucweb.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "api.x.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "unpm-upaas.quark.cn",
+      "sni_offset": 240
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "api.x.com",
+      "sni_offset": 125
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "sg-userver.upaas.qwen.com",
+      "sni_offset": 689
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "chat.qwen.ai",
+      "sni_offset": 141
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    },
+    {
+      "log": "C:\\Users\\heads\\Documents\\deepseek-harness\\default-workspace\\_desktop-fix-20261120\\ZapretByeDPI\\dpi-engine\\baseline\\live-wifi-3\\ciadpi.log",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 130
+    }
+  ]
+}

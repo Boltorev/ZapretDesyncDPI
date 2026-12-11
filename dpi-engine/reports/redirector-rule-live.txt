@@ -1,0 +1,9 @@
+Legacy ciadpi live redirector rule (from Wi-Fi matrix window)
+host: redirector.googlevideo.com (130)
+split: pos=0-131 (131), m: DESYNC_SPLIT
+split: pos=131-131 (0), m: DESYNC_DISORDER
+send: pos=131-1533
+host: redirector.googlevideo.com (130)
+split: pos=0-131 (131), m: DESYNC_SPLIT
+split: pos=131-131 (0), m: DESYNC_DISORDER
+send: pos=131-1533

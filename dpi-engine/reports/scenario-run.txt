@@ -1,0 +1,68 @@
+[PASS] A_dns_failure (seed 1001) DNS failure must be typed and must not be counted as a strategy failure.
+  ok   resolve:api.x.com: api.x.com -> dns_failure at Resolve: dns Nxdomain for api.x.com after 9 ms
+  ok   taxonomy: 2 raw messages classified
+  exchanges: connects=0 ok=0 failed=0 partial=0
+[PASS] B_rotation (seed 1002) Process restart drops active streams and refuses the port; hot swap must not.
+  ok   rotation: legacy: downtime=300ms survived=false strategy=Some("fake"); hot: downtime=0ms survived=true strategy=Some("fake")
+  ok   taxonomy: 2 raw messages classified
+  exchanges: connects=0 ok=0 failed=0 partial=0
+[PASS] C_error_taxonomy (seed 1003) Every raw failure class maps to one typed error; restart/local refusal are orchestration, not service failure.
+  ok   taxonomy: 14 raw messages classified
+  ok   service_failure_counter: kind=local_proxy_refused, counts_as_service_failure=false, expect=false
+  ok   backoff: delays=[100, 200, 400, 800, 1000] monotonic=true capped=true
+  exchanges: connects=0 ok=0 failed=0 partial=0
+[PASS] D_tls_fixtures (seed 1004) Strict parser accepts a valid ClientHello and rejects garbage/truncation/bad SNI without panicking.
+  ok   tls_fixture:../fixtures/tls/valid.bin: sni=Some("api.x.com") cipher_suites=17 exts=14
+  ok   tls_fixture:../fixtures/tls/garbage.bin: rejected: not a TLS handshake record
+  ok   tls_fixture:../fixtures/tls/truncated.bin: rejected: truncated input at offset 5
+  ok   tls_fixture:../fixtures/tls/bad_sni.bin: rejected: bad SNI: invalid byte 0x20 in label "e    E-freshwork"
+  ok   tls_fixture:../fixtures/tls/no_sni.bin: sni=None cipher_suites=17 exts=13
+  ok   tls_fixture:../fixtures/tls/real_www.google.com.bin: sni=Some("www.google.com") cipher_suites=17 exts=17
+  ok   tls_fixture:../fixtures/tls/real_kws4-1.web.telegram.org.bin: sni=Some("kws4-1.web.telegram.org") cipher_suites=31 exts=11
+  ok   quic_fixture:../fixtures/quic/real_quic_chrome_v1_1048cb64d3b9.bin: version=0x1 dcid_len=8 scid_len=0 payload=1232
+  ok   quic_fixture:../fixtures/quic/real_quic_chrome_v1_2943753dc9a7.bin: version=0x1 dcid_len=8 scid_len=0 payload=1232
+  ok   quic_fixture:../fixtures/quic/real_quic_chrome_v1_61eca992426c.bin: version=0x1 dcid_len=8 scid_len=0 payload=1161
+  ok   quic_fixture:../fixtures/quic/real_quic_chrome_v1_78e79846bbf3.bin: version=0x1 dcid_len=8 scid_len=0 payload=1182
+  ok   quic_fixture:../fixtures/quic/real_quic_chrome_v1_a442b8e8fb58.bin: version=0x1 dcid_len=8 scid_len=0 payload=1232
+  ok   quic_fixture:../fixtures/quic/real_quic_chrome_v1_e442b8e8fb58.bin: version=0x1 dcid_len=8 scid_len=0 payload=1232
+  ok   quic_fixture:../fixtures/quic/real_quic_chrome_v1_e943753dc9a7.bin: version=0x1 dcid_len=8 scid_len=0 payload=1232
+  ok   quic_fixture:../fixtures/quic/real_quic_chrome_v1_f048cb64d3b9.bin: version=0x1 dcid_len=8 scid_len=0 payload=1232
+  ok   quic_fixture:../fixtures/quic/real_quic_chrome_v1_1048_truncated.bin: rejected: truncated QUIC packet at offset 18
+  exchanges: connects=0 ok=0 failed=0 partial=0
+[PASS] E_nontls_split (seed 1005) auto=torst must not invent a split position for non-TLS payloads.
+  ok   non_tls:../fixtures/tls/garbage.bin: non-TLS payload: no SNI, no split position
+  ok   split_heuristic:../fixtures/tls/garbage.bin: split_position=None
+  exchanges: connects=0 ok=0 failed=0 partial=0
+[PASS] F_retry_budget (seed 1006) A tight RST loop must be replaced by bounded exponential backoff.
+  ok   retry_budget:graph.facebook.com: graph.facebook.com/split: bounded=4 attempts in 1500/1000ms, legacy_tight_loop=10000+
+  ok   backoff: delays=[100, 200, 400, 800, 1000] monotonic=true capped=true
+  ok   taxonomy: 2 raw messages classified
+  exchanges: connects=0 ok=0 failed=0 partial=0
+[PASS] G_no_route (seed 1007) Network-unreachable is NoRoute, not a strategy failure.
+  ok   exchange:api.x.com: api.x.com/split -> no_route status=None ttfb=0ms
+  exchanges: connects=1 ok=0 failed=1 partial=0
+[PASS] H_upstream_timeout (seed 1008) The extra SOCKS/hev layer can time out independently of the target.
+  ok   exchange:discord.com: discord.com/split -> upstream_timeout status=None ttfb=0ms
+  ok   taxonomy: 2 raw messages classified
+  exchanges: connects=1 ok=0 failed=1 partial=0
+[PASS] I_per_ip (seed 1009) Different IPs of one host have different outcomes; HTTP 404 is a reachable target (success), 5xx is TargetDown.
+  ok   per_ip:api.x.com: api.x.com: 1 ok, 1 target_down across 3 IPs
+  exchanges: connects=3 ok=1 failed=2 partial=0
+[PASS] J_session_variance (seed 1010) The same strategy can work in one session and fail in another; success memory needs TTL and per-session evidence.
+  ok   session_variance:discord.com: 6 sessions: 3 ok, 3 failed
+  exchanges: connects=6 ok=3 failed=3 partial=0
+[PASS] K_partial_delivery (seed 1011) A truncated fragment is visible as partial data, not silently treated as success.
+  ok   partial:pbs.twimg.com: partial_bytes=Some(17)
+  ok   exchange:pbs.twimg.com: pbs.twimg.com/split -> partial status=None ttfb=14ms
+  exchanges: connects=2 ok=0 failed=0 partial=2
+[PASS] L_sni_drop (seed 1012) SNI-based DPI drop is reproducible and classified as TCP reset.
+  ok   exchange:discord.com: discord.com/split -> tcp_reset status=None ttfb=0ms
+  exchanges: connects=1 ok=0 failed=1 partial=0
+[PASS] M_fingerprint_drop (seed 1013) Fingerprint-based drop is a typed TCP reset and must not be mistaken for DNS.
+  ok   exchange:pbs.twimg.com: pbs.twimg.com/split -> tcp_reset status=None ttfb=0ms
+  exchanges: connects=1 ok=0 failed=1 partial=0
+[PASS] N_wrong_port_false_negative (seed 1014) Harness probing the wrong SOCKS port must report ERROR and abort, not FAIL a host strategy.
+  ok   wrong_port_verdict: ERROR (not FAIL): probed 127.0.0.1:1080, expected SOCKS5 127.0.0.1:44283; LocalProxyRefused must abort the run, not count a host failure
+  exchanges: connects=0 ok=0 failed=0 partial=0
+
+VERDICT: 14/14 scenarios passed, 0 failed

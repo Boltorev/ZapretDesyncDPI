@@ -1,0 +1,7068 @@
+{
+  "rows": [
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "discord.com",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tracking.rus.miui.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "api.x.com",
+      "sni_offset": 125,
+      "primitive": "fake",
+      "pos": 516,
+      "delta": 391
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "pbs.twimg.com",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "firebase-settings.crashlytics.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "abtest-va-sg.data.mioffice.cn",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "cdn.privacy-mgmt.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "android.apis.google.com",
+      "sni_offset": 215,
+      "primitive": "split",
+      "pos": 216,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "glp.api.2gis.com",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 206,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "cdn-exp-sg-recommend.pt.xiaomi.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "meet.api.2gis.ru",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 206,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "messenger.2gis.ru",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 206,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "clickstream-proxy.api.2gis.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "cdn-settings.appsflyersdk.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "launches.appsflyersdk.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 206,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "relay-api.eu.2gis.com",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 206,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "social-aggregator.api.2gis.ru",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 206,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tugc.2gis.com",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 206,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "transport.api.2gis.com",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 206,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "jam.api.2gis.com",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 206,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "firebaselogging-pa.googleapis.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tnc0-normal-alisg.tiktokv.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "api16-normal-ycru.tiktokv.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "oec16-normal-ycru.tiktokv.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "log16-platform-ycru.tiktokv.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "mobile-weather.api.2gis.ru",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 206,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "advisor.api.2gis.ru",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 206,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tracker-api.vk-analytics.ru",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "zond.api.2gis.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "hybrid.api.2gis.com",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 206,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "p16-common-sign.tiktokcdn.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "mon-ru.tiktokv.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "relay.api.2gis.ru",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 206,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "s1.bss.2gis.com",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 206,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "tjam.mis.2gis.ru",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 206,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "dns.google.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "rosenberg.appmetrica.yandex.net",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "pubsub.googleapis.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "firebaseremoteconfig.googleapis.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "firebaselogging.googleapis.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "api.gallery.intl.miui.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "connect.rom.miui.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "v4-android-s02.uss.2gis.com",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 206,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "remote-config.api.2gis.ru",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 206,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "ts.tracker-api.vk-analytics.ru",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "api2.oneme.ru",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.oneme.ru",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "connectivitycheck.gstatic.com",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "report.appmetrica.yandex.net",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "api.browser.yandex.ru",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "presizer.imgsmail.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "api.ad.intl.xiaomi.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 63,
+      "primitive": "split",
+      "pos": 64,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "catalog.api.2gis.ru",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 206,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "voilatile-pa.googleapis.com",
+      "sni_offset": 1418,
+      "primitive": "split",
+      "pos": 1419,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "voilatile-pa.googleapis.com",
+      "sni_offset": 1754,
+      "primitive": "split",
+      "pos": 1755,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "ru.resolver.msg.global.xiaomi.net",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "i.instagram.com",
+      "sni_offset": 61,
+      "primitive": "split",
+      "pos": 62,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "test-gateway.instagram.com",
+      "sni_offset": 61,
+      "primitive": "split",
+      "pos": 62,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "app-measurement.com",
+      "sni_offset": 1687,
+      "primitive": "split",
+      "pos": 1688,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "googleads.g.doubleclick.net",
+      "sni_offset": 148,
+      "primitive": "split",
+      "pos": 149,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "graph.facebook.com",
+      "sni_offset": 61,
+      "primitive": "split",
+      "pos": 62,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "googleads.g.doubleclick.net",
+      "sni_offset": 152,
+      "primitive": "split",
+      "pos": 153,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "sdkconfig.rus.xiaomi.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "weatherapi.intl.xiaomi.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "voilatile-pa.googleapis.com",
+      "sni_offset": 445,
+      "primitive": "split",
+      "pos": 446,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "beacons5.gvt2.com",
+      "sni_offset": 480,
+      "primitive": "split",
+      "pos": 481,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "android.apis.google.com",
+      "sni_offset": 1779,
+      "primitive": "split",
+      "pos": 1780,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.6.5-20261128-204657 (2).txt",
+      "host": "voilatile-pa.googleapis.com",
+      "sni_offset": 199,
+      "primitive": "split",
+      "pos": 200,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "app-measurement.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pbs.twimg.com",
+      "sni_offset": 125,
+      "primitive": "fake",
+      "pos": 516,
+      "delta": 391
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "hp-cms.quark.cn",
+      "sni_offset": 543,
+      "primitive": "split",
+      "pos": 544,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "open-cms-api.qwenbrowser.com",
+      "sni_offset": 204,
+      "primitive": "split",
+      "pos": 205,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "auth.qwen.ai",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "sg-member.qwen.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "chat.qwen.ai",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "sentry.ozon.ru",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.finance.ozon.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "dns.google",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "g-api.ekatox.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.ozon.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "litemsg.ekatox.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "stats.rustore.ru",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "e.mail.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "e.mail.ru",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.vk.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "finance.ozon.ru",
+      "sni_offset": 225,
+      "primitive": "split",
+      "pos": 226,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.vk.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "rebus.rustore.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "vkpns.rustore.ru",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "xapi.ozon.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.rustore.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "ru-v3-global.market.miui.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "backapi.rustore.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "ip4.tracker-api.vk-analytics.ru",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "xapi.ozon.ru",
+      "sni_offset": 153,
+      "primitive": "split",
+      "pos": 154,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn1.ozone.ru",
+      "sni_offset": 1770,
+      "primitive": "split",
+      "pos": 1771,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "io-bank.ozone.ru",
+      "sni_offset": 131,
+      "primitive": "split",
+      "pos": 132,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "check.bank.ozon.ru",
+      "sni_offset": 1682,
+      "primitive": "split",
+      "pos": 1683,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "ip4.tracker-api.vk-analytics.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "ts.tracker-api.vk-analytics.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "io-bank.ozone.ru",
+      "sni_offset": 1723,
+      "primitive": "split",
+      "pos": 1724,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "io-bank.ozone.ru",
+      "sni_offset": 1745,
+      "primitive": "split",
+      "pos": 1746,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "ft-common-ozon-sdk.ozon.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn1.ozone.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "alt-aj-https.mail.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "selfupdate.sberbank.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "certs.t-bank-app.su",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "tmiaf.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pci.finance.ozon.ru",
+      "sni_offset": 246,
+      "primitive": "split",
+      "pos": 247,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn1.ozone.ru",
+      "sni_offset": 1777,
+      "primitive": "split",
+      "pos": 1778,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn2.ozone.ru",
+      "sni_offset": 1798,
+      "primitive": "split",
+      "pos": 1799,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn2.ozone.ru",
+      "sni_offset": 1417,
+      "primitive": "split",
+      "pos": 1418,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "io-bank.ozone.ru",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "io-bank.ozone.ru",
+      "sni_offset": 1781,
+      "primitive": "split",
+      "pos": 1782,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "io-bank.ozone.ru",
+      "sni_offset": 1713,
+      "primitive": "split",
+      "pos": 1714,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "io-bank.ozone.ru",
+      "sni_offset": 1650,
+      "primitive": "split",
+      "pos": 1651,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "io-bank.ozone.ru",
+      "sni_offset": 1637,
+      "primitive": "split",
+      "pos": 1638,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn2.ozone.ru",
+      "sni_offset": 1463,
+      "primitive": "split",
+      "pos": 1464,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn2.ozone.ru",
+      "sni_offset": 387,
+      "primitive": "split",
+      "pos": 388,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn1.ozone.ru",
+      "sni_offset": 1718,
+      "primitive": "split",
+      "pos": 1719,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "cdn1.ozone.ru",
+      "sni_offset": 1673,
+      "primitive": "split",
+      "pos": 1674,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "instant-web-r.api.intl.miui.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.ru-game-sdk.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "t14.market.mi-img.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "sf16-static.i18n-pglstatp.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "googleads.g.doubleclick.net",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "www.facebook.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "yandex.ru",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "tome.ge",
+      "sni_offset": 1737,
+      "primitive": "split",
+      "pos": 1738,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pubads.g.doubleclick.net",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "mediation.goog",
+      "sni_offset": 1735,
+      "primitive": "split",
+      "pos": 1736,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api16-access-ttp.tiktokpangle.us",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api16-access-ttp-b.tiktokpangle.us",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api16-dual-event-sg2.pangle.io",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api16-access-wf-sg.pangle.io",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "yandex.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "fk-ali-mtgtracking-adx-k8s.rayjump.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "fk-ali-adx-ssp-tk.rayjump.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "assets.mintegral.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "payment.tome.ge",
+      "sni_offset": 138,
+      "primitive": "split",
+      "pos": 139,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.brs.intl.miui.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "sdkconfig.ad.rus.xiaomi.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "fundingchoicesmessages.google.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "browser.cdn.intl.miui.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "mediation.goog",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "72pz2b.cdn-settings.appsflyersdk.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "auth.kimi.ai",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "sg-ifp.apitd.net",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "notilo.kimi.ai",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "gator.volces.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "www.kimi.ai",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "app-measurement.com",
+      "sni_offset": 1461,
+      "primitive": "split",
+      "pos": 1462,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "tab.volces.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -124
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.x.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api16-core-ycru.tiktokv.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "pbs.twimg.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "discord.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "api.x.com",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.3.2-20261201-225845.txt",
+      "host": "discord.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -124
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "pbs.twimg.com",
+      "sni_offset": 125,
+      "primitive": "disorder",
+      "pos": 1,
+      "delta": -124
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "api.brs.intl.miui.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "video.twimg.com",
+      "sni_offset": 121,
+      "primitive": "disorder",
+      "pos": 1,
+      "delta": -120
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "abs.twimg.com",
+      "sni_offset": 121,
+      "primitive": "disorder",
+      "pos": 1,
+      "delta": -120
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "pbs.twimg.com",
+      "sni_offset": 121,
+      "primitive": "disorder",
+      "pos": 1,
+      "delta": -120
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "api.x.com",
+      "sni_offset": 121,
+      "primitive": "fake",
+      "pos": 516,
+      "delta": 395
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "play-fe.googleapis.com",
+      "sni_offset": 405,
+      "primitive": "split",
+      "pos": 406,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "robinfrontend-pa.googleapis.com",
+      "sni_offset": 1425,
+      "primitive": "split",
+      "pos": 1426,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "sdk-api.apptracer.ru",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "vk.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "internal.api.vk.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "alt-push-me.mail.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "queuev4.vk.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "discover-pa.googleapis.com",
+      "sni_offset": 1503,
+      "primitive": "split",
+      "pos": 1504,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "encrypted-tbn2.gstatic.com",
+      "sni_offset": 402,
+      "primitive": "oob",
+      "pos": 405,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "encrypted-tbn0.gstatic.com",
+      "sni_offset": 136,
+      "primitive": "oob",
+      "pos": 139,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "encrypted-tbn0.gstatic.com",
+      "sni_offset": 1769,
+      "primitive": "oob",
+      "pos": 1772,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "encrypted-tbn0.gstatic.com",
+      "sni_offset": 1666,
+      "primitive": "oob",
+      "pos": 1669,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "encrypted-tbn0.gstatic.com",
+      "sni_offset": 1766,
+      "primitive": "oob",
+      "pos": 1769,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "ssl.gstatic.com",
+      "sni_offset": 144,
+      "primitive": "oob",
+      "pos": 147,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "encrypted-tbn0.gstatic.com",
+      "sni_offset": 192,
+      "primitive": "oob",
+      "pos": 195,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "encrypted-tbn0.gstatic.com",
+      "sni_offset": 511,
+      "primitive": "oob",
+      "pos": 514,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "encrypted-tbn2.gstatic.com",
+      "sni_offset": 138,
+      "primitive": "oob",
+      "pos": 141,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "statis.ekatox-ru.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "android-safebrowsing.google.com",
+      "sni_offset": 1440,
+      "primitive": "split",
+      "pos": 1441,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "android-safebrowsing.google.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "api.x.com",
+      "sni_offset": 125,
+      "primitive": "fake",
+      "pos": 250,
+      "delta": 125
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "abs.twimg.com",
+      "sni_offset": 125,
+      "primitive": "disorder",
+      "pos": 1,
+      "delta": -124
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "mediation.goog",
+      "sni_offset": 1435,
+      "primitive": "split",
+      "pos": 1436,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 196,
+      "primitive": "oob",
+      "pos": 199,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "mediation.goog",
+      "sni_offset": 1681,
+      "primitive": "split",
+      "pos": 1682,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "rr1---sn-c5p35a-p3ue.googlevideo.com",
+      "sni_offset": 162,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -161
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1764,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1763
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "rr1---sn-c5p35a-p3ue.googlevideo.com",
+      "sni_offset": 1700,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1699
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 438,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -437
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "rr1---sn-c5p35a-p3ue.googlevideo.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -126
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 432,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -431
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "i.ytimg.com",
+      "sni_offset": 1750,
+      "primitive": "oob",
+      "pos": 1753,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 1519,
+      "primitive": "oob",
+      "pos": 1522,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "yt3.googleusercontent.com",
+      "sni_offset": 1461,
+      "primitive": "split",
+      "pos": 1462,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "rr1---sn-c5p35a-p3ue.googlevideo.com",
+      "sni_offset": 145,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -144
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "rr1---sn-c5p35a-p3ue.googlevideo.com",
+      "sni_offset": 155,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -154
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "rr1---sn-c5p35a-p3ue.googlevideo.com",
+      "sni_offset": 494,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -493
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 127,
+      "primitive": "oob",
+      "pos": 130,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 408,
+      "primitive": "oob",
+      "pos": 411,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 1809,
+      "primitive": "oob",
+      "pos": 1812,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 1713,
+      "primitive": "oob",
+      "pos": 1716,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 1668,
+      "primitive": "oob",
+      "pos": 1671,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "gateway.discord.gg",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -120
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "cdn.discordapp.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -120
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "qbrere.launches.appsflyersdk.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "media.discordapp.net",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "discord.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -120
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "kimi-img.moonshot.cn",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "config.jpush.cn",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "ce3e75d5.jpush.cn",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "apmplus.ap-southeast-1.volces.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "app-measurement.com",
+      "sni_offset": 142,
+      "primitive": "split",
+      "pos": 143,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "72pz2b.launches.appsflyersdk.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "chat-ws.x.com",
+      "sni_offset": 121,
+      "primitive": "fake",
+      "pos": 516,
+      "delta": 395
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "sg-fp.apitd.net",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "c2paregistration.pa.googleapis.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "instantmessaging-pa.googleapis.com",
+      "sni_offset": 1696,
+      "primitive": "split",
+      "pos": 1697,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "remoteprovisioning.googleapis.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "robinfrontend-pa.googleapis.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "rezvorck.ru",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "webcast16-normal-ycru.tiktokv.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "v9.tiktokcdn.com",
+      "sni_offset": 133,
+      "primitive": "split",
+      "pos": 134,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "v16m.tiktokcdn.com",
+      "sni_offset": 133,
+      "primitive": "split",
+      "pos": 134,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "libra-ru.tiktokv.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "p16-common-sign.tiktokcdn.com",
+      "sni_offset": 133,
+      "primitive": "split",
+      "pos": 134,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "search16-normal-ycru.tiktokv.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "p16-tiktok-dm-sticker-sign-sg.ibyteimg.com",
+      "sni_offset": 133,
+      "primitive": "split",
+      "pos": 134,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "rtlog-ru.tiktokv.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "cp-rp16-normal-ycru.tiktokv.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "bsync16-normal-ycru.tiktokv.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "mssdk-ru.tiktokv.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "reqhfg-launches.appsflyersdk.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "p19-common-sign.tiktokcdn.com",
+      "sni_offset": 133,
+      "primitive": "split",
+      "pos": 134,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "v45.tiktokcdn.com",
+      "sni_offset": 133,
+      "primitive": "split",
+      "pos": 134,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "v16-cla.tiktokcdn.com",
+      "sni_offset": 133,
+      "primitive": "split",
+      "pos": 134,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "v19-cla.tiktokcdn.com",
+      "sni_offset": 133,
+      "primitive": "split",
+      "pos": 134,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "vcs-ru.tiktokv.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "webcast-frontier16-normal-alisg.tiktokv.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "gecko16-platform-ycru.tiktokv.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.3-20261202-222932.txt",
+      "host": "webcast-frontier22-normal-alisg.tiktokv.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 1481,
+      "primitive": "oob",
+      "pos": 1484,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 193,
+      "primitive": "oob",
+      "pos": 196,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "pagead2.googlesyndication.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "dls.di.atlas.samsung.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "eu-auth2.samsungosp.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "provisioning-use2.mgmt.aibixby.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 146,
+      "primitive": "oob",
+      "pos": 149,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 149,
+      "primitive": "oob",
+      "pos": 152,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 449,
+      "primitive": "oob",
+      "pos": 452,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 1752,
+      "primitive": "oob",
+      "pos": 1755,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "api.samsungcloud.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "firebaseinstallations.googleapis.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "android.apis.google.com",
+      "sni_offset": 518,
+      "primitive": "split",
+      "pos": 519,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 1706,
+      "primitive": "oob",
+      "pos": 1709,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 485,
+      "primitive": "oob",
+      "pos": 488,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "clients4.google.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "www.googleapis.com",
+      "sni_offset": 399,
+      "primitive": "split",
+      "pos": 400,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "android.googleapis.com",
+      "sni_offset": 1659,
+      "primitive": "split",
+      "pos": 1660,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "android.googleapis.com",
+      "sni_offset": 139,
+      "primitive": "split",
+      "pos": 140,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 1740,
+      "primitive": "oob",
+      "pos": 1743,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "ms.applovin.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "ohttp-relay-safebrowsing-android.google.fastly-edge.com",
+      "sni_offset": 1682,
+      "primitive": "split",
+      "pos": 1683,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "mediation.goog",
+      "sni_offset": 1477,
+      "primitive": "split",
+      "pos": 1478,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "play-fe.googleapis.com",
+      "sni_offset": 150,
+      "primitive": "split",
+      "pos": 151,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "play-fe.googleapis.com",
+      "sni_offset": 1801,
+      "primitive": "split",
+      "pos": 1802,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "d.applovin.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rt.applovin.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 1488,
+      "primitive": "oob",
+      "pos": 1491,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 1706,
+      "primitive": "oob",
+      "pos": 1709,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 1705,
+      "primitive": "oob",
+      "pos": 1708,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 1682,
+      "primitive": "oob",
+      "pos": 1685,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr1---sn-5go7yner.googlevideo.com",
+      "sni_offset": 1769,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1768
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "api.agrd-tm.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "mobile-api.adguard.org",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "r1---sn-5go7yner.googlevideo.com",
+      "sni_offset": 1404,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1403
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "dls.di.atlas.samsung.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "mobile.pipe.aria.microsoft.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "storage.googleapis.com",
+      "sni_offset": 1450,
+      "primitive": "split",
+      "pos": 1451,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "s3.eu-west-1.amazonaws.com",
+      "sni_offset": 1899,
+      "primitive": "split",
+      "pos": 1900,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "mobile.events.data.microsoft.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "dns11.quad9.net",
+      "sni_offset": 1931,
+      "primitive": "split",
+      "pos": 1932,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "config.edge.skype.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "oneclient.sfx.ms",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "in.appcenter.ms",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "dns.google",
+      "sni_offset": 1966,
+      "primitive": "split",
+      "pos": 1967,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "doh.pub",
+      "sni_offset": 2130,
+      "primitive": "split",
+      "pos": 2131,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "0lzs69j6nj.execute-api.us-west-2.amazonaws.com",
+      "sni_offset": 1398,
+      "primitive": "split",
+      "pos": 1399,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "6oiplre9qe.execute-api.us-west-2.amazonaws.com",
+      "sni_offset": 1398,
+      "primitive": "split",
+      "pos": 1399,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "gos-api.gos-gsp.io",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "api.account.samsung.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "dls-udc.dqa.samsung.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "cdn-43.th.yangkeduo.com",
+      "sni_offset": 1908,
+      "primitive": "split",
+      "pos": 1909,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "api-v1-co.dx-81972-tr.xyz",
+      "sni_offset": 1921,
+      "primitive": "split",
+      "pos": 1922,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "cdn-43.th.yangkeduo.com",
+      "sni_offset": 1676,
+      "primitive": "split",
+      "pos": 1677,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "c-api.gos-gsp.io",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "cdn-43.th.yangkeduo.com",
+      "sni_offset": 1993,
+      "primitive": "split",
+      "pos": 1994,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "api-v1-co.dx-81972-tr.xyz",
+      "sni_offset": 1969,
+      "primitive": "split",
+      "pos": 1970,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 1757,
+      "primitive": "oob",
+      "pos": 1760,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "cdn-43.th.yangkeduo.com",
+      "sni_offset": 1651,
+      "primitive": "split",
+      "pos": 1652,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "os2bnvpc24.execute-api.us-west-2.amazonaws.com",
+      "sni_offset": 1610,
+      "primitive": "split",
+      "pos": 1611,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "os2bnvpc24.execute-api.us-west-2.amazonaws.com",
+      "sni_offset": 1935,
+      "primitive": "split",
+      "pos": 1936,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "os2bnvpc24.execute-api.us-west-2.amazonaws.com",
+      "sni_offset": 1912,
+      "primitive": "split",
+      "pos": 1913,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "android-safebrowsing.google.com",
+      "sni_offset": 1621,
+      "primitive": "split",
+      "pos": 1622,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "os2bnvpc24.execute-api.us-west-2.amazonaws.com",
+      "sni_offset": 1689,
+      "primitive": "split",
+      "pos": 1690,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "abs.twimg.com",
+      "sni_offset": 125,
+      "primitive": "fake",
+      "pos": 254,
+      "delta": 129
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "discord.com",
+      "sni_offset": 125,
+      "primitive": "disoob",
+      "pos": 1,
+      "delta": -124
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 131,
+      "primitive": "oob",
+      "pos": 134,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "i.ytimg.com",
+      "sni_offset": 161,
+      "primitive": "oob",
+      "pos": 164,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 149,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -148
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 191,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -190
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1699,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1698
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "abs.twimg.com",
+      "sni_offset": 125,
+      "primitive": "fake",
+      "pos": 516,
+      "delta": 391
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 1763,
+      "primitive": "oob",
+      "pos": 1766,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 1476,
+      "primitive": "oob",
+      "pos": 1479,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "www.youtube.com",
+      "sni_offset": 487,
+      "primitive": "oob",
+      "pos": 490,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 174,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -173
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr4---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1444,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1443
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1784,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1783
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 168,
+      "primitive": "oob",
+      "pos": 171,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 460,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -459
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr4---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1765,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1764
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 418,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -417
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 224,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -223
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1464,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1463
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1769,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1768
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "r2---sn-aj5go5-5p.googlevideo.com",
+      "sni_offset": 1462,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1461
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1484,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1483
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1515,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1514
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr4---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1678,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1677
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "r2---sn-aj5go5-5p.googlevideo.com",
+      "sni_offset": 184,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -183
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 414,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -413
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 423,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -422
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "r2---sn-aj5go5-5p.googlevideo.com",
+      "sni_offset": 1453,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1452
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1427,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1426
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr4---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1507,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1506
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 144,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -143
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr4---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 189,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -188
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 151,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -150
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1487,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1486
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "r2---sn-aj5go5-5p.googlevideo.com",
+      "sni_offset": 1749,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1748
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1788,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1787
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr4---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 143,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -142
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "r2---sn-aj5go5-5p.googlevideo.com",
+      "sni_offset": 438,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -437
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 149,
+      "primitive": "oob",
+      "pos": 152,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr5---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 152,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -151
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr5---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 164,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -163
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr5---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 429,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -428
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr5---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1728,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1727
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "www.youtube.com",
+      "sni_offset": 1682,
+      "primitive": "oob",
+      "pos": 1685,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr4---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1769,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1768
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr4---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -126
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr4---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1461,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1460
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr5---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 156,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -155
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr5---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -126
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "android.apis.google.com",
+      "sni_offset": 1650,
+      "primitive": "split",
+      "pos": 1651,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "notifications-pa.googleapis.com",
+      "sni_offset": 67,
+      "primitive": "split",
+      "pos": 68,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 456,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -455
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1694,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1693
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr4---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 161,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -160
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr4---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 388,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -387
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr4---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1705,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1704
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr5---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1421,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1420
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr5---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 170,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -169
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr5---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 473,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -472
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1724,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1723
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1783,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1782
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 146,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -145
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr5---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 471,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -470
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr5---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1661,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1660
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 1428,
+      "primitive": "oob",
+      "pos": 1431,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "r2---sn-aj5go5-5i.googlevideo.com",
+      "sni_offset": 1456,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1455
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1778,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1777
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1683,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1682
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1496,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1495
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "i9.ytimg.com",
+      "sni_offset": 1475,
+      "primitive": "oob",
+      "pos": 1478,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -126
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr5---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1700,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1699
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "r2---sn-aj5go5-5i.googlevideo.com",
+      "sni_offset": 1491,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1490
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 188,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -187
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1457,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1456
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1511,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1510
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 381,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -380
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1497,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1496
+    },
+    {
+      "log": "zapret-log-0.7.4.4-20261203-075828.txt",
+      "host": "r1---sn-aj5go5-5p.googlevideo.com",
+      "sni_offset": 1751,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1750
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "discord.com",
+      "sni_offset": 125,
+      "primitive": "disorder",
+      "pos": 1,
+      "delta": -124
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "abs.twimg.com",
+      "sni_offset": 125,
+      "primitive": "disoob",
+      "pos": 1,
+      "delta": -124
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "abs.twimg.com",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "play-fe.googleapis.com",
+      "sni_offset": 131,
+      "primitive": "split",
+      "pos": 132,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "android-safebrowsing.google.com",
+      "sni_offset": 1483,
+      "primitive": "split",
+      "pos": 1484,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "gateway.discord.gg",
+      "sni_offset": 121,
+      "primitive": "disorder",
+      "pos": 1,
+      "delta": -120
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "discord.com",
+      "sni_offset": 121,
+      "primitive": "disorder",
+      "pos": 1,
+      "delta": -120
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "cdn.discordapp.com",
+      "sni_offset": 121,
+      "primitive": "disorder",
+      "pos": 1,
+      "delta": -120
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "abs.twimg.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -124
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "play-fe.googleapis.com",
+      "sni_offset": 134,
+      "primitive": "split",
+      "pos": 135,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "android-safebrowsing.google.com",
+      "sni_offset": 1486,
+      "primitive": "split",
+      "pos": 1487,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "gateway.discord.gg",
+      "sni_offset": 125,
+      "primitive": "disoob",
+      "pos": 1,
+      "delta": -124
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "taskassist-pa.googleapis.com",
+      "sni_offset": 1730,
+      "primitive": "split",
+      "pos": 1731,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "gateway.discord.gg",
+      "sni_offset": 125,
+      "primitive": "disorder",
+      "pos": 1,
+      "delta": -124
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "resources-minvest-prod.cdn-tinkoff.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "restrictedapps-pa.googleapis.com",
+      "sni_offset": 1451,
+      "primitive": "split",
+      "pos": 1452,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "clients4.google.com",
+      "sni_offset": 1435,
+      "primitive": "split",
+      "pos": 1436,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "certs.tinkoff.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "api.t-bank-app.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 1488,
+      "primitive": "split",
+      "pos": 1489,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "api.tinkoff.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "alt-ad.mail.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "webview.t-bank-app.ru",
+      "sni_offset": 1664,
+      "primitive": "split",
+      "pos": 1665,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "api.x.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -124
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "www.tbank.ru",
+      "sni_offset": 1743,
+      "primitive": "split",
+      "pos": 1744,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -124
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "clients4.google.com",
+      "sni_offset": 391,
+      "primitive": "split",
+      "pos": 392,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "clients4.google.com",
+      "sni_offset": 447,
+      "primitive": "split",
+      "pos": 448,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "play-fe.googleapis.com",
+      "sni_offset": 1763,
+      "primitive": "split",
+      "pos": 1764,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "app-measurement.com",
+      "sni_offset": 1711,
+      "primitive": "split",
+      "pos": 1712,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.1-20261203-160331.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 154,
+      "primitive": "oob",
+      "pos": 157,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 233,
+      "primitive": "oob",
+      "pos": 236,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1727,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1726
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 227,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -226
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1709,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1708
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "z-m-gateway.facebook.com",
+      "sni_offset": 95,
+      "primitive": "split",
+      "pos": 96,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 205,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -204
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1480,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1479
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 195,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -194
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 133,
+      "primitive": "oob",
+      "pos": 136,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "i.ytimg.com",
+      "sni_offset": 1725,
+      "primitive": "oob",
+      "pos": 1728,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "www.youtube.com",
+      "sni_offset": 444,
+      "primitive": "oob",
+      "pos": 447,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "www.youtube.com",
+      "sni_offset": 1508,
+      "primitive": "oob",
+      "pos": 1511,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rr4---sn-aj5goc-5x.googlevideo.com",
+      "sni_offset": 1721,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1720
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rr4---sn-aj5goc-5x.googlevideo.com",
+      "sni_offset": 1425,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1424
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 187,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -186
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 197,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -196
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rr4---sn-aj5goc-5x.googlevideo.com",
+      "sni_offset": 1717,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1716
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 1410,
+      "primitive": "oob",
+      "pos": 1413,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "www.youtube.com",
+      "sni_offset": 212,
+      "primitive": "oob",
+      "pos": 215,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 184,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -183
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 141,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -140
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "r4---sn-aj5goc-5x.googlevideo.com",
+      "sni_offset": 1727,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1726
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rr4---sn-aj5goc-5x.googlevideo.com",
+      "sni_offset": 1713,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1712
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1675,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1674
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1729,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1728
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 478,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -477
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "r4---sn-aj5goc-5x.googlevideo.com",
+      "sni_offset": 1625,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1624
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rr4---sn-aj5goc-5x.googlevideo.com",
+      "sni_offset": 199,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -198
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "www.google.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 411,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -410
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1684,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1683
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1710,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1709
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 1706,
+      "primitive": "oob",
+      "pos": 1709,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rr4---sn-aj5goc-5x.googlevideo.com",
+      "sni_offset": 1461,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1460
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "i.ytimg.com",
+      "sni_offset": 421,
+      "primitive": "oob",
+      "pos": 424,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 392,
+      "primitive": "oob",
+      "pos": 395,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "r4---sn-aj5goc-5x.googlevideo.com",
+      "sni_offset": 1424,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1423
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1777,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1776
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1514,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1513
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rr4---sn-aj5goc-5x.googlevideo.com",
+      "sni_offset": 468,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -467
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rr4---sn-aj5goc-5x.googlevideo.com",
+      "sni_offset": 428,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -427
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "ohttp-relay-safebrowsing-android.google.fastly-edge.com",
+      "sni_offset": 155,
+      "primitive": "split",
+      "pos": 156,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "ohttp-relay-safebrowsing-android.google.fastly-edge.com",
+      "sni_offset": 143,
+      "primitive": "split",
+      "pos": 144,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 145,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -144
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 466,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -465
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 178,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -177
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 1431,
+      "primitive": "oob",
+      "pos": 1434,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rr4---sn-aj5goc-5x.googlevideo.com",
+      "sni_offset": 1639,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1638
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 1747,
+      "primitive": "oob",
+      "pos": 1750,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rr4---sn-aj5goc-5x.googlevideo.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -126
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 161,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -160
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 403,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -402
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 357,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -356
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 1507,
+      "primitive": "oob",
+      "pos": 1510,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rr4---sn-aj5goc-5x.googlevideo.com",
+      "sni_offset": 1407,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1406
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rr5---sn-ixh7rn76.googlevideo.com",
+      "sni_offset": 469,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -468
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 1697,
+      "primitive": "oob",
+      "pos": 1700,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rr5---sn-ixh7rn76.googlevideo.com",
+      "sni_offset": 1761,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1760
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rr5---sn-ixh7rn76.googlevideo.com",
+      "sni_offset": 186,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -185
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rr5---sn-ixh7rn76.googlevideo.com",
+      "sni_offset": 436,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -435
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "937e276eddaaa65b.gameguru.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "android.apis.google.com",
+      "sni_offset": 1764,
+      "primitive": "split",
+      "pos": 1765,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "6642b3d17d35c330.gameguru.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c30c52d7029d193f.gameguru.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "e5b05f81636183f2.gameguru.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "1.1.1.1",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "8.8.8.8",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "e\u0016\u0003\u0001\u0005E-freshwork",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "d52mw61my9ged.cloudfront.net",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "storage.yandexcloud.net",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "2da8a1fa2b841f5a.gameguru.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "api.ipbase.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "avatars.mds.yandex.net",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "favicon.yandex.net",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "tp.rtbwave.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "storage.mds.yandex.net",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "yandex.ru",
+      "sni_offset": 413,
+      "primitive": "split",
+      "pos": 414,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "fonts.googleapis.com",
+      "sni_offset": 429,
+      "primitive": "split",
+      "pos": 430,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "seeky.reaqle.tech",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "scontent-fallback.cdninstagram.com",
+      "sni_offset": 61,
+      "primitive": "split",
+      "pos": 62,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "scontent.cdninstagram.com",
+      "sni_offset": 61,
+      "primitive": "split",
+      "pos": 62,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "i-fallback.instagram.com",
+      "sni_offset": 61,
+      "primitive": "split",
+      "pos": 62,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 195,
+      "primitive": "split",
+      "pos": 196,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 236,
+      "primitive": "split",
+      "pos": 237,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 265,
+      "primitive": "split",
+      "pos": 266,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 244,
+      "primitive": "split",
+      "pos": 245,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 259,
+      "primitive": "split",
+      "pos": 260,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 288,
+      "primitive": "split",
+      "pos": 289,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 229,
+      "primitive": "split",
+      "pos": 230,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api.polyspeak.ai",
+      "sni_offset": 245,
+      "primitive": "split",
+      "pos": 246,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 242,
+      "primitive": "split",
+      "pos": 243,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 198,
+      "primitive": "split",
+      "pos": 199,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 202,
+      "primitive": "split",
+      "pos": 203,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 247,
+      "primitive": "split",
+      "pos": 248,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 266,
+      "primitive": "split",
+      "pos": 267,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 153,
+      "primitive": "split",
+      "pos": 154,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 140,
+      "primitive": "split",
+      "pos": 141,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 231,
+      "primitive": "split",
+      "pos": 232,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 177,
+      "primitive": "split",
+      "pos": 178,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 236,
+      "primitive": "split",
+      "pos": 237,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 141,
+      "primitive": "split",
+      "pos": 142,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 180,
+      "primitive": "split",
+      "pos": 181,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api.polyspeak.ai",
+      "sni_offset": 256,
+      "primitive": "split",
+      "pos": 257,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "nlog.instajob.ai",
+      "sni_offset": 211,
+      "primitive": "split",
+      "pos": 212,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 262,
+      "primitive": "split",
+      "pos": 263,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 249,
+      "primitive": "split",
+      "pos": 250,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 253,
+      "primitive": "split",
+      "pos": 254,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 143,
+      "primitive": "split",
+      "pos": 144,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 215,
+      "primitive": "split",
+      "pos": 216,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 246,
+      "primitive": "split",
+      "pos": 247,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 252,
+      "primitive": "split",
+      "pos": 253,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "cdn.polyspeak.ai",
+      "sni_offset": 180,
+      "primitive": "split",
+      "pos": 181,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "cdn-dual.polyspeak.ai",
+      "sni_offset": 146,
+      "primitive": "split",
+      "pos": 147,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "cdn-dual.polyspeak.ai",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "units.polyspeak.ai",
+      "sni_offset": 284,
+      "primitive": "split",
+      "pos": 285,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "cdn.polyspeak.ai",
+      "sni_offset": 293,
+      "primitive": "split",
+      "pos": 294,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "cdn.polyspeak.ai",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "cdn.polyspeak.ai",
+      "sni_offset": 136,
+      "primitive": "split",
+      "pos": 137,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "cdn.polyspeak.ai",
+      "sni_offset": 246,
+      "primitive": "split",
+      "pos": 247,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "graph.instagram.com",
+      "sni_offset": 61,
+      "primitive": "split",
+      "pos": 62,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "nlog.instajob.ai",
+      "sni_offset": 169,
+      "primitive": "split",
+      "pos": 170,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "nlog.instajob.ai",
+      "sni_offset": 260,
+      "primitive": "split",
+      "pos": 261,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "nlog.instajob.ai",
+      "sni_offset": 189,
+      "primitive": "split",
+      "pos": 190,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "nlog.instajob.ai",
+      "sni_offset": 193,
+      "primitive": "split",
+      "pos": 194,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "cdn-1.polyspeak.ai",
+      "sni_offset": 262,
+      "primitive": "split",
+      "pos": 263,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "cdn-1.polyspeak.ai",
+      "sni_offset": 242,
+      "primitive": "split",
+      "pos": 243,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "cdn-1.polyspeak.ai",
+      "sni_offset": 266,
+      "primitive": "split",
+      "pos": 267,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "cdn-1.polyspeak.ai",
+      "sni_offset": 265,
+      "primitive": "split",
+      "pos": 266,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "cdn-1.polyspeak.ai",
+      "sni_offset": 293,
+      "primitive": "split",
+      "pos": 294,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "cdn.polyspeak.ai",
+      "sni_offset": 172,
+      "primitive": "split",
+      "pos": 173,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "cdn.polyspeak.ai",
+      "sni_offset": 247,
+      "primitive": "split",
+      "pos": 248,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "cdn.polyspeak.ai",
+      "sni_offset": 283,
+      "primitive": "split",
+      "pos": 284,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "cdn.polyspeak.ai",
+      "sni_offset": 164,
+      "primitive": "split",
+      "pos": 165,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rlog.baifentan.com",
+      "sni_offset": 213,
+      "primitive": "split",
+      "pos": 214,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rlog.baifentan.com",
+      "sni_offset": 147,
+      "primitive": "split",
+      "pos": 148,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rlog.baifentan.com",
+      "sni_offset": 276,
+      "primitive": "split",
+      "pos": 277,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "nlog.instajob.ai",
+      "sni_offset": 246,
+      "primitive": "split",
+      "pos": 247,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "scontent-arn2-1.cdninstagram.com",
+      "sni_offset": 61,
+      "primitive": "split",
+      "pos": 62,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "scontent-hel3-1.cdninstagram.com",
+      "sni_offset": 61,
+      "primitive": "split",
+      "pos": 62,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 284,
+      "primitive": "split",
+      "pos": 285,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 185,
+      "primitive": "split",
+      "pos": 186,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 272,
+      "primitive": "split",
+      "pos": 273,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 258,
+      "primitive": "split",
+      "pos": 259,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 203,
+      "primitive": "split",
+      "pos": 204,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 131,
+      "primitive": "split",
+      "pos": 132,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 225,
+      "primitive": "split",
+      "pos": 226,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 191,
+      "primitive": "split",
+      "pos": 192,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 264,
+      "primitive": "split",
+      "pos": 265,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 227,
+      "primitive": "split",
+      "pos": 228,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 289,
+      "primitive": "split",
+      "pos": 290,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "nlog.instajob.ai",
+      "sni_offset": 287,
+      "primitive": "split",
+      "pos": 288,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "nlog.instajob.ai",
+      "sni_offset": 293,
+      "primitive": "split",
+      "pos": 294,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "nlog.instajob.ai",
+      "sni_offset": 212,
+      "primitive": "split",
+      "pos": 213,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 174,
+      "primitive": "split",
+      "pos": 175,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 245,
+      "primitive": "split",
+      "pos": 246,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "units.polyspeak.ai",
+      "sni_offset": 198,
+      "primitive": "split",
+      "pos": 199,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "nlog.instajob.ai",
+      "sni_offset": 143,
+      "primitive": "split",
+      "pos": 144,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rlog.baifentan.com",
+      "sni_offset": 136,
+      "primitive": "split",
+      "pos": 137,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rlog.baifentan.com",
+      "sni_offset": 249,
+      "primitive": "split",
+      "pos": 250,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 293,
+      "primitive": "split",
+      "pos": 294,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 271,
+      "primitive": "split",
+      "pos": 272,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 227,
+      "primitive": "split",
+      "pos": 228,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 238,
+      "primitive": "split",
+      "pos": 239,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "nlog.instajob.ai",
+      "sni_offset": 148,
+      "primitive": "split",
+      "pos": 149,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 149,
+      "primitive": "split",
+      "pos": 150,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 133,
+      "primitive": "split",
+      "pos": 134,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 136,
+      "primitive": "split",
+      "pos": 137,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 197,
+      "primitive": "split",
+      "pos": 198,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 247,
+      "primitive": "split",
+      "pos": 248,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rlog.baifentan.com",
+      "sni_offset": 293,
+      "primitive": "split",
+      "pos": 294,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "rlog.baifentan.com",
+      "sni_offset": 241,
+      "primitive": "split",
+      "pos": 242,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 271,
+      "primitive": "split",
+      "pos": 272,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "nlog.instajob.ai",
+      "sni_offset": 141,
+      "primitive": "split",
+      "pos": 142,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "nlog.instajob.ai",
+      "sni_offset": 249,
+      "primitive": "split",
+      "pos": 250,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "nlog.instajob.ai",
+      "sni_offset": 131,
+      "primitive": "split",
+      "pos": 132,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 283,
+      "primitive": "split",
+      "pos": 284,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "httpdns.baifentan.com",
+      "sni_offset": 228,
+      "primitive": "split",
+      "pos": 229,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "c6-api-d.polyspeak.ai",
+      "sni_offset": 228,
+      "primitive": "split",
+      "pos": 229,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "nlog.instajob.ai",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "nlog.instajob.ai",
+      "sni_offset": 206,
+      "primitive": "split",
+      "pos": 207,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "queuev4.r.vk.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "internal.api.r.vk.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "eh.r.vk.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "api2.ok.ru",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 125,
+      "primitive": "disorder",
+      "pos": 1,
+      "delta": -124
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "startup.mobile.yandex.net",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-20261125-152148.txt",
+      "host": "8d63ec636ddc1cf3.gameguru.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "api-h2.tiktokv.com",
+      "sni_offset": 133,
+      "primitive": "split",
+      "pos": 134,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "frontier-ru.tiktokv.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "p16-common.tiktokcdn.com",
+      "sni_offset": 133,
+      "primitive": "split",
+      "pos": 134,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "api-va.tiktokv.com",
+      "sni_offset": 133,
+      "primitive": "split",
+      "pos": 134,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 1756,
+      "primitive": "oob",
+      "pos": 1759,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 1696,
+      "primitive": "oob",
+      "pos": 1699,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 1653,
+      "primitive": "oob",
+      "pos": 1656,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 1777,
+      "primitive": "oob",
+      "pos": 1780,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 450,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -449
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 168,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -167
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "www.gstatic.com",
+      "sni_offset": 1441,
+      "primitive": "oob",
+      "pos": 1444,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "www.gstatic.com",
+      "sni_offset": 1772,
+      "primitive": "oob",
+      "pos": 1775,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "www.gstatic.com",
+      "sni_offset": 1758,
+      "primitive": "oob",
+      "pos": 1761,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "rr1---sn-c5p35a-p3ue.googlevideo.com",
+      "sni_offset": 1713,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1712
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "rr1---sn-c5p35a-p3ue.googlevideo.com",
+      "sni_offset": 157,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -156
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "rr1---sn-c5p35a-p3ue.googlevideo.com",
+      "sni_offset": 142,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -141
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "rr1---sn-c5p35a-p3ue.googlevideo.com",
+      "sni_offset": 379,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -378
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "rr1---sn-c5p35a-p3ue.googlevideo.com",
+      "sni_offset": 171,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -170
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "yt3.googleusercontent.com",
+      "sni_offset": 1690,
+      "primitive": "split",
+      "pos": 1691,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "www.gstatic.com",
+      "sni_offset": 185,
+      "primitive": "oob",
+      "pos": 188,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "rr1---sn-c5p35a-p3ue.googlevideo.com",
+      "sni_offset": 1469,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1468
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "suggestqueries.google.com",
+      "sni_offset": 1500,
+      "primitive": "split",
+      "pos": 1501,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "pbs.twimg.com",
+      "sni_offset": 125,
+      "primitive": "fake",
+      "pos": 254,
+      "delta": 129
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 431,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -430
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1703,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1702
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 148,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -147
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "www.youtube.com",
+      "sni_offset": 210,
+      "primitive": "oob",
+      "pos": 213,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "www.youtube.com",
+      "sni_offset": 1394,
+      "primitive": "oob",
+      "pos": 1397,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "www.gstatic.com",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "locationhistory-pa.googleapis.com",
+      "sni_offset": 1470,
+      "primitive": "split",
+      "pos": 1471,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 1502,
+      "primitive": "oob",
+      "pos": 1505,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 139,
+      "primitive": "oob",
+      "pos": 142,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 1773,
+      "primitive": "oob",
+      "pos": 1776,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 1730,
+      "primitive": "oob",
+      "pos": 1733,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "public-api.uxfeedback.ru",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "report.appmetrica.yandex.net",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "mpsbol.ant.sberbank.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.3.5-20261202-205957.txt",
+      "host": "workspacevideo-pa.googleapis.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4-20261202-213339.txt",
+      "host": "v58.tiktokcdn.com",
+      "sni_offset": 133,
+      "primitive": "split",
+      "pos": 134,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4-20261202-213339.txt",
+      "host": "suggestqueries.google.com",
+      "sni_offset": 1722,
+      "primitive": "split",
+      "pos": 1723,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4-20261202-213339.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 225,
+      "primitive": "split",
+      "pos": 226,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4-20261202-213339.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 156,
+      "primitive": "split",
+      "pos": 157,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4-20261202-213339.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1460,
+      "primitive": "split",
+      "pos": 1461,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4-20261202-213339.txt",
+      "host": "rr1---sn-c5p35a-p3ue.googlevideo.com",
+      "sni_offset": 221,
+      "primitive": "split",
+      "pos": 222,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4-20261202-213339.txt",
+      "host": "rr1---sn-c5p35a-p3ue.googlevideo.com",
+      "sni_offset": 147,
+      "primitive": "split",
+      "pos": 148,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4-20261202-213339.txt",
+      "host": "rr1---sn-c5p35a-p3ue.googlevideo.com",
+      "sni_offset": 463,
+      "primitive": "split",
+      "pos": 464,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4-20261202-213339.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 240,
+      "primitive": "split",
+      "pos": 241,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4-20261202-213339.txt",
+      "host": "gateway.discord.gg",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4-20261202-213339.txt",
+      "host": "discord.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4-20261202-213339.txt",
+      "host": "i.ytimg.com",
+      "sni_offset": 445,
+      "primitive": "oob",
+      "pos": 448,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4-20261202-213339.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 1495,
+      "primitive": "oob",
+      "pos": 1498,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4-20261202-213339.txt",
+      "host": "www.instagram.com",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "ohttp-relay-safebrowsing-android.google.fastly-edge.com",
+      "sni_offset": 1736,
+      "primitive": "split",
+      "pos": 1737,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "mediation.goog",
+      "sni_offset": 1434,
+      "primitive": "split",
+      "pos": 1435,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "mediation.goog",
+      "sni_offset": 1702,
+      "primitive": "split",
+      "pos": 1703,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "mediation.goog",
+      "sni_offset": 389,
+      "primitive": "split",
+      "pos": 390,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "www.instagram.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "i.ytimg.com",
+      "sni_offset": 492,
+      "primitive": "split",
+      "pos": 493,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "yt3.googleusercontent.com",
+      "sni_offset": 1700,
+      "primitive": "split",
+      "pos": 1701,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "yt3.googleusercontent.com",
+      "sni_offset": 1405,
+      "primitive": "split",
+      "pos": 1406,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 145,
+      "primitive": "split",
+      "pos": 146,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 1733,
+      "primitive": "split",
+      "pos": 1734,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 371,
+      "primitive": "split",
+      "pos": 372,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 1648,
+      "primitive": "split",
+      "pos": 1649,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 1661,
+      "primitive": "split",
+      "pos": 1662,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 321,
+      "primitive": "split",
+      "pos": 322,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "www.youtube.com",
+      "sni_offset": 1738,
+      "primitive": "split",
+      "pos": 1739,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "i.ytimg.com",
+      "sni_offset": 1713,
+      "primitive": "split",
+      "pos": 1714,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1634,
+      "primitive": "split",
+      "pos": 1635,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1671,
+      "primitive": "split",
+      "pos": 1672,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "suggestqueries.google.com",
+      "sni_offset": 379,
+      "primitive": "split",
+      "pos": 380,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "abs.twimg.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -120
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "pbs.twimg.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -120
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "video.twimg.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -120
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "x.com",
+      "sni_offset": 372,
+      "primitive": "fake",
+      "pos": 1722,
+      "delta": 1350
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "pbs.twimg.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -124
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "abs.twimg.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "video.twimg.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "mediation.goog",
+      "sni_offset": 1809,
+      "primitive": "split",
+      "pos": 1810,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 458,
+      "primitive": "split",
+      "pos": 459,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 163,
+      "primitive": "split",
+      "pos": 164,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1468,
+      "primitive": "split",
+      "pos": 1469,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "i.ytimg.com",
+      "sni_offset": 1669,
+      "primitive": "split",
+      "pos": 1670,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.4.1-20261202-215414.txt",
+      "host": "pbs.twimg.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 153,
+      "primitive": "oob",
+      "pos": 156,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 1702,
+      "primitive": "split",
+      "pos": 1703,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "acdn.tinkoff.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "android.googleapis.com",
+      "sni_offset": 1791,
+      "primitive": "split",
+      "pos": 1792,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "www.google.com",
+      "sni_offset": 1682,
+      "primitive": "split",
+      "pos": 1683,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "xgapromomanager-pa.googleapis.com",
+      "sni_offset": 1805,
+      "primitive": "split",
+      "pos": 1806,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "android.googleapis.com",
+      "sni_offset": 191,
+      "primitive": "split",
+      "pos": 192,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "email.cdn-tinkoff.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 449,
+      "primitive": "oob",
+      "pos": 452,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 1689,
+      "primitive": "oob",
+      "pos": 1692,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 1690,
+      "primitive": "oob",
+      "pos": 1693,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 1792,
+      "primitive": "oob",
+      "pos": 1795,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 160,
+      "primitive": "oob",
+      "pos": 163,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "d.applvn.com",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "i.ytimg.com",
+      "sni_offset": 144,
+      "primitive": "oob",
+      "pos": 147,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 160,
+      "primitive": "oob",
+      "pos": 163,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1760,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1759
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 217,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -216
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1469,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1468
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr3---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 178,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -177
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr3---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1510,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1509
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr3---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1670,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1669
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 180,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -179
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1708,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1707
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1769,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1768
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "yt3.googleusercontent.com",
+      "sni_offset": 174,
+      "primitive": "split",
+      "pos": 175,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 1468,
+      "primitive": "oob",
+      "pos": 1471,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1510,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1509
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "s.youtube.com",
+      "sni_offset": 132,
+      "primitive": "oob",
+      "pos": 135,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 226,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -225
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 455,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -454
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "www.youtube.com",
+      "sni_offset": 202,
+      "primitive": "oob",
+      "pos": 205,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1705,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1704
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "yt3.googleusercontent.com",
+      "sni_offset": 1666,
+      "primitive": "split",
+      "pos": 1667,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 163,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -162
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "r1---sn-aj5go5-5i.googlevideo.com",
+      "sni_offset": 1445,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1444
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1721,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1720
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1751,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1750
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "yt3.googleusercontent.com",
+      "sni_offset": 1706,
+      "primitive": "split",
+      "pos": 1707,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 145,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -144
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "r1---sn-aj5go5-5i.googlevideo.com",
+      "sni_offset": 1728,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1727
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1673,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1672
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1403,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1402
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1686,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1685
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 445,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -444
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr3---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1795,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1794
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr3---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1452,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1451
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr3---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 200,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -199
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "yt3.googleusercontent.com",
+      "sni_offset": 134,
+      "primitive": "split",
+      "pos": 135,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr5---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 177,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -176
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr5---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 431,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -430
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr5---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 161,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -160
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 1394,
+      "primitive": "oob",
+      "pos": 1397,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 379,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -378
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 497,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -496
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 160,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -159
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 426,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -425
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1765,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1764
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 176,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -175
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 1489,
+      "primitive": "oob",
+      "pos": 1492,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 159,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -158
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 317,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -316
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 177,
+      "primitive": "oob",
+      "pos": 180,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 1743,
+      "primitive": "oob",
+      "pos": 1746,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "mobile-bank.cdn-tinkoff.ru",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "startup.mobile.yandex.net",
+      "sni_offset": 125,
+      "primitive": "split",
+      "pos": 126,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "play-fe.googleapis.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "play-fe.googleapis.com",
+      "sni_offset": 1484,
+      "primitive": "split",
+      "pos": 1485,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "receiver-metis.infeng.site",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 1484,
+      "primitive": "oob",
+      "pos": 1487,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "prod-lt-playstoregatewayadapter-pa.googleapis.com",
+      "sni_offset": 137,
+      "primitive": "split",
+      "pos": 138,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "adconf.rqmob.com",
+      "sni_offset": 121,
+      "primitive": "split",
+      "pos": 122,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1398,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1397
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 383,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -382
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1795,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1794
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1796,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1795
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1787,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1786
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 421,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -420
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1500,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1499
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 209,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -208
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1722,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1721
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 197,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -196
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 176,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -175
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1414,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1413
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1728,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1727
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 358,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -357
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1736,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1735
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1398,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1397
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr3---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 448,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -447
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 166,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -165
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1407,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1406
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1785,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1784
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -126
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 412,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -411
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1752,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1751
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "r5---sn-aj5goc-5j.googlevideo.com",
+      "sni_offset": 321,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -320
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "r5---sn-aj5goc-5j.googlevideo.com",
+      "sni_offset": 364,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -363
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "r5---sn-aj5goc-5j.googlevideo.com",
+      "sni_offset": 1714,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1713
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1399,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1398
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1742,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1741
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 215,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -214
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1728,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1727
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "userlocation.googleapis.com",
+      "sni_offset": 453,
+      "primitive": "split",
+      "pos": 454,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "geller-pa.googleapis.com",
+      "sni_offset": 71,
+      "primitive": "split",
+      "pos": 72,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1627,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1626
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "r5---sn-aj5goc-5j.googlevideo.com",
+      "sni_offset": 183,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -182
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 150,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -149
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "r5---sn-aj5goc-5j.googlevideo.com",
+      "sni_offset": 359,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -358
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1431,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1430
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 140,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -139
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1754,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1753
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr1---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 1409,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1408
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr3---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 426,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -425
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "rr3---sn-uxaxufvg0-v8cl.googlevideo.com",
+      "sni_offset": 184,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -183
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1444,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1443
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 1705,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -1704
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 219,
+      "primitive": "split",
+      "pos": 1,
+      "delta": -218
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "androidplayprotect-pa.googleapis.com",
+      "sni_offset": 109,
+      "primitive": "split",
+      "pos": 110,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "api.vk.ru",
+      "sni_offset": 127,
+      "primitive": "split",
+      "pos": 128,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "android.googleapis.com",
+      "sni_offset": 440,
+      "primitive": "split",
+      "pos": 441,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "android.googleapis.com",
+      "sni_offset": 133,
+      "primitive": "split",
+      "pos": 134,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 457,
+      "primitive": "split",
+      "pos": 458,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "android.googleapis.com",
+      "sni_offset": 1725,
+      "primitive": "split",
+      "pos": 1726,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "android.googleapis.com",
+      "sni_offset": 416,
+      "primitive": "split",
+      "pos": 417,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "android.googleapis.com",
+      "sni_offset": 1449,
+      "primitive": "split",
+      "pos": 1450,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "android.googleapis.com",
+      "sni_offset": 1701,
+      "primitive": "split",
+      "pos": 1702,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "pbs.twimg.com",
+      "sni_offset": 121,
+      "primitive": "oob",
+      "pos": 124,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "video.twimg.com",
+      "sni_offset": 121,
+      "primitive": "oob",
+      "pos": 124,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "ohttp-relay-safebrowsing-android.google.fastly-edge.com",
+      "sni_offset": 1778,
+      "primitive": "split",
+      "pos": 1779,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "mediation.goog",
+      "sni_offset": 1693,
+      "primitive": "split",
+      "pos": 1694,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "ohttp-relay-safebrowsing-android.google.fastly-edge.com",
+      "sni_offset": 133,
+      "primitive": "split",
+      "pos": 134,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "pbs.twimg.com",
+      "sni_offset": 1737,
+      "primitive": "oob",
+      "pos": 1740,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "abs.twimg.com",
+      "sni_offset": 355,
+      "primitive": "oob",
+      "pos": 358,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "abs.twimg.com",
+      "sni_offset": 492,
+      "primitive": "oob",
+      "pos": 495,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "api.x.com",
+      "sni_offset": 121,
+      "primitive": "oob",
+      "pos": 124,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "ads-api.x.com",
+      "sni_offset": 215,
+      "primitive": "oob",
+      "pos": 218,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "grok.com",
+      "sni_offset": 202,
+      "primitive": "split",
+      "pos": 203,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "cm.g.doubleclick.net",
+      "sni_offset": 1431,
+      "primitive": "split",
+      "pos": 1432,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "app-measurement.com",
+      "sni_offset": 1745,
+      "primitive": "split",
+      "pos": 1746,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.7.1-20261130-083200.txt",
+      "host": "cm.g.doubleclick.net",
+      "sni_offset": 1660,
+      "primitive": "split",
+      "pos": 1661,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.12-20261207-221014.txt",
+      "host": "m.youtube.com",
+      "sni_offset": 97,
+      "primitive": "oob",
+      "pos": 100,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.12-20261207-221014.txt",
+      "host": "youtu.be",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.12-20261207-221014.txt",
+      "host": "yt.be",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.12-20261207-221014.txt",
+      "host": "yt.be",
+      "sni_offset": 87,
+      "primitive": "oob",
+      "pos": 90,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.12-20261207-221014.txt",
+      "host": "youtu.be",
+      "sni_offset": 87,
+      "primitive": "oob",
+      "pos": 90,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.12-20261207-221014.txt",
+      "host": "discord.com",
+      "sni_offset": 87,
+      "primitive": "oob",
+      "pos": 90,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.12-20261207-221014.txt",
+      "host": "discord.com",
+      "sni_offset": 97,
+      "primitive": "oob",
+      "pos": 100,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.12-20261207-221014.txt",
+      "host": "www.youtube.com",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.12-20261207-221014.txt",
+      "host": "pbs.twimg.com",
+      "sni_offset": 97,
+      "primitive": "fake",
+      "pos": 209,
+      "delta": 112
+    },
+    {
+      "log": "zapret-log-0.9.12-20261207-221014.txt",
+      "host": "gateway.discord.gg",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.12-20261207-221014.txt",
+      "host": "abs.twimg.com",
+      "sni_offset": 97,
+      "primitive": "fake",
+      "pos": 516,
+      "delta": 419
+    },
+    {
+      "log": "zapret-log-0.9.12-20261207-221014.txt",
+      "host": "yt3.googleusercontent.com",
+      "sni_offset": 97,
+      "primitive": "oob",
+      "pos": 100,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.12-20261207-221014.txt",
+      "host": "yt.be",
+      "sni_offset": 97,
+      "primitive": "oob",
+      "pos": 100,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.12-20261207-221014.txt",
+      "host": "youtu.be",
+      "sni_offset": 97,
+      "primitive": "oob",
+      "pos": 100,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.12-20261207-221014.txt",
+      "host": "media.discordapp.net",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.12-20261207-221014.txt",
+      "host": "cdn.discordapp.com",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.12-20261207-221014.txt",
+      "host": "upload.x.com",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "m.youtube.com",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "m.youtube.com",
+      "sni_offset": 87,
+      "primitive": "oob",
+      "pos": 90,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "upload.x.com",
+      "sni_offset": 87,
+      "primitive": "oob",
+      "pos": 90,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "upload.x.com",
+      "sni_offset": 97,
+      "primitive": "oob",
+      "pos": 100,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "abs.twimg.com",
+      "sni_offset": 87,
+      "primitive": "fake",
+      "pos": 159,
+      "delta": 72
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "twitter.com",
+      "sni_offset": 97,
+      "primitive": "oob",
+      "pos": 100,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 87,
+      "primitive": "oob",
+      "pos": 90,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "t.co",
+      "sni_offset": 97,
+      "primitive": "oob",
+      "pos": 100,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "i.ytimg.com",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "i.ytimg.com",
+      "sni_offset": 87,
+      "primitive": "oob",
+      "pos": 90,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "pbs.twimg.com",
+      "sni_offset": 97,
+      "primitive": "fake",
+      "pos": 516,
+      "delta": 419
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "yt3.googleusercontent.com",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "yt3.googleusercontent.com",
+      "sni_offset": 87,
+      "primitive": "oob",
+      "pos": 90,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "youtube.googleapis.com",
+      "sni_offset": 125,
+      "primitive": "oob",
+      "pos": 128,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "youtube.googleapis.com",
+      "sni_offset": 87,
+      "primitive": "oob",
+      "pos": 90,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "yt3.ggpht.com",
+      "sni_offset": 97,
+      "primitive": "oob",
+      "pos": 100,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "youtube.googleapis.com",
+      "sni_offset": 97,
+      "primitive": "oob",
+      "pos": 100,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "i.ytimg.com",
+      "sni_offset": 97,
+      "primitive": "oob",
+      "pos": 100,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "www.youtube.com",
+      "sni_offset": 87,
+      "primitive": "oob",
+      "pos": 90,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.16-20261207-233324.txt",
+      "host": "www.youtube.com",
+      "sni_offset": 97,
+      "primitive": "oob",
+      "pos": 100,
+      "delta": 3
+    },
+    {
+      "log": "zapret-log-0.9.3-20261207-195538.txt",
+      "host": "play.googleapis.com",
+      "sni_offset": 1656,
+      "primitive": "split",
+      "pos": 1657,
+      "delta": 1
+    },
+    {
+      "log": "zapret-log-0.9.6-20261207-203708.txt",
+      "host": "redirector.googlevideo.com",
+      "sni_offset": 125,
+      "primitive": "fake",
+      "pos": 516,
+      "delta": 391
+    },
+    {
+      "log": "zapret-log-0.9.7-20261207-205010.txt",
+      "host": "youtubei.googleapis.com",
+      "sni_offset": 1745,
+      "primitive": "oob",
+      "pos": 1748,
+      "delta": 3
+    }
+  ]
+}

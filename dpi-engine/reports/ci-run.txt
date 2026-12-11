@@ -1,0 +1,20 @@
+﻿
+
+=== fmt ===
+exit=0
+
+=== clippy ===
+    Checking tokio-util v0.7.20
+    Checking combine v4.6.10
+    Checking netstack-smoltcp v0.2.5
+    Checking dpi-core v0.1.0 (C:\Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\ZapretByeDPI\dpi-engine\crates\dpi-core)
+    Checking dpi-sim v0.1.0 (C:\Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\ZapretByeDPI\dpi-engine\crates\dpi-sim)
+    Checking jni v0.21.1
+    Checking dpi-jni v0.1.0 (C:\Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\ZapretByeDPI\dpi-engine\crates\dpi-jni)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 16.79s
+exit=0
+
+=== test ===
+   Compiling netstack-smoltcp v0.2.5
+   Compiling combine v4.6.10
+   Compiling dpi-core v0.1.0 (C:\Users\heads\Documents\deepseek-harness\default-workspace\_desktop-fix-20261120\ZapretByeDPI\dpi-engine\crates\dpi-core)

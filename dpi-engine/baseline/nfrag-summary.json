@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "host": "pbs.twimg.com",
+  "network": "wifi",
+  "variants": {
+    "oob": {
+      "transport": 5,
+      "attempts": 6
+    },
+    "nfrag": {
+      "transport": 0,
+      "attempts": 6
+    }
+  }
+}

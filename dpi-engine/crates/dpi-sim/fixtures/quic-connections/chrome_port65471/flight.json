@@ -1,0 +1,471 @@
+{
+  "connection": "chrome_port65471",
+  "client_port": 65471,
+  "first_initial_dcid": "78e79846bbf37984",
+  "retry_seen": false,
+  "retry_scid": null,
+  "initial_count": 30,
+  "packet_count": 46,
+  "packets": [
+    {
+      "index": 0,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "01_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 1,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "02_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 2,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "03_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 3,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "04_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 4,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "05_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 5,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "06_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 6,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "07_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 7,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "08_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 8,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "09_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 9,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "10_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 10,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "11_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 11,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "12_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 12,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "1048cb64d3b960ef",
+      "scid": "",
+      "packet_len": 1250,
+      "file": "13_initial_1048cb64d3b9.bin"
+    },
+    {
+      "index": 13,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "1048cb64d3b960ef",
+      "scid": "",
+      "packet_len": 1250,
+      "file": "14_initial_1048cb64d3b9.bin"
+    },
+    {
+      "index": 14,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "1048cb64d3b960ef",
+      "scid": "",
+      "packet_len": 1250,
+      "file": "15_initial_1048cb64d3b9.bin"
+    },
+    {
+      "index": 15,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "1048cb64d3b960ef",
+      "scid": "",
+      "packet_len": 1250,
+      "file": "16_initial_1048cb64d3b9.bin"
+    },
+    {
+      "index": 16,
+      "direction": "s2c",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "",
+      "scid": "f048cb64d3b960ef",
+      "packet_len": 40,
+      "file": null
+    },
+    {
+      "index": 17,
+      "direction": "s2c",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "",
+      "scid": "f048cb64d3b960ef",
+      "packet_len": 1250,
+      "file": null
+    },
+    {
+      "index": 18,
+      "direction": "s2c",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "",
+      "scid": "f048cb64d3b960ef",
+      "packet_len": 40,
+      "file": null
+    },
+    {
+      "index": 19,
+      "direction": "s2c",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "",
+      "scid": "f048cb64d3b960ef",
+      "packet_len": 1250,
+      "file": null
+    },
+    {
+      "index": 20,
+      "direction": "s2c",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "",
+      "scid": "f048cb64d3b960ef",
+      "packet_len": 1250,
+      "file": null
+    },
+    {
+      "index": 21,
+      "direction": "s2c",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "",
+      "scid": "f048cb64d3b960ef",
+      "packet_len": 1250,
+      "file": null
+    },
+    {
+      "index": 22,
+      "direction": "s2c",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "",
+      "scid": "f048cb64d3b960ef",
+      "packet_len": 1250,
+      "file": null
+    },
+    {
+      "index": 23,
+      "direction": "s2c",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "",
+      "scid": "f048cb64d3b960ef",
+      "packet_len": 1250,
+      "file": null
+    },
+    {
+      "index": 24,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "17_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 25,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "18_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 26,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "19_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 27,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "20_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 28,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "21_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 29,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "22_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 30,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "23_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 31,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "24_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 32,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "25_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 33,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "26_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 34,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "27_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 35,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "78e79846bbf37984",
+      "scid": "",
+      "packet_len": 1200,
+      "file": "28_initial_78e79846bbf3.bin"
+    },
+    {
+      "index": 36,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "f048cb64d3b960ef",
+      "scid": "",
+      "packet_len": 1250,
+      "file": "29_initial_f048cb64d3b9.bin"
+    },
+    {
+      "index": 37,
+      "direction": "c2s",
+      "type": "initial",
+      "version": "v1",
+      "dcid": "f048cb64d3b960ef",
+      "scid": "",
+      "packet_len": 1250,
+      "file": "30_initial_f048cb64d3b9.bin"
+    },
+    {
+      "index": 38,
+      "direction": "s2c",
+      "type": "long_2",
+      "version": "v1",
+      "dcid": "",
+      "scid": "f048cb64d3b960ef",
+      "packet_len": 1250,
+      "file": null
+    },
+    {
+      "index": 39,
+      "direction": "s2c",
+      "type": "long_2",
+      "version": "v1",
+      "dcid": "",
+      "scid": "f048cb64d3b960ef",
+      "packet_len": 449,
+      "file": null
+    },
+    {
+      "index": 40,
+      "direction": "s2c",
+      "type": "long_2",
+      "version": "v1",
+      "dcid": "",
+      "scid": "f048cb64d3b960ef",
+      "packet_len": 1250,
+      "file": null
+    },
+    {
+      "index": 41,
+      "direction": "s2c",
+      "type": "long_2",
+      "version": "v1",
+      "dcid": "",
+      "scid": "f048cb64d3b960ef",
+      "packet_len": 449,
+      "file": null
+    },
+    {
+      "index": 42,
+      "direction": "c2s",
+      "type": "long_2",
+      "version": "v1",
+      "dcid": "f048cb64d3b960ef",
+      "scid": "",
+      "packet_len": 39,
+      "file": null
+    },
+    {
+      "index": 43,
+      "direction": "c2s",
+      "type": "long_2",
+      "version": "v1",
+      "dcid": "f048cb64d3b960ef",
+      "scid": "",
+      "packet_len": 39,
+      "file": null
+    },
+    {
+      "index": 44,
+      "direction": "c2s",
+      "type": "long_2",
+      "version": "v1",
+      "dcid": "f048cb64d3b960ef",
+      "scid": "",
+      "packet_len": 99,
+      "file": null
+    },
+    {
+      "index": 45,
+      "direction": "c2s",
+      "type": "long_2",
+      "version": "v1",
+      "dcid": "f048cb64d3b960ef",
+      "scid": "",
+      "packet_len": 99,
+      "file": null
+    }
+  ]
+}

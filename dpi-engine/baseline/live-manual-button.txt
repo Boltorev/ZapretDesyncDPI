@@ -1,0 +1,6 @@
+Manual button run — 2026-12-10
+16:46:16.321 I/Zapret/MainActivity(24015): Пользователь нажал «Выключить»
+16:46:16.354 I/Zapret/VpnService(24015): Остановка VPN: команда STOP
+16:46:16.355 I/Zapret/VpnService(24015): Останавливаем движок…
+16:46:16.985 I/Zapret/VpnService(24015): VPN остановлен
+16:46:16.995 I/Zapret/VpnService(24015): Служба VPN уничтожена

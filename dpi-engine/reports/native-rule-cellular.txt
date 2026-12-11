@@ -1,0 +1,2 @@
+Cellular native rule trace 2026-12-11T16:20:50.5305154+08:00
+12-11 16:20:42.289 I/Zapret/DebugRules(22477): lastRule=target redirector.googlevideo.com -> redirector.googlevideo.com [split+disorder]

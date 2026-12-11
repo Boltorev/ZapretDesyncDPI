@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "host": "pbs.twimg.com",
+  "network": "wifi",
+  "date": "2026-12-10",
+  "primitive": "-o 3+s",
+  "variants": {
+    "PER_HOST_YT": {"auto": "none", "cycles": 3, "attempts": 18, "successes": 0},
+    "OOB3": {"auto": "torst", "cycles": 3, "attempts": 18, "successes": 18}
+  },
+  "control": "api.x.com ok in all 6 cycles",
+  "verdict": "preset/auto-sensitive; same primitive, not a hard block"
+}

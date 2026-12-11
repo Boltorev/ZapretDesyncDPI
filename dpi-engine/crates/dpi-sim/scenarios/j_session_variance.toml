@@ -1,0 +1,21 @@
+schema = 1
+name = "J_session_variance"
+description = "The same strategy can work in one session and fail in another; success memory needs TTL and per-session evidence."
+seed = 1010
+
+[hosts."discord.com"]
+ips = ["162.159.140.229"]
+
+[[rules]]
+host = "discord.com"
+ip = "162.159.140.229"
+session = { modulo = 2, remainder = 0 }
+kind = "tcp_reset"
+
+[[checks]]
+check = "session_variance"
+host = "discord.com"
+strategy = "split"
+sessions = 6
+expect_successes_min = 3
+expect_failures_min = 3

@@ -1,0 +1,10 @@
+ANR check after foreground fix 2026-12-10T22:51:51.2331805+08:00
+cycle=1 anr=0
+12-10 22:51:52.615 I/Zapret/VpnService(24066): NativeEngine setService rc=0
+12-10 22:51:58.625 I/Zapret/VpnService(24066): NativeEngine protect calls=5 lastOk=1
+cycle=2 anr=0
+12-10 22:52:03.151 I/Zapret/VpnService(24849): NativeEngine setService rc=0
+12-10 22:52:09.159 I/Zapret/VpnService(24849): NativeEngine protect calls=5 lastOk=1
+cycle=3 anr=0
+12-10 22:52:13.685 I/Zapret/VpnService(29187): NativeEngine setService rc=0
+12-10 22:52:19.691 I/Zapret/VpnService(29187): NativeEngine protect calls=5 lastOk=1

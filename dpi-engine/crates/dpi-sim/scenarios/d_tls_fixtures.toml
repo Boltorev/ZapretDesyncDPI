@@ -1,0 +1,92 @@
+﻿schema = 1
+name = "D_tls_fixtures"
+description = "Strict parser accepts a valid ClientHello and rejects garbage/truncation/bad SNI without panicking."
+seed = 1004
+
+[[checks]]
+check = "tls_fixture"
+path = "../fixtures/tls/valid.bin"
+expect_sni = "api.x.com"
+
+[[checks]]
+check = "tls_fixture"
+path = "../fixtures/tls/garbage.bin"
+expect_error = "not_tls"
+
+[[checks]]
+check = "tls_fixture"
+path = "../fixtures/tls/truncated.bin"
+expect_error = "truncated"
+
+[[checks]]
+check = "tls_fixture"
+path = "../fixtures/tls/bad_sni.bin"
+expect_error = "bad_sni"
+
+[[checks]]
+check = "tls_fixture"
+path = "../fixtures/tls/no_sni.bin"
+
+[[checks]]
+check = "tls_fixture"
+path = "../fixtures/tls/real_www.google.com.bin"
+expect_sni = "www.google.com"
+
+[[checks]]
+check = "tls_fixture"
+path = "../fixtures/tls/real_kws4-1.web.telegram.org.bin"
+expect_sni = "kws4-1.web.telegram.org"
+
+[[checks]]
+check = "quic_fixture"
+path = "../fixtures/quic/real_quic_chrome_v1_1048cb64d3b9.bin"
+expect_ok = true
+expect_dcid_len = 8
+
+[[checks]]
+check = "quic_fixture"
+path = "../fixtures/quic/real_quic_chrome_v1_2943753dc9a7.bin"
+expect_ok = true
+expect_dcid_len = 8
+
+[[checks]]
+check = "quic_fixture"
+path = "../fixtures/quic/real_quic_chrome_v1_61eca992426c.bin"
+expect_ok = true
+expect_dcid_len = 8
+
+[[checks]]
+check = "quic_fixture"
+path = "../fixtures/quic/real_quic_chrome_v1_78e79846bbf3.bin"
+expect_ok = true
+expect_dcid_len = 8
+
+[[checks]]
+check = "quic_fixture"
+path = "../fixtures/quic/real_quic_chrome_v1_a442b8e8fb58.bin"
+expect_ok = true
+expect_dcid_len = 8
+
+[[checks]]
+check = "quic_fixture"
+path = "../fixtures/quic/real_quic_chrome_v1_e442b8e8fb58.bin"
+expect_ok = true
+expect_dcid_len = 8
+
+[[checks]]
+check = "quic_fixture"
+path = "../fixtures/quic/real_quic_chrome_v1_e943753dc9a7.bin"
+expect_ok = true
+expect_dcid_len = 8
+
+[[checks]]
+check = "quic_fixture"
+path = "../fixtures/quic/real_quic_chrome_v1_f048cb64d3b9.bin"
+expect_ok = true
+expect_dcid_len = 8
+
+[[checks]]
+check = "quic_fixture"
+path = "../fixtures/quic/derived_quic_chrome_v1_1048_truncated.bin"
+expect_ok = false
+

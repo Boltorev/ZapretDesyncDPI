@@ -1,0 +1,17 @@
+schema = 1
+name = "A_dns_failure"
+description = "DNS failure must be typed and must not be counted as a strategy failure."
+seed = 1001
+
+[hosts."api.x.com"]
+ips = ["172.66.0.227"]
+dns = "nxdomain"
+
+[[checks]]
+check = "resolve"
+host = "api.x.com"
+expect = "dns_failure"
+
+[[checks]]
+check = "taxonomy"
+cases = { "socks5: not resolved: api.x.com" = "dns_failure", "nxdomain for youtubei.googleapis.com" = "dns_failure" }

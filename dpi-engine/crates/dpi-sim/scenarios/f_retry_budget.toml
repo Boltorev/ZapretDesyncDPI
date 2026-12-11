@@ -1,0 +1,23 @@
+schema = 1
+name = "F_retry_budget"
+description = "A tight RST loop must be replaced by bounded exponential backoff."
+seed = 1006
+
+[[checks]]
+check = "retry_budget"
+host = "graph.facebook.com"
+strategy = "split"
+window_ms = 1000
+max_attempts = 5
+min_delay_ms = 100
+
+[[checks]]
+check = "backoff"
+base_ms = 100
+factor = 2.0
+max_ms = 1000
+attempts = 5
+
+[[checks]]
+check = "taxonomy"
+cases = { "recv: Connection reset by peer" = "tcp_reset", "graph.facebook.com reset 12 times in 1s" = "tcp_reset" }

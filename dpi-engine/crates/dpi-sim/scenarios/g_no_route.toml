@@ -1,0 +1,18 @@
+schema = 1
+name = "G_no_route"
+description = "Network-unreachable is NoRoute, not a strategy failure."
+seed = 1007
+
+[hosts."api.x.com"]
+ips = ["172.66.0.227"]
+
+[[rules]]
+host = "api.x.com"
+ip = "172.66.0.227"
+kind = "no_route"
+
+[[checks]]
+check = "exchange"
+host = "api.x.com"
+strategy = "split"
+expect = "no_route"

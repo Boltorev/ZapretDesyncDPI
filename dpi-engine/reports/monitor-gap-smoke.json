@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "label": "ciadpi",
+  "proxy": "127.0.0.1:5056",
+  "mode": "monitor",
+  "monitor": {
+    "host": "example.com",
+    "duration_ms": 3000.0,
+    "interval_ms": 20,
+    "samples": [
+      {
+        "t_ms": 0.0,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 25.26,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 45.92,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 66.77,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 87.49,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 108.23,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 128.8,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 149.51,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 169.99,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 202.48,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 223.0,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 243.98,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 264.97,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 285.5,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 306.52,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 327.5,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 348.51,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 369.12,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 389.84,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 410.63,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 451.2,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 472.0,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 493.37,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 514.19,
+        "ok": true,
+        "outcome": "ok"
+      },
+      {
+        "t_ms": 559.5,
+        "ok": false,
+        "outcome": "local_proxy_refused",
+        "error": "TimeoutError: timed out"
+      },
+      {
+        "t_ms": 1088.69,
+        "ok": false,
+        "outcome": "local_proxy_refused",
+        "error": "TimeoutError: timed out"
+      },
+      {
+        "t_ms": 1616.54,
+        "ok": false,
+        "outcome": "local_proxy_refused",
+        "error": "TimeoutError: timed out"
+      },
+      {
+        "t_ms": 2146.21,
+        "ok": false,
+        "outcome": "local_proxy_refused",
+        "error": "TimeoutError: timed out"
+      },
+      {
+        "t_ms": 2676.18,
+        "ok": false,
+        "outcome": "local_proxy_refused",
+        "error": "TimeoutError: timed out"
+      }
+    ],
+    "samples_total": 29,
+    "failures": 5,
+    "first_failure_ms": 559.5,
+    "recovered_ms": null,
+    "downtime_ms": 2116.68,
+    "outcomes": {
+      "local_proxy_refused": 5,
+      "engine_restarting": 0,
+      "target_refused": 0,
+      "tcp_reset": 0,
+      "upstream_timeout": 0,
+      "unknown": 0
+    }
+  },
+  "generated_epoch_ms": 1796889180699
+}
