@@ -3,15 +3,6 @@
 Проект ZapretByeDPI использует следующие открытые компоненты.
 Их лицензии сохраняются за авторами.
 
-## ByeDPI (ciadpi)
-
-- Репозиторий: https://github.com/hufrea/byedpi
-- Версия: 0.17.3
-- Лицензия: MIT
-- Исходники: `app/src/main/cpp/byedpi/`
-- Назначение: движок обхода DPI, локальный SOCKS5-прокси.
-- Сборка: ELF executable `libbyedpi.so`, запуск через `ProcessBuilder`.
-
 ## hev-socks5-tunnel
 
 - Репозиторий: https://github.com/heiher/hev-socks5-tunnel
@@ -37,7 +28,7 @@
 - Репозиторий: https://github.com/bol-van/zapret
 - Назначение: исходные пресеты, списки доменов и логика ротации.
 - Пресеты и Lua-скрипты не входят в APK в исходном виде: на этапе 3
-  они будут адаптированы под реальные возможности ByeDPI.
+  они адаптированы под нативный Rust-движок.
 
 ## ByeByeDPI
 
@@ -46,8 +37,8 @@
 - Использованы идеи и форматы: список тестовых стратегий
   (`proxytest_strategies.list`), проверка сайтов через SOCKS5
   (`SiteCheckUtils`), аргументы `-An` / `-Ku` / `-a`.
-- Код ByeByeDPI в APK не копировался: наш движок остаётся на ProcessBuilder
-  и отдельном `libbyedpi.so`.
+- Код ByeByeDPI в APK не копировался: используется нативный Rust-движок
+  `dpi-core`; legacy ciadpi удалён.
 
 ## TG WS Proxy Android (Telegram MTProto→WS)
 
@@ -73,8 +64,8 @@
 - Файл: `app/src/main/assets/quic_initial.bin`
 - Источник: `quic_initial_www_google_com.bin` из zapret2-easy (сборка
   Запрет2 Easy, MIT).
-- Назначение: поддельный QUIC Initial для `-a 11 -l ...` в UDP-группе
-  `PER_HOST_YT`, чтобы YouTube-видео шло через QUIC.
+- Назначение: поддельный QUIC Initial, который native UDP relay отправляет
+  11 раз перед реальным Initial, чтобы YouTube-видео шло через QUIC.
 - Это только байты пакета, не код; лицензия MIT сохраняется.
 
 ## AndroidX / Material Components

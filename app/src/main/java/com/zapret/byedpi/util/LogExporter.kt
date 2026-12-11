@@ -175,39 +175,12 @@ object LogExporter {
             }
             appendLine()
 
-            appendLine("=== РљР°РЅРґРёРґР°С‚С‹ СЃС‚СЂР°С‚РµРіРёР№ (С„Р°РєС‚РёС‡РµСЃРєРёРµ runtime-Р°СЂРіСѓРјРµРЅС‚С‹) ===")
-            val protectPath = File(context.filesDir, "ciadpi-protect.sock").absolutePath
-            val quicPath = File(context.filesDir, "quic_initial.bin").absolutePath
-            appendLine("socks_port=${EngineConfig.SOCKS_PORT}")
-            EngineConfig.strategies().forEach { strategy ->
-                appendLine(
-                    "${strategy.name}: " +
-                        EngineConfig.argsPreview(
-                            strategy,
-                            protectPath = protectPath,
-                            quicFakePath = quicPath,
-                            socksPort = EngineConfig.SOCKS_PORT
-                        )
-                )
-            }
-            appendLine()
-
-            appendLine("=== Р¤Р°Р№Р»С‹ РїСЂРёР»РѕР¶РµРЅРёСЏ ===")
-            for (name in listOf("ciadpi.log", "hev.log", "ciadpi-protect.sock")) {
-                val file = File(context.filesDir, name)
-                appendLine("$name: exists=${file.exists()} size=${if (file.isFile) file.length() else "-"}")
-            }
-            appendLine()
-
             appendLine("=== AppLog (${AppLog.entries.value.size}) ===")
             AppLog.entries.value.forEach { entry ->
                 appendLine(entry.toDisplayLine())
             }
             appendLine()
 
-            appendLine("=== ciadpi.log (С…РІРѕСЃС‚) ===")
-            appendLine(readTail(File(context.filesDir, "ciadpi.log")))
-            appendLine()
 
             appendLine("=== hev.log (С…РІРѕСЃС‚) ===")
             appendLine(readTail(File(context.filesDir, "hev.log")))

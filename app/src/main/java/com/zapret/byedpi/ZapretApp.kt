@@ -52,11 +52,7 @@ class ZapretApp : Application() {
 
         AppLog.i(TAG, "Приложение запущено")
         val firstStrategy = EngineConfig.strategies().first()
-        AppLog.i(
-            TAG,
-            "Стратегия по умолчанию: ${firstStrategy.name}, " +
-                "аргументы: ${EngineConfig.argsPreview(firstStrategy)}"
-        )
+        AppLog.i(TAG, "Стратегия по умолчанию: ${firstStrategy.name}")
     }
 
     companion object {

@@ -76,8 +76,7 @@ class MainActivity : AppCompatActivity() {
         const val EXTRA_START_VPN = "zapret_start_vpn"
 
         /** Отладка/автотесты через adb: открыть Автопилот и запустить проверку. */
-        const val EXTRA_AUTOPILOT = "zapret_autopilot"
-    }
+            }
 
     private lateinit var binding: ActivityMainBinding
 
@@ -190,9 +189,6 @@ class MainActivity : AppCompatActivity() {
         binding.btnVpnConflictFix.setOnClickListener { openVpnSettings() }
 
         binding.btnFaq.setOnClickListener { showFaq() }
-        binding.btnAutopilotOpen.setOnClickListener {
-            startActivity(Intent(this, com.zapret.byedpi.ui.AutopilotActivity::class.java))
-        }
 
         /*
          * Автотесты через adb на устройствах, где shell не может
@@ -229,14 +225,6 @@ class MainActivity : AppCompatActivity() {
     private fun handleAutomationIntent(intent: Intent?) {
         if (intent?.getBooleanExtra(EXTRA_START_VPN, false) == true) {
             binding.root.post { requestVpnConsentAndStart() }
-        }
-        if (intent?.getBooleanExtra(EXTRA_AUTOPILOT, false) == true) {
-            binding.root.post {
-                startActivity(
-                    Intent(this, com.zapret.byedpi.ui.AutopilotActivity::class.java)
-                        .putExtra("zapret_autorun", true)
-                )
-            }
         }
     }
 
@@ -285,7 +273,6 @@ class MainActivity : AppCompatActivity() {
         // И не включил ли пользователь (или система) сторонний VPN.
         refreshVpnConflictBanner()
         refreshBatteryBanner()
-        refreshAutopilotCard()
         refreshPresetUi()
     }
 
@@ -564,26 +551,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
     /** Баннер «система душит фон» показываем только когда это действительно так. */
-    private fun refreshAutopilotCard() {
-        val forced = AutopilotStore.forcedStrategy()
-        val forcedLabel = if (forced == "AUTOPILOT_CUSTOM") {
-            AutopilotStore.customLabel() ?: forced
-        } else {
-            forced
-        }
-        val recommended = AutopilotStore.lastRecommended()
-        val at = AutopilotStore.lastCheckedAt()
-        binding.tvAutopilotMain.text = when {
-            forcedLabel != null -> getString(R.string.autopilot_forced, forcedLabel)
-            recommended != null -> getString(R.string.autopilot_main_hint, recommended)
-            at > 0L -> getString(
-                R.string.autopilot_last_check,
-                SimpleDateFormat("dd.MM HH:mm", Locale.getDefault()).format(Date(at))
-            )
-            else -> getString(R.string.autopilot_hint)
-        }
-    }
-
     private fun refreshBatteryBanner() {
         val ok = PowerHelper.isIgnoringBatteryOptimizations(this)
         val requested = com.zapret.byedpi.core.Prefs.getBool(PowerHelper.KEY_REQUESTED, false)

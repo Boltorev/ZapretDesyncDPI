@@ -49,14 +49,6 @@ android {
         }
     }
 
-    sourceSets {
-        main {
-            // Сюда Gradle-задача buildByeDpiExecutable кладёт libbyedpi.so,
-            // собранный CMake как ELF executable.
-            jniLibs.srcDir("$buildDir/generated/byedpiJniLibs")
-        }
-    }
-
     buildTypes {
         release {
             // На этапе 2 обфускация не нужна: проще читать стектрейсы.
@@ -83,12 +75,6 @@ android {
     }
 
     packaging {
-        // КРИТИЧНО для варианта A: libbyedpi.so — исполняемый файл.
-        // Он должен быть извлечён из APK в nativeLibraryDir, иначе
-        // ProcessBuilder не сможет его запустить.
-        jniLibs {
-            useLegacyPackaging true
-        }
         resources {
             excludes += ['/META-INF/{AL2.0,LGPL2.1}']
         }
@@ -115,116 +101,4 @@ dependencies {
 
     // ЭТАП 4: RecyclerView понадобится для списка приложений и доменов.
     // Добавим зависимость тогда, когда появятся соответствующие экраны.
-}
-
-// ---------------------------------------------------------------------------
-// Сборка ByeDPI как ELF executable (вариант A).
-//
-// AGP не умеет паковать executables из своего externalNativeBuild, поэтому
-// вызываем NDK clang напрямую. Это тот же компилятор и те же флаги, что
-// использует CMake, но без прослойки Ninja (она в некоторых средах
-// зависает на compiler check). Результат — libbyedpi.so в
-// generated/byedpiJniLibs/<abi>/, откуда его забирает mergeJniLibFolders.
-//
-// CMakeLists.txt в src/main/cpp оставлен как альтернативный способ сборки.
-// ---------------------------------------------------------------------------
-def byedpiTargets = [
-        'arm64-v8a'  : 'aarch64-linux-android26',
-        'armeabi-v7a': 'armv7a-linux-androideabi26',
-        'x86'        : 'i686-linux-android26',
-        'x86_64'     : 'x86_64-linux-android26'
-]
-def byedpiGeneratedDir = layout.buildDirectory.dir('generated/byedpiJniLibs')
-
-tasks.register('buildByeDpiExecutable') {
-    group = 'build'
-    description = 'Собирает ByeDPI (ciadpi) как ELF executable под все ABI'
-
-    inputs.files(fileTree('src/main/cpp/byedpi') {
-        include '*.c'
-        include '*.h'
-    })
-    outputs.dir(byedpiGeneratedDir)
-
-    doLast {
-        def isWindows = System.getProperty('os.name').toLowerCase().contains('windows')
-        def isMac = System.getProperty('os.name').toLowerCase().contains('mac')
-        def hostTag = isWindows ? 'windows-x86_64' : (isMac ? 'darwin-x86_64' : 'linux-x86_64')
-        def ndkDir = android.ndkDirectory
-        def toolchainBin = new File(ndkDir, "toolchains/llvm/prebuilt/${hostTag}/bin")
-        def sysroot = new File(ndkDir, "toolchains/llvm/prebuilt/${hostTag}/sysroot")
-        def clang = new File(toolchainBin, isWindows ? 'clang.exe' : 'clang')
-
-        if (!clang.isFile()) {
-            throw new GradleException(
-                "NDK clang не найден: ${clang}. Установите ndk;27.0.12077973")
-        }
-        if (!sysroot.isDirectory()) {
-            throw new GradleException("NDK sysroot не найден: ${sysroot}")
-        }
-
-        def byedpiDir = file('src/main/cpp/byedpi')
-        def sources = fileTree(byedpiDir) {
-            include '*.c'
-            exclude 'win_service.c'
-        }.files.sort { it.name }
-
-        if (sources.isEmpty()) {
-            throw new GradleException("Не найдены исходники ByeDPI в ${byedpiDir}")
-        }
-
-        def outRoot = byedpiGeneratedDir.get().asFile
-        project.delete(outRoot)
-
-        byedpiTargets.each { abi, target ->
-            def destDir = new File(outRoot, abi)
-            destDir.mkdirs()
-            def dest = new File(destDir, 'libbyedpi.so')
-            if (dest.exists()) dest.delete()
-
-            def args = [
-                    clang.absolutePath,
-                    "--target=${target}",
-                    "--sysroot=${sysroot.absolutePath}",
-                    '-D_GNU_SOURCE',
-                    '-D_DEFAULT_SOURCE',
-                    '-I', byedpiDir.absolutePath,
-                    '-std=c99',
-                    '-O2',
-                    '-Wall',
-                    '-Wno-unused',
-                    '-Wextra',
-                    '-Wno-unused-parameter',
-                    '-fPIE',
-                    '-pie',
-                    '-Wl,-z,max-page-size=16384',
-                    '-Wl,-z,common-page-size=16384',
-                    '-o', dest.absolutePath
-            ]
-            sources.each { args.add(it.absolutePath) }
-
-            project.exec {
-                workingDir project.projectDir
-                commandLine args
-            }
-
-            if (!dest.isFile()) {
-                throw new GradleException("ByeDPI executable не создан для ${abi}: ${dest}")
-            }
-            if (!isWindows) {
-                dest.setExecutable(true, false)
-            }
-            println "ByeDPI: ${abi} -> ${dest} (${dest.length()} байт)"
-        }
-    }
-}
-
-// Генерируемый jniLibs должен существовать до слияния нативных библиотек.
-tasks.named('preBuild').configure {
-    dependsOn('buildByeDpiExecutable')
-}
-tasks.configureEach { task ->
-    if (task.name.startsWith('merge') && task.name.endsWith('JniLibFolders')) {
-        task.dependsOn('buildByeDpiExecutable')
-    }
 }
