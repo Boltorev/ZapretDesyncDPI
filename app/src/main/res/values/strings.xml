@@ -3,7 +3,7 @@
 
     <!-- Общие -->
     <string name="app_name">ZapretDesyncDPI</string>
-    <string name="app_subtitle">Обход DPI на Android · движок ByeDPI</string>
+    <string name="app_subtitle">Обход DPI на Android · движок RustRoute</string>
     <!-- Заголовок -->
 
     <string name="value_none">—</string>
@@ -20,7 +20,7 @@
     <string name="power_label_error">ОШИБКА</string>
     <string name="power_hint_off">Нажмите, чтобы включить VPN</string>
     <string name="power_hint_starting">Проверяем стратегии и создаём туннель…</string>
-    <string name="power_hint_running">VPN активен · трафик идёт через ByeDPI</string>
+    <string name="power_hint_running">VPN активен · трафик идёт через RustRoute</string>
     <string name="power_hint_stopping">Закрываем туннель…</string>
     <string name="power_hint_error">Не удалось запустить VPN. Подробности в журнале.</string>
 
@@ -56,7 +56,7 @@
     <string name="update_available">Доступна новая версия %1$s — нажмите, чтобы обновиться</string>
 
     <!-- Подвал -->
-    <string name="footer">ByeDPI 0.17.3 · hev 2.20.0 · TG WS Proxy</string>
+    <string name="footer">RustRoute · hev 2.20.0 · TG WS Proxy</string>
 
     <!-- Уведомление foreground-службы -->
     <string name="notification_channel_name">Состояние VPN</string>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- 通用 -->
-    <string name="app_name">ByeDPI Zapret</string>
-    <string name="app_subtitle">Android 上的 DPI 绕过 · ByeDPI 引擎</string>
+    <string name="app_name">ZapretDesyncDPI</string>
+    <string name="app_subtitle">Android 上的 DPI 绕过 · RustRoute 引擎</string>
 
     <string name="value_none">—</string>
     <string name="value_zero">0</string>
@@ -18,7 +18,7 @@
     <string name="power_label_error">错误</string>
     <string name="power_hint_off">点击开启 VPN</string>
     <string name="power_hint_starting">正在测试策略并创建隧道…</string>
-    <string name="power_hint_running">VPN 已开启 · 流量经过 ByeDPI</string>
+    <string name="power_hint_running">VPN 已开启 · 流量经过 RustRoute</string>
     <string name="power_hint_stopping">正在关闭隧道…</string>
     <string name="power_hint_error">无法启动 VPN，详情见日志。</string>
 
@@ -52,7 +52,7 @@
     <string name="version_label">版本 %1$s</string>
     <string name="update_available">有新版本 %1$s — 点击更新</string>
 
-    <string name="footer">ByeDPI 0.17.3 · hev 2.20.0 · TG WS 代理</string>
+    <string name="footer">RustRoute · hev 2.20.0 · TG WS 代理</string>
 
     <!-- 前台服务通知 -->
     <string name="notification_channel_name">VPN 状态</string>

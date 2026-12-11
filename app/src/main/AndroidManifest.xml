@@ -1,34 +1,34 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Доступ в сеть и информация о текущем подключении (пригодится на этапе 2). -->
+    <!-- Р”РѕСЃС‚СѓРї РІ СЃРµС‚СЊ Рё РёРЅС„РѕСЂРјР°С†РёСЏ Рѕ С‚РµРєСѓС‰РµРј РїРѕРґРєР»СЋС‡РµРЅРёРё (РїСЂРёРіРѕРґРёС‚СЃСЏ РЅР° СЌС‚Р°РїРµ 2). -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
-    <!-- Foreground-служба для активного VPN. -->
+    <!-- Foreground-СЃР»СѓР¶Р±Р° РґР»СЏ Р°РєС‚РёРІРЅРѕРіРѕ VPN. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <!-- Android 14: тип specialUse для VPN-туннеля. -->
+    <!-- Android 14: С‚РёРї specialUse РґР»СЏ VPN-С‚СѓРЅРЅРµР»СЏ. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
-    <!-- Android 13+: разрешение на показ уведомления в шторке. -->
+    <!-- Android 13+: СЂР°Р·СЂРµС€РµРЅРёРµ РЅР° РїРѕРєР°Р· СѓРІРµРґРѕРјР»РµРЅРёСЏ РІ С€С‚РѕСЂРєРµ. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <!-- Автозапуск после перезагрузки (по желанию пользователя). -->
+    <!-- РђРІС‚РѕР·Р°РїСѓСЃРє РїРѕСЃР»Рµ РїРµСЂРµР·Р°РіСЂСѓР·РєРё (РїРѕ Р¶РµР»Р°РЅРёСЋ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ). -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
-    <!-- Просьба не душить фон оптимизацией батареи. -->
+    <!-- РџСЂРѕСЃСЊР±Р° РЅРµ РґСѓС€РёС‚СЊ С„РѕРЅ РѕРїС‚РёРјРёР·Р°С†РёРµР№ Р±Р°С‚Р°СЂРµРё. -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
-    <!-- Этап 4: видимость установленных приложений для Per-App VPN. -->
+    <!-- Р­С‚Р°Рї 4: РІРёРґРёРјРѕСЃС‚СЊ СѓСЃС‚Р°РЅРѕРІР»РµРЅРЅС‹С… РїСЂРёР»РѕР¶РµРЅРёР№ РґР»СЏ Per-App VPN. -->
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
         <!--
-          Поиск сторонних VPN-приложений (детектор конфликта VPN).
-          По этому фильтру видно пакеты, которые поднимают свой VpnService,
-          например блокировщик рекламы AdGuard.
+          РџРѕРёСЃРє СЃС‚РѕСЂРѕРЅРЅРёС… VPN-РїСЂРёР»РѕР¶РµРЅРёР№ (РґРµС‚РµРєС‚РѕСЂ РєРѕРЅС„Р»РёРєС‚Р° VPN).
+          РџРѕ СЌС‚РѕРјСѓ С„РёР»СЊС‚СЂСѓ РІРёРґРЅРѕ РїР°РєРµС‚С‹, РєРѕС‚РѕСЂС‹Рµ РїРѕРґРЅРёРјР°СЋС‚ СЃРІРѕР№ VpnService,
+          РЅР°РїСЂРёРјРµСЂ Р±Р»РѕРєРёСЂРѕРІС‰РёРє СЂРµРєР»Р°РјС‹ AdGuard.
         -->
         <intent>
             <action android:name="android.net.VpnService" />
@@ -44,7 +44,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.ZapretByeDPI">
+        android:theme="@style/Theme.ZapretDesyncDPI">
 
         <activity
             android:name=".MainActivity"
@@ -91,15 +91,15 @@
         </service>
 
         <!--
-          VPN-служба.
+          VPN-СЃР»СѓР¶Р±Р°.
 
-          BIND_VPN_SERVICE — системное разрешение: только система может
-          подключиться к службе, обычные приложения не могут.
-          exported=false — снаружи служба недоступна.
-          foregroundServiceType=specialUse — требование Android 14 для
-          foreground-служб, которые не попадают в стандартные типы.
-          property ... FGS_SUBTYPE — пояснение для системы, зачем нужен
-          тип specialUse.
+          BIND_VPN_SERVICE вЂ” СЃРёСЃС‚РµРјРЅРѕРµ СЂР°Р·СЂРµС€РµРЅРёРµ: С‚РѕР»СЊРєРѕ СЃРёСЃС‚РµРјР° РјРѕР¶РµС‚
+          РїРѕРґРєР»СЋС‡РёС‚СЊСЃСЏ Рє СЃР»СѓР¶Р±Рµ, РѕР±С‹С‡РЅС‹Рµ РїСЂРёР»РѕР¶РµРЅРёСЏ РЅРµ РјРѕРіСѓС‚.
+          exported=false вЂ” СЃРЅР°СЂСѓР¶Рё СЃР»СѓР¶Р±Р° РЅРµРґРѕСЃС‚СѓРїРЅР°.
+          foregroundServiceType=specialUse вЂ” С‚СЂРµР±РѕРІР°РЅРёРµ Android 14 РґР»СЏ
+          foreground-СЃР»СѓР¶Р±, РєРѕС‚РѕСЂС‹Рµ РЅРµ РїРѕРїР°РґР°СЋС‚ РІ СЃС‚Р°РЅРґР°СЂС‚РЅС‹Рµ С‚РёРїС‹.
+          property ... FGS_SUBTYPE вЂ” РїРѕСЏСЃРЅРµРЅРёРµ РґР»СЏ СЃРёСЃС‚РµРјС‹, Р·Р°С‡РµРј РЅСѓР¶РµРЅ
+          С‚РёРї specialUse.
         -->
         <service
             android:name=".service.ZapretVpnService"
@@ -116,7 +116,7 @@
         </service>
 
 
-        <!-- Плитки в шторке быстрых настроек: обход и Telegram-прокси. -->
+        <!-- РџР»РёС‚РєРё РІ С€С‚РѕСЂРєРµ Р±С‹СЃС‚СЂС‹С… РЅР°СЃС‚СЂРѕРµРє: РѕР±С…РѕРґ Рё Telegram-РїСЂРѕРєСЃРё. -->
         <service
             android:name=".service.VpnTileService"
             android:exported="true"
@@ -137,7 +137,7 @@
             </intent-filter>
         </service>
 
-        <!-- Автозапуск после перезагрузки и после обновления приложения. -->
+        <!-- РђРІС‚РѕР·Р°РїСѓСЃРє РїРѕСЃР»Рµ РїРµСЂРµР·Р°РіСЂСѓР·РєРё Рё РїРѕСЃР»Рµ РѕР±РЅРѕРІР»РµРЅРёСЏ РїСЂРёР»РѕР¶РµРЅРёСЏ. -->
         <receiver
             android:name=".service.BootReceiver"
             android:enabled="true"
@@ -150,8 +150,8 @@
         </receiver>
 
         <!--
-          Delete-intent уведомлений: возвращает шторку службы, если её смахнули,
-          пока служба ещё работает. Только для системы — exported=false.
+          Delete-intent СѓРІРµРґРѕРјР»РµРЅРёР№: РІРѕР·РІСЂР°С‰Р°РµС‚ С€С‚РѕСЂРєСѓ СЃР»СѓР¶Р±С‹, РµСЃР»Рё РµС‘ СЃРјР°С…РЅСѓР»Рё,
+          РїРѕРєР° СЃР»СѓР¶Р±Р° РµС‰С‘ СЂР°Р±РѕС‚Р°РµС‚. РўРѕР»СЊРєРѕ РґР»СЏ СЃРёСЃС‚РµРјС‹ вЂ” exported=false.
         -->
         <receiver
             android:name=".util.NotificationActionReceiver"

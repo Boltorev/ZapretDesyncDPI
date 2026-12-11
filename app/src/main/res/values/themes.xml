@@ -1,12 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
 
     <!--
-      Базовая тема Material 3.
-      NoActionBar: свой заголовок в layout, без системного ActionBar.
-      DayNight: светлая/тёмная тема выбирается системой.
+      Р‘Р°Р·РѕРІР°СЏ С‚РµРјР° Material 3.
+      NoActionBar: СЃРІРѕР№ Р·Р°РіРѕР»РѕРІРѕРє РІ layout, Р±РµР· СЃРёСЃС‚РµРјРЅРѕРіРѕ ActionBar.
+      DayNight: СЃРІРµС‚Р»Р°СЏ/С‚С‘РјРЅР°СЏ С‚РµРјР° РІС‹Р±РёСЂР°РµС‚СЃСЏ СЃРёСЃС‚РµРјРѕР№.
     -->
-    <style name="Theme.ZapretByeDPI" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.ZapretDesyncDPI" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/brand_green</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryContainer">@color/brand_green_container</item>
@@ -23,8 +23,8 @@
     </style>
 
     <!--
-      Мелкий заголовок карточки: «СОСТОЯНИЕ», «ЖУРНАЛ» и т.п.
-      Наследуем размер/шрифт от Material 3, меняем цвет и трекинг.
+      РњРµР»РєРёР№ Р·Р°РіРѕР»РѕРІРѕРє РєР°СЂС‚РѕС‡РєРё: В«РЎРћРЎРўРћРЇРќРР•В», В«Р–РЈР РќРђР›В» Рё С‚.Рї.
+      РќР°СЃР»РµРґСѓРµРј СЂР°Р·РјРµСЂ/С€СЂРёС„С‚ РѕС‚ Material 3, РјРµРЅСЏРµРј С†РІРµС‚ Рё С‚СЂРµРєРёРЅРі.
     -->
     <style name="TextAppearance.Zapret.Label" parent="TextAppearance.Material3.LabelSmall">
         <item name="android:textAllCaps">true</item>
@@ -33,3 +33,4 @@
     </style>
 
 </resources>
+
