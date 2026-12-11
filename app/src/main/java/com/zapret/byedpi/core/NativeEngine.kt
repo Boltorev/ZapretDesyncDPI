@@ -22,5 +22,6 @@ object NativeEngine {
     external fun nativeProtectLastOk(): Int
     external fun nativeSendTrace(): String
     external fun nativeLastRule(): String
+    external fun nativeConfigHosts(): String
 }
 

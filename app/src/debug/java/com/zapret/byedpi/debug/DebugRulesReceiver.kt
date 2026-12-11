@@ -22,6 +22,7 @@ class DebugRulesReceiver : BroadcastReceiver() {
         """.trimIndent()
         val rc = NativeEngine.nativeUpdateConfig(cfg)
         AppLog.i("DebugRules", "nativeUpdateConfig rc=$rc")
+        AppLog.i("DebugRules", "nativeConfigHosts=${NativeEngine.nativeConfigHosts()}")
         Thread {
             repeat(6) {
                 Thread.sleep(2000)
