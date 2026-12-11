@@ -24,6 +24,12 @@ class DebugModeReceiver : BroadcastReceiver() {
             "twimg" -> rule("native-twimg", ".twimg.com", "oob")
             "pbs" -> rule("native-pbs", "pbs.twimg.com", "oob")
             "google" -> rule("native-google", ".google.com", "tlsrec")
+            "nfrag" -> """
+                schema = 1
+                name = "native-nfrag4"
+                position_policy = "auto"
+                default = [{ type = "split_n", positions = [30, 60, 90, 120] }]
+            """.trimIndent()
             else -> """
                 schema = 1
                 name = "native-oob3"
