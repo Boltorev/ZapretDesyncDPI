@@ -111,6 +111,7 @@ dependencies {
     // JNA нужен для вызова C-экспортов libtgwsproxy.so (Telegram MTProto→WS).
     implementation 'net.java.dev.jna:jna:5.14.0@aar'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+    testImplementation 'junit:junit:4.13.2'
 
     // ЭТАП 4: RecyclerView понадобится для списка приложений и доменов.
     // Добавим зависимость тогда, когда появятся соответствующие экраны.
