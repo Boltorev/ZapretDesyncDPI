@@ -109,6 +109,9 @@ class AutoRotator(
                         AutoStateStore.resetFails(key)
                         AppLog.d("Auto", "$key: $host OK")
                     } else if (result.isServiceNeutral) {
+                        // Gate invariant: keep this predicate-based. Any new
+                        // service-neutral ProbeFailure is covered automatically;
+                        // do not replace with an explicit enum list.
                         AppLog.w(
                             "Auto",
                             "$key: $host ${result.failure} — сбой движка/порта, " +
