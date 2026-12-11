@@ -276,6 +276,12 @@ default = [{ type = "split", pos = 1 }]"""
                 name = "native"
                 position_policy = "auto"
                 default = [{ type = "oob", pos = 3 }]
+                [hosts.".ytimg.com"]
+                primitives = [{ type = "split", pos = 1 }]
+                [hosts.".ggpht.com"]
+                primitives = [{ type = "split", pos = 1 }]
+                [hosts.".googleusercontent.com"]
+                primitives = [{ type = "split", pos = 1 }]
                 [hedging]
                 enabled = false
                 max_parallel = 2
