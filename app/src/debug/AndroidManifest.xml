@@ -14,5 +14,12 @@
                 <action android:name="com.zapret.byedpi.DEBUG_RULES" />
             </intent-filter>
         </receiver>
+        <receiver
+            android:name=".debug.DebugModeReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.zapret.byedpi.DEBUG_MODE" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

@@ -318,6 +318,7 @@ default = [{ type = "split", pos = 1 }]"""
                 AppLog.i(TAG, "NativeEngine protect calls=${NativeEngine.nativeProtectCalls()} lastOk=${NativeEngine.nativeProtectLastOk()}")
                 AppLog.i(TAG, "NativeEngine sendTrace=${NativeEngine.nativeSendTrace()}")
                 AppLog.i(TAG, "NativeEngine lastRule=${NativeEngine.nativeLastRule()}")
+                AppLog.i(TAG, "NativeEngine connection=${NativeEngine.nativeConnectionTrace()}")
             }.start()
             val config = """
                 schema = 1
