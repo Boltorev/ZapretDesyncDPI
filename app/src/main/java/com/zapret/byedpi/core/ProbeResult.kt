@@ -17,7 +17,13 @@ enum class ProbeFailure {
     LOCAL_PROXY_REFUSED,
 
     /** Движок штатно перезапускается; ожидание не является отказом сервиса. */
-    ENGINE_RESTARTING
+    ENGINE_RESTARTING,
+
+    /** Native config/planner is invalid; this is not a service failure. */
+    STRATEGY_INVALID,
+
+    /** Planner could not produce a first-flight plan; does not rotate. */
+    PLANNER_ERROR
 }
 
 data class ProbeResult(
@@ -35,7 +41,9 @@ data class ProbeResult(
      */
     val isServiceNeutral: Boolean
         get() = failure == ProbeFailure.LOCAL_PROXY_REFUSED ||
-            failure == ProbeFailure.ENGINE_RESTARTING
+            failure == ProbeFailure.ENGINE_RESTARTING ||
+            failure == ProbeFailure.STRATEGY_INVALID ||
+            failure == ProbeFailure.PLANNER_ERROR
 
     /**
      * NO_DATA тоже считается провалом стратегии, а не сети: рукопожатие
