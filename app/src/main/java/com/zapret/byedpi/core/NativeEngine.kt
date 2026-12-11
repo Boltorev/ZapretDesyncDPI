@@ -26,7 +26,9 @@ object NativeEngine {
     external fun nativeConnectionTrace(): String
     external fun nativeHedgeStats(): String
     external fun nativeUdpProtect(): String
+    external fun nativeUdpProbe(): String
 }
+
 
 
 

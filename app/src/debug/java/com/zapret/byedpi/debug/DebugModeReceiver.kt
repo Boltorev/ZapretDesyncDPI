@@ -1,4 +1,4 @@
-package com.zapret.byedpi.debug
+﻿package com.zapret.byedpi.debug
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -44,6 +44,7 @@ class DebugModeReceiver : BroadcastReceiver() {
                 Thread.sleep(2000)
                 AppLog.i("DebugMode", "connection=${NativeEngine.nativeConnectionTrace()}")
                 AppLog.i("DebugMode", "udpProtect=${NativeEngine.nativeUdpProtect()}")
+                AppLog.i("DebugMode", "udpProbe=${NativeEngine.nativeUdpProbe()}")
             }
         }.start()
     }
@@ -57,3 +58,4 @@ class DebugModeReceiver : BroadcastReceiver() {
         primitives = [{ type = "$kind", pos = 3 }]
     """.trimIndent()
 }
+
