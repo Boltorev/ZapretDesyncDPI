@@ -327,7 +327,7 @@ default = [{ type = "split", pos = 1 }]"""
                 position_policy = "auto"
                 default = [{ type = "oob", pos = 3 }]
                 [hedging]
-                enabled = true
+                enabled = false
                 max_parallel = 2
             """.trimIndent()
             if (NativeEngine.nativeStart(config) != 0) {
