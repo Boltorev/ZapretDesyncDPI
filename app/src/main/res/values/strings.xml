@@ -2,7 +2,7 @@
 <resources>
 
     <!-- Общие -->
-    <string name="app_name">ByeDPI Zapret</string>
+    <string name="app_name">ZapretDesyncDPI</string>
     <string name="app_subtitle">Обход DPI на Android · движок ByeDPI</string>
     <!-- Заголовок -->
 

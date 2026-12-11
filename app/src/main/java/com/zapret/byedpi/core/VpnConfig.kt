@@ -12,7 +12,7 @@ package com.zapret.byedpi.core
  */
 object VpnConfig {
     /** Имя сессии, которое видно в системных настройках VPN. */
-    const val SESSION_NAME = "ByeDPI Zapret"
+    const val SESSION_NAME = "ZapretDesyncDPI"
 
     /**
      * MTU туннеля. Должен совпадать с tunnel.mtu в конфиге hev.

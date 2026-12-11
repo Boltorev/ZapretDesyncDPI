@@ -15,7 +15,7 @@ android {
     ndkVersion "27.0.12077973"
 
     defaultConfig {
-        applicationId "com.zapret.byedpi"
+        applicationId "com.boltorev.zapretdesyncdpi"
         minSdk 26          // Android 8.0 — минимальная поддерживаемая версия
         targetSdk 34       // Android 14
         versionCode 71

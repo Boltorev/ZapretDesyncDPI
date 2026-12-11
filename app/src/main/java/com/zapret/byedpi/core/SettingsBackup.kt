@@ -35,7 +35,7 @@ object SettingsBackup {
         return try {
         val root = JSONObject()
         root.put(KEY_VERSION, VERSION)
-        root.put(KEY_APP, "ZapretByeDPI")
+        root.put(KEY_APP, "ZapretDesyncDPI")
 
         val prefsJson = JSONObject()
         for ((key, value) in Prefs.all()) {
@@ -101,7 +101,7 @@ object SettingsBackup {
     fun looksLikeBackup(context: Context, uri: Uri): Boolean = try {
         context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { reader ->
             val head = reader.readText().take(4096)
-            head.contains("\"app\"") && head.contains("ZapretByeDPI")
+            head.contains("\"app\"") && head.contains("ZapretDesyncDPI")
         } ?: false
     } catch (t: Throwable) {
         false

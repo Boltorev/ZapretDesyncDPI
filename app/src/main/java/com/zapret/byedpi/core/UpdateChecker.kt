@@ -31,9 +31,9 @@ import kotlin.concurrent.thread
 object UpdateChecker {
     private const val TAG = "Update"
     private const val API_URL =
-        "https://api.github.com/repos/Boltorev/ZapretByeDPI/releases/latest"
+        "https://api.github.com/repos/Boltorev/ZapretDesyncDPI/releases/latest"
     const val RELEASES_URL =
-        "https://github.com/Boltorev/ZapretByeDPI/releases/latest"
+        "https://github.com/Boltorev/ZapretDesyncDPI/releases/latest"
 
     private const val PREF_LATEST = "update.latest"
     private const val PREF_CHECKED = "update.checkedAt"
