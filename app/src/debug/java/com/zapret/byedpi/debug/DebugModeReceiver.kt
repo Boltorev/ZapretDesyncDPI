@@ -43,6 +43,7 @@ class DebugModeReceiver : BroadcastReceiver() {
             repeat(6) {
                 Thread.sleep(2000)
                 AppLog.i("DebugMode", "connection=${NativeEngine.nativeConnectionTrace()}")
+                AppLog.i("DebugMode", "udpProtect=${NativeEngine.nativeUdpProtect()}")
             }
         }.start()
     }

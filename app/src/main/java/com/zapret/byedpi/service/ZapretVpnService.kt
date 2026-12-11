@@ -320,6 +320,7 @@ default = [{ type = "split", pos = 1 }]"""
                 AppLog.i(TAG, "NativeEngine lastRule=${NativeEngine.nativeLastRule()}")
                 AppLog.i(TAG, "NativeEngine connection=${NativeEngine.nativeConnectionTrace()}")
                 AppLog.i(TAG, "NativeEngine hedge=${NativeEngine.nativeHedgeStats()}")
+                AppLog.i(TAG, "NativeEngine udpProtect=${NativeEngine.nativeUdpProtect()}")
             }.start()
             val config = """
                 schema = 1
@@ -1823,6 +1824,7 @@ default = [{ type = "split", pos = 1 }]"""
         }
     }
 }
+
 
 
 

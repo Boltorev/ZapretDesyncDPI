@@ -25,6 +25,8 @@ object NativeEngine {
     external fun nativeConfigHosts(): String
     external fun nativeConnectionTrace(): String
     external fun nativeHedgeStats(): String
+    external fun nativeUdpProtect(): String
 }
+
 
 
