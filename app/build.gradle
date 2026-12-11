@@ -51,18 +51,21 @@ android {
 
     signingConfigs {
         release {
-            if (keystorePropertiesFile.exists()) {
-                storeFile rootProject.file(keystoreProperties['storeFile'])
-                storePassword keystoreProperties['storePassword']
-                keyAlias keystoreProperties['keyAlias']
-                keyPassword keystoreProperties['keyPassword']
+            def kpFile = project.rootProject.file('keystore.properties')
+            if (kpFile.exists()) {
+                def kp = new Properties()
+                kpFile.withInputStream { kp.load(it) }
+                storeFile project.rootProject.file(kp['storeFile'])
+                storePassword kp['storePassword']
+                keyAlias kp['keyAlias']
+                keyPassword kp['keyPassword']
             }
         }
     }
 
     buildTypes {
         release {
-            if (keystorePropertiesFile.exists()) {
+            if (project.rootProject.file('keystore.properties').exists()) {
                 signingConfig signingConfigs.release
             }
             // На этапе 2 обфускация не нужна: проще читать стектрейсы.
