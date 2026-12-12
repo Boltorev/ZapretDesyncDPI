@@ -885,6 +885,10 @@ class TelegramProxyService : Service() {
                     val decision = when {
                         // Данные пошли — канал найден.
                         down >= PROBE_GOOD_BYTES -> "good"
+                        // HTTP/80 часто отдаёт первые килобайты, но не добивает
+                        // до 8 КБ за окно пробы. Для 80 любой реальный down —
+                        // достаточный признак; для 443 порог остаётся строгим.
+                        !effectiveSecure && down > 0L -> "good"
                         // Клиенты есть, а ни одного CF-соединения не открылось.
                         clientsWork && cf <= 0L && elapsed >= PROBE_NO_CF_MS -> "dead"
                         // CF-соединения есть, но данных мало: 178 B от Cloudflare
