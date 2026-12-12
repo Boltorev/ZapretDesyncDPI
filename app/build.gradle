@@ -18,8 +18,8 @@ android {
         applicationId "com.boltorev.zapretdesyncdpi"
         minSdk 26          // Android 8.0 — минимальная поддерживаемая версия
         targetSdk 34       // Android 14
-        versionCode 200
-        versionName "2.0.0"
+        versionCode 201
+        versionName "2.0.1"
 
         ndk {
             // ABI, для которых собираются нативные части:
