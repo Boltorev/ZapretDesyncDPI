@@ -284,6 +284,10 @@ default = [{ type = "split", pos = 1 }]"""
                 primitives = [{ type = "split", pos = 1 }]
                 [hosts.".googleusercontent.com"]
                 primitives = [{ type = "split", pos = 1 }]
+                [hosts.".x.com"]
+                primitives = [{ type = "tlsrec", pos = 1 }]
+                [hosts.".twitter.com"]
+                primitives = [{ type = "tlsrec", pos = 1 }]
                 [hedging]
                 enabled = false
                 max_parallel = 2
