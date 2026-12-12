@@ -618,7 +618,7 @@ class TelegramProxyService : Service() {
 
                 if (stopRequested) {
                     TelegramNative.stopProxy()
-                    TelegramRuntime.update { it.copy(phase = TelegramPhase.STOPPED) }
+                    markStopped()
                     stopForegroundCompat()
                     stopSelf()
                     return@thread
@@ -678,6 +678,19 @@ class TelegramProxyService : Service() {
         }
     }
 
+    /** Clear every UI/notification field that describes a running probe. */
+    private fun markStopped() {
+        TelegramRuntime.update {
+            it.copy(
+                phase = TelegramPhase.STOPPED,
+                lastEvent = null,
+                probing = false,
+                channel = null,
+                secret = null
+            )
+        }
+    }
+
     private fun stopProxy() {
         stopRequested = true
         statsRunning = false
@@ -690,12 +703,13 @@ class TelegramProxyService : Service() {
         probeFinished = false
         probeDone = true
         if (TelegramRuntime.state.value.phase == TelegramPhase.STOPPED) {
+            markStopped()
             stopForegroundCompat()
             NotificationHelper.notifyStopped(this, NotificationHelper.Target.PROXY)
             stopSelf()
             return
         }
-        TelegramRuntime.update { it.copy(phase = TelegramPhase.STOPPED, lastEvent = null) }
+        markStopped()
         thread(name = "tgws-stop", isDaemon = true) {
             try {
                 TelegramNative.stats()?.let { AppLog.i(TAG, "stats before stop: $it") }
@@ -1256,8 +1270,8 @@ class TelegramProxyService : Service() {
                 TelegramNative.stopProxy()
             } catch (_: Throwable) {
             }
-            TelegramRuntime.update { it.copy(phase = TelegramPhase.STOPPED) }
         }
+        markStopped()
         // Плитка могла остаться в состоянии «активно» — обновляем.
         ProxyTileService.refresh(this)
         super.onDestroy()
