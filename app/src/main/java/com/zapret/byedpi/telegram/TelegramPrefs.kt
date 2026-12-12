@@ -99,7 +99,7 @@ object TelegramPrefs {
     }
 
     /** Транспорт для сети, где ещё не проверяли: последний удачный или TLS. */
-    fun secureFallback(): Boolean = Prefs.getString(KEY_SECURE_LAST, "1") == "1"
+    fun secureFallback(): Boolean = Prefs.getString(KEY_SECURE_LAST, "0") == "1"
 
     /** 32 hex-символа: 16 байт MTProto-секрета. */
     fun secret(): String {

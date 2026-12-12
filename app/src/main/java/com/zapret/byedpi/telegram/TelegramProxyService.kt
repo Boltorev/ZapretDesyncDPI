@@ -491,7 +491,11 @@ class TelegramProxyService : Service() {
         }
         val port = TelegramPrefs.port()
         val saved = TelegramPrefs.secureFor(networkKind)
-        val secure = secureOverride ?: saved ?: TelegramPrefs.secureFallback()
+        // Autoprobe always starts with HTTP/80: it is the most reliable
+        // channel on both home Wi-Fi and mobile carriers.
+        val secure = secureOverride
+            ?: if (!probeFinished && !manualChannel) false
+            else (saved ?: TelegramPrefs.secureFallback())
         /*
          * Временное отключение Cloudflare действует только CF_OVERRIDE_MS.
          * Если оно истекло — снова пробуем CF: direct-режим на сетях,
@@ -883,11 +887,10 @@ class TelegramProxyService : Service() {
                         down >= PROBE_GOOD_BYTES -> "good"
                         // Клиенты есть, а ни одного CF-соединения не открылось.
                         clientsWork && cf <= 0L && elapsed >= PROBE_NO_CF_MS -> "dead"
-                        // CF-соединения есть, но данные не идут.
-                        clientsWork && cf > 0L && down < 1024L &&
+                        // CF-соединения есть, но данных мало: 178 B от Cloudflare
+                        // не означают рабочий канал. Ждём реальный объём.
+                        clientsWork && cf > 0L && down < PROBE_GOOD_BYTES &&
                             elapsed >= PROBE_NO_DATA_MS -> "dead"
-                        // Что-то уже капает — транспорт живой, дальше решает watchdog.
-                        cf > 0L && down > 0L -> "live"
                         // Клиентов нет вовсе — проверять нечего, ждём Telegram.
                         total <= 0L && elapsed >= NO_CLIENTS_MS -> "idle"
                         else -> ""
@@ -913,19 +916,6 @@ class TelegramProxyService : Service() {
                                 TAG,
                                 "автоподбор: канал ${channelLabelFor(effectiveSecure)} рабочий " +
                                     "(cf=$cf, down=${humanBytes(down)})"
-                            )
-                        }
-
-                        "live" -> {
-                            probeDone = true
-                            probeFinished = true
-                            secureOverride = null
-                            rememberChannel(effectiveSecure, "автоподбор: CF отвечает")
-                            TelegramRuntime.update { it.copy(probing = false) }
-                            AppLog.i(
-                                TAG,
-                                "автоподбор: канал ${channelLabelFor(effectiveSecure)} отвечает " +
-                                    "(cf=$cf, down=${humanBytes(down)}), подбор закончен"
                             )
                         }
 
