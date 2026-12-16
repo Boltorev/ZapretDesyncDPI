@@ -61,5 +61,11 @@
     "cargo_test_workspace": "122 passed, 0 failed",
     "dpi_core": 83,
     "dpi_sim": 39
+  },
+  "x_com": {
+    "direct_tls_no_vpn": "Read timed out during TLS handshake",
+    "no_desync_engine": "0/2; control example.com ok",
+    "logged_config": "default=[] hosts=[]",
+    "verdict": "carrier-side, same as i.ytimg.com"
   }
 }

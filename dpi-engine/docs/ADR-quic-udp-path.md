@@ -350,4 +350,4 @@ requests, so DNS is a separate residual issue, not the QUIC handshake.
 
 ---
 
-**Superseded 2026-12-16 (legacy removal commit `bc57012`, ADR-0014):** ciadpi/ByeDPI has been removed; there is no `engine.native=false` switch and no runtime ciadpi fallback. Current path: `app -> VpnService -> hev -> RustRoute`. See `REPORT-SUCCESSOR.md` and `STATE.md`. Original text above is historical.
+**Superseded 2026-12-16 (legacy removal commit `bc57012`, ADR-0014):** ciadpi/ByeDPI has been removed; there is no `engine.native=false` switch and no runtime ciadpi fallback. Current path: `app -> VpnService -> hev -> RustRoute`. See `REPORT-SUCCESSOR.md`, `STATE.md`, and `RELEASE-FACTS.md` (repo root). Original text above is historical.

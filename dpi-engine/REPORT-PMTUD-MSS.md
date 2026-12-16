@@ -108,3 +108,31 @@ media rules did not cause the 0/4 result.
 - `reports/pmtud-mss/no-desync-config.toml`, `no-desync-ytimg.json`,
   `no-desync-config-log.txt` — actual no-desync strategy.
 - `reports/pmtud-mss/cargo-tests.txt` — 122-test output.
+
+
+## x.com decisive test (2026-12-16)
+
+### Direct TLS without VPN (Mobile LTE)
+
+`DebugTlsHttpReceiver` with VPN stopped, host `x.com`, path `/`, HTTPS hostname
+verification:
+
+```
+E/Zapret/TlsHttpProbe: direct TLS/HTTP failed: Read timed out
+```
+
+### Through engine, no-desync
+
+Debug config `default=[]`, no host rules. Actual log:
+
+```
+DebugSwap: nativeUpdateConfig rc=0 hosts=default=[] hosts=[]
+control example.com: ok
+x.com: 0/2 ok (0 transport), tls=None
+```
+
+**Verdict: branch "both hosts carrier-side".** Direct x.com TLS fails without
+VPN, same as i.ytimg.com; control host passes. Engine no-desync also produces
+0/2. No body-phase instrumentation is justified by these data, and no engine
+fix is claimed. Stage 5 remains blocked pending a user-provided generic egress
+endpoint.

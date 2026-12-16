@@ -150,3 +150,11 @@ not affected. Do not present this as a fixed state.
 
 `com.boltorev.zapretdesyncdpi` is a new app. There is no migration of settings
 from `com.zapret.byedpi`; both icons can coexist until the old app is removed.
+
+
+## R-017: release keystore is not in the repository
+
+`keystore/release.keystore` and `keystore.properties` are local and ignored by
+git. Losing them means future APKs cannot be installed over 2.0.x; all 2.0.0,
+2.0.1 and 2.0.4 use the same certificate. Back up the keystore and passwords
+separately from the repository.

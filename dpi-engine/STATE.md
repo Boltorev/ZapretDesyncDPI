@@ -8,6 +8,7 @@
 - **Latest published release — v2.0.4** (2026-12-12). v2.0.0, v2.0.1 and
   v2.0.4 are published; v2.0.2/v2.0.3 were never published; no v2.0.5.
   Facts: `RELEASE-FACTS.md`.
+- **x.com direct/no-desync test — carrier-side:** direct TLS without VPN to x.com times out at handshake; no-desync engine `default=[] hosts=[]` also gives 0/2 while control example.com is ok. Same branch as i.ytimg.com; no engine fix claimed.
 - **PMTUD/MSS hypothesis — REJECTED** on Mobile LTE: MSS 0/1220/1200/1160 and
   TUN MTU 1500/1400/1360/1280 all leave x.com and i.ytimg.com at 0/2 while
   control example.com is 2/2. Direct TLS to i.ytimg.com without VPN also
@@ -51,8 +52,10 @@ path. `engine.native_tun=false` remains the default; native TUN is deferred.
 
 ## Current next step
 
-1. Stage 5 remains blocked: do not implement ProxyWs over MTProto. Await owner
-   approval for a generic user-provided SOCKS5/HTTP-CONNECT endpoint if needed.
+1. Stage 5 remains blocked: do not implement ProxyWs over MTProto. Both
+   x.com and i.ytimg.com are carrier-side (direct TLS fails); request an
+   owner-provided generic SOCKS5/HTTP-CONNECT endpoint, stored locally and not
+   logged. Without it live acceptance is impossible; fix is not claimed.
 2. Mobile X and i.ytimg.com remain open; PMTUD/MSS is ruled out for this LTE
    path. Next diagnostic would require an external generic egress or a
    non-local network control, not another local MTU guess.

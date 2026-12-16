@@ -1,0 +1,3 @@
+﻿12-16 19:12:19.647 I/ActivityManager( 1746): Broadcasting: Intent { act=com.zapret.byedpi.DEBUG_SWAP flg=0x400000 cmp=com.boltorev.zapretdesyncdpi/com.zapret.byedpi.debug.DebugSwapReceiver }
+12-16 19:12:19.648 I/ActivityManager( 1746): Enqueued broadcast Intent { act=com.zapret.byedpi.DEBUG_SWAP flg=0x400000 cmp=com.boltorev.zapretdesyncdpi/com.zapret.byedpi.debug.DebugSwapReceiver }: 0
+12-16 19:12:19.659 I/Zapret/DebugSwap(26159): nativeUpdateConfig rc=0 hosts=default=[] hosts=[]
