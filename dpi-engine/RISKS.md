@@ -82,3 +82,13 @@ listener or kill established streams on a real device.
 `model.rs` contains hot-swap and legacy-restart oracles. They are test models,
 not production implementations. Do not ship them as the engine or claim that
 hot swap is implemented.
+
+
+## R-011: Stage 5 egress is blocked by protocol
+
+The existing Telegram WS proxy is an MTProto proxy with a Telegram DC table,
+not an HTTP CONNECT/WS generic tunnel. It cannot carry x.com/i.ytimg.com.
+Stage 5 is stopped at Gate 0; no per-host proxy runtime exists. A future
+generic egress needs a new endpoint and explicit owner approval, and would
+expose target hostnames/timing/volume to that operator (TLS content remains
+encrypted). Never stuff arbitrary traffic into the Telegram-only proxy.

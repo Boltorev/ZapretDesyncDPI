@@ -293,3 +293,9 @@ Details: `baseline/ab-pbs-literal/SUMMARY.md`.
 4. Keep `probe.json`, `verdict.json`, `live-summary.json` as Stage-0 evidence.
 
 Stage 0 verdict: **ЗАКРЫТ с caveats** (not "НЕ ЗАКРЫТ").
+
+
+## Stage 5 proxy egress
+
+No proxy measurements were taken: Gate 0 found the existing WS proxy is
+Telegram-only MTProto, so no generic per-host egress route exists to benchmark.

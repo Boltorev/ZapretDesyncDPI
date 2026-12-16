@@ -168,3 +168,19 @@ change.
 **Consequence:** old and new packages can coexist; the README warns users to
 remove the old version. Release profile is size/LTO/strip/abort-optimized.
 v2.0.0 was published on GitHub after this ADR.
+
+
+## ADR-0016: Stage 5 proxy egress blocked at Gate 0
+
+**Decision:** do not implement per-host ProxyWs on the existing Telegram WS
+proxy. It is Telegram-only MTProto, not a generic host:port tunnel.
+
+**Evidence:** `TelegramProxyController` builds `tg://proxy` links,
+`TelegramPrefs.secret()` is a 16-byte MTProto secret, `StartProxy` accepts
+`dcIps` rather than a target, `libtgwsproxy.so` contains Telegram DC IPs and
+`.web.telegram.org`, and the UI labels it «Локальный MTProto → WebSocket».
+Details: `docs/ADR-proxy-egress.md`.
+
+**Consequence:** Stage 5 stops before Phase 1. A future generic egress
+(WS/HTTP CONNECT or SOCKS5) requires owner approval for a new external
+endpoint and an explicit privacy disclosure. No code or flag was added.
