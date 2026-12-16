@@ -28,6 +28,12 @@ adequate for fixture validation, not for Stage 4 QUIC work. The previous
 `assets/quic_initial.bin` is a ciadpi fake blob, not a real Initial, and must not
 be used as ground truth.
 
+**Update 2026-12-16:** Keep `assets/quic_initial.bin` — it is intentionally a
+ciadpi-compatible fake Initial used to send 11 decoys before the real Initial
+(`-a 11` parity), confirmed by live YouTube Level 2. It must NOT be used as
+QUIC parser ground truth and must NOT be "fixed" by deleting it.
+
+
 ## R-004a: QUIC corpus is incomplete until captured
 
 Desktop Chrome and mobile Chrome use different QUIC stacks/profiles. A corpus
@@ -43,6 +49,11 @@ autodetect regex expects `socks5: 127.0.0.1:<port>` or `SOCKS5 ожидаетс�
 127.0.0.1:<port>`; a future log format change silently falls back to 1080. The
 harness fails closed (`status=blocked_no_device` / non-zero), but a green device
 run has not been observed yet.
+
+**Update 2026-12-16:** Green device runs are now observed (ADB install/start,
+SOCKS probes, screenshots, logcat). The harness remains a local Windows gate;
+CI on Linux does not cover it.
+
 
 ## R-005a: CI does not cover the Windows linker path
 
@@ -71,17 +82,34 @@ shipping decision.
 tested against hand-written negatives only. Stage 1's criterion explicitly
 requires fuzzing without panics/UB; do not claim it before running it.
 
+**Update 2026-12-16 — CLOSED:** fuzzing ran with address sanitizer on
+`tls_and_quic`; short run 498 523 runs, long run 2 213 512 runs / 301 s,
+0 crashes, 0 artifacts (`reports/fuzz-summary.json`, `reports/fuzz-long.txt`).
+This closes the Stage-1 fuzz criterion for that target, not all possible
+inputs.
+
+
 ## R-009: no Android integration
 
 There is no `.so`, JNI bridge, `protect()` path, dynamic port or hot-swap runtime
 in this repository. Stage 2 must prove that switching strategy does not close the
 listener or kill established streams on a real device.
 
+**Update 2026-12-16 — superseded:** `.so`, JNI bridge, `protect()`, dynamic
+port and hot-swap runtime exist and were exercised on-device; see
+`REPORT-STAGE2-final.md`, `REPORT-STAGE3-final.md` and `REPORT-SUCCESSOR.md`.
+
+
 ## R-010: accidental scope creep
 
 `model.rs` contains hot-swap and legacy-restart oracles. They are test models,
 not production implementations. Do not ship them as the engine or claim that
 hot swap is implemented.
+
+
+**Update 2026-12-16:** hot-swap is implemented in `dpi-core` (`HotSwapRouter`,
+`nativeUpdateConfig`) and was confirmed by live download probes; do its
+existing evidence at face value. Do not claim it only from test models.
 
 
 ## R-011: Stage 5 egress is blocked by protocol
@@ -92,3 +120,33 @@ Stage 5 is stopped at Gate 0; no per-host proxy runtime exists. A future
 generic egress needs a new endpoint and explicit owner approval, and would
 expose target hostnames/timing/volume to that operator (TLS content remains
 encrypted). Never stuff arbitrary traffic into the Telegram-only proxy.
+
+
+## R-012: no runtime rollback to ciadpi
+
+ciadpi/ByeDPI was removed. Rollback is only installing the old separate app
+(`com.zapret.byedpi`), not a runtime fallback in the new app. The new app has
+no `engine.native` switch.
+
+## R-013: open mobile edge cases
+
+X app on some mobile LTE networks shows «Нет подключения»; YouTube previews
+(`i.ytimg.com`) can remain grey. Direct TLS to i.ytimg.com without VPN also
+timed out on the tested LTE path (2026-12-16). PMTUD/MSS sweep did not change
+either result; these remain open unless an external egress is approved.
+
+## R-014: Stage 4 platform limitation
+
+Native TUN dataplane remains deferred; Android VpnService/kernel on the test
+device did not deliver IPv4 to the native TUN fd. hev-socks5-tunnel remains in
+the chain.
+
+## R-015: DNS residue
+
+Background Chromium analytics can log `ERR_NAME_NOT_RESOLVED`; main traffic is
+not affected. Do not present this as a fixed state.
+
+## R-016: new applicationId — no seamless update
+
+`com.boltorev.zapretdesyncdpi` is a new app. There is no migration of settings
+from `com.zapret.byedpi`; both icons can coexist until the old app is removed.

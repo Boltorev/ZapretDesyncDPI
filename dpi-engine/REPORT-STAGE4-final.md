@@ -53,6 +53,9 @@ VpnService/kernel. Это не баг движка и не десинк/план
 - native TUN не дефолт;
 - Stage 3 — CLOSED, Stage 4 — DEFERRED.
 
+**Superseded 2026-12-16 (legacy removal commit `bc57012`, ADR-0014):** ciadpi/ByeDPI has been removed; there is no `engine.native=false` switch and no runtime ciadpi fallback. Current path: `app -> VpnService -> hev -> RustRoute`. See `REPORT-SUCCESSOR.md` and `STATE.md`. Original text above is historical.
+
+
 ## 5. Условия возврата к Stage 4
 
 Только по варианту 2:

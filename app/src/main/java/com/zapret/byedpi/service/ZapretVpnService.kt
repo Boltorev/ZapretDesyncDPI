@@ -262,6 +262,9 @@ default = [{ type = "split", pos = 1 }]"""
         try {
             val pfd = establishTunnel()
             tunnel = pfd
+            val mssClamp = Prefs.getString("engine.mss_clamp", "0").toIntOrNull()?.coerceIn(0, 1460) ?: 0
+            NativeEngine.nativeSetMssClamp(mssClamp)
+            AppLog.i(TAG, "MSS clamp=$mssClamp")
             val setRc = NativeEngine.nativeSetService(this)
             AppLog.i(TAG, "NativeEngine setService rc=$setRc")
             Thread {
@@ -436,9 +439,12 @@ default = [{ type = "split", pos = 1 }]"""
      */
     private fun createTunnel(): ParcelFileDescriptor? {
         AppLog.i(TAG, "createTunnel: addr=${VpnConfig.ADDRESS_V4}/${VpnConfig.PREFIX_V4} route=0.0.0.0/0 ipv6=${VpnConfig.ENABLE_IPV6}")
+        val tunMtu = Prefs.getString("engine.tun_mtu", VpnConfig.MTU.toString())
+            .toIntOrNull()?.coerceIn(1200, 1500) ?: VpnConfig.MTU
+        AppLog.i(TAG, "TUN MTU=$tunMtu")
         val builder = Builder()
             .setSession(VpnConfig.SESSION_NAME)
-            .setMtu(VpnConfig.MTU)
+            .setMtu(tunMtu)
             .addAddress(VpnConfig.ADDRESS_V4, VpnConfig.PREFIX_V4)
             .addRoute("0.0.0.0", 0)
 

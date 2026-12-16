@@ -1,0 +1,5 @@
+﻿12-16 18:59:13.811 I/Zapret/DebugSwap(22308): nativeUpdateConfig rc=0
+12-16 19:00:31.071 I/adbd    ( 4949): adbd service requested 'shell,v2,raw:am broadcast -n com.boltorev.zapretdesyncdpi/com.zapret.byedpi.debug.DebugSwapReceiver -a com.zapret.byedpi.DEBUG_SWAP'
+12-16 19:00:31.096 I/ActivityManager( 1746): Broadcasting: Intent { act=com.zapret.byedpi.DEBUG_SWAP flg=0x400000 cmp=com.boltorev.zapretdesyncdpi/com.zapret.byedpi.debug.DebugSwapReceiver }
+12-16 19:00:31.097 I/ActivityManager( 1746): Enqueued broadcast Intent { act=com.zapret.byedpi.DEBUG_SWAP flg=0x400000 cmp=com.boltorev.zapretdesyncdpi/com.zapret.byedpi.debug.DebugSwapReceiver }: 0
+12-16 19:00:31.108 I/Zapret/DebugSwap(22579): nativeUpdateConfig rc=0 hosts=default=[] hosts=[]

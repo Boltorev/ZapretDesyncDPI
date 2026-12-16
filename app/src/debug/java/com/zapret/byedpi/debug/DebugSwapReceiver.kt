@@ -17,6 +17,6 @@ class DebugSwapReceiver : BroadcastReceiver() {
             default = [{ type = "split", pos = 1 }]
         """.trimIndent()
         val rc = NativeEngine.nativeUpdateConfig(cfg)
-        AppLog.i("DebugSwap", "nativeUpdateConfig rc=$rc")
+        AppLog.i("DebugSwap", "nativeUpdateConfig rc=$rc hosts=${NativeEngine.nativeConfigHosts()}")
     }
 }

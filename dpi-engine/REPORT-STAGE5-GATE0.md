@@ -1,6 +1,6 @@
 # ОТЧЁТ — ЭТАП 5: Proxy egress fallback
 
-**commit:** не создан (Gate 0: код не изменялся; локальный docs-коммит после отчёта)
+**commit:** `2fa6223` (docs; Stage 5 code = 0)
 **diffstat:** 0 файлов кода, 0 строк
 **Вердикт этапа:** **НЕ ЗАКРЫТ — Gate 0 STOP (Telegram-only транспорт)**
 

@@ -1,6 +1,6 @@
 # Successor App — ZapretDesyncDPI
 
-**Status: identity migrated; v2.0.0 published.**
+**Status: identity migrated; latest published v2.0.4.**
 
 ## Android identity
 

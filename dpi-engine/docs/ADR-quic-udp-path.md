@@ -347,3 +347,7 @@ video (MediaCodec Render frames), with no `ERR_CONNECTION_CLOSED` or
 `SocketTimeoutException` in the late log. This is the Level 2-positive live
 outcome. `ERR_NAME_NOT_RESOLVED` remains for some Chromium sync/analytics
 requests, so DNS is a separate residual issue, not the QUIC handshake.
+
+---
+
+**Superseded 2026-12-16 (legacy removal commit `bc57012`, ADR-0014):** ciadpi/ByeDPI has been removed; there is no `engine.native=false` switch and no runtime ciadpi fallback. Current path: `app -> VpnService -> hev -> RustRoute`. See `REPORT-SUCCESSOR.md` and `STATE.md`. Original text above is historical.

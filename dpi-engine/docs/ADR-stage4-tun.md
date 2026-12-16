@@ -178,3 +178,7 @@ Poll wakes for the initial IPv6 RS, then no IPv4 readiness arrives; in-app TCP
 probe times out from 10.10.10.10. All engine-side checks are clean, so this is
 an Android VpnService/kernel IPv4 delivery issue for this fd, not a smoltcp or
 bridge bug. No host/parity.
+
+---
+
+**Superseded 2026-12-16 (legacy removal commit `bc57012`, ADR-0014):** ciadpi/ByeDPI has been removed; there is no `engine.native=false` switch and no runtime ciadpi fallback. Current path: `app -> VpnService -> hev -> RustRoute`. See `REPORT-SUCCESSOR.md` and `STATE.md`. Original text above is historical.

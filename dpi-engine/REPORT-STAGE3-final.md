@@ -104,6 +104,9 @@ CI [`ci-run.txt`](ZapretByeDPI/dpi-engine/reports/ci-run.txt) — exit 0.
 
 Пересмотр этих решений — только на Stage 4.
 
+**Superseded 2026-12-16 (legacy removal commit `bc57012`, ADR-0014):** ciadpi/ByeDPI has been removed; there is no `engine.native=false` switch and no runtime ciadpi fallback. Current path: `app -> VpnService -> hev -> RustRoute`. See `REPORT-SUCCESSOR.md` and `STATE.md`. Original text above is historical.
+
+
 ---
 
 ## 8. Артефакты

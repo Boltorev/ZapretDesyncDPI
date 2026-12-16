@@ -11,7 +11,7 @@ use crate::socks5::{accept_handshake, send_reply, Target};
 use crate::strategy::Strategy;
 use crate::writer::{write_raw_segments, RawTransport};
 use std::io;
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicU16, AtomicUsize, Ordering};
 use std::sync::Arc;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
@@ -26,6 +26,15 @@ const MAX_UDP_ASSOCIATIONS: usize = 64;
 const UDP_IDLE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(60);
 const QUIC_FAKE_COUNT: usize = 11;
 static UDP_PROTECT_TRACE: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
+static MSS_CLAMP: AtomicU16 = AtomicU16::new(0);
+
+pub fn set_mss_clamp(mss: u16) {
+    MSS_CLAMP.store(mss, Ordering::Release);
+}
+
+pub fn mss_clamp() -> u16 {
+    MSS_CLAMP.load(Ordering::Acquire)
+}
 
 pub fn protect_raw_fd(fd: i32) -> bool {
     #[cfg(unix)]
@@ -695,6 +704,19 @@ async fn connect_protected(host: &str, port: u16) -> io::Result<TcpStream> {
         {
             use std::os::fd::AsRawFd;
             let _ = protect_fd(socket.as_raw_fd());
+            let mss = MSS_CLAMP.load(Ordering::Acquire);
+            if mss > 0 {
+                let value: libc::c_int = mss as libc::c_int;
+                unsafe {
+                    let _ = libc::setsockopt(
+                        socket.as_raw_fd(),
+                        libc::IPPROTO_TCP,
+                        libc::TCP_MAXSEG,
+                        &value as *const _ as *const libc::c_void,
+                        std::mem::size_of::<libc::c_int>() as libc::socklen_t,
+                    );
+                }
+            }
         }
         match socket.connect(addr).await {
             Ok(stream) => return Ok(stream),

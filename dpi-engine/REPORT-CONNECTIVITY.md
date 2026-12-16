@@ -114,4 +114,4 @@ No `.x.com` rule was added; default strategy works on the working path.
 `x.com` without VPN fails on both networks, so no per-host DPI strategy is
 justified by this data.
 
-Release v2.0.0 remains unpublished.
+Release status: v2.0.4 is the latest published release (2.0.0/2.0.1/2.0.4 published); see `RELEASE-FACTS.md`.

@@ -17,6 +17,7 @@ object NativeEngine {
     external fun nativeStartTun(fd: Int): Int
     external fun nativeStop(): Int
     external fun nativeUpdateConfig(config: String): Int
+    external fun nativeSetMssClamp(mss: Int): Int
     external fun nativeProtectFd(fd: Int): Int
     external fun nativeIsRunning(): Int
     external fun nativeProtectCalls(): Int

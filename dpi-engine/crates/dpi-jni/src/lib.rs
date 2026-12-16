@@ -231,6 +231,16 @@ pub extern "system" fn Java_com_zapret_byedpi_core_NativeEngine_nativeUpdateConf
 }
 
 #[no_mangle]
+pub extern "system" fn Java_com_zapret_byedpi_core_NativeEngine_nativeSetMssClamp(
+    _env: JNIEnv,
+    _class: JClass,
+    mss: jint,
+) -> jint {
+    dpi_core::server::set_mss_clamp(mss.max(0) as u16);
+    0
+}
+
+#[no_mangle]
 pub extern "system" fn Java_com_zapret_byedpi_core_NativeEngine_nativeProtectFd(
     _env: JNIEnv,
     _class: JClass,

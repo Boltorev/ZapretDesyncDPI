@@ -1,0 +1,15 @@
+﻿12-16 18:58:43.231 E/Zapret/TlsHttpProbe(22308): direct TLS/HTTP failed: Read timed out
+12-16 18:58:43.231 E/Zapret/TlsHttpProbe(22308): java.net.SocketTimeoutException: Read timed out
+12-16 18:58:43.231 E/Zapret/TlsHttpProbe(22308): 	at java.net.SocketInputStream.socketRead0(Native Method)
+12-16 18:58:43.231 E/Zapret/TlsHttpProbe(22308): 	at java.net.SocketInputStream.socketRead(SocketInputStream.java:118)
+12-16 18:58:43.231 E/Zapret/TlsHttpProbe(22308): 	at java.net.SocketInputStream.read(SocketInputStream.java:173)
+12-16 18:58:43.231 E/Zapret/TlsHttpProbe(22308): 	at java.net.SocketInputStream.read(SocketInputStream.java:143)
+12-16 18:58:43.231 E/Zapret/TlsHttpProbe(22308): 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:1015)
+12-16 18:58:43.231 E/Zapret/TlsHttpProbe(22308): 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:979)
+12-16 18:58:43.231 E/Zapret/TlsHttpProbe(22308): 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.-$$Nest$mprocessDataFromSocket(ConscryptEngineSocket.java:0)
+12-16 18:58:43.231 E/Zapret/TlsHttpProbe(22308): 	at com.android.org.conscrypt.ConscryptEngineSocket.doHandshake(ConscryptEngineSocket.java:244)
+12-16 18:58:43.231 E/Zapret/TlsHttpProbe(22308): 	at com.android.org.conscrypt.ConscryptEngineSocket.startHandshake(ConscryptEngineSocket.java:226)
+12-16 18:58:43.231 E/Zapret/TlsHttpProbe(22308): 	at com.zapret.byedpi.debug.DebugTlsHttpReceiver.onReceive$lambda$1(DebugTlsHttpReceiver.kt:27)
+12-16 18:58:43.231 E/Zapret/TlsHttpProbe(22308): 	at com.zapret.byedpi.debug.DebugTlsHttpReceiver.$r8$lambda$1frVVC65i3sBIucGnPthIPmA_sM(DebugTlsHttpReceiver.kt:0)
+12-16 18:58:43.231 E/Zapret/TlsHttpProbe(22308): 	at com.zapret.byedpi.debug.DebugTlsHttpReceiver$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+12-16 18:58:43.231 E/Zapret/TlsHttpProbe(22308): 	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:30)

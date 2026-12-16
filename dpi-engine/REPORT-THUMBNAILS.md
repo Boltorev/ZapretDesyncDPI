@@ -44,6 +44,6 @@ No claim that thumbnails are fixed. Next options: force TCP for image CDN
 - Test APK:
   `artifacts/ZapretDesyncDPI-2.0.0-universal-debug.apk`
   SHA256 `79BE28EBA72D16410B87541F67BE092DBA11748F7B45710798E8EC53A1E0F455`.
-- v2.0.0 GitHub Release was published after this diagnosis.
+- v2.0.0/2.0.1/2.0.4 releases published; details in `RELEASE-FACTS.md`.
 - The issue remains open; this report is the source of truth for the
   thumbnail diagnosis and the fact that it is not fixed.
