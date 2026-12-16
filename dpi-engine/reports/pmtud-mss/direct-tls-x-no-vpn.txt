@@ -1,0 +1,8 @@
+﻿12-16 19:13:56.281 E/Zapret/TlsHttpProbe(27687): direct TLS/HTTP failed: Read timed out
+12-16 19:13:56.281 E/Zapret/TlsHttpProbe(27687): java.net.SocketTimeoutException: Read timed out
+12-16 19:13:56.281 E/Zapret/TlsHttpProbe(27687): 	at java.net.SocketInputStream.socketRead0(Native Method)
+12-16 19:13:56.281 E/Zapret/TlsHttpProbe(27687): 	at java.net.SocketInputStream.socketRead(SocketInputStream.java:118)
+12-16 19:13:56.281 E/Zapret/TlsHttpProbe(27687): 	at java.net.SocketInputStream.read(SocketInputStream.java:173)
+12-16 19:13:56.281 E/Zapret/TlsHttpProbe(27687): 	at java.net.SocketInputStream.read(SocketInputStream.java:143)
+12-16 19:13:56.281 E/Zapret/TlsHttpProbe(27687): 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.readFromSocket(ConscryptEngineSocket.java:1015)
+12-16 19:13:56.281 E/Zapret/TlsHttpProbe(27687): 	at com.android.org.conscrypt.ConscryptEngineSocket$SSLInputStream.processDataFromSocket(ConscryptEngineSocket.java:979)
