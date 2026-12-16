@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "device": "Xiaomi 22071212AG",
+  "network": "Mobile LTE, Wi-Fi disabled",
+  "app": "2.0.4 debug + local flags",
+  "mss_sweep": {
+    "0": {
+      "x.com": "0/2",
+      "i.ytimg.com": "0/2",
+      "example.com": "2/2"
+    },
+    "1220": {
+      "x.com": "0/2",
+      "i.ytimg.com": "0/2",
+      "example.com": "2/2"
+    },
+    "1200": {
+      "x.com": "0/2",
+      "i.ytimg.com": "0/2",
+      "example.com": "2/2"
+    },
+    "1160": {
+      "x.com": "0/2",
+      "i.ytimg.com": "0/2",
+      "example.com": "2/2"
+    }
+  },
+  "mtu_sweep": {
+    "1280": {
+      "x.com": "0/2",
+      "i.ytimg.com": "0/2",
+      "example.com": "2/2"
+    },
+    "1360": {
+      "x.com": "0/2",
+      "i.ytimg.com": "0/2",
+      "example.com": "2/2"
+    },
+    "1400": {
+      "x.com": "0/2",
+      "i.ytimg.com": "0/2",
+      "example.com": "2/2"
+    },
+    "1500": {
+      "x.com": "0/2",
+      "i.ytimg.com": "0/2",
+      "example.com": "2/2"
+    }
+  },
+  "direct_tls_i_ytimg_no_vpn": "Read timed out during TLS handshake (HTTPS hostname verification enabled)",
+  "no_desync": {
+    "logged_config": "default=[] hosts=[]",
+    "x.com": "not tested",
+    "i.ytimg.com": "0/2",
+    "control_example_com": "ok"
+  },
+  "hypothesis": "PMTUD/MSS rejects: not supported by measurements",
+  "release": "no 2.0.5 released; latest published v2.0.4",
+  "tests": {
+    "cargo_test_workspace": "122 passed, 0 failed",
+    "dpi_core": 83,
+    "dpi_sim": 39
+  }
+}
