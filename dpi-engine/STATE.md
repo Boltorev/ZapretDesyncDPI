@@ -2,6 +2,7 @@
 
 ## Current
 
+- **Gate 1 — BLOCKED (no endpoint).** `DebugTlsHttpReceiver` supports debug-only SOCKS5/HTTP CONNECT + IP pinning; build successful; upstream not tested because owner has no endpoint. Stage 5 remains blocked.
 - **Stage 5 proxy egress — BLOCKED at Gate 0.** Existing TG WS proxy is
   Telegram-only MTProto, not a generic host:port tunnel; no Stage 5 code.
   See `REPORT-STAGE5-GATE0.md` and `docs/ADR-proxy-egress.md`.
@@ -72,3 +73,10 @@ path. `engine.native_tun=false` remains the default; native TUN is deferred.
 - Release verification for v2.0.4 used `./gradlew assembleRelease`,
   `apksigner verify --print-certs` and SHA256SUMS asset checks; not
   `assembleDebug`. Hashes/certificate: `RELEASE-FACTS.md` (repo root).
+
+
+## Gate 1 update (2026-12-16)
+
+Owner reports no generic endpoint. Debug probe supports `socks5`/`http_connect` and
+`ip` pinning but no upstream test was run. No Stage 5 code, no 2.0.5 release.
+See `REPORT-GATE1.md`.

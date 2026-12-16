@@ -67,5 +67,13 @@
     "no_desync_engine": "0/2; control example.com ok",
     "logged_config": "default=[] hosts=[]",
     "verdict": "carrier-side, same as i.ytimg.com"
+  },
+  "gate1": {
+    "status": "blocked",
+    "endpoint": "not provided by owner",
+    "upstream_tests": "not run",
+    "stage5_code": "none",
+    "release": "no 2.0.5",
+    "debug_probe": "socks5/http_connect/pinning implemented, build successful, not upstream-tested"
   }
 }

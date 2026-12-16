@@ -158,3 +158,10 @@ from `com.zapret.byedpi`; both icons can coexist until the old app is removed.
 git. Losing them means future APKs cannot be installed over 2.0.x; all 2.0.0,
 2.0.1 and 2.0.4 use the same certificate. Back up the keystore and passwords
 separately from the repository.
+
+
+## R-018: Gate 1 generic egress endpoint unavailable
+
+The owner currently has no generic SOCKS5/HTTP CONNECT endpoint. The debug probe
+supports one, but Gate 1 cannot be run; Stage 5 remains blocked and no 2.0.5 is
+released. Do not substitute the Telegram MTProto proxy or a public proxy.
