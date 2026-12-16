@@ -37,3 +37,20 @@ TLSREC), но оба получили сетевой отказ/таймаут; 
 
 `2.0.5` не выпускается. Для Stage 5 нужен owner-provided generic endpoint;
 без него live-приёмка невозможна.
+
+## WiFi A/B (2026-12-16, 19:40–19:42)
+
+Same device/browser, Wi-Fi enabled, LTE fallback available.
+
+- ByeDPI 0.7.4.5 (OOB3): browser x.com **FINISH_LOAD**, nav=2532 ms, ssl=121 ms.
+- RustRoute 2.0.4 production config (default TUN MTU 1280): browser x.com
+  **FINISH_LOAD**, nav=1374 ms, ssl=217 ms.
+- Diagnostic run with `engine.tun_mtu=1500`: RustRoute x.com
+  `ERR_CONNECTION_CLOSED` (7381 ms); resetting to 1280 restored FINISH_LOAD.
+  This was the default-off diagnostic flag, not 2.0.4's default.
+
+**Verdict WiFi:** both apps work; no WiFi regression. LTE result (both fail)
+remains carrier-side. No 2.0.5 released.
+
+Raw lines: `reports/x-ab/byedpi-0.7.4.5-x-wifi.txt`,
+`rustroute-2.0.4-x-wifi.txt`, `rustroute-2.0.4-x-wifi-mtu1500.txt`.

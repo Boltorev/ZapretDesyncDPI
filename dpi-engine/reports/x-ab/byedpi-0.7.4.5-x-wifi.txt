@@ -1,0 +1,1 @@
+﻿12-16 19:40:26.168 D/MiuiContents(6502): [Perf] onLoadComplete json={"connectDelay":121,"dnsDelay":0,"errorDescription":"OK","failedAt":-1,"loaderStart":6,"navDurationMs":2532,"nav_id":1,"netError":0,"reason":"FINISH_LOAD","sslDelay":121,"url":"https://x.com/"}

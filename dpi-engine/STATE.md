@@ -96,3 +96,11 @@ x.com -> `ERR_TIMED_OUT` (30000 ms). RustRoute 2.0.4 with `.x.com` TLSREC ->
 browser x.com `ERR_CONNECTION_CLOSED` (6493 ms). Both fail on the same LTE path;
 no regression. 0.9.30 APK was not available locally; 0.7.4.5 used as instructed.
 See `REPORT-X-AB.md` and `reports/x-ab/`.
+
+
+## WiFi A/B (2026-12-16)
+
+ByeDPI 0.7.4.5 x.com browser: FINISH_LOAD nav=2532 ms. RustRoute 2.0.4
+production (default MTU 1280) x.com: FINISH_LOAD nav=1374 ms. A diagnostic
+`engine.tun_mtu=1500` run failed (ERR_CONNECTION_CLOSED) and resetting 1280
+restored FINISH_LOAD. No WiFi regression; LTE both fail (carrier-side).
