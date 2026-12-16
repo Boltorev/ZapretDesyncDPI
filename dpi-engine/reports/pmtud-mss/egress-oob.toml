@@ -1,0 +1,8 @@
+schema = 1
+name = "egress-oob"
+position_policy = "auto"
+default = []
+[hosts.".x.com"]
+primitives = [{ type = "oob", pos = 3 }]
+[hosts.".ytimg.com"]
+primitives = [{ type = "oob", pos = 3 }]

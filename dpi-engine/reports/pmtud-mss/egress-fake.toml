@@ -1,0 +1,8 @@
+schema = 1
+name = "egress-fake"
+position_policy = "auto"
+default = []
+[hosts.".x.com"]
+primitives = [{ type = "fake", ttl = 8, payload_hex = "00" }]
+[hosts.".ytimg.com"]
+primitives = [{ type = "fake", ttl = 8, payload_hex = "00" }]

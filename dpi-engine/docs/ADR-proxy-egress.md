@@ -1,6 +1,12 @@
 # ADR-proxy-egress — Stage 5 egress fallback
 
-**Status:** BLOCKED at Gate 0 (audit decision). No Stage 5 code was written.
+**Status:** **CLOSED — blocked by resource (no owner endpoint)**.
+Stage 5 code = 0. Gate 0 evidence below is retained.
+
+**Resumption condition:** the owner provides a generic **SOCKS5 or HTTP CONNECT**
+endpoint (`host:port`, credentials if needed, stored locally and never logged).
+Phase 1 design below is complete; resume without re-investigating Gate 0.
+No endpoint means no live acceptance and no fix claim.
 
 ## Decision
 
@@ -92,3 +98,13 @@ Before Phase 1:
 - confirm privacy/README wording and the domain allowlist policy;
 - confirm whether the proxy is user-provided (stored locally, never logged) or
   operated by the project.
+
+
+## Closure update (2026-12-16)
+
+Owner confirmed: no generic endpoint is available. The limited no-server probe
+(oob / fake / oob+fake on x.com and i.ytimg.com; control example.com) was run
+once and then stopped. Result: x.com 0/2 in all three; i.ytimg.com **OOB 2/2
+HTTP responses (probe path returned 404)**; fake and oob+fake 0/2. This is a
+candidate for a future local 2.0.5, not a released fix; gate 1 remains
+unverified. Stage 5 stays closed until an owner-provided generic endpoint exists.

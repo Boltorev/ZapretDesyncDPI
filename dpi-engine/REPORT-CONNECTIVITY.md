@@ -1,6 +1,6 @@
 # Mobile connectivity: Discord / X / thumbnails
 
-**Status: open; release publishing paused.**
+**Status: open network cases; release status is in `RELEASE-FACTS.md` (latest v2.0.4).**
 
 Tested on the phone with mobile data and the successor app 2.0.0.
 
@@ -58,7 +58,7 @@ Separate issue documented in [`REPORT-THUMBNAILS.md`](REPORT-THUMBNAILS.md):
 1. Fix/test X host rules with a control host that does not match `.x.com`.
 2. Decide QUIC policy for image CDN (`i.ytimg.com`) or force TCP fallback.
 3. Re-run Discord after completing its first-run permission dialog.
-4. Only then publish v2.0.0 APKs.
+4. Publish a release only after fixing/accepting limitations; v2.0.4 is already published (RELEASE-FACTS.md).
 
 ## Final edge-case verdict (2026-12-12)
 

@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "label": "ciadpi",
+  "proxy": "127.0.0.1:1080",
+  "mode": "probe",
+  "runs": 1,
+  "atyp": "both",
+  "control_host": "example.com",
+  "control": {
+    "atyp": "domain",
+    "outcome": "ok",
+    "transport_ok": true,
+    "http_status": 200,
+    "t_socks_connect_ms": 159.29,
+    "t_dns_ms": 8.74,
+    "t_tls_first_byte_ms": 324.72,
+    "t_first_app_byte_ms": 487.76,
+    "ttfb_ms": 487.76,
+    "failure_phase": null,
+    "error_type": null,
+    "error": null,
+    "attempt": 0
+  },
+  "hosts": [
+    "x.com",
+    "i.ytimg.com"
+  ],
+  "results": [
+    {
+      "host": "x.com",
+      "atyp_modes": [
+        "ipv4",
+        "domain"
+      ],
+      "attempts": [
+        {
+          "atyp": "ipv4",
+          "outcome": "upstream_timeout",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": 120.62,
+          "t_dns_ms": 1.32,
+          "t_tls_first_byte_ms": null,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "failure_phase": "tls",
+          "error_type": "TimeoutError",
+          "error": "TimeoutError: _ssl.c:1064: The handshake operation timed out",
+          "elapsed_ms": 8137.05,
+          "attempt": 1
+        },
+        {
+          "atyp": "domain",
+          "outcome": "tls_failure",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": 151.97,
+          "t_dns_ms": 1.26,
+          "t_tls_first_byte_ms": 557.93,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "failure_phase": "app",
+          "error_type": "SSLError",
+          "error": "SSLError: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:2713)",
+          "elapsed_ms": 672.41,
+          "attempt": 1
+        }
+      ],
+      "by_atyp": {
+        "ipv4": {
+          "attempts": 1,
+          "successes": 0,
+          "transport_successes": 0,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 0,
+            "upstream_timeout": 1,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        },
+        "domain": {
+          "attempts": 1,
+          "successes": 0,
+          "transport_successes": 0,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 1,
+            "upstream_timeout": 0,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "successes": 0,
+      "transport_successes": 0,
+      "success_rate": 0.0,
+      "transport_success_rate": 0.0,
+      "t_socks_connect_p50_ms": 120.62,
+      "t_dns_p50_ms": 1.26,
+      "t_tls_first_byte_p50_ms": 557.93,
+      "t_first_app_byte_p50_ms": null,
+      "ttfb_p50_ms": null,
+      "ttfb_p95_ms": null,
+      "errors": {
+        "tcp_reset": 0,
+        "tls_failure": 1,
+        "upstream_timeout": 1,
+        "proxy_failure": 0,
+        "local_proxy_refused": 0,
+        "target_refused": 0,
+        "dns_failure": 0,
+        "no_route": 0,
+        "target_down": 0,
+        "unknown": 0
+      }
+    },
+    {
+      "host": "i.ytimg.com",
+      "atyp_modes": [
+        "ipv4",
+        "domain"
+      ],
+      "attempts": [
+        {
+          "atyp": "ipv4",
+          "outcome": "tls_failure",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": 259.17,
+          "t_dns_ms": 0.48,
+          "t_tls_first_byte_ms": 512.19,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "failure_phase": "app",
+          "error_type": "SSLError",
+          "error": "SSLError: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:2713)",
+          "elapsed_ms": 739.43,
+          "attempt": 1
+        },
+        {
+          "atyp": "domain",
+          "outcome": "tls_failure",
+          "transport_ok": false,
+          "http_status": null,
+          "t_socks_connect_ms": 258.22,
+          "t_dns_ms": 0.41,
+          "t_tls_first_byte_ms": 507.59,
+          "t_first_app_byte_ms": null,
+          "ttfb_ms": null,
+          "failure_phase": "app",
+          "error_type": "SSLError",
+          "error": "SSLError: [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:2713)",
+          "elapsed_ms": 698.08,
+          "attempt": 1
+        }
+      ],
+      "by_atyp": {
+        "ipv4": {
+          "attempts": 1,
+          "successes": 0,
+          "transport_successes": 0,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 1,
+            "upstream_timeout": 0,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        },
+        "domain": {
+          "attempts": 1,
+          "successes": 0,
+          "transport_successes": 0,
+          "errors": {
+            "tcp_reset": 0,
+            "tls_failure": 1,
+            "upstream_timeout": 0,
+            "proxy_failure": 0,
+            "local_proxy_refused": 0,
+            "target_refused": 0,
+            "dns_failure": 0,
+            "no_route": 0,
+            "target_down": 0,
+            "unknown": 0
+          }
+        }
+      },
+      "successes": 0,
+      "transport_successes": 0,
+      "success_rate": 0.0,
+      "transport_success_rate": 0.0,
+      "t_socks_connect_p50_ms": 258.22,
+      "t_dns_p50_ms": 0.41,
+      "t_tls_first_byte_p50_ms": 507.59,
+      "t_first_app_byte_p50_ms": null,
+      "ttfb_p50_ms": null,
+      "ttfb_p95_ms": null,
+      "errors": {
+        "tcp_reset": 0,
+        "tls_failure": 2,
+        "upstream_timeout": 0,
+        "proxy_failure": 0,
+        "local_proxy_refused": 0,
+        "target_refused": 0,
+        "dns_failure": 0,
+        "no_route": 0,
+        "target_down": 0,
+        "unknown": 0
+      }
+    }
+  ],
+  "generated_epoch_ms": 1797420324577,
+  "timing_note": "t_socks_connect_ms starts before SOCKS5 TCP connect; t_dns_ms is a separate local resolver lookup; t_tls_first_byte_ms is handshake completion (first TLS server byte); t_first_app_byte_ms is the first HTTP response byte. transport_success counts TLS completion + application bytes even for HTTP 5xx."
+}

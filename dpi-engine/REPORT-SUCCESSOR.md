@@ -2,6 +2,8 @@
 
 **Status: identity migrated; latest published v2.0.4.**
 
+Latest published release is v2.0.4; v2.0.0 and v2.0.1 are also published; v2.0.2/v2.0.3 were never published. See `RELEASE-FACTS.md`.
+
 ## Android identity
 
 - Application ID: `com.boltorev.zapretdesyncdpi`

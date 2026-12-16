@@ -2,8 +2,8 @@
 
 ## Current
 
-- **Gate 1 — BLOCKED (no endpoint).** `DebugTlsHttpReceiver` supports debug-only SOCKS5/HTTP CONNECT + IP pinning; build successful; upstream not tested because owner has no endpoint. Stage 5 remains blocked.
-- **Stage 5 proxy egress — BLOCKED at Gate 0.** Existing TG WS proxy is
+- **Gate 1 — CLOSED (no endpoint).** `DebugTlsHttpReceiver` supports debug-only SOCKS5/HTTP CONNECT + IP pinning; build successful; upstream not tested because owner has no endpoint. Stage 5 remains blocked.
+- **Stage 5 proxy egress — CLOSED (blocked by resource, no owner endpoint).** Existing TG WS proxy is
   Telegram-only MTProto, not a generic host:port tunnel; no Stage 5 code.
   See `REPORT-STAGE5-GATE0.md` and `docs/ADR-proxy-egress.md`.
 - **Latest published release — v2.0.4** (2026-12-12). v2.0.0, v2.0.1 and
@@ -53,10 +53,9 @@ path. `engine.native_tun=false` remains the default; native TUN is deferred.
 
 ## Current next step
 
-1. Stage 5 remains blocked: do not implement ProxyWs over MTProto. Both
-   x.com and i.ytimg.com are carrier-side (direct TLS fails); request an
-   owner-provided generic SOCKS5/HTTP-CONNECT endpoint, stored locally and not
-   logged. Without it live acceptance is impossible; fix is not claimed.
+1. Stage 5 is CLOSED (blocked by resource). Resume only if the owner provides
+   a generic SOCKS5/HTTP CONNECT endpoint; no endpoint = no live acceptance.
+   The Gate 0 evidence and Phase 1 design are frozen for that resumption.
 2. Mobile X and i.ytimg.com remain open; PMTUD/MSS is ruled out for this LTE
    path. Next diagnostic would require an external generic egress or a
    non-local network control, not another local MTU guess.
@@ -80,3 +79,11 @@ path. `engine.native_tun=false` remains the default; native TUN is deferred.
 Owner reports no generic endpoint. Debug probe supports `socks5`/`http_connect` and
 `ip` pinning but no upstream test was run. No Stage 5 code, no 2.0.5 release.
 See `REPORT-GATE1.md`.
+
+
+## Stage 5 closure (2026-12-16)
+
+Owner has no generic endpoint. Stage 5 is CLOSED — blocked by resource; code = 0.
+Limited oob/fake sweep on LTE: x.com 0/2 for oob/fake/oob+fake; i.ytimg.com 2/2
+HTTP responses with OOB (probe path 404), fake and oob+fake 0/2; control
+example.com ok. Candidate only; no 2.0.5 released. Latest published = v2.0.4.

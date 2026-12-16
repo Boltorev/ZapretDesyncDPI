@@ -75,5 +75,18 @@
     "stage5_code": "none",
     "release": "no 2.0.5",
     "debug_probe": "socks5/http_connect/pinning implemented, build successful, not upstream-tested"
+  },
+  "stage5_status": "CLOSED — blocked by resource (no owner endpoint)",
+  "limited_sweep": {
+    "date": "2026-12-16",
+    "network": "Mobile LTE, VPN on",
+    "control": "example.com ok",
+    "oob": {
+      "x.com": "0/2",
+      "i.ytimg.com": "2/2 HTTP 404 candidate"
+    },
+    "fake_ttl8": "x.com 0/2, i.ytimg.com 0/2",
+    "oob_fake": "x.com 0/2, i.ytimg.com 0/2",
+    "release": "no 2.0.5"
   }
 }

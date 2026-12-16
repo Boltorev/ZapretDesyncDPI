@@ -112,7 +112,7 @@ hot swap is implemented.
 existing evidence at face value. Do not claim it only from test models.
 
 
-## R-011: Stage 5 egress is blocked by protocol
+## R-011: Stage 5 egress is CLOSED — blocked by protocol/resource
 
 The existing Telegram WS proxy is an MTProto proxy with a Telegram DC table,
 not an HTTP CONNECT/WS generic tunnel. It cannot carry x.com/i.ytimg.com.
@@ -120,6 +120,8 @@ Stage 5 is stopped at Gate 0; no per-host proxy runtime exists. A future
 generic egress needs a new endpoint and explicit owner approval, and would
 expose target hostnames/timing/volume to that operator (TLS content remains
 encrypted). Never stuff arbitrary traffic into the Telegram-only proxy.
+**2026-12-16 closure:** owner has no generic endpoint; Stage 5 is CLOSED —
+blocked by resource. No Stage 5 code and no 2.0.5 release.
 
 
 ## R-012: no runtime rollback to ciadpi
@@ -165,3 +167,16 @@ separately from the repository.
 The owner currently has no generic SOCKS5/HTTP CONNECT endpoint. The debug probe
 supports one, but Gate 1 cannot be run; Stage 5 remains blocked and no 2.0.5 is
 released. Do not substitute the Telegram MTProto proxy or a public proxy.
+
+
+**R-013 update 2026-12-16 — limited OOB/fake sweep:** on LTE, x.com was 0/2
+for oob, fake(TTL=8, payload 00), and oob+fake (control example.com ok);
+i.ytimg.com was **2/2 HTTP responses with OOB** (the probe path returned 404,
+so preview rendering/HTTP 200 is not yet proven), and 0/2 for fake and
+oob+fake. This is a candidate for a future local 2.0.5, not a released fix.
+No further local lever without external egress.
+
+**R-019: MSS/MTU diagnostic flags are not a fix:** `engine.mss_clamp` and
+`engine.tun_mtu` are default-off diagnostic flags. The PMTUD/MSS hypothesis
+was rejected, measured benefit is zero, and they must not be presented as a
+fix or enabled by default.

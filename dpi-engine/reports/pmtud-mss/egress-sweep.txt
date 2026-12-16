@@ -1,0 +1,12 @@
+﻿oob: nativeUpdateConfig rc=0 hosts=default=[] hosts=[".x.com=[\"oob\"]", ".ytimg.com=[\"oob\"]"]
+control example.com: ok
+x.com: 0/2 ok (0 transport)
+i.ytimg.com: 2/2 ok (2 transport)
+fake: nativeUpdateConfig rc=0 hosts=default=[] hosts=[".x.com=[\"fake\"]", ".ytimg.com=[\"fake\"]"]
+control example.com: ok
+x.com: 0/2 ok (0 transport)
+i.ytimg.com: 0/2 ok (0 transport)
+oob+fake: nativeUpdateConfig rc=0 hosts=default=[] hosts=[".x.com=[\"oob\", \"fake\"]", ".ytimg.com=[\"oob\", \"fake\"]"]
+control example.com: ok
+x.com: 0/2 ok (0 transport)
+i.ytimg.com: 0/2 ok (0 transport)
