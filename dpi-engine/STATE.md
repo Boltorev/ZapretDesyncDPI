@@ -1,7 +1,10 @@
-# STATE — 2026-12-11
+# STATE — 2026-12-16
 
 ## Current
 
+- **Stage 5 proxy egress — BLOCKED at Gate 0.** Existing TG WS proxy is
+  Telegram-only MTProto, not a generic host:port tunnel; no Stage 5 code.
+  See `REPORT-STAGE5-GATE0.md` and `docs/ADR-proxy-egress.md`.
 - **Stage 3 — CLOSED.** Native+hev TCP/QUIC path accepted; QUIC Level 2
   confirmed by YouTube video frames.
 - **Stage 4 native TUN — DEFERRED.** Android VpnService/kernel on this device
