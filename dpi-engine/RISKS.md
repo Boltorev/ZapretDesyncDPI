@@ -180,3 +180,9 @@ No further local lever without external egress.
 `engine.tun_mtu` are default-off diagnostic flags. The PMTUD/MSS hypothesis
 was rejected, measured benefit is zero, and they must not be presented as a
 fix or enabled by default.
+
+
+**R-018 update 2026-12-16 A/B:** ByeDPI 0.7.4.5 (OOB3 `-o 3+s`) and RustRoute
+2.0.4 (`.x.com` TLSREC) were both tested on the same LTE device/session. ByeDPI
+browser x.com -> ERR_TIMED_OUT (30 s); RustRoute -> ERR_CONNECTION_CLOSED (6.5 s).
+Both fail; no regression, carrier-side. `2.0.5` not released.

@@ -87,3 +87,12 @@ Owner has no generic endpoint. Stage 5 is CLOSED — blocked by resource; code =
 Limited oob/fake sweep on LTE: x.com 0/2 for oob/fake/oob+fake; i.ytimg.com 2/2
 HTTP responses with OOB (probe path 404), fake and oob+fake 0/2; control
 example.com ok. Candidate only; no 2.0.5 released. Latest published = v2.0.4.
+
+
+## x.com A/B (2026-12-16, LTE)
+
+ByeDPI 0.7.4.5 selected OOB3 `-o 3+s` after its 9-candidate autopilot; browser
+x.com -> `ERR_TIMED_OUT` (30000 ms). RustRoute 2.0.4 with `.x.com` TLSREC ->
+browser x.com `ERR_CONNECTION_CLOSED` (6493 ms). Both fail on the same LTE path;
+no regression. 0.9.30 APK was not available locally; 0.7.4.5 used as instructed.
+See `REPORT-X-AB.md` and `reports/x-ab/`.
