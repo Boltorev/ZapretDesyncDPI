@@ -106,8 +106,8 @@
     <string name="app_list_loading">Загружаем приложения…</string>
     <string name="app_list_empty">Приложения не найдены</string>
 
-    <string name="domains_title_full">Свои домены</string>
-    <string name="domains_subtitle">По одному домену на строку. Для них включается split по первому байту, даже если это не YouTube или Discord.</string>
+    <string name="domains_title_full">Списки доменов</string>
+    <string name="domains_subtitle">Белый список — обход DPI включён, чёрный — без обхода. По одному домену на строку.</string>
     <string name="domains_hint">example.com\nsub.example.org</string>
     <string name="domains_save">Сохранить</string>
     <string name="domains_saved">Сохранено доменов: %1$d</string>
@@ -258,7 +258,7 @@
     <!-- Сеть и DNS -->
     <string name="network_title">СЕТЬ И DNS</string>
     <string name="supercell_dns_title">DNS для игр Supercell</string>
-    <string name="supercell_dns_hint">Clash of Clans, Clash Royale и Brawl Stars подключаются через dns.nullsproxy.com — без настройки Private DNS в телефоне. Если «Персональный DNS» уже включён с другим сервером, выключите его: иначе система обойдёт подмену. Игры должны оставаться внутри VPN.</string>
+    <string name="supercell_dns_hint">Clash of Clans, Clash Royale и Brawl Stars получают адреса через dns.nullsproxy.com только для своих игровых доменов — остальные приложения и сайты используют обычный DNS. Игры должны оставаться внутри VPN. Если включён «Персональный DNS», выключите его.</string>
     <string name="supercell_dns_saved">DNS для Supercell обновлён. Перезапустите обход, чтобы применить.</string>
     <string name="proxy_bypass_title">Telegram-прокси через обход DPI</string>
     <string name="proxy_bypass_hint">Маршрут прокси через туннель. На части сетей Cloudflare через обход не открывается — если при включённом VPN прокси перестал работать, выключите эту настройку.</string>
@@ -355,4 +355,11 @@
 
     <string name="domains_builtin">Встроенный чёрный список: %1$d доменов (без desync, уже включён)</string>
 
+    <string name="domains_whitelist_title">Белый список (обход DPI включён)</string>
+    <string name="domains_whitelist_hint">Домены, для которых применяется обход. Поддомены включаются автоматически. # — комментарий.</string>
+    <string name="domains_blacklist_title">Чёрный список (без обхода)</string>
+    <string name="domains_blacklist_hint">Домены, для которых desync не применяется. Приоритетнее белого списка.</string>
+    <string name="domains_count_whitelist">В белом списке: %1$d</string>
+    <string name="domains_count_blacklist">В чёрном списке: %1$d</string>
+    <string name="domains_saved_both">Сохранено: белый %1$d, чёрный %2$d</string>
 </resources>

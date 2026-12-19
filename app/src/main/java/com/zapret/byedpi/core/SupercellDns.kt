@@ -16,14 +16,15 @@ import kotlin.random.Random
  * подменяет A-записи игровых серверов на адреса своих прокси-серверов
  * (Швейцария/Нидерланды), и игра подключается уже через них.
  *
- * Штатный способ — вписать dns.nullsproxy.com в «Персональный DNS» Android.
  * Здесь то же самое делается без правки настроек телефона:
  *
- *  1. при старте обхода мы сами спрашиваем nullsproxy по DNS over TLS;
- *  2. полученные адреса отдаём hev-socks5-tunnel как статические записи
- *     (config `mapdns-records`), и он отвечает ими на DNS-запросы игр;
- *  3. остальные имена hev отдаёт как fake-IP, а реальный адрес находит
- *     ciadpi — обход DPI при этом продолжает работать как обычно.
+ *  1. при старте обхода приложение спрашивает dns.nullsproxy.com по DoT
+ *     (с fallback на DoH) и кэширует A-записи игровых хостов;
+ *  2. нативный UDP-релей RustRoute получает эти записи в секции
+ *     `[supercell_dns]` TOML-конфига и отвечает ими ТОЛЬКО на DNS-запросы
+ *     игровых имён Supercell (A — адреса прокси, AAAA и прочее — NODATA);
+ *  3. остальные DNS-запросы релей пересылает в обычные вышестоящие
+ *     резолверы, не подменяя их и не используя fake-IP.
  *
  * Записи кэшируются в настройках, чтобы старт VPN не зависел от сети.
  */
@@ -128,11 +129,11 @@ object SupercellDns {
     /**
      * Готовит записи к запуску обхода.
      *
-     * Возвращает «host -> IPv4» для hev. Старый кэш используется сразу,
-     * а обновление идёт в фоне и не задерживает поднятие туннеля, если
-     * кэш ещё свежий. Если кэша нет — ждём DoT не дольше пары секунд.
+     * Возвращает «host -> все IPv4» для нативного UDP-релея (только эти
+     * игровые имена получают адреса Null's Proxy). Если кэш устарел —
+     * обновляем через DoT/DoH до старта туннеля.
      */
-    fun prepareBlocking(): Map<String, String> {
+    fun prepareBlocking(): Map<String, List<String>> {
         if (!enabled()) return emptyMap()
         loadCacheIfNeeded()
         val age = System.currentTimeMillis() -
@@ -145,13 +146,13 @@ object SupercellDns {
         return snapshot()
     }
 
-    /** Текущие записи host -> первый IPv4 (для конфига hev). */
-    fun snapshot(): Map<String, String> {
+    /** Текущие записи host -> список IPv4 (для нативного UDP-релея). */
+    fun snapshot(): Map<String, List<String>> {
         loadCacheIfNeeded()
-        val result = LinkedHashMap<String, String>()
+        val result = LinkedHashMap<String, List<String>>()
         for (host in HOSTS) {
-            val ip = cache[host]?.firstOrNull() ?: continue
-            result[host] = ip
+            val ips = cache[host].orEmpty()
+            if (ips.isNotEmpty()) result[host] = ips.toList()
         }
         return result
     }

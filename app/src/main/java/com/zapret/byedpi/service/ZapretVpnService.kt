@@ -20,6 +20,8 @@ import com.zapret.byedpi.core.AutopilotStore
 import com.zapret.byedpi.core.DnsResolver
 import com.zapret.byedpi.core.EngineConfig
 import com.zapret.byedpi.core.NativeEngine
+import com.zapret.byedpi.core.NativeConfig
+import com.zapret.byedpi.core.DomainStore
 import com.zapret.byedpi.core.Prefs
 import com.zapret.byedpi.core.SupercellDns
 import com.zapret.byedpi.core.VpnConfig
@@ -128,7 +130,7 @@ class ZapretVpnService : VpnService() {
 
     /** Р В Р’В Р В Р вЂ№Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚ВР В Р Р‹Р Р†Р вЂљР Р‹Р В Р’В Р вЂ™Р’ВµР В Р Р‹Р В РЎвЂњР В Р’В Р РЋРІР‚СњР В Р’В Р РЋРІР‚ВР В Р’В Р вЂ™Р’Вµ DNS-Р В Р’В Р вЂ™Р’В·Р В Р’В Р вЂ™Р’В°Р В Р’В Р РЋРІР‚вЂќР В Р’В Р РЋРІР‚ВР В Р Р‹Р В РЎвЂњР В Р’В Р РЋРІР‚В Р В Р’В Р СћРІР‚ВР В Р’В Р вЂ™Р’В»Р В Р Р‹Р В Р РЏ Р В Р’В Р РЋРІР‚ВР В Р’В Р РЋРІР‚вЂњР В Р Р‹Р В РІР‚С™ Supercell (host -> IPv4 Р В Р’В Р РЋРІР‚вЂќР В Р Р‹Р В РІР‚С™Р В Р’В Р РЋРІР‚СћР В Р’В Р РЋРІР‚СњР В Р Р‹Р В РЎвЂњР В Р’В Р РЋРІР‚В). */
     @Volatile
-    private var supercellMapDns: Map<String, String> = emptyMap()
+    private var supercellMapDns: Map<String, List<String>> = emptyMap()
 
     /**
      * Р В Р’В Р РЋРІР‚в„ўР В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р В РІР‚С™Р В Р’В Р РЋРІР‚ВР В Р’В Р Р†РІР‚С›РІР‚вЂњР В Р’В Р В РІР‚В¦Р В Р Р‹Р Р†Р вЂљРІвЂћвЂ“Р В Р’В Р Р†РІР‚С›РІР‚вЂњ Р В Р’В Р РЋРІР‚СћР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚СњР В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљРЎв„ў: Р В Р’В Р В РІР‚В Р В Р’В Р РЋРІР‚СњР В Р’В Р вЂ™Р’В»Р В Р Р‹Р В РІР‚в„–Р В Р Р‹Р Р†Р вЂљР Р‹Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р В Р вЂ° Р В Р Р‹Р В РЎвЂњР В Р’В Р вЂ™Р’ВµР В Р’В Р вЂ™Р’В±Р В Р Р‹Р В Р РЏ Р В Р’В Р В РІР‚В  VPN Р В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’ВµР В Р’В Р вЂ™Р’В»Р В Р Р‹Р В Р вЂ°Р В Р’В Р вЂ™Р’В·Р В Р Р‹Р В Р РЏ (protect Р В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’Вµ Р В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’В±Р В Р’В Р РЋРІР‚СћР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’ВµР В Р Р‹Р Р†Р вЂљРЎв„ў).
@@ -260,8 +262,13 @@ default = [{ type = "split", pos = 1 }]"""
 
     private fun startNativeTunnelBlocking() {
         try {
-            val pfd = establishTunnel()
-            tunnel = pfd
+            if (SupercellDns.enabled()) {
+                AppLog.i(TAG, "Supercell DNS: loading records before tunnel")
+                supercellMapDns = SupercellDns.prepareBlocking()
+                AppLog.i(TAG, "Supercell DNS: loaded ${supercellMapDns.size} records")
+            } else {
+                supercellMapDns = emptyMap()
+            }
             val mssClamp = Prefs.getString("engine.mss_clamp", "0").toIntOrNull()?.coerceIn(0, 1460) ?: 0
             NativeEngine.nativeSetMssClamp(mssClamp)
             AppLog.i(TAG, "MSS clamp=$mssClamp")
@@ -276,25 +283,30 @@ default = [{ type = "split", pos = 1 }]"""
                 AppLog.i(TAG, "NativeEngine hedge=${NativeEngine.nativeHedgeStats()}")
                 AppLog.i(TAG, "NativeEngine udpProtect=${NativeEngine.nativeUdpProtect()}")
             }.start()
-            val config = """
-                schema = 1
-                name = "native"
-                position_policy = "auto"
-                default = [{ type = "oob", pos = 3 }]
-                [hosts.".ytimg.com"]
-                primitives = [{ type = "split", pos = 1 }]
-                [hosts.".ggpht.com"]
-                primitives = [{ type = "split", pos = 1 }]
-                [hosts.".googleusercontent.com"]
-                primitives = [{ type = "split", pos = 1 }]
-                [hosts.".x.com"]
-                primitives = [{ type = "tlsrec", pos = 1 }]
-                [hosts.".twitter.com"]
-                primitives = [{ type = "tlsrec", pos = 1 }]
-                [hedging]
-                enabled = false
-                max_parallel = 2
-            """.trimIndent()
+            val activePreset = NativeConfig.resolvePresetName(storedPresetLabel())
+            val whitelist = DomainStore.loadWhitelist(this)
+            val blacklist = DomainStore.loadBlacklist(this)
+            val supercellRecords = if (SupercellDns.enabled()) supercellMapDns else emptyMap()
+            val privateDnsMode = try {
+                android.provider.Settings.Global.getString(contentResolver, "private_dns_mode") ?: ""
+            } catch (_: Throwable) {
+                ""
+            }
+            // В opportunistic-режиме Private DNS Android шлёт DoT на 853;
+            // блокируем его, чтобы резолвер откатился на обычный DNS:53,
+            // где релей подставляет адреса только игровым доменам Supercell.
+            val blockDot = SupercellDns.enabled() && privateDnsMode != "hostname"
+            if (supercellRecords.isNotEmpty() && privateDnsMode == "hostname") {
+                AppLog.w(TAG, "Private DNS strict mode is on: Supercell DNS interception will not see queries")
+            }
+            val config = NativeConfig.build(
+                presetName = activePreset,
+                whitelist = whitelist,
+                blacklist = blacklist,
+                supercell = supercellRecords,
+                blockDot = blockDot
+            )
+            AppLog.i(TAG, "Native config preset=$activePreset whitelist=${whitelist.size} blacklist=${blacklist.size} supercell=${supercellRecords.size} privateDns=$privateDnsMode blockDot=$blockDot")
             if (NativeEngine.nativeStart(config) != 0) {
                 throw EngineException("nativeStart failed")
             }
@@ -313,6 +325,11 @@ default = [{ type = "split", pos = 1 }]"""
             probe.start()
             probe.join(6000)
             if (!ready.get()) throw EngineException("native SOCKS5 did not start on 1080")
+            // TUN создаём после старта движка: blockDot уже активен, поэтому
+            // opportunistic Private DNS сразу получает отказ DoT (853) и
+            // откатывается на обычный DNS:53, где работает подмена Supercell.
+            val pfd = establishTunnel()
+            tunnel = pfd
             val nativeTun = Prefs.getBool("engine.native_tun", false)
             if (nativeTun) {
                 if (NativeEngine.nativeStartTun(pfd.fd) != 0) {
@@ -324,10 +341,7 @@ default = [{ type = "split", pos = 1 }]"""
                 socks.onStopped = { code -> onEngineFailed("hev завершился (code=$code)") }
                 socks.start(
                     pfd.fd,
-                    EngineConfig.tun2SocksConfig(
-                        filesDir,
-                        if (SupercellDns.enabled()) supercellMapDns else emptyMap()
-                    )
+                    EngineConfig.tun2SocksConfig(filesDir)
                 )
                 tun2Socks = socks
                 Thread.sleep(200)
@@ -336,7 +350,7 @@ default = [{ type = "split", pos = 1 }]"""
             VpnRuntime.update {
                 it.copy(
                     phase = VpnPhase.RUNNING,
-                    presetName = "NATIVE",
+                    presetName = activePreset,
                     engineLabel = if (nativeTun) "rust tun" else "rust + hev",
                     tunName = VpnConfig.TUN_NAME,
                     startedAt = System.currentTimeMillis(),
@@ -381,8 +395,10 @@ default = [{ type = "split", pos = 1 }]"""
     }
 
     private fun storedPresetLabel(): String {
-        AutopilotStore.manualPreset()?.let { return it }
-        return AutopilotStore.forcedStrategy() ?: EngineConfig.strategies().first().name
+        AutopilotStore.manualPreset()?.let { return NativeConfig.resolvePresetName(it) }
+        return NativeConfig.resolvePresetName(
+            AutopilotStore.forcedStrategy() ?: EngineConfig.strategies().first().name
+        )
     }
 
     private fun isCellularNetwork(): Boolean {
@@ -453,13 +469,12 @@ default = [{ type = "split", pos = 1 }]"""
             builder.addRoute("::", 0)
         }
 
-        if (SupercellDns.enabled() && supercellMapDns.isNotEmpty()) {
-            /*
-             * Р В РІР‚в„ўР вЂ™Р’В«Р В Р’В Р Р†Р вЂљРІвЂћСћР В Р’В Р В РІР‚В¦Р В Р Р‹Р РЋРІР‚СљР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’ВµР В Р’В Р В РІР‚В¦Р В Р’В Р В РІР‚В¦Р В Р’В Р РЋРІР‚ВР В Р’В Р Р†РІР‚С›РІР‚вЂњР В РІР‚в„ўР вЂ™Р’В» DNS mapdns: Р В Р’В Р РЋРІР‚СћР В Р’В Р В РІР‚В¦ Р В Р’В Р РЋРІР‚СћР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’ВµР В Р Р‹Р Р†Р вЂљР Р‹Р В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’ВµР В Р Р‹Р Р†Р вЂљРЎв„ў Р В Р’В Р вЂ™Р’В·Р В Р’В Р вЂ™Р’В° Р В Р’В Р РЋРІР‚ВР В Р’В Р РЋРІР‚вЂњР В Р Р‹Р В РІР‚С™Р В Р’В Р РЋРІР‚СћР В Р’В Р В РІР‚В Р В Р Р‹Р Р†Р вЂљРІвЂћвЂ“Р В Р’В Р вЂ™Р’Вµ Р В Р Р‹Р Р†Р вЂљР’В¦Р В Р’В Р РЋРІР‚СћР В Р Р‹Р В РЎвЂњР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р Р†Р вЂљРІвЂћвЂ“
-             * Supercell Р В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’ВµР В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’В»Р В Р Р‹Р В Р вЂ°Р В Р’В Р В РІР‚В¦Р В Р Р‹Р Р†Р вЂљРІвЂћвЂ“Р В Р’В Р РЋР’ВР В Р’В Р РЋРІР‚В Р В Р’В Р вЂ™Р’В°Р В Р’В Р СћРІР‚ВР В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’ВµР В Р Р‹Р В РЎвЂњР В Р’В Р вЂ™Р’В°Р В Р’В Р РЋР’ВР В Р’В Р РЋРІР‚В Р В Р’В Р РЋРІР‚вЂќР В Р Р‹Р В РІР‚С™Р В Р’В Р РЋРІР‚СћР В Р’В Р РЋРІР‚СњР В Р Р‹Р В РЎвЂњР В Р’В Р РЋРІР‚В Null's Proxy, Р В Р’В Р вЂ™Р’В°
-             * Р В Р’В Р РЋРІР‚СћР В Р Р‹Р В РЎвЂњР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’В»Р В Р Р‹Р В Р вЂ°Р В Р’В Р В РІР‚В¦Р В Р Р‹Р Р†Р вЂљРІвЂћвЂ“Р В Р’В Р РЋР’В Р В Р’В Р РЋРІР‚ВР В Р’В Р РЋР’ВР В Р’В Р вЂ™Р’ВµР В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’В°Р В Р’В Р РЋР’В Р В Р’В Р В РІР‚В Р В Р Р‹Р Р†Р вЂљРІвЂћвЂ“Р В Р’В Р СћРІР‚ВР В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљР’ВР В Р Р‹Р Р†Р вЂљРЎв„ў fake-IP, Р В Р’В Р РЋРІР‚СњР В Р’В Р РЋРІР‚СћР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚СћР В Р Р‹Р В РІР‚С™Р В Р Р‹Р Р†Р вЂљРІвЂћвЂ“Р В Р’В Р Р†РІР‚С›РІР‚вЂњ hev Р В Р’В Р РЋРІР‚вЂќР В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’ВµР В Р’В Р В РІР‚В Р В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљР’В°Р В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’ВµР В Р Р‹Р Р†Р вЂљРЎв„ў
-             * Р В Р’В Р РЋРІР‚СћР В Р’В Р вЂ™Р’В±Р В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р В РІР‚В¦Р В Р’В Р РЋРІР‚Сћ Р В Р’В Р В РІР‚В  Р В Р’В Р РЋРІР‚ВР В Р’В Р РЋР’ВР В Р Р‹Р В Р РЏ Р В Р’В Р РЋРІР‚вЂќР В Р Р‹Р В РІР‚С™Р В Р’В Р РЋРІР‚В Р В Р Р‹Р В РЎвЂњР В Р’В Р РЋРІР‚СћР В Р’В Р вЂ™Р’ВµР В Р’В Р СћРІР‚ВР В Р’В Р РЋРІР‚ВР В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’ВµР В Р’В Р В РІР‚В¦Р В Р’В Р РЋРІР‚ВР В Р’В Р РЋРІР‚В.
-             */
+        if (SupercellDns.enabled()) {
+            // Внутренний DNS нативного релея: он отвечает адресами
+            // Null's Proxy только для игровых имён Supercell, а все
+            // остальные запросы пересылает в обычный вышестоящий DNS.
+            // Такой адрес не поддерживает DoT, поэтому opportunistic
+            // Private DNS автоматически откатывается на DNS:53.
             builder.addDnsServer(VpnConfig.MAPDNS_ADDRESS)
         } else {
             builder.addDnsServer(VpnConfig.DNS_PRIMARY)

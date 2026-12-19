@@ -102,6 +102,7 @@ pub fn plan_with_policy(
             Primitive::Split { pos }
             | Primitive::Disorder { pos }
             | Primitive::Oob { pos }
+            | Primitive::OobFixed { pos }
             | Primitive::TlsRec { pos } => {
                 if *pos == 0 {
                     return Err(StrategyError::Invalid("position 0".into()));
@@ -153,7 +154,7 @@ pub fn plan_with_policy(
                     tail = &[];
                 }
             }
-            Primitive::Oob { .. } => {
+            Primitive::Oob { .. } | Primitive::OobFixed { .. } => {
                 if pos >= tail.len() {
                     return Err(StrategyError::Invalid(format!(
                         "position {pos} outside 1..{}",
@@ -216,6 +217,9 @@ pub fn plan_with_resolved_sni(
 ) -> Result<Vec<Segment>, StrategyError> {
     match policy {
         PositionPolicy::Auto | PositionPolicy::Oracle => {
+            if !primitives.iter().any(needs_position) {
+                return plan_with_policy(bytes, primitives, PositionPolicy::Fixed);
+            }
             let base = sni_offset.ok_or_else(|| {
                 StrategyError::PositionUnresolved("SNI offset unavailable".into())
             })?;
@@ -234,6 +238,7 @@ fn shift_primitive(primitive: &Primitive, base: usize) -> Primitive {
         Primitive::Split { pos } => Primitive::Split { pos: base + pos },
         Primitive::Disorder { pos } => Primitive::Disorder { pos: base + pos },
         Primitive::Oob { pos } => Primitive::Oob { pos: base + pos },
+        Primitive::OobFixed { .. } => primitive.clone(),
         Primitive::TlsRec { pos } => Primitive::TlsRec { pos: base + pos },
         Primitive::SplitN {
             positions,
@@ -255,6 +260,54 @@ fn needs_position(primitive: &Primitive) -> bool {
             | Primitive::TlsRec { .. }
             | Primitive::SplitN { .. }
     )
+}
+
+#[cfg(test)]
+mod oob_fixed_tests {
+    use super::*;
+
+    #[test]
+    fn oob_fixed_stays_absolute_under_auto_policy() {
+        let h = crate::tls::build_test_client_hello("x.com");
+        let sni = crate::tls::resolve_sni_offset(&h).unwrap().unwrap();
+        assert!(sni > 10);
+        let plan = plan_with_resolved_sni(
+            &h,
+            &[Primitive::OobFixed { pos: 3 }],
+            PositionPolicy::Auto,
+            Some(sni),
+        )
+        .unwrap();
+        assert_eq!(plan.len(), 2);
+        assert_eq!(plan[0].data.len(), 3);
+        assert_eq!(plan[1].kind, SegmentKind::Oob);
+        assert_eq!(plan[1].data, h[3..]);
+    }
+
+    #[test]
+    fn oob_fixed_works_without_sni_and_does_not_require_anchor() {
+        let h = crate::tls::build_test_client_hello("api.x.com");
+        let plan = plan_with_resolved_sni(
+            &h,
+            &[Primitive::OobFixed { pos: 4 }],
+            PositionPolicy::Auto,
+            None,
+        )
+        .unwrap();
+        assert_eq!(plan.len(), 2);
+        assert_eq!(plan[0].data.len(), 4);
+        assert_eq!(plan[1].kind, SegmentKind::Oob);
+
+        // A genuine relative primitive still requires the SNI anchor.
+        let err = plan_with_resolved_sni(
+            &h,
+            &[Primitive::Oob { pos: 1 }],
+            PositionPolicy::Auto,
+            None,
+        )
+        .unwrap_err();
+        assert!(matches!(err, StrategyError::PositionUnresolved(_)));
+    }
 }
 
 fn tls_records(bytes: &[u8], pos: usize) -> Result<(Vec<u8>, Vec<u8>), StrategyError> {

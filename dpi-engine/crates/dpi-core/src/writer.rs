@@ -22,16 +22,13 @@ pub trait RawTransport {
     fn set_ttl(&mut self, ttl: u8) -> io::Result<()>;
     fn delay(&mut self, _millis: u64) {}
 
-    /// ciadpi send_oob(): prefix + OOB char in one MSG_OOB call, then suffix.
-    fn send_oob(&mut self, prefix: &[u8], suffix: &[u8]) -> io::Result<()> {
+    /// ciadpi send_oob(): prefix + OOB char in one MSG_OOB call. The normal
+    /// suffix is written separately by `write_raw_segments`.
+    fn send_oob_urgent(&mut self, prefix: &[u8]) -> io::Result<()> {
         if !prefix.is_empty() {
             self.send(prefix, false)?;
         }
-        self.send(b"a", true)?;
-        if !suffix.is_empty() {
-            self.send(suffix, false)?;
-        }
-        Ok(())
+        self.send(b"a", true)
     }
 }
 
@@ -39,8 +36,59 @@ pub fn write_raw_segments<T: RawTransport>(
     transport: &mut T,
     segments: &[Segment],
 ) -> io::Result<()> {
-    let mut prefix: Option<&[u8]> = None;
-    for segment in segments {
+    let mut pending: Option<&Segment> = None;
+    let mut index = 0usize;
+    while index < segments.len() {
+        let segment = &segments[index];
+        if segment.kind == SegmentKind::Oob {
+            // The OOB byte is an extra 'a' sent via MSG_OOB; the suffix still
+            // contains the original split byte and is sent as normal data.
+            let prefix = pending.take();
+            let prefix_data = prefix.map(|s| s.data.as_slice()).unwrap_or(&[]);
+            let prefix_ttl = prefix.and_then(|s| s.ttl);
+            if let Some(ttl) = prefix_ttl {
+                transport.set_ttl(ttl)?;
+            }
+            if let Some(p) = prefix {
+                if p.delay_ms > 0 {
+                    transport.delay(p.delay_ms);
+                }
+            }
+            let result = transport.send_oob_urgent(prefix_data);
+            if let Err(error) = result {
+                if prefix_ttl.is_some() {
+                    let _ = transport.set_ttl(DEFAULT_TTL);
+                }
+                return Err(error);
+            }
+            if prefix_ttl.is_some() {
+                transport.set_ttl(DEFAULT_TTL)?;
+            }
+            let old_ttl = segment.ttl;
+            if let Some(ttl) = old_ttl {
+                transport.set_ttl(ttl)?;
+            }
+            if segment.delay_ms > 0 {
+                transport.delay(segment.delay_ms);
+            }
+            let result = transport.send(&segment.data, false);
+            if let Err(error) = result {
+                if old_ttl.is_some() {
+                    let _ = transport.set_ttl(DEFAULT_TTL);
+                }
+                return Err(error);
+            }
+            if old_ttl.is_some() {
+                transport.set_ttl(DEFAULT_TTL)?;
+            }
+            index += 1;
+            continue;
+        }
+        if index + 1 < segments.len() && segments[index + 1].kind == SegmentKind::Oob {
+            pending = Some(segment);
+            index += 1;
+            continue;
+        }
         let old_ttl = segment.ttl;
         if let Some(ttl) = old_ttl {
             transport.set_ttl(ttl)?;
@@ -48,19 +96,7 @@ pub fn write_raw_segments<T: RawTransport>(
         if segment.delay_ms > 0 {
             transport.delay(segment.delay_ms);
         }
-        let result = if segment.kind == SegmentKind::Oob {
-            let p = prefix.take().unwrap_or(&[]);
-            // ciadpi send_oob() restores the split byte before the normal
-            // suffix: the TCP OOB byte is an extra 'a', and the original byte
-            // is still present in the normal stream. Dropping it corrupts TLS.
-            transport.send_oob(p, &segment.data)
-        } else if prefix.is_some() {
-            let p = prefix.replace(&segment.data).unwrap_or(&[]);
-            transport.send(p, false)
-        } else {
-            prefix = Some(&segment.data);
-            Ok(())
-        };
+        let result = transport.send(&segment.data, false);
         if let Err(error) = result {
             if old_ttl.is_some() {
                 let _ = transport.set_ttl(DEFAULT_TTL);
@@ -70,9 +106,7 @@ pub fn write_raw_segments<T: RawTransport>(
         if old_ttl.is_some() {
             transport.set_ttl(DEFAULT_TTL)?;
         }
-    }
-    if let Some(p) = prefix {
-        transport.send(p, false)?;
+        index += 1;
     }
     Ok(())
 }

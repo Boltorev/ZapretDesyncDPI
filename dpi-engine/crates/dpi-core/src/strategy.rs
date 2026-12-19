@@ -55,6 +55,10 @@ pub enum Primitive {
     Oob {
         pos: usize,
     },
+    /// OOB split at an absolute byte position, even under Auto/Oracle policy.
+    OobFixed {
+        pos: usize,
+    },
     Fake {
         ttl: u8,
         payload_hex: String,
@@ -84,6 +88,7 @@ impl Primitive {
             Primitive::Split { .. } => "split",
             Primitive::Disorder { .. } => "disorder",
             Primitive::Oob { .. } => "oob",
+            Primitive::OobFixed { .. } => "oob_fixed",
             Primitive::Fake { .. } => "fake",
             Primitive::TlsRec { .. } => "tlsrec",
             Primitive::SplitN { .. } => "split_n",
@@ -95,6 +100,7 @@ impl Primitive {
             Primitive::Split { pos }
             | Primitive::Disorder { pos }
             | Primitive::Oob { pos }
+            | Primitive::OobFixed { pos }
             | Primitive::TlsRec { pos } => {
                 if *pos == 0 {
                     return Err(StrategyError::Invalid(format!(
@@ -195,22 +201,33 @@ impl Strategy {
         Ok(())
     }
 
+    /// Returns the best matching host pattern. A plain pattern and a
+    /// leading-dot pattern both match the exact domain and any subdomain.
+    /// When several patterns match, the most specific (longest) one wins, so
+    /// e.g. a whitelisted subdomain can override a broader blacklisted domain
+    /// regardless of the order in the TOML document.
     pub fn matched_pattern(&self, host: &str) -> Option<&str> {
-        for (pattern, rule) in &self.hosts {
-            let matches = if let Some(suffix) = pattern.strip_prefix('.') {
-                host.ends_with(suffix)
-            } else {
-                host.eq_ignore_ascii_case(pattern)
-                    || host
-                        .to_ascii_lowercase()
-                        .ends_with(&format!(".{}", pattern.to_ascii_lowercase()))
-            };
-            if matches {
-                let _ = rule;
-                return Some(pattern);
+        let host = host.trim().trim_end_matches('.').to_ascii_lowercase();
+        if host.is_empty() {
+            return None;
+        }
+        let mut best: Option<(&str, usize)> = None;
+        for pattern in self.hosts.keys() {
+            let suffix = pattern.strip_prefix('.').unwrap_or(pattern);
+            let suffix = suffix.to_ascii_lowercase();
+            if suffix.is_empty() {
+                continue;
+            }
+            let matches = host == suffix || host.ends_with(&format!(".{suffix}"));
+            if !matches {
+                continue;
+            }
+            let weight = suffix.len();
+            if best.is_none_or(|(_, best_weight)| weight > best_weight) {
+                best = Some((pattern.as_str(), weight));
             }
         }
-        None
+        best.map(|(pattern, _)| pattern)
     }
 
     pub fn for_host(&self, host: &str) -> &[Primitive] {
@@ -350,6 +367,37 @@ primitives = [{ type = "split", pos = 1 }]
     }
 
     #[test]
+    fn most_specific_pattern_wins_and_boundary_is_respected() {
+        let mut hosts = IndexMap::new();
+        hosts.insert("google.com".into(), HostRule { primitives: vec![] });
+        hosts.insert(
+            "youtube.com".into(),
+            HostRule {
+                primitives: vec![Primitive::Oob { pos: 3 }],
+            },
+        );
+        hosts.insert(
+            ".x.com".into(),
+            HostRule {
+                primitives: vec![Primitive::TlsRec { pos: 1 }],
+            },
+        );
+        let s = Strategy {
+            schema: 1,
+            name: "specificity".into(),
+            default: vec![Primitive::Split { pos: 1 }],
+            position_policy: Default::default(),
+            hosts,
+        };
+        assert_eq!(s.matched_pattern("www.youtube.com"), Some("youtube.com"));
+        assert_eq!(s.matched_pattern("www.google.com"), Some("google.com"));
+        assert_eq!(s.matched_pattern("x.com"), Some(".x.com"));
+        assert_eq!(s.matched_pattern("api.x.com"), Some(".x.com"));
+        assert_eq!(s.matched_pattern("notx.com"), None);
+        assert_eq!(s.matched_pattern("example.org"), None);
+    }
+
+    #[test]
     fn loads_repository_strategy() {
         let path =
             std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("strategies/per_host_yt.toml");
@@ -360,6 +408,24 @@ primitives = [{ type = "split", pos = 1 }]
         assert_eq!(
             s.for_host("redirector.googlevideo.com"),
             &[Primitive::Oob { pos: 3 }]
+        );
+    }
+
+    #[test]
+    fn parses_oob_fixed_primitive() {
+        let text = r#"
+schema = 1
+name = "x-fixed"
+position_policy = "auto"
+default = []
+[hosts."x.com"]
+primitives = [{ type = "oob_fixed", pos = 3 }]
+"#;
+        let s: Strategy = toml::from_str(text).unwrap();
+        s.validate().unwrap();
+        assert_eq!(
+            s.for_host("api.x.com"),
+            &[Primitive::OobFixed { pos: 3 }]
         );
     }
 

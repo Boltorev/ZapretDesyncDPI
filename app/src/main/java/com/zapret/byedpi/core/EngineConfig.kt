@@ -597,11 +597,13 @@ object EngineConfig {
      * tun-fd не указывается: fd передаётся отдельным аргументом JNI.
      * mtu совпадает с VpnConfig.MTU. log-file пишется в filesDir,
      * чтобы при сбое можно было посмотреть причину.
+     *
+     * mapdns здесь намеренно не настраивается: глобальный перехват DNS
+     * через hev ломал резолвинг остальным приложениям. Специальные адреса
+     * для игровых доменов Supercell выдаёт нативный UDP-релей (RustRoute)
+     * только по конкретным именам, остальные запросы идут в обычный DNS.
      */
-    fun tun2SocksConfig(
-        filesDir: File,
-        mapDnsRecords: Map<String, String> = emptyMap()
-    ): String {
+    fun tun2SocksConfig(filesDir: File): String {
         val logPath = File(filesDir, "hev.log").absolutePath
         return buildString {
             appendLine("tunnel:")
@@ -619,25 +621,6 @@ object EngineConfig {
             appendLine("  address: $SOCKS_HOST")
             appendLine("  port: $SOCKS_PORT")
             appendLine("  udp: udp")
-            if (mapDnsRecords.isNotEmpty()) {
-                /*
-                 * DNS-режим для игр Supercell. hev перехватывает DNS-запросы,
-                 * ушедшие на MAPDNS_ADDRESS: статические записи ниже (адреса
-                 * прокси Null's Proxy) — для игровых хостов, остальным именам
-                 * выдаётся fake-IP из 198.18.0.0/15, который при соединении
-                 * превращается обратно в имя и разрешается через ciadpi.
-                 */
-                appendLine("mapdns:")
-                appendLine("  address: ${VpnConfig.MAPDNS_ADDRESS}")
-                appendLine("  port: 53")
-                appendLine("  network: ${VpnConfig.MAPDNS_NETWORK}")
-                appendLine("  netmask: ${VpnConfig.MAPDNS_NETMASK}")
-                appendLine("  cache-size: 1024")
-                appendLine("mapdns-records:")
-                for ((host, ip) in mapDnsRecords) {
-                    appendLine("  $host: $ip")
-                }
-            }
         }
     }
 }

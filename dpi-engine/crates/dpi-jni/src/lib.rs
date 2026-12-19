@@ -60,6 +60,43 @@ fn default_strategy() -> Strategy {
     }
 }
 
+fn supercell_dns_records(cfg: &str) -> Vec<(String, Vec<std::net::Ipv4Addr>)> {
+    let Ok(value) = toml::from_str::<toml::Value>(cfg) else {
+        return Vec::new();
+    };
+    let Some(table) = value.get("supercell_dns").and_then(|v| v.as_table()) else {
+        return Vec::new();
+    };
+    let mut out = Vec::new();
+    for (host, entry) in table {
+        let mut ips = Vec::new();
+        match entry {
+            toml::Value::String(text) => {
+                for part in text.split(',') {
+                    if let Ok(ip) = part.trim().parse::<std::net::Ipv4Addr>() {
+                        ips.push(ip);
+                    }
+                }
+            }
+            toml::Value::Array(items) => {
+                for item in items {
+                    if let Some(text) = item.as_str() {
+                        if let Ok(ip) = text.trim().parse::<std::net::Ipv4Addr>() {
+                            ips.push(ip);
+                        }
+                    }
+                }
+            }
+            _ => {}
+        }
+        let host = host.trim().trim_end_matches('.').to_ascii_lowercase();
+        if !host.is_empty() && !ips.is_empty() {
+            out.push((host, ips));
+        }
+    }
+    out
+}
+
 fn hedge_settings(cfg: &str) -> server::HedgeSettings {
     let Ok(value) = toml::from_str::<toml::Value>(cfg) else {
         return server::HedgeSettings::default();
@@ -145,6 +182,18 @@ pub extern "system" fn Java_com_zapret_byedpi_core_NativeEngine_nativeStart(
         .unwrap_or_default();
     let strategy: Strategy = toml::from_str(&cfg).unwrap_or_else(|_| default_strategy());
     let hedge = hedge_settings(&cfg);
+    let supercell = supercell_dns_records(&cfg);
+    let block_dot = toml::from_str::<toml::Value>(&cfg)
+        .ok()
+        .and_then(|v| v.get("dns_block_dot").and_then(|x| x.as_bool()))
+        .unwrap_or(false);
+    println!(
+        "dpi-jni supercell_dns hosts={} block_dot={}",
+        supercell.len(),
+        block_dot
+    );
+    server::set_supercell_dns(supercell);
+    server::set_block_dot(block_dot);
     if let Ok(mut slot) = CONFIG_HOSTS.lock() {
         *slot = config_hosts(&strategy);
     }

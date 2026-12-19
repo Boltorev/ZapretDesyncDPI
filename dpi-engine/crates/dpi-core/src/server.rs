@@ -27,6 +27,194 @@ const UDP_IDLE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(60)
 const QUIC_FAKE_COUNT: usize = 11;
 static UDP_PROTECT_TRACE: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
 static MSS_CLAMP: AtomicU16 = AtomicU16::new(0);
+static BLOCK_DOT: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// Internal DNS address advertised by the VPN when the Supercell-only DNS
+/// path is enabled. Plain DNS queries to this address are answered/forwarded
+/// by the native UDP relay; DoT (853) to it is refused so Android's
+/// opportunistic Private DNS falls back to plain DNS on port 53.
+pub const INTERNAL_DNS_HOST: &str = "10.10.10.1";
+const INTERNAL_DNS_PORT: u16 = 53;
+const UPSTREAM_DNS: [std::net::Ipv4Addr; 4] = [
+    std::net::Ipv4Addr::new(1, 1, 1, 1),
+    std::net::Ipv4Addr::new(8, 8, 8, 8),
+    std::net::Ipv4Addr::new(9, 9, 9, 9),
+    std::net::Ipv4Addr::new(77, 88, 8, 8),
+];
+static DNS_ROUND_ROBIN: AtomicUsize = AtomicUsize::new(0);
+
+pub fn set_block_dot(enabled: bool) {
+    BLOCK_DOT.store(enabled, Ordering::Release);
+}
+
+fn block_dot() -> bool {
+    BLOCK_DOT.load(Ordering::Acquire)
+}
+
+type SupercellDnsMap = std::collections::HashMap<String, Vec<std::net::Ipv4Addr>>;
+
+/// Static A-records for the Supercell game hosts. These are the only names
+/// answered by the special Null's Proxy DNS path; all other DNS queries are
+/// forwarded to the regular resolver unchanged.
+static SUPERCELL_DNS: std::sync::OnceLock<std::sync::RwLock<SupercellDnsMap>> =
+    std::sync::OnceLock::new();
+
+fn supercell_dns_map() -> &'static std::sync::RwLock<SupercellDnsMap> {
+    SUPERCELL_DNS.get_or_init(|| std::sync::RwLock::new(SupercellDnsMap::new()))
+}
+
+pub fn set_supercell_dns(records: Vec<(String, Vec<std::net::Ipv4Addr>)>) {
+    let mut map = SupercellDnsMap::new();
+    for (host, ips) in records {
+        let host = host.trim().trim_end_matches('.').to_ascii_lowercase();
+        if host.is_empty() || ips.is_empty() {
+            continue;
+        }
+        let entry = map.entry(host).or_default();
+        for ip in ips {
+            if !entry.contains(&ip) {
+                entry.push(ip);
+            }
+        }
+    }
+    if let Ok(mut guard) = supercell_dns_map().write() {
+        *guard = map;
+    }
+}
+
+fn parse_dns_qname(buf: &[u8], mut pos: usize) -> Option<(String, usize)> {
+    if pos >= buf.len() {
+        return None;
+    }
+    let mut name = String::new();
+    loop {
+        let len = *buf.get(pos)? as usize;
+        pos += 1;
+        if len == 0 {
+            break;
+        }
+        if len > 63 || pos + len > buf.len() {
+            return None;
+        }
+        if !name.is_empty() {
+            name.push('.');
+        }
+        for &b in &buf[pos..pos + len] {
+            let c = b.to_ascii_lowercase();
+            if !(c.is_ascii_alphanumeric() || c == b'-' || c == b'_') {
+                return None;
+            }
+            name.push(c as char);
+        }
+        pos += len;
+        if name.len() > 253 {
+            return None;
+        }
+    }
+    Some((name, pos))
+}
+
+/// Build a static DNS reply for a configured host record. Returns `None` when
+/// the query is not for one of the configured hosts, in which case it must be
+/// forwarded to the real DNS server.
+fn build_supercell_dns_reply_with(records: &SupercellDnsMap, query: &[u8]) -> Option<Vec<u8>> {
+    if query.len() < 12 {
+        return None;
+    }
+    let flags = u16::from_be_bytes([query[2], query[3]]);
+    // Only standard queries; ignore responses and non-zero opcodes.
+    if flags & 0x8000 != 0 || flags & 0x7800 != 0 {
+        return None;
+    }
+    let qdcount = u16::from_be_bytes([query[4], query[5]]);
+    if qdcount != 1 {
+        return None;
+    }
+    let (name, off) = parse_dns_qname(query, 12)?;
+    let ips = records.get(&name)?;
+    if off + 4 > query.len() {
+        return None;
+    }
+    let qtype = u16::from_be_bytes([query[off], query[off + 1]]);
+    let qclass = u16::from_be_bytes([query[off + 2], query[off + 3]]);
+    if qclass != 1 {
+        return None;
+    }
+    let question_end = off + 4;
+    // A -> static proxy IPs; any other type (AAAA, HTTPS, ...) -> NODATA so
+    // the client cannot bypass the mapping through another record type.
+    let answers: &[std::net::Ipv4Addr] = if qtype == 1 { ips } else { &[] };
+    let mut out = Vec::with_capacity(question_end + answers.len() * 16);
+    out.extend_from_slice(&query[..2]);
+    let reply_flags = 0x8000u16 | (flags & 0x0100) | 0x0080 | 0x0400;
+    out.extend_from_slice(&reply_flags.to_be_bytes());
+    out.extend_from_slice(&1u16.to_be_bytes());
+    out.extend_from_slice(&(answers.len() as u16).to_be_bytes());
+    out.extend_from_slice(&0u16.to_be_bytes());
+    out.extend_from_slice(&0u16.to_be_bytes());
+    out.extend_from_slice(&query[12..question_end]);
+    for ip in answers {
+        out.extend_from_slice(&[0xc0, 0x0c, 0, 1, 0, 1, 0, 0, 0, 60, 0, 4]);
+        out.extend_from_slice(&ip.octets());
+    }
+    Some(out)
+}
+
+fn build_supercell_dns_reply(query: &[u8]) -> Option<Vec<u8>> {
+    let map = supercell_dns_map().read().ok()?;
+    if map.is_empty() {
+        return None;
+    }
+    build_supercell_dns_reply_with(&map, query)
+}
+
+/// Cloudflare anycast VIP used for the X app API hosts. On LTE the carrier
+/// path to the raw DNS answer (162.159.140.229 / 172.66.0.227) stalls after a
+/// few post-handshake writes when the ClientHello was sent with OOB desync;
+/// this shared Cloudflare VIP accepts the same SNI/Host and keeps the HTTP/2
+/// connection alive on both LTE and Wi-Fi.
+const X_CLOUDFLARE_EDGE_IP: std::net::Ipv4Addr = std::net::Ipv4Addr::new(104, 16, 133, 229);
+
+/// Steer the X app's Cloudflare-hosted API hostnames to a stable edge VIP.
+/// Only A queries are answered with the override; other record types get
+/// NODATA so the resolver cannot bypass the mapping through AAAA/HTTPS hints.
+fn build_x_dns_reply(query: &[u8]) -> Option<Vec<u8>> {
+    if query.len() < 12 {
+        return None;
+    }
+    let flags = u16::from_be_bytes([query[2], query[3]]);
+    if flags & 0x8000 != 0 || flags & 0x7800 != 0 {
+        return None;
+    }
+    if u16::from_be_bytes([query[4], query[5]]) != 1 {
+        return None;
+    }
+    let (name, _) = parse_dns_qname(query, 12)?;
+    if name != "api.x.com" && name != "chat-ws.x.com" {
+        return None;
+    }
+    let mut map = SupercellDnsMap::new();
+    map.insert(name, vec![X_CLOUDFLARE_EDGE_IP]);
+    build_supercell_dns_reply_with(&map, query)
+}
+
+fn encode_udp_reply(source: std::net::SocketAddr, payload: &[u8]) -> Vec<u8> {
+    let mut out = Vec::with_capacity(22 + payload.len());
+    out.extend_from_slice(&[0, 0, 0]);
+    match source.ip() {
+        std::net::IpAddr::V4(ip) => {
+            out.push(1);
+            out.extend_from_slice(&ip.octets());
+        }
+        std::net::IpAddr::V6(ip) => {
+            out.push(4);
+            out.extend_from_slice(&ip.octets());
+        }
+    }
+    out.extend_from_slice(&source.port().to_be_bytes());
+    out.extend_from_slice(payload);
+    out
+}
 
 pub fn set_mss_clamp(mss: u16) {
     MSS_CLAMP.store(mss, Ordering::Release);
@@ -145,18 +333,6 @@ impl RawTransport for LiveTransport<'_> {
         {
             use std::os::fd::AsRawFd;
             let fd = self.stream.as_raw_fd();
-            if oob {
-                let on: libc::c_int = 1;
-                unsafe {
-                    libc::setsockopt(
-                        fd,
-                        libc::SOL_SOCKET,
-                        libc::SO_OOBINLINE,
-                        &on as *const _ as *const libc::c_void,
-                        std::mem::size_of_val(&on) as libc::socklen_t,
-                    );
-                }
-            }
             // ciadpi -o P sends the byte at the split position as the TCP
             // urgent byte; the suffix remains normal stream data. Sending the
             // last byte of the whole suffix is a different primitive.
@@ -205,23 +381,12 @@ impl RawTransport for LiveTransport<'_> {
         }
     }
 
-    fn send_oob(&mut self, prefix: &[u8], suffix: &[u8]) -> io::Result<()> {
+    fn send_oob_urgent(&mut self, prefix: &[u8]) -> io::Result<()> {
         trace_send(prefix.len() + 1, true);
-        trace_send(suffix.len(), false);
         #[cfg(unix)]
         {
             use std::os::fd::AsRawFd;
             let fd = self.stream.as_raw_fd();
-            let on: libc::c_int = 1;
-            unsafe {
-                libc::setsockopt(
-                    fd,
-                    libc::SOL_SOCKET,
-                    libc::SO_OOBINLINE,
-                    &on as *const _ as *const libc::c_void,
-                    std::mem::size_of_val(&on) as libc::socklen_t,
-                );
-            }
             // Exactly ciadpi send_oob(): prefix + 'a' in one MSG_OOB call.
             let mut combined = prefix.to_vec();
             combined.push(b'a');
@@ -236,32 +401,24 @@ impl RawTransport for LiveTransport<'_> {
             if n < 0 {
                 return Err(io::Error::last_os_error());
             }
-            let mut sent = 0usize;
-            while sent < suffix.len() {
-                let n = unsafe {
-                    libc::send(
-                        fd,
-                        suffix[sent..].as_ptr() as *const libc::c_void,
-                        suffix.len() - sent,
-                        0,
-                    )
-                };
-                if n < 0 {
-                    return Err(io::Error::last_os_error());
-                }
-                sent += n as usize;
-            }
-            return Ok(());
+            Ok(())
         }
         #[cfg(not(unix))]
         {
             if !prefix.is_empty() {
-                self.send(prefix, false)?;
+                let mut sent = 0usize;
+                while sent < prefix.len() {
+                    match self.stream.try_write(&prefix[sent..]) {
+                        Ok(0) => {
+                            return Err(io::Error::new(io::ErrorKind::WriteZero, "write zero"))
+                        }
+                        Ok(n) => sent += n,
+                        Err(e) if e.kind() == io::ErrorKind::WouldBlock => std::thread::yield_now(),
+                        Err(e) => return Err(e),
+                    }
+                }
             }
-            self.send(b"a", true)?;
-            if !suffix.is_empty() {
-                self.send(suffix, false)?;
-            }
+            let _ = self.send(b"a", true);
             Ok(())
         }
     }
@@ -615,21 +772,20 @@ async fn serve_udp_associate(
             "too many UDP associations",
         ));
     }
-    // Two sockets: client-facing relay (loopback) and target-facing egress
-    // (wildcard). Both must be protected; the target-facing socket must not
-    // be bound to 127.0.0.1 or external replies can never return.
-    // Bind the client-facing relay on the wildcard as well: hev may send
-    // its UDP association from the device address, not from loopback.
+    // Three sockets: client-facing relay, target-facing egress, and upstream
+    // DNS socket for internal-DNS forwarding. All must be protected.
     let client_relay = tokio::net::UdpSocket::bind(("0.0.0.0", 0)).await?;
     let target_socket = tokio::net::UdpSocket::bind(("0.0.0.0", 0)).await?;
+    let dns_socket = tokio::net::UdpSocket::bind(("0.0.0.0", 0)).await?;
     #[cfg(unix)]
     {
         use std::os::fd::AsRawFd;
         let client_ok = protect_fd(client_relay.as_raw_fd());
         let target_ok = protect_fd(target_socket.as_raw_fd());
+        let dns_ok = protect_fd(dns_socket.as_raw_fd());
         if let Ok(mut slot) = UDP_PROTECT_TRACE.lock() {
             *slot = format!(
-                "client_ok={client_ok} target_ok={target_ok} client_fd={} target_fd={}",
+                "client_ok={client_ok} target_ok={target_ok} dns_ok={dns_ok} client_fd={} target_fd={}",
                 client_relay.as_raw_fd(),
                 target_socket.as_raw_fd()
             );
@@ -643,7 +799,12 @@ async fn serve_udp_associate(
     let mut client_addr: Option<std::net::SocketAddr> = None;
     let mut client_buf = vec![0u8; 65535];
     let mut target_buf = vec![0u8; 65535];
+    let mut dns_buf = vec![0u8; 65535];
     let mut control = [0u8; 1];
+    let internal_dns_addr = std::net::SocketAddr::new(
+        std::net::IpAddr::V4(std::net::Ipv4Addr::new(10, 10, 10, 1)),
+        INTERNAL_DNS_PORT,
+    );
     let result = loop {
         tokio::select! {
             _ = tokio::time::sleep(UDP_IDLE_TIMEOUT) => break Ok(()),
@@ -657,10 +818,50 @@ async fn serve_udp_associate(
                 let Some((target, payload)) = parse_udp_datagram(&client_buf[..n]) else { continue; };
                 let host = target.host();
                 let port = target.port();
+                let internal_dns = port == INTERNAL_DNS_PORT && host == INTERNAL_DNS_HOST;
+                if port == 853 && block_dot() && host == INTERNAL_DNS_HOST {
+                    continue;
+                }
                 let resolved = match tokio::net::lookup_host((host.as_str(), port)).await {
                     Ok(mut it) => it.find(|a| !a.is_ipv6()),
                     Err(_) => continue,
                 };
+                if port == INTERNAL_DNS_PORT {
+                    if let Some(reply) = build_supercell_dns_reply(&payload)
+                        .or_else(|| build_x_dns_reply(&payload))
+                    {
+                        let source = if internal_dns {
+                            Some(internal_dns_addr)
+                        } else {
+                            match &target {
+                                Target::Ipv4(ip, p) => {
+                                    Some(std::net::SocketAddr::new(std::net::IpAddr::V4(*ip), *p))
+                                }
+                                Target::Ipv6(ip, p) => {
+                                    Some(std::net::SocketAddr::new(std::net::IpAddr::V6(*ip), *p))
+                                }
+                                Target::Domain(_, _) => resolved,
+                            }
+                        };
+                        if let Some(source) = source {
+                            let out = encode_udp_reply(source, &reply);
+                            let _ = client_relay.send_to(&out, src).await;
+                            continue;
+                        }
+                    }
+                    if internal_dns {
+                        // Not a Supercell game name: forward to a regular
+                        // upstream resolver; the reply is re-branded below as
+                        // coming from 10.10.10.1:53.
+                        let idx = DNS_ROUND_ROBIN.fetch_add(1, Ordering::Relaxed) % UPSTREAM_DNS.len();
+                        let upstream = std::net::SocketAddr::new(
+                            std::net::IpAddr::V4(UPSTREAM_DNS[idx]),
+                            INTERNAL_DNS_PORT,
+                        );
+                        let _ = dns_socket.send_to(&payload, upstream).await;
+                        continue;
+                    }
+                }
                 if let Some(addr) = resolved {
                     if port == 443 && payload.first().is_some_and(|b| b & 0xc0 == 0xc0) {
                         for _ in 0..QUIC_FAKE_COUNT {
@@ -672,17 +873,16 @@ async fn serve_udp_associate(
                     let _ = target_socket.send_to(&payload, addr).await;
                 }
             }
+            received = dns_socket.recv_from(&mut dns_buf) => {
+                let (n, _src) = match received { Ok(v) => v, Err(e) => break Err(e) };
+                let Some(client) = client_addr else { continue; };
+                let out = encode_udp_reply(internal_dns_addr, &dns_buf[..n]);
+                let _ = client_relay.send_to(&out, client).await;
+            }
             received = target_socket.recv_from(&mut target_buf) => {
                 let (n, src) = match received { Ok(v) => v, Err(e) => break Err(e) };
                 let Some(client) = client_addr else { continue; };
-                let mut out = Vec::with_capacity(22 + n);
-                out.extend_from_slice(&[0, 0, 0]);
-                match src.ip() {
-                    std::net::IpAddr::V4(ip) => { out.push(1); out.extend_from_slice(&ip.octets()); }
-                    std::net::IpAddr::V6(ip) => { out.push(4); out.extend_from_slice(&ip.octets()); }
-                }
-                out.extend_from_slice(&src.port().to_be_bytes());
-                out.extend_from_slice(&target_buf[..n]);
+                let out = encode_udp_reply(src, &target_buf[..n]);
                 let _ = client_relay.send_to(&out, client).await;
             }
         }
@@ -692,6 +892,12 @@ async fn serve_udp_associate(
 }
 
 async fn connect_protected(host: &str, port: u16) -> io::Result<TcpStream> {
+    if port == 853 && block_dot() && host == INTERNAL_DNS_HOST {
+        return Err(io::Error::new(
+            io::ErrorKind::ConnectionRefused,
+            "DNS-over-TLS to internal DNS blocked to fall back to plain DNS",
+        ));
+    }
     let mut last = None;
     for addr in tokio::net::lookup_host((host, port)).await? {
         // Android tunnel is IPv4-only; an IPv6 socket can connect but its
@@ -1012,5 +1218,100 @@ mod udp_tests {
         assert_eq!(parse_udp_datagram(&packet).unwrap().1, b"dns");
         packet[2] = 1; // FRAG != 0
         assert!(parse_udp_datagram(&packet).is_none());
+    }
+
+    fn dns_query(id: u16, name: &str, qtype: u16) -> Vec<u8> {
+        let mut q = Vec::new();
+        q.extend_from_slice(&id.to_be_bytes());
+        q.extend_from_slice(&0x0100u16.to_be_bytes());
+        q.extend_from_slice(&1u16.to_be_bytes());
+        q.extend_from_slice(&[0, 0, 0, 0, 0, 0]);
+        for label in name.split('.') {
+            q.push(label.len() as u8);
+            q.extend_from_slice(label.as_bytes());
+        }
+        q.push(0);
+        q.extend_from_slice(&qtype.to_be_bytes());
+        q.extend_from_slice(&1u16.to_be_bytes());
+        q
+    }
+
+    #[test]
+    fn supercell_dns_answers_only_configured_hosts() {
+        let mut map = SupercellDnsMap::new();
+        map.insert(
+            "game.clashofclans.com".into(),
+            vec![
+                std::net::Ipv4Addr::new(81, 17, 20, 86),
+                std::net::Ipv4Addr::new(81, 17, 20, 87),
+            ],
+        );
+        map.insert(
+            "game.brawlstarsgame.com".into(),
+            vec![std::net::Ipv4Addr::new(62, 233, 36, 83)],
+        );
+        let query = dns_query(0x1234, "Game.ClashOfClans.com", 1);
+        let reply = build_supercell_dns_reply_with(&map, &query).expect("intercepted");
+        assert_eq!(&reply[..2], &[0x12, 0x34]);
+        assert_eq!(reply[2] & 0x80, 0x80, "QR set");
+        assert_eq!(u16::from_be_bytes([reply[6], reply[7]]), 2, "ANCOUNT");
+        let question_end = query.len();
+        assert_eq!(&reply[12..question_end], &query[12..]);
+        assert_eq!(
+            &reply[question_end + 12..question_end + 16],
+            &[81, 17, 20, 86]
+        );
+        assert_eq!(
+            &reply[question_end + 28..question_end + 32],
+            &[81, 17, 20, 87]
+        );
+
+        // AAAA -> NODATA (still intercepted, no AAAA leak).
+        let aaaa = dns_query(0x2222, "game.clashofclans.com", 28);
+        let nodata = build_supercell_dns_reply_with(&map, &aaaa).expect("intercepted");
+        assert_eq!(u16::from_be_bytes([nodata[6], nodata[7]]), 0);
+
+        // Any other domain is not intercepted and must be forwarded normally.
+        let other = dns_query(0x3333, "example.com", 1);
+        assert!(build_supercell_dns_reply_with(&map, &other).is_none());
+        let sub = dns_query(0x4444, "play.game.clashofclans.com", 1);
+        assert!(build_supercell_dns_reply_with(&map, &sub).is_none());
+    }
+
+    #[test]
+    fn supercell_dns_rejects_malformed_and_compressed_queries() {
+        let mut map = SupercellDnsMap::new();
+        map.insert(
+            "game.clashofclans.com".into(),
+            vec![std::net::Ipv4Addr::new(81, 17, 20, 86)],
+        );
+        assert!(build_supercell_dns_reply_with(&map, &[0u8; 5]).is_none());
+        let mut compressed = dns_query(1, "game.clashofclans.com", 1);
+        compressed[12] = 0xc0;
+        assert!(build_supercell_dns_reply_with(&map, &compressed).is_none());
+        let mut response = dns_query(1, "game.clashofclans.com", 1);
+        response[2] |= 0x80;
+        assert!(build_supercell_dns_reply_with(&map, &response).is_none());
+    }
+
+    #[test]
+    fn x_api_dns_override_maps_only_api_hosts() {
+        for host in ["api.x.com", "chat-ws.x.com", "Chat-WS.X.COM"] {
+            let query = dns_query(0x5555, host, 1);
+            let reply = build_x_dns_reply(&query).expect("x api host intercepted");
+            assert_eq!(u16::from_be_bytes([reply[6], reply[7]]), 1, "ANCOUNT");
+            let question_end = query.len();
+            assert_eq!(
+                &reply[question_end + 12..question_end + 16],
+                &X_CLOUDFLARE_EDGE_IP.octets()
+            );
+        }
+        let https = dns_query(0x6666, "api.x.com", 65);
+        let nodata = build_x_dns_reply(&https).expect("x api type intercepted");
+        assert_eq!(u16::from_be_bytes([nodata[6], nodata[7]]), 0);
+        for host in ["x.com", "twimg.com", "example.com", "chat-ws.x.com.evil.test"] {
+            let query = dns_query(0x7777, host, 1);
+            assert!(build_x_dns_reply(&query).is_none(), "{host} must pass through");
+        }
     }
 }

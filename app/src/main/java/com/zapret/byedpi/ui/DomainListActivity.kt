@@ -1,6 +1,8 @@
 package com.zapret.byedpi.ui
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -13,6 +15,11 @@ import com.zapret.byedpi.databinding.ActivityDomainsBinding
 import com.zapret.byedpi.service.VpnController
 import kotlinx.coroutines.launch
 
+/**
+ * Редактор открытых списков доменов:
+ *  - белый список — домены, для которых применяется обход DPI;
+ *  - чёрный список — домены без desync (приоритетнее белого).
+ */
 class DomainListActivity : AppCompatActivity() {
     override fun attachBaseContext(newBase: android.content.Context) {
         super.attachBaseContext(com.zapret.byedpi.core.LocaleManager.wrap(newBase))
@@ -27,63 +34,45 @@ class DomainListActivity : AppCompatActivity() {
 
         binding.btnBack.setOnClickListener { finish() }
         binding.btnSave.setOnClickListener { save() }
-        binding.btnClear.setOnClickListener {
-            binding.etDomains.setText("")
-            updateCount()
-        }
-        binding.btnExample.setOnClickListener {
-            val current = binding.etDomains.text?.toString().orEmpty()
-            val example = listOf(
-                "youtube.com",
-                "googlevideo.com",
-                "discord.com",
-                "discord.gg",
-                "discord.media"
-            )
-            val existing = current.lineSequence()
-                .map { it.trim().lowercase() }
-                .filter { it.isNotEmpty() }
-                .toSet()
-            val add = example.filter { it !in existing }
-            if (add.isNotEmpty()) {
-                val prefix = if (current.isBlank()) "" else current.trimEnd() + "\n"
-                binding.etDomains.setText(prefix + add.joinToString("\n"))
-                updateCount()
-            }
-        }
 
-        binding.etDomains.setText(DomainStore.loadText(this))
-        binding.tvBuiltinExclusions.text = getString(
-            R.string.domains_builtin,
-            DomainStore.exclusions().size
-        )
-        updateCount()
-        binding.etDomains.addTextChangedListener(
-            object : android.text.TextWatcher {
-                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
-                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = updateCount()
-                override fun afterTextChanged(s: android.text.Editable?) = Unit
-            }
-        )
+        binding.etWhitelist.setText(DomainStore.loadWhitelistText(this))
+        binding.etBlacklist.setText(DomainStore.loadBlacklistText(this))
+        updateCounts()
+
+        binding.etWhitelist.addTextChangedListener(simpleWatcher { updateCounts() })
+        binding.etBlacklist.addTextChangedListener(simpleWatcher { updateCounts() })
     }
 
-    private fun updateCount() {
-        val count = binding.etDomains.text
-            ?.lineSequence()
-            ?.map { it.trim() }
-            ?.count { it.isNotEmpty() && !it.startsWith("#") }
-            ?: 0
-        binding.tvCount.text = getString(R.string.domains_count, count)
+    private fun simpleWatcher(onChange: () -> Unit) = object : TextWatcher {
+        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) = onChange()
+        override fun afterTextChanged(s: Editable?) = Unit
+    }
+
+    private fun countDomains(text: CharSequence?): Int =
+        text?.toString().orEmpty()
+            .lineSequence()
+            .map { it.trim() }
+            .count { it.isNotEmpty() && !it.startsWith("#") }
+
+    private fun updateCounts() {
+        val white = countDomains(binding.etWhitelist.text)
+        val black = countDomains(binding.etBlacklist.text)
+        binding.tvWhitelistCount.text = getString(R.string.domains_count_whitelist, white)
+        binding.tvBlacklistCount.text = getString(R.string.domains_count_blacklist, black)
     }
 
     private fun save() {
-        val count = DomainStore.save(this, binding.etDomains.text?.toString().orEmpty())
-        binding.etDomains.setText(DomainStore.loadText(this))
-        updateCount()
-        AppLog.i("Domains", "Сохранено доменов: $count")
+        val whiteText = binding.etWhitelist.text?.toString().orEmpty()
+        val blackText = binding.etBlacklist.text?.toString().orEmpty()
+        val (white, black) = DomainStore.saveLists(this, whiteText, blackText)
+        binding.etWhitelist.setText(DomainStore.loadWhitelistText(this))
+        binding.etBlacklist.setText(DomainStore.loadBlacklistText(this))
+        updateCounts()
+        AppLog.i("Domains", "Сохранены списки: белый=$white чёрный=$black")
         Toast.makeText(
             this,
-            getString(R.string.domains_saved, count),
+            getString(R.string.domains_saved_both, white, black),
             Toast.LENGTH_SHORT
         ).show()
 
@@ -100,6 +89,7 @@ class DomainListActivity : AppCompatActivity() {
             finish()
         }
     }
+
     override fun onResume() {
         super.onResume()
         com.zapret.byedpi.core.LocaleManager.applyIfNeeded(this)

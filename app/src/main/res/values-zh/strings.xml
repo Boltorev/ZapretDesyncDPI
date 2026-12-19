@@ -102,8 +102,8 @@
     <string name="app_list_loading">正在加载应用…</string>
     <string name="app_list_empty">未找到应用</string>
 
-    <string name="domains_title_full">自定义域名</string>
-    <string name="domains_subtitle">每行一个域名。即使不是 YouTube 或 Discord，这些域名也会使用首字节拆分。</string>
+    <string name="domains_title_full">域名列表</string>
+    <string name="domains_subtitle">白名单启用 DPI 绕过，黑名单不绕过。每行一个域名。</string>
     <string name="domains_hint">example.com\nsub.example.org</string>
     <string name="domains_save">保存</string>
     <string name="domains_saved">已保存域名：%1$d</string>
@@ -254,7 +254,7 @@
     <!-- 网络与 DNS -->
     <string name="network_title">网络与 DNS</string>
     <string name="supercell_dns_title">Supercell 游戏 DNS</string>
-    <string name="supercell_dns_hint">部落冲突、皇室战争和荒野乱斗通过 dns.nullsproxy.com 连接，无需在手机中设置私人 DNS。如果已启用其他私人 DNS，请将其关闭，否则系统会绕过映射。游戏必须保持在 VPN 内。</string>
+    <string name="supercell_dns_hint">部落冲突、皇室战争和荒野乱斗仅其游戏域名通过 dns.nullsproxy.com 解析，其他应用和网站使用普通 DNS。游戏必须保持在 VPN 内。如果启用了其他私人 DNS，请关闭它。</string>
     <string name="supercell_dns_saved">Supercell DNS 已更新，请重启绕过以生效。</string>
     <string name="proxy_bypass_title">Telegram 代理走 DPI 绕过</string>
     <string name="proxy_bypass_hint">让代理走隧道。部分网络下 Cloudflare 经绕过无法连接——若开启 VPN 后代理失效，请关闭此设置。</string>
@@ -351,4 +351,11 @@
 
     <string name="domains_builtin">内置黑名单：%1$d 个域名（不做 desync，已启用）</string>
 
+    <string name="domains_whitelist_title">白名单（启用绕过）</string>
+    <string name="domains_whitelist_hint">对这些域名启用 DPI 绕过，子域名自动包含。# 为注释。</string>
+    <string name="domains_blacklist_title">黑名单（不绕过）</string>
+    <string name="domains_blacklist_hint">这些域名不做 desync，优先于白名单。</string>
+    <string name="domains_count_whitelist">白名单：%1$d</string>
+    <string name="domains_count_blacklist">黑名单：%1$d</string>
+    <string name="domains_saved_both">已保存：白名单 %1$d，黑名单 %2$d</string>
 </resources>

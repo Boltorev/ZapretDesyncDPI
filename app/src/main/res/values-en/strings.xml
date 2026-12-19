@@ -102,8 +102,8 @@
     <string name="app_list_loading">Loading apps…</string>
     <string name="app_list_empty">No apps found</string>
 
-    <string name="domains_title_full">Custom domains</string>
-    <string name="domains_subtitle">One domain per line. They get split-by-first-byte even if they are not YouTube or Discord.</string>
+    <string name="domains_title_full">Domain lists</string>
+    <string name="domains_subtitle">Whitelist gets DPI bypass; blacklist is excluded from bypass. One domain per line.</string>
     <string name="domains_hint">example.com\nsub.example.org</string>
     <string name="domains_save">Save</string>
     <string name="domains_saved">Domains saved: %1$d</string>
@@ -253,7 +253,7 @@
     <!-- Network and DNS -->
     <string name="network_title">NETWORK AND DNS</string>
     <string name="supercell_dns_title">DNS for Supercell games</string>
-    <string name="supercell_dns_hint">Clash of Clans, Clash Royale and Brawl Stars connect through dns.nullsproxy.com — no Private DNS setting on the phone is needed. If Private DNS is already enabled with another server, turn it off, otherwise the system will bypass the mapping. Keep the games inside the VPN.</string>
+    <string name="supercell_dns_hint">Clash of Clans, Clash Royale and Brawl Stars resolve their game domains through dns.nullsproxy.com; all other apps and sites keep the regular DNS. Games must stay inside the VPN. If Private DNS is enabled with another server, turn it off.</string>
     <string name="supercell_dns_saved">Supercell DNS updated. Restart the bypass to apply.</string>
     <string name="proxy_bypass_title">Telegram proxy through DPI bypass</string>
     <string name="proxy_bypass_hint">Routes the proxy through the tunnel. On some networks Cloudflare does not work through the bypass — if the proxy stops working while the VPN is on, turn this off.</string>
@@ -350,4 +350,11 @@
 
     <string name="domains_builtin">Built-in blacklist: %1$d domains (no desync, enabled)</string>
 
+    <string name="domains_whitelist_title">Whitelist (bypass enabled)</string>
+    <string name="domains_whitelist_hint">Domains that get DPI bypass. Subdomains are included automatically. # starts a comment.</string>
+    <string name="domains_blacklist_title">Blacklist (no bypass)</string>
+    <string name="domains_blacklist_hint">Domains without desync. Takes priority over the whitelist.</string>
+    <string name="domains_count_whitelist">In whitelist: %1$d</string>
+    <string name="domains_count_blacklist">In blacklist: %1$d</string>
+    <string name="domains_saved_both">Saved: whitelist %1$d, blacklist %2$d</string>
 </resources>

@@ -20,6 +20,8 @@ object SettingsBackup {
     private const val KEY_APP = "app"
     private const val KEY_PREFS = "prefs"
     private const val KEY_DOMAINS = "domains"
+    private const val KEY_WHITELIST = "whitelist"
+    private const val KEY_BLACKLIST = "blacklist"
 
     /** Сохраняет настройки в выбранный файл. true — успех. */
     fun export(context: Context, uri: Uri): Boolean {
@@ -44,7 +46,9 @@ object SettingsBackup {
             }
         }
         root.put(KEY_PREFS, prefsJson)
-        root.put(KEY_DOMAINS, DomainStore.loadText(context))
+        root.put(KEY_DOMAINS, DomainStore.loadWhitelistText(context))
+        root.put(KEY_WHITELIST, DomainStore.loadWhitelistText(context))
+        root.put(KEY_BLACKLIST, DomainStore.loadBlacklistText(context))
 
             context.contentResolver.openOutputStream(uri)?.use { stream ->
                 stream.write(root.toString(2).toByteArray(Charsets.UTF_8))
@@ -74,12 +78,20 @@ object SettingsBackup {
             }
             Prefs.replaceAll(values)
 
-            val domains = root.optString(KEY_DOMAINS, "")
-            if (domains.isNotEmpty()) DomainStore.save(context, domains)
+            if (root.has(KEY_WHITELIST)) {
+                DomainStore.saveWhitelist(context, root.optString(KEY_WHITELIST, ""))
+            } else {
+                // Старый формат: единственный список «Свои домены» → белый список.
+                val domains = root.optString(KEY_DOMAINS, "")
+                if (domains.isNotEmpty()) DomainStore.saveWhitelist(context, domains)
+            }
+            if (root.has(KEY_BLACKLIST)) {
+                DomainStore.saveBlacklist(context, root.optString(KEY_BLACKLIST, ""))
+            }
 
             AppLog.i(
                 TAG,
-                "Настройки восстановлены: ключей ${values.size}, доменов ${DomainStore.load(context).size}"
+                "Настройки восстановлены: ключей ${values.size}, белый ${DomainStore.loadWhitelist(context).size}, чёрный ${DomainStore.loadBlacklist(context).size}"
             )
             values.size
         } catch (t: Throwable) {
@@ -110,7 +122,8 @@ object SettingsBackup {
     /** Забыть все настройки (кнопка «сбросить»). Не используется в UI пока. */
     fun clearAll(context: Context) {
         Prefs.replaceAll(emptyMap())
-        DomainStore.file(context).delete()
+        DomainStore.whitelistFile(context).delete()
+        DomainStore.blacklistFile(context).delete()
     }
 
     private fun File.existsText(): Boolean = isFile && length() > 0
