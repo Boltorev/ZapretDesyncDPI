@@ -74,7 +74,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: tgws-win-x64
-          path: runtime/windows-x64
+          path: desktop/runtime/windows-x64
       - name: Fetch hev runtime
         shell: pwsh
         run: ./scripts/fetch-runtime.ps1
@@ -151,8 +151,8 @@ jobs:
           cp ../staging/tgws-x86_64/ZapretTgWsProxy runtime/macos-x64/ZapretTgWsProxy
           chmod +x runtime/macos-arm64/ZapretTgWsProxy runtime/macos-x64/ZapretTgWsProxy
           chmod +x ../staging/app-arm64/ZapretDesyncDPI ../staging/app-x86_64/ZapretDesyncDPI
-          lipo -create ../staging/app-arm64/ZapretDesyncDPI ../staging/app-x86_64/ZapretDesyncDPI -output dist/ZapretDesyncDPI-universal
-          sh ./scripts/build-macos-app.sh universal "$PWD/dist/ZapretDesyncDPI-universal"
+          lipo -create ../staging/app-arm64/ZapretDesyncDPI ../staging/app-x86_64/ZapretDesyncDPI -output dist/ZapretDesyncDPI-universal-bin
+          sh ./scripts/build-macos-app.sh universal "$PWD/dist/ZapretDesyncDPI-universal-bin"
           ditto -c -k --sequesterRsrc --keepParent "dist/ZapretDesyncDPI-universal" "dist/ZapretDesyncDPI-macOS-universal.zip"
       - uses: actions/upload-artifact@v4
         with:
