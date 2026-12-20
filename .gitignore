@@ -32,3 +32,14 @@ release-notes.md
 
 # local nested engine git metadata (kept out of the app repo)
 dpi-engine/.git.local/
+
+# desktop build output and downloaded runtime binaries
+desktop/target/
+desktop/runtime/
+desktop/dist/
+desktop/tgws/.build-venv-*/
+desktop/tgws/.pyinstaller-*/
+desktop/tgws/.spec-*/
+desktop/tgws/dist-*/
+__pycache__/
+*.pyc

@@ -15,6 +15,7 @@ fn alog(msg: &str) {
 }
 
 #[cfg(not(target_os = "android"))]
+#[allow(dead_code)]
 fn alog(_msg: &str) {}
 
 #[cfg(unix)]

@@ -22,7 +22,11 @@ static RULE_TRACE: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::ne
 static CONNECTION_TRACE: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
 static HEDGE_STATS: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
 static UDP_ASSOCIATIONS: AtomicUsize = AtomicUsize::new(0);
-const MAX_UDP_ASSOCIATIONS: usize = 64;
+const MAX_UDP_ASSOCIATIONS: usize = 1024;
+/// hev-socks5-tunnel uses one SOCKS5 UDP association per local UDP flow
+/// (and Wintun MTU is 1280), so 16 KiB buffers are plenty and keep the
+/// per-association footprint small at desktop session counts.
+const UDP_BUFFER_SIZE: usize = 16 * 1024;
 const UDP_IDLE_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(60);
 const QUIC_FAKE_COUNT: usize = 11;
 static UDP_PROTECT_TRACE: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
@@ -227,7 +231,7 @@ pub fn mss_clamp() -> u16 {
 pub fn protect_raw_fd(fd: i32) -> bool {
     #[cfg(unix)]
     {
-        protect_fd(fd)
+        protect_fd(fd as usize)
     }
     #[cfg(not(unix))]
     {
@@ -308,22 +312,45 @@ fn trace_send(len: usize, oob: bool) {
 }
 static PROTECT_FD: AtomicUsize = AtomicUsize::new(0);
 
-pub fn set_protect_fd_callback(callback: Option<extern "C" fn(i32) -> bool>) {
+pub fn set_protect_fd_callback(callback: Option<extern "C" fn(usize) -> bool>) {
     PROTECT_FD.store(callback.map(|f| f as usize).unwrap_or(0), Ordering::Release);
 }
 
-#[cfg(unix)]
-fn protect_fd(fd: i32) -> bool {
+fn protect_fd(fd: usize) -> bool {
     let ptr = PROTECT_FD.load(Ordering::Acquire);
     if ptr == 0 {
         return false;
     }
-    let cb: extern "C" fn(i32) -> bool = unsafe { std::mem::transmute(ptr) };
+    let cb: extern "C" fn(usize) -> bool = unsafe { std::mem::transmute(ptr) };
     cb(fd)
 }
 
 struct LiveTransport<'a> {
     stream: &'a mut TcpStream,
+}
+
+#[cfg(windows)]
+mod winsock {
+    #[link(name = "ws2_32")]
+    extern "system" {
+        pub fn send(s: usize, buf: *const u8, len: i32, flags: i32) -> i32;
+        pub fn setsockopt(
+            s: usize,
+            level: i32,
+            optname: i32,
+            optval: *const u8,
+            optlen: i32,
+        ) -> i32;
+        pub fn WSAGetLastError() -> i32;
+    }
+
+    pub const MSG_OOB: i32 = 0x1;
+    pub const IPPROTO_IP: i32 = 0;
+    pub const IP_TTL: i32 = 4;
+
+    pub fn last_error() -> std::io::Error {
+        std::io::Error::from_raw_os_error(unsafe { WSAGetLastError() })
+    }
 }
 
 impl RawTransport for LiveTransport<'_> {
@@ -365,7 +392,37 @@ impl RawTransport for LiveTransport<'_> {
             }
             return Ok(());
         }
-        #[cfg(not(unix))]
+        #[cfg(windows)]
+        {
+            use std::os::windows::io::AsRawSocket;
+            let mut sent = 0usize;
+            if oob && !data.is_empty() {
+                let sock = self.stream.as_raw_socket() as usize;
+                let urgent = [b'a'];
+                let n = unsafe {
+                    winsock::send(
+                        sock,
+                        urgent.as_ptr(),
+                        urgent.len() as i32,
+                        winsock::MSG_OOB,
+                    )
+                };
+                if n < 0 {
+                    return Err(winsock::last_error());
+                }
+                sent = 1;
+            }
+            while sent < data.len() {
+                match self.stream.try_write(&data[sent..]) {
+                    Ok(0) => return Err(io::Error::new(io::ErrorKind::WriteZero, "write zero")),
+                    Ok(n) => sent += n,
+                    Err(e) if e.kind() == io::ErrorKind::WouldBlock => std::thread::yield_now(),
+                    Err(e) => return Err(e),
+                }
+            }
+            Ok(())
+        }
+        #[cfg(not(any(unix, windows)))]
         {
             let _ = oob;
             let mut sent = 0usize;
@@ -403,7 +460,33 @@ impl RawTransport for LiveTransport<'_> {
             }
             Ok(())
         }
-        #[cfg(not(unix))]
+        #[cfg(windows)]
+        {
+            use std::os::windows::io::AsRawSocket;
+            let sock = self.stream.as_raw_socket() as usize;
+            let mut combined = prefix.to_vec();
+            combined.push(b'a');
+            let mut sent = 0usize;
+            while sent < combined.len() {
+                let n = unsafe {
+                    winsock::send(
+                        sock,
+                        combined[sent..].as_ptr(),
+                        (combined.len() - sent) as i32,
+                        winsock::MSG_OOB,
+                    )
+                };
+                if n < 0 {
+                    return Err(winsock::last_error());
+                }
+                if n == 0 {
+                    return Err(io::Error::new(io::ErrorKind::WriteZero, "oob write zero"));
+                }
+                sent += n as usize;
+            }
+            Ok(())
+        }
+        #[cfg(not(any(unix, windows)))]
         {
             if !prefix.is_empty() {
                 let mut sent = 0usize;
@@ -424,10 +507,6 @@ impl RawTransport for LiveTransport<'_> {
     }
 
     fn set_ttl(&mut self, ttl: u8) -> io::Result<()> {
-        #[cfg(not(unix))]
-        {
-            let _ = ttl;
-        }
         #[cfg(unix)]
         {
             use std::os::fd::AsRawFd;
@@ -445,6 +524,28 @@ impl RawTransport for LiveTransport<'_> {
             if rc != 0 {
                 return Err(io::Error::last_os_error());
             }
+        }
+        #[cfg(windows)]
+        {
+            use std::os::windows::io::AsRawSocket;
+            let sock = self.stream.as_raw_socket() as usize;
+            let value = ttl as u32;
+            let rc = unsafe {
+                winsock::setsockopt(
+                    sock,
+                    winsock::IPPROTO_IP,
+                    winsock::IP_TTL,
+                    &value as *const u32 as *const u8,
+                    std::mem::size_of_val(&value) as i32,
+                )
+            };
+            if rc != 0 {
+                return Err(winsock::last_error());
+            }
+        }
+        #[cfg(not(any(unix, windows)))]
+        {
+            let _ = ttl;
         }
         Ok(())
     }
@@ -780,14 +881,29 @@ async fn serve_udp_associate(
     #[cfg(unix)]
     {
         use std::os::fd::AsRawFd;
-        let client_ok = protect_fd(client_relay.as_raw_fd());
-        let target_ok = protect_fd(target_socket.as_raw_fd());
-        let dns_ok = protect_fd(dns_socket.as_raw_fd());
+        // client_relay talks to the local SOCKS5 client (hev-socks5-tunnel
+        // on 127.0.0.1). Binding it to the physical interface would break
+        // loopback delivery on desktop, so only external sockets are bound.
+        let target_fd = target_socket.as_raw_fd();
+        let dns_fd = dns_socket.as_raw_fd();
+        let target_ok = protect_fd(target_fd as usize);
+        let dns_ok = protect_fd(dns_fd as usize);
         if let Ok(mut slot) = UDP_PROTECT_TRACE.lock() {
             *slot = format!(
-                "client_ok={client_ok} target_ok={target_ok} dns_ok={dns_ok} client_fd={} target_fd={}",
-                client_relay.as_raw_fd(),
-                target_socket.as_raw_fd()
+                "client_ok=true target_ok={target_ok} dns_ok={dns_ok} target_fd={target_fd}"
+            );
+        }
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::io::AsRawSocket;
+        let target_socket_raw = target_socket.as_raw_socket();
+        let dns_socket_raw = dns_socket.as_raw_socket();
+        let target_ok = protect_fd(target_socket_raw as usize);
+        let dns_ok = protect_fd(dns_socket_raw as usize);
+        if let Ok(mut slot) = UDP_PROTECT_TRACE.lock() {
+            *slot = format!(
+                "client_ok=true target_ok={target_ok} dns_ok={dns_ok} target_fd={target_socket_raw}"
             );
         }
     }
@@ -797,9 +913,15 @@ async fn serve_udp_associate(
         .await
         .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
     let mut client_addr: Option<std::net::SocketAddr> = None;
-    let mut client_buf = vec![0u8; 65535];
-    let mut target_buf = vec![0u8; 65535];
-    let mut dns_buf = vec![0u8; 65535];
+    // Discord voice/RTC uses a strict UDP DPI rule. Among the first packets
+    // of every new Discord voice target (plus every STUN / IP-discovery
+    // probe) replay a captured active-media blob like zapret's UDP "fake"
+    // desync so the DPI classifies the flow as established media.
+    let mut discord_fake_target: Option<std::net::SocketAddr> = None;
+    let mut discord_fake_left: u8 = 3;
+    let mut client_buf = vec![0u8; UDP_BUFFER_SIZE];
+    let mut target_buf = vec![0u8; UDP_BUFFER_SIZE];
+    let mut dns_buf = vec![0u8; UDP_BUFFER_SIZE];
     let mut control = [0u8; 1];
     let internal_dns_addr = std::net::SocketAddr::new(
         std::net::IpAddr::V4(std::net::Ipv4Addr::new(10, 10, 10, 1)),
@@ -813,7 +935,7 @@ async fn serve_udp_associate(
                 break Ok(());
             }
             received = client_relay.recv_from(&mut client_buf) => {
-                let (n, src) = match received { Ok(v) => v, Err(e) => break Err(e) };
+                let (n, src) = match received { Ok(v) => v, Err(_) => continue };
                 client_addr = Some(src);
                 let Some((target, payload)) = parse_udp_datagram(&client_buf[..n]) else { continue; };
                 let host = target.host();
@@ -822,9 +944,20 @@ async fn serve_udp_associate(
                 if port == 853 && block_dot() && host == INTERNAL_DNS_HOST {
                     continue;
                 }
-                let resolved = match tokio::net::lookup_host((host.as_str(), port)).await {
-                    Ok(mut it) => it.find(|a| !a.is_ipv6()),
-                    Err(_) => continue,
+                // hev-socks5-tunnel sends raw IPv4 targets. Avoid spawning a
+                // blocking getaddrinfo lookup for every UDP datagram (voice,
+                // QUIC and DNS would otherwise pay a resolver round-trip per
+                // packet). Resolve only genuine domain targets.
+                let resolved: Option<std::net::SocketAddr> = match &target {
+                    Target::Ipv4(ip, p) => Some(std::net::SocketAddr::new(
+                        std::net::IpAddr::V4(*ip),
+                        *p,
+                    )),
+                    Target::Ipv6(_, _) => None,
+                    Target::Domain(domain, p) => tokio::net::lookup_host((domain.as_str(), *p))
+                        .await
+                        .ok()
+                        .and_then(|mut it| it.find(|a| !a.is_ipv6())),
                 };
                 if port == INTERNAL_DNS_PORT {
                     if let Some(reply) = build_supercell_dns_reply(&payload)
@@ -870,17 +1003,34 @@ async fn serve_udp_associate(
                                 .await;
                         }
                     }
+                    if is_discord_voice_port(port) {
+                        if discord_fake_target != Some(addr) {
+                            discord_fake_target = Some(addr);
+                            discord_fake_left = 3;
+                        }
+                        let explicit_probe = is_discord_voice_probe(&payload);
+                        if explicit_probe || discord_fake_left > 0 {
+                            for _ in 0..DISCORD_VOICE_FAKE_REPEATS {
+                                let _ = target_socket.send_to(DISCORD_VOICE_FAKE, addr).await;
+                            }
+                            if !explicit_probe {
+                                discord_fake_left = discord_fake_left.saturating_sub(1);
+                            }
+                        }
+                    }
                     let _ = target_socket.send_to(&payload, addr).await;
                 }
             }
             received = dns_socket.recv_from(&mut dns_buf) => {
-                let (n, _src) = match received { Ok(v) => v, Err(e) => break Err(e) };
+                let (n, _src) = match received { Ok(v) => v, Err(_) => continue };
                 let Some(client) = client_addr else { continue; };
                 let out = encode_udp_reply(internal_dns_addr, &dns_buf[..n]);
                 let _ = client_relay.send_to(&out, client).await;
             }
             received = target_socket.recv_from(&mut target_buf) => {
-                let (n, src) = match received { Ok(v) => v, Err(e) => break Err(e) };
+                // On Windows an ICMP port-unreachable from an earlier UDP
+                // send can surface as WSAECONNRESET here; keep the association.
+                let (n, src) = match received { Ok(v) => v, Err(_) => continue };
                 let Some(client) = client_addr else { continue; };
                 let out = encode_udp_reply(src, &target_buf[..n]);
                 let _ = client_relay.send_to(&out, client).await;
@@ -909,7 +1059,9 @@ async fn connect_protected(host: &str, port: u16) -> io::Result<TcpStream> {
         #[cfg(unix)]
         {
             use std::os::fd::AsRawFd;
-            let _ = protect_fd(socket.as_raw_fd());
+            if !addr.ip().is_loopback() {
+                let _ = protect_fd(socket.as_raw_fd() as usize);
+            }
             let mss = MSS_CLAMP.load(Ordering::Acquire);
             if mss > 0 {
                 let value: libc::c_int = mss as libc::c_int;
@@ -922,6 +1074,13 @@ async fn connect_protected(host: &str, port: u16) -> io::Result<TcpStream> {
                         std::mem::size_of::<libc::c_int>() as libc::socklen_t,
                     );
                 }
+            }
+        }
+        #[cfg(windows)]
+        {
+            use std::os::windows::io::AsRawSocket;
+            if !addr.ip().is_loopback() {
+                let _ = protect_fd(socket.as_raw_socket() as usize);
             }
         }
         match socket.connect(addr).await {
@@ -967,6 +1126,31 @@ pub async fn serve_with_router(
 
 pub async fn serve_connection(client: TcpStream) -> io::Result<()> {
     serve_connection_with_strategy(client, None).await
+}
+
+const DISCORD_VOICE_FAKE: &[u8] = include_bytes!("../assets/discord_voice.bin");
+const DISCORD_VOICE_FAKE_REPEATS: usize = 6;
+
+fn is_discord_voice_port(port: u16) -> bool {
+    (19294..=19344).contains(&port) || (50000..=50100).contains(&port)
+}
+
+fn is_stun_packet(payload: &[u8]) -> bool {
+    payload.len() >= 20
+        && payload[0] & 0xc0 == 0
+        && payload[4..8] == [0x21, 0x12, 0xa4, 0x42]
+}
+
+fn is_discord_ip_discovery(payload: &[u8]) -> bool {
+    payload.len() >= 74
+        && payload[0] == 0x00
+        && (payload[1] == 0x01 || payload[1] == 0x02)
+        && payload[2] == 0x00
+        && payload[3] == 0x46
+}
+
+fn is_discord_voice_probe(payload: &[u8]) -> bool {
+    is_stun_packet(payload) || is_discord_ip_discovery(payload)
 }
 
 /// Production/Tokio path with an optional strategy. The first client flight
@@ -1206,7 +1390,7 @@ mod udp_tests {
 
     #[test]
     fn udp_limits_are_bounded() {
-        assert_eq!(MAX_UDP_ASSOCIATIONS, 64);
+        assert!(MAX_UDP_ASSOCIATIONS >= 512);
         assert_eq!(UDP_IDLE_TIMEOUT, std::time::Duration::from_secs(60));
     }
 

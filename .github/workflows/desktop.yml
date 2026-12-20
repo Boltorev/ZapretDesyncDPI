@@ -1,0 +1,161 @@
+name: Desktop
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "desktop/**"
+      - "dpi-engine/crates/dpi-core/**"
+      - ".github/workflows/desktop.yml"
+  pull_request:
+    paths:
+      - "desktop/**"
+      - "dpi-engine/crates/dpi-core/**"
+      - ".github/workflows/desktop.yml"
+
+jobs:
+  build-tgws:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            os: windows
+            arch: win-x64
+            artifact: tgws-win-x64
+            proxy_path: desktop/runtime/windows-x64/ZapretTgWsProxy.exe
+          - runner: macos-15
+            os: macos
+            arch: arm64
+            artifact: tgws-arm64
+            proxy_path: desktop/runtime/macos-arm64/ZapretTgWsProxy
+          - runner: macos-15-intel
+            os: macos
+            arch: x86_64
+            artifact: tgws-x86_64
+            proxy_path: desktop/runtime/macos-x64/ZapretTgWsProxy
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build own ZapretTgWsProxy (Windows)
+        if: matrix.os == 'windows'
+        shell: pwsh
+        run: ./scripts/build-tgws.ps1 -Python python
+      - name: Build own ZapretTgWsProxy (macOS)
+        if: matrix.os == 'macos'
+        run: sh ./scripts/build-tgws.sh "${{ matrix.arch }}"
+      - name: Upload proxy build
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.proxy_path }}
+          if-no-files-found: error
+
+  build-windows:
+    needs: [build-tgws]
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - name: Download own proxy
+        uses: actions/download-artifact@v4
+        with:
+          name: tgws-win-x64
+          path: runtime/windows-x64
+      - name: Fetch hev runtime
+        shell: pwsh
+        run: ./scripts/fetch-runtime.ps1
+      - name: Test config
+        run: cargo test --manifest-path Cargo.toml
+      - name: Build release
+        run: cargo build --release --manifest-path Cargo.toml --target x86_64-pc-windows-msvc
+      - name: Package
+        shell: pwsh
+        run: |
+          $out = "dist\ZapretDesyncDPI-windows-x64"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          Copy-Item "target\x86_64-pc-windows-msvc\release\ZapretDesyncDPI.exe" $out
+          Copy-Item "runtime\windows-x64\hev-socks5-tunnel.exe" $out
+          Copy-Item "runtime\windows-x64\wintun.dll" $out
+          Copy-Item "runtime\windows-x64\ZapretTgWsProxy.exe" $out
+          Copy-Item "README.md" $out
+          Compress-Archive -Path "$out\*" -DestinationPath "dist\ZapretDesyncDPI-windows-x64.zip" -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZapretDesyncDPI-windows-x64
+          path: desktop/dist/ZapretDesyncDPI-windows-x64.zip
+          if-no-files-found: error
+
+  build-rust-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test and build
+        run: |
+          cargo test --manifest-path Cargo.toml
+          cargo build --release --manifest-path Cargo.toml
+      - name: Upload binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-${{ matrix.arch }}
+          path: desktop/target/release/ZapretDesyncDPI
+          if-no-files-found: error
+
+  package-macos:
+    needs: [build-tgws, build-rust-macos]
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: staging
+      - name: Fetch hev runtimes
+        working-directory: desktop
+        run: |
+          sh ./scripts/fetch-runtime.sh arm64
+          sh ./scripts/fetch-runtime.sh x86_64
+      - name: Assemble universal ZapretDesyncDPI.app
+        working-directory: desktop
+        run: |
+          set -eu
+          mkdir -p runtime/macos-arm64 runtime/macos-x64 dist
+          cp ../staging/tgws-arm64/ZapretTgWsProxy runtime/macos-arm64/ZapretTgWsProxy
+          cp ../staging/tgws-x86_64/ZapretTgWsProxy runtime/macos-x64/ZapretTgWsProxy
+          chmod +x runtime/macos-arm64/ZapretTgWsProxy runtime/macos-x64/ZapretTgWsProxy
+          chmod +x ../staging/app-arm64/ZapretDesyncDPI ../staging/app-x86_64/ZapretDesyncDPI
+          lipo -create ../staging/app-arm64/ZapretDesyncDPI ../staging/app-x86_64/ZapretDesyncDPI -output dist/ZapretDesyncDPI-universal
+          sh ./scripts/build-macos-app.sh universal "$PWD/dist/ZapretDesyncDPI-universal"
+          ditto -c -k --sequesterRsrc --keepParent "dist/ZapretDesyncDPI-universal" "dist/ZapretDesyncDPI-macOS-universal.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZapretDesyncDPI-macOS-universal
+          path: desktop/dist/ZapretDesyncDPI-macOS-universal.zip
+          if-no-files-found: error

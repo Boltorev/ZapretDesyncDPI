@@ -124,7 +124,7 @@ fn router() -> Arc<HotSwapRouter> {
 }
 
 /// Target-socket protect callback used by `dpi_core::server`.
-extern "C" fn protect_cb(fd: i32) -> bool {
+extern "C" fn protect_cb(fd: usize) -> bool {
     let Some(vm) = VM.get() else {
         return false;
     };
@@ -139,7 +139,12 @@ extern "C" fn protect_cb(fd: i32) -> bool {
     };
     PROTECT_CALLS.fetch_add(1, Ordering::AcqRel);
     let ok = env
-        .call_method(service, "protect", "(I)Z", &[jni::objects::JValue::Int(fd)])
+        .call_method(
+            service,
+            "protect",
+            "(I)Z",
+            &[jni::objects::JValue::Int(fd as i32)],
+        )
         .and_then(|v| v.z())
         .unwrap_or(false);
     PROTECT_LAST_OK.store(ok, Ordering::Release);
@@ -295,7 +300,7 @@ pub extern "system" fn Java_com_zapret_byedpi_core_NativeEngine_nativeProtectFd(
     _class: JClass,
     fd: i32,
 ) -> jint {
-    if protect_cb(fd) {
+    if protect_cb(fd as usize) {
         1
     } else {
         -1
