@@ -84,5 +84,6 @@ MIT. См. [`LICENSE`](LICENSE) и [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICE
 ## Благодарности
 
 - Проект [zapret](https://github.com/bol-van/zapret) — вдохновение
+- [ByeDPI (ciadpi)](https://github.com/hufrea/byedpi) — идейный предшественник: использовался в ранних версиях ZapretByeDPI, его подход к TCP/QUIC-десинхронизации и OOB повлиял на RustRoute
 - [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel) — TUN-to-SOCKS5 мост
 - Сообществу за тестирование

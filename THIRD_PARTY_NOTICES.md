@@ -30,6 +30,15 @@
 - Пресеты и Lua-скрипты не входят в APK в исходном виде: на этапе 3
   они адаптированы под нативный Rust-движок.
 
+## ByeDPI / ciadpi
+
+- Репозиторий: https://github.com/hufrea/byedpi
+- Лицензия: MIT
+- Ранние версии ZapretByeDPI использовали `ciadpi` из ByeDPI как DPI-движок;
+  в текущей версии он заменён нативным Rust-движком `dpi-core` (RustRoute).
+- Идеи TCP/QUIC-десинхронизации, OOB и подбора стратегий повлияли на RustRoute.
+- Код ByeDPI/`ciadpi` в текущую сборку не входит.
+
 ## ByeByeDPI
 
 - Репозиторий: https://github.com/romanvht/ByeByeDPI
