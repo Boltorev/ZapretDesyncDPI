@@ -2,9 +2,9 @@ use crate::platform;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Stdio};
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "macos", target_os = "linux"))]
 use std::process::Command;
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "macos", target_os = "linux"))]
 use std::time::{Duration, Instant};
 
 #[cfg_attr(not(windows), allow(dead_code))]
@@ -15,6 +15,8 @@ const HEV_MACOS_DIR: &str = if cfg!(target_arch = "aarch64") {
 } else {
     "macos-x64"
 };
+#[cfg(target_os = "linux")]
+const HEV_LINUX_DIR: &str = "linux-x64";
 
 pub struct TunnelHandle {
     child: Child,
@@ -29,11 +31,11 @@ pub struct TunnelHandle {
     bypass_specs: Vec<String>,
     #[cfg(windows)]
     pub tun_name: String,
-    #[cfg(target_os = "macos")]
+    #[cfg(any(target_os = "macos", target_os = "linux"))]
     pub tun_name: String,
-    #[cfg(target_os = "macos")]
+    #[cfg(any(target_os = "macos", target_os = "linux"))]
     state_file: PathBuf,
-    #[cfg(target_os = "macos")]
+    #[cfg(any(target_os = "macos", target_os = "linux"))]
     routes_changed: bool,
 }
 
@@ -92,6 +94,16 @@ Remove-NetRoute -DestinationPrefix '128.0.0.0/1' -InterfaceIndex {if_index} -Pol
                 );
                 let _ = platform::run_powershell(&script);
             }
+        }
+        #[cfg(target_os = "linux")]
+        {
+            if self.routes_changed {
+                for route in ["0.0.0.0/1", "128.0.0.0/1"] {
+                    let _ = run_ip(&["route", "del", route, "dev", &self.tun_name]);
+                }
+                self.routes_changed = false;
+            }
+            let _ = fs::remove_file(&self.state_file);
         }
         #[cfg(target_os = "macos")]
         {
@@ -172,7 +184,9 @@ pub fn find_hev() -> Option<PathBuf> {
     let runtime_subdir = HEV_WINDOWS_DIR;
     #[cfg(target_os = "macos")]
     let runtime_subdir = HEV_MACOS_DIR;
-    #[cfg(not(any(windows, target_os = "macos")))]
+    #[cfg(target_os = "linux")]
+    let runtime_subdir = HEV_LINUX_DIR;
+    #[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
     let runtime_subdir = "";
 
     let mut candidates: Vec<PathBuf> = Vec::new();
@@ -496,14 +510,102 @@ New-NetRoute -DestinationPrefix '128.0.0.0/1' -InterfaceIndex {if_index} -NextHo
         // системный DNS продолжает работать через физический интерфейс/туннель.
         Ok(handle)
     }
-    #[cfg(not(any(windows, target_os = "macos")))]
+    #[cfg(target_os = "linux")]
+    {
+        if !platform::is_elevated() {
+            return Err(
+                "Для VPN-режима (TUN) на Linux запустите приложение через sudo."
+                    .to_string(),
+            );
+        }
+        let hev = find_hev().ok_or_else(|| {
+            "Не найден hev-socks5-tunnel. Запустите desktop/scripts/fetch-runtime.sh \
+             linux-x86_64 или положите hev-socks5-tunnel рядом с приложением."
+                .to_string()
+        })?;
+        let data_dir = data_dir.to_path_buf();
+        fs::create_dir_all(&data_dir)
+            .map_err(|e| format!("не удалось создать каталог {}: {e}", data_dir.display()))?;
+        let _ = fs::remove_file(data_dir.join("hev.log"));
+        let state_file = data_dir.join("hev-tun.state");
+        let _ = fs::remove_file(&state_file);
+        let script_path = data_dir.join("hev-post-up.sh");
+        let state_quoted = sh_quote(&state_file.to_string_lossy());
+        let script = format!(
+            "#!/bin/sh\nprintf '%s %s\\n' \"$1\" \"$2\" > {state_quoted}\n"
+        );
+        fs::write(&script_path, script)
+            .map_err(|e| format!("не удалось записать post-up script: {e}"))?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let _ = fs::set_permissions(&script_path, fs::Permissions::from_mode(0o755));
+            let _ = fs::set_permissions(&hev, fs::Permissions::from_mode(0o755));
+        }
+        let _ = write_hev_config(&data_dir, port, mtu, Some(&script_path))?;
+        let child = Command::new(&hev)
+            .arg("hev-config.yaml")
+            .current_dir(&data_dir)
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn()
+            .map_err(|e| format!("не удалось запустить hev-socks5-tunnel: {e}"))?;
+        let mut handle = TunnelHandle {
+            child,
+            note: None,
+            tun_name: String::new(),
+            state_file: state_file.clone(),
+            routes_changed: false,
+        };
+        let deadline = Instant::now() + Duration::from_secs(12);
+        let mut tun_name = None;
+        while Instant::now() < deadline {
+            if !handle.is_alive() {
+                return Err(format!(
+                    "hev-socks5-tunnel завершился при запуске: {}",
+                    log_tail(&data_dir)
+                ));
+            }
+            if let Ok(text) = fs::read_to_string(&state_file) {
+                if let Some(first) = text.split_whitespace().next() {
+                    tun_name = Some(first.to_string());
+                    break;
+                }
+            }
+            std::thread::sleep(Duration::from_millis(200));
+        }
+        let Some(tun_name) = tun_name else {
+            handle.stop();
+            return Err("TUN-интерфейс не появился за 12 секунд".to_string());
+        };
+        handle.tun_name = tun_name.clone();
+        if let Err(e) = run_ip(&["route", "add", "0.0.0.0/1", "dev", &tun_name]) {
+            handle.stop();
+            return Err(format!("не удалось добавить маршрут 0.0.0.0/1 через {tun_name}: {e}"));
+        }
+        handle.routes_changed = true;
+        if let Err(e) = run_ip(&["route", "add", "128.0.0.0/1", "dev", &tun_name]) {
+            handle.stop();
+            return Err(format!("не удалось добавить маршрут 128.0.0.0/1 через {tun_name}: {e}"));
+        }
+        Ok(handle)
+    }
+    #[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
     {
         let _ = (data_dir, port, mtu);
-        Err("VPN-режим поддерживается только на Windows и macOS".to_string())
+        Err("VPN-режим поддерживается только на Windows, macOS и Linux".to_string())
     }
 }
 
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "macos", target_os = "linux"))]
 fn sh_quote(value: &str) -> String {
     format!("'{}'", value.replace('\'', "'\\''"))
+}
+
+#[cfg(target_os = "linux")]
+fn run_ip(args: &[&str]) -> Result<String, String> {
+    platform::command_output("ip", args)
+        .or_else(|_| platform::command_output("/sbin/ip", args))
+        .or_else(|_| platform::command_output("/usr/sbin/ip", args))
 }

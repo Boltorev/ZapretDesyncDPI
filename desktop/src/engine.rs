@@ -38,7 +38,7 @@ pub fn start(config_toml: &str, port: u16, data_dir: &Path) -> Result<EngineHand
     let _ = std::fs::create_dir_all(data_dir);
     server::set_diag_log(&data_dir.join("engine.log"));
 
-    // На Windows и macOS нет DNS-подмены Null's Proxy и X-steering, которые
+    // На Windows, macOS и Linux нет DNS-подмены Null's Proxy и X-steering, которые
     // используются в Android-версии. Трафик вне белого списка идёт как есть.
     server::set_supercell_dns(Vec::new());
     server::set_block_dot(false);

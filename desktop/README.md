@@ -1,9 +1,9 @@
-# ZapretDesyncDPI для Windows и macOS
+# ZapretDesyncDPI для Windows, macOS и Linux
 
 Десктопный порт ZapretDesyncDPI v2.2.0: тот же движок обхода DPI RustRoute (`dpi-core`),
 телефонный интерфейс (прямоугольник 412×915, светлая тема Material 3, шрифт Roboto,
 нижние вкладки «Главная», «Telegram», «Настройки», «Логи»), пресеты, белый/чёрный списки
-доменов и локальный Telegram WS-прокси. DNS для игр Supercell на Windows и macOS не
+доменов и локальный Telegram WS-прокси. DNS для игр Supercell на Windows, macOS и Linux не
 используется: он нужен только Android-версии, а здесь системный DNS остаётся штатным.
 
 ## Возможности
@@ -21,8 +21,8 @@
   диалоги выбора пресета/FAQ/подтверждений, нижняя навигация Material 3.
 - **Два режима работы**:
   - **VPN (TUN)** — весь трафик системы через `hev-socks5-tunnel` + локальный SOCKS5 движка
-    (Wintun на Windows, `utun` на macOS). Требуются права администратора (Windows) или `sudo` (macOS).
-    На Windows приложение само предложит перезапуск с повышением прав.
+    (Wintun на Windows, `utun` на macOS, `/dev/net/tun` на Linux). Требуются права администратора
+    (Windows) или `sudo` (macOS/Linux). На Windows приложение само предложит перезапуск с повышением прав.
   - **SOCKS5-прокси** — только локальный SOCKS5 на `127.0.0.1:1080`, без прав администратора.
     Включается выключателем в «Настройки → Сеть → VPN-режим (TUN)».
 - **Открытые списки доменов**: белый (обход включён) и чёрный (без обхода, приоритетнее)
@@ -39,13 +39,16 @@
 
 ## Что нужно для сборки
 
-Rust (stable). Для Windows-сборки нужен MSVC Build Tools; для macOS — Xcode Command Line Tools.
+Rust (stable). Для Windows-сборки нужен MSVC Build Tools; для macOS — Xcode Command Line Tools;
+для Linux — обычный набор сборки (gcc/clang, pkg-config) и glibc 2.30+ для готового бинарника.
 Runtime-файлы скачиваются скриптами в `desktop/runtime/` (этот каталог не хранится в git):
 
-- `hev-socks5-tunnel` 2.20.0 + `wintun.dll` (Windows) — TUN-транспорт.
+- `hev-socks5-tunnel` 2.20.0 + `wintun.dll` (Windows) — TUN-транспорт; на Linux/macOS —
+  отдельный бинарник `runtime/linux-x64/hev-socks5-tunnel` / `runtime/macos-*/hev-socks5-tunnel`.
 - `TgWsProxy` — официальный Telegram WS-прокси Flowseal/tg-ws-proxy (MIT), скачивается скриптом.
   На macOS это универсальный бандл `runtime/TgWsProxy.app` (onedir PyInstaller), который
   приложение целиком копирует в пользовательский каталог и запускает из `Contents/MacOS`.
+  На Linux это `runtime/linux-x64/TgWsProxy` (`TgWsProxy_linux_amd64`, onefile ELF).
 
 ### Windows x64
 
@@ -81,6 +84,24 @@ arm64+x86_64 делается в workflow `.github/workflows/desktop.yml`. На 
 xattr -dr com.apple.quarantine "/Applications/ZapretDesyncDPI.app"
 ```
 
+### Linux x64
+
+```sh
+cd desktop
+sh ./scripts/fetch-runtime.sh linux-x86_64
+sh ./scripts/build-tgws-linux.sh
+cargo build --release
+```
+
+Готовый файл — `target/release/ZapretDesyncDPI`. Рядом с ним (или в `runtime/linux-x64`)
+должны лежать `hev-socks5-tunnel` и `TgWsProxy`. В готовой сборке для TUN нужен `sudo`;
+без root приложение работает в режиме «Только SOCKS5-прокси» (выключите VPN-режим в настройках).
+Для TUN используются `iproute2` (`ip`) и `/dev/net/tun`; системный DNS не меняется.
+Для запуска TUN в готовой сборке используйте `./start-tun.sh`: он вызывает `sudo` и сохраняет
+переменные графического окружения (`DISPLAY`, `WAYLAND_DISPLAY`, `XDG_RUNTIME_DIR`, `XAUTHORITY`).
+Можно запускать и напрямую `sudo ./ZapretDesyncDPI`, если окружение доступно.
+Сборка Linux подготовлена, но ещё не проверялась на реальной Linux-системе.
+
 ## Запуск
 
 - **GUI:** обычный запуск `ZapretDesyncDPI`. Окно имеет телефонный размер 412×915 и
@@ -89,7 +110,8 @@ xattr -dr com.apple.quarantine "/Applications/ZapretDesyncDPI.app"
   «VPN-режим (TUN через hev-socks5-tunnel)» → на «Главной» нажать большую красную кнопку.
   Прокси слушает `127.0.0.1:1080` (порт меняется в `settings.json`).
 - **VPN (TUN):** Windows — запуск от имени администратора (кнопка в диалоге сама перезапустит
-  приложение через UAC); macOS — `sudo ./ZapretDesyncDPI`.
+  приложение через UAC); macOS — `sudo ./ZapretDesyncDPI`; Linux — `./start-tun.sh`
+  (или `sudo ./ZapretDesyncDPI`).
 - **Headless для диагностики:**
   `ZapretDesyncDPI --headless [--tun] [--port 1080] [--preset PER_HOST_YT] [--duration 30] [--config-file path]`.
 
@@ -102,6 +124,7 @@ xattr -dr com.apple.quarantine "/Applications/ZapretDesyncDPI.app"
 - Windows: `%APPDATA%\ZapretDesyncDPI\` (`settings.json`, `hev-config.yaml`, `hev.log`,
   `tgws\TgWsProxy.exe` и portable-конфиг `tgws\TgWsProxy_data\`).
 - macOS: `~/Library/Application Support/ZapretDesyncDPI/`.
+- Linux: `~/.config/ZapretDesyncDPI/`.
 
 ## Ограничения и заметки
 
@@ -109,16 +132,20 @@ xattr -dr com.apple.quarantine "/Applications/ZapretDesyncDPI.app"
   администратора/root. На Windows маршруты `/1` добавляются в `ActiveStore`, физический
   интерфейс остаётся основным для сокетов движка (выход привязан к нему через `IP_UNICAST_IF`),
   поэтому петли трафика нет. На macOS исходный default-маршрут не меняется — добавляются
-  маршруты `0.0.0.0/1` и `128.0.0.0/1` через `utun`. Системный DNS на Windows и macOS
+  маршруты `0.0.0.0/1` и `128.0.0.0/1` через `utun`. Системный DNS на Windows, macOS и Linux
   не изменяется.
 - Если приложение было завершено аварийно, удалите маршруты `0.0.0.0/1`, `128.0.0.0/1`
-  через интерфейс `ZapretDPI` (Windows) или `utun` (macOS), если адаптер остался.
+  через интерфейс `ZapretDPI` (Windows), `utun` (macOS) или `tun0` (Linux; `ip route del`),
+  если адаптер остался.
 - IPv6 в TUN-режиме не проксируется (используется IPv4, как и в Android-сборке).
+- В Linux TUN-режиме сокеты движка привязываются к физическому интерфейсу через
+  `SO_BINDTODEVICE`, а маршруты `0.0.0.0/1` и `128.0.0.0/1` добавляются через `ip route`.
+  Нужны права root и установленный `iproute2`; сборка Linux ещё не тестировалась на реальной системе.
 - Через TUN пропускается только unicast-трафик: multicast/broadcast (mDNS 224.0.0.251,
   SSDP 239.255.255.250, 255.255.255.255) движок отбрасывает, иначе ответы локального
   mDNS-решспондера на адрес TUN 198.18.0.1 зацикливаются через физический интерфейс и
   создают шторм UDP-ассоциаций. Такие пакеты должны обрабатываться физическим интерфейсом.
-- Фильтрация по приложениям на Windows/macOS не используется (нет надёжного per-process
+- Фильтрация по приложениям на Windows/macOS/Linux не используется (нет надёжного per-process
   роутинга в связке TUN + SOCKS5); выбор приложений остался в Android-версии.
   Game Filter из Flowseal тоже не добавлен: он опирается на WinDivert-инъекции
   `multisplit/seqovl` для произвольного TCP и не переносится на этот движок.

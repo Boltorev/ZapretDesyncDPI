@@ -73,11 +73,12 @@
 - Лицензия: Apache License 2.0
 - Назначение: UI-библиотеки Android.
 
-## TgWsProxy (desktop Windows/macOS Telegram helper)
+## TgWsProxy (desktop Windows/macOS/Linux Telegram helper)
 
 - Официальный бинарник [Flowseal/tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy)
-  v1.12.0 (Windows x64 и macOS universal), скачивается скриптами
-  `desktop/scripts/fetch-runtime.ps1` / `desktop/scripts/build-tgws.sh`.
+  v1.12.0 (Windows x64, macOS universal и Linux x86_64), скачивается скриптами
+  `desktop/scripts/build-tgws.ps1` / `desktop/scripts/build-tgws.sh` /
+  `desktop/scripts/build-tgws-linux.sh`.
 - Приложение использует его в portable-режиме (`--portable`) со своим JSON-конфигом
   и данными в `TgWsProxy_data/`.
 - Лицензия: MIT, текст в `desktop/assets/Flowseal-LICENSE.txt`.

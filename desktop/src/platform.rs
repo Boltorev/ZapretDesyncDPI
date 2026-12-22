@@ -8,7 +8,8 @@ pub fn set_bind_interface(index: u32) {
 }
 
 /// Сокет, созданный движком, должен уходить в физический интерфейс, а не
-/// обратно в TUN. На Windows это IP_UNICAST_IF, на macOS — IP_BOUND_IF.
+/// обратно в TUN. На Windows это IP_UNICAST_IF, на macOS — IP_BOUND_IF,
+/// на Linux — SO_BINDTODEVICE.
 /// В режиме обычного SOCKS5-прокси индекс равен 0, и вызов ничего не делает.
 pub extern "C" fn protect_socket_callback(raw: usize) -> bool {
     let interface = BIND_IF_INDEX.load(Ordering::Acquire);
@@ -23,11 +24,36 @@ pub extern "C" fn protect_socket_callback(raw: usize) -> bool {
     {
         return mac_bind_socket(raw, interface);
     }
+    #[cfg(target_os = "linux")]
+    {
+        return linux_bind_socket(raw, interface);
+    }
     #[allow(unreachable_code)]
     {
         let _ = (raw, interface);
         true
     }
+}
+
+#[cfg(target_os = "linux")]
+fn linux_bind_socket(raw: usize, interface: u32) -> bool {
+    let fd = raw as libc::c_int;
+    let mut name = [0 as libc::c_char; libc::IFNAMSIZ as usize];
+    let ptr = unsafe { libc::if_indextoname(interface, name.as_mut_ptr()) };
+    if ptr.is_null() {
+        return false;
+    }
+    let len = unsafe { libc::strlen(ptr) } + 1;
+    let rc = unsafe {
+        libc::setsockopt(
+            fd,
+            libc::SOL_SOCKET,
+            libc::SO_BINDTODEVICE,
+            name.as_ptr() as *const libc::c_void,
+            len as libc::socklen_t,
+        )
+    };
+    rc == 0
 }
 
 #[cfg(windows)]
@@ -261,7 +287,44 @@ pub fn default_interface() -> Option<DefaultInterface> {
     Some(DefaultInterface { if_index, name, gateway, ip: None })
 }
 
-#[cfg(not(any(windows, target_os = "macos")))]
+#[cfg(target_os = "linux")]
+pub fn default_interface() -> Option<DefaultInterface> {
+    let text = std::fs::read_to_string("/proc/net/route").ok()?;
+    for line in text.lines().skip(1) {
+        let cols: Vec<&str> = line.split_whitespace().collect();
+        if cols.len() < 8 {
+            continue;
+        }
+        let destination = u32::from_str_radix(cols[1], 16).unwrap_or(u32::MAX);
+        let flags = u32::from_str_radix(cols[3], 16).unwrap_or(0);
+        if destination != 0 || (flags & 0x3) != 0x3 {
+            continue;
+        }
+        let name = cols[0].to_string();
+        let c_name = std::ffi::CString::new(name.clone()).ok()?;
+        let if_index = unsafe { libc::if_nametoindex(c_name.as_ptr()) };
+        if if_index == 0 {
+            continue;
+        }
+        let gateway_raw = u32::from_str_radix(cols[2], 16).unwrap_or(0);
+        let gateway = format!(
+            "{}.{}.{}.{}",
+            gateway_raw & 0xff,
+            (gateway_raw >> 8) & 0xff,
+            (gateway_raw >> 16) & 0xff,
+            (gateway_raw >> 24) & 0xff
+        );
+        return Some(DefaultInterface {
+            if_index,
+            name,
+            gateway,
+            ip: None,
+        });
+    }
+    None
+}
+
+#[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
 pub fn default_interface() -> Option<DefaultInterface> {
     None
 }
@@ -346,7 +409,12 @@ pub fn relaunch_elevated(args: &[&str]) -> Result<(), String> {
         let _ = args;
         Err("На macOS запустите приложение через sudo, чтобы включить TUN-режим".to_string())
     }
-    #[cfg(not(any(windows, target_os = "macos")))]
+    #[cfg(target_os = "linux")]
+    {
+        let _ = args;
+        Err("На Linux запустите приложение через sudo, чтобы включить TUN-режим".to_string())
+    }
+    #[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
     {
         let _ = args;
         Err("Повышение прав не поддерживается на этой платформе".to_string())
@@ -463,7 +531,11 @@ pub fn open_url(url: &str) -> Result<(), String> {
     {
         command_output("/usr/bin/open", &[url]).map(|_| ())
     }
-    #[cfg(not(any(windows, target_os = "macos")))]
+    #[cfg(target_os = "linux")]
+    {
+        command_output("xdg-open", &[url]).map(|_| ())
+    }
+    #[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
     {
         let _ = url;
         Err("открытие ссылок не поддерживается".to_string())
@@ -479,7 +551,11 @@ pub fn platform_name() -> &'static str {
     {
         "macOS"
     }
-    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    #[cfg(target_os = "linux")]
+    {
+        "Linux"
+    }
+    #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux")))]
     {
         "Desktop"
     }

@@ -1,6 +1,6 @@
 # ZapretDesyncDPI v2.2.0
 
-Версия 2.2.0: ускорение YouTube и стабильность на Windows/macOS + обновлённый экран «Главная» в Android.
+Версия 2.2.0: ускорение YouTube и стабильность на Windows/macOS/Linux + обновлённый экран «Главная» в Android.
 
 ## Важно про macOS
 
@@ -11,7 +11,15 @@ VPN-режима (TUN), Telegram WS-прокси и работы YouTube на ma
 напишите о результате в Issues/Discussions репозитория (что работает, что не
 запускается, текст ошибки из Terminal/логов). Это поможет быстро довести Mac-версию.
 
-## Desktop (Windows и macOS)
+## Важно про Linux
+
+**Сборка для Linux x64 (`ZapretDesyncDPI-2.2.0-linux-x64.tar.gz`) также ещё не
+тестировалась на реальной Linux-системе.** В ней реализованы TUN-режим через
+`hev-socks5-tunnel` + `iproute2` (запуск через `sudo`) и режим SOCKS5-прокси без root.
+Если у вас есть Linux, проверьте запуск и напишите, пожалуйста, о результате в
+Issues/Discussions: что работает, что не запускается и текст ошибки из терминала/логов.
+
+## Desktop (Windows, macOS и Linux)
 
 - **YouTube 1080p и быстрый старт.** Исправлен OOB-байт десинхронизации: вместо `0x61`
   отправляется `0xFF`, поэтому подменённая длина TLS-записи остаётся больше реального
@@ -35,6 +43,12 @@ VPN-режима (TUN), Telegram WS-прокси и работы YouTube на ma
   Flowseal `TgWsProxy` используется как целый `TgWsProxy.app` (onedir PyInstaller)
   и копируется в пользовательский каталог данных, поэтому Telegram WS-прокси работает
   и на macOS. Инструкция по первому запуску — в `README.md` и в комплекте.
+- **Linux x64:** добавлена сборка `ZapretDesyncDPI-2.2.0-linux-x64.tar.gz` с
+  `hev-socks5-tunnel` и официальным Flowseal `TgWsProxy` (`TgWsProxy_linux_amd64`).
+  TUN-режим поднимает маршруты `/1` через `ip route` и привязывает сокеты движка к
+  физическому интерфейсу через `SO_BINDTODEVICE` (нужен `sudo` и `iproute2`); без root
+  доступен режим SOCKS5-прокси. Готовый бинарник требует glibc 2.30+.
+  **На реальной Linux-системе сборка пока не проверялась — нужна обратная связь.**
 
 ## Android
 

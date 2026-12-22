@@ -71,7 +71,11 @@ fn runtime_subdir() -> &'static str {
             "macos-x64"
         }
     }
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(target_os = "linux")]
+    {
+        "linux-x64"
+    }
+    #[cfg(not(any(target_os = "macos", target_os = "linux")))]
     {
         "windows-x64"
     }
@@ -108,7 +112,7 @@ fn copy_dir_all(src: &Path, dst: &Path) -> Result<(), String> {
 
 pub fn staged_exe(data_dir: &Path) -> Result<PathBuf, String> {
     let source = find_source().ok_or_else(|| {
-        "Не найден TgWsProxy (Flowseal/tg-ws-proxy). Запустите scripts/fetch-runtime.ps1 (Windows) / scripts/fetch-runtime.sh (macOS) или положите TgWsProxy рядом с приложением."
+        "Не найден TgWsProxy (Flowseal/tg-ws-proxy). Запустите scripts/build-tgws.ps1 (Windows), scripts/build-tgws.sh (macOS) или scripts/build-tgws-linux.sh (Linux) либо положите TgWsProxy рядом с приложением."
             .to_string()
     })?;
     let dir = data_dir.join("tgws");
