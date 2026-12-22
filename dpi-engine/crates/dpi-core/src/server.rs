@@ -10,9 +10,11 @@ use crate::relay;
 use crate::socks5::{accept_handshake, send_reply, Target};
 use crate::strategy::Strategy;
 use crate::writer::{write_raw_segments, RawTransport};
+use std::collections::HashSet;
 use std::io;
-use std::sync::atomic::{AtomicU16, AtomicUsize, Ordering};
-use std::sync::Arc;
+use std::io::Write as _;
+use std::sync::atomic::{AtomicBool, AtomicU16, AtomicUsize, Ordering};
+use std::sync::{Arc, OnceLock, RwLock};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 
@@ -22,7 +24,18 @@ static RULE_TRACE: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::ne
 static CONNECTION_TRACE: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
 static HEDGE_STATS: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
 static UDP_ASSOCIATIONS: AtomicUsize = AtomicUsize::new(0);
-const MAX_UDP_ASSOCIATIONS: usize = 1024;
+const MAX_UDP_ASSOCIATIONS: usize = 4096;
+static INTERNAL_DNS_ENABLED: AtomicBool = AtomicBool::new(true);
+
+/// Android uses the internal 10.10.10.1 DNS relay; desktop disables it so each
+/// UDP association does not need a third socket/buffer for DNS forwarding.
+pub fn set_internal_dns_enabled(enabled: bool) {
+    INTERNAL_DNS_ENABLED.store(enabled, Ordering::Release);
+}
+
+fn internal_dns_enabled() -> bool {
+    INTERNAL_DNS_ENABLED.load(Ordering::Acquire)
+}
 /// hev-socks5-tunnel uses one SOCKS5 UDP association per local UDP flow
 /// (and Wintun MTU is 1280), so 16 KiB buffers are plenty and keep the
 /// per-association footprint small at desktop session counts.
@@ -32,6 +45,77 @@ const QUIC_FAKE_COUNT: usize = 11;
 static UDP_PROTECT_TRACE: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
 static MSS_CLAMP: AtomicU16 = AtomicU16::new(0);
 static BLOCK_DOT: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+static X_DNS_OVERRIDE: AtomicBool = AtomicBool::new(true);
+static WHITELISTED_IPS: OnceLock<RwLock<HashSet<std::net::Ipv4Addr>>> = OnceLock::new();
+static DIAG_LOG: OnceLock<std::sync::Mutex<Option<std::fs::File>>> = OnceLock::new();
+
+fn diag() -> &'static std::sync::Mutex<Option<std::fs::File>> {
+    DIAG_LOG.get_or_init(|| std::sync::Mutex::new(None))
+}
+
+pub fn set_diag_log(path: &std::path::Path) {
+    if let Ok(meta) = std::fs::metadata(path) {
+        if meta.len() > 2 * 1024 * 1024 {
+            let mut old = path.as_os_str().to_os_string();
+            old.push(".old");
+            let old = std::path::PathBuf::from(old);
+            let _ = std::fs::remove_file(&old);
+            let _ = std::fs::rename(path, &old);
+        }
+    }
+    let file = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(path)
+        .ok();
+    if let Ok(mut guard) = diag().lock() {
+        *guard = file;
+    }
+}
+
+fn diag_line(message: impl AsRef<str>) {
+    if let Ok(mut guard) = diag().lock() {
+        if let Some(file) = guard.as_mut() {
+            let _ = writeln!(file, "[{}] {}", now_ms(), message.as_ref());
+            let _ = file.flush();
+        }
+    }
+}
+
+fn whitelisted_ips() -> &'static RwLock<HashSet<std::net::Ipv4Addr>> {
+    WHITELISTED_IPS.get_or_init(|| RwLock::new(HashSet::new()))
+}
+
+pub fn clear_whitelisted_ips() {
+    if let Ok(mut guard) = whitelisted_ips().write() {
+        guard.clear();
+    }
+}
+
+pub fn mark_whitelisted_ip(ip: std::net::Ipv4Addr) {
+    if let Ok(mut guard) = whitelisted_ips().write() {
+        guard.insert(ip);
+    }
+}
+
+fn is_whitelisted_ip(ip: std::net::IpAddr) -> bool {
+    match ip {
+        std::net::IpAddr::V4(ip) => whitelisted_ips()
+            .read()
+            .map(|guard| guard.contains(&ip))
+            .unwrap_or(false),
+        std::net::IpAddr::V6(_) => false,
+    }
+}
+
+/// Desktop builds disable the Android-only X API DNS override.
+pub fn set_x_dns_override(enabled: bool) {
+    X_DNS_OVERRIDE.store(enabled, Ordering::Release);
+}
+
+fn x_dns_override() -> bool {
+    X_DNS_OVERRIDE.load(Ordering::Acquire)
+}
 
 /// Internal DNS address advertised by the VPN when the Supercell-only DNS
 /// path is enabled. Plain DNS queries to this address are answered/forwarded
@@ -202,6 +286,76 @@ fn build_x_dns_reply(query: &[u8]) -> Option<Vec<u8>> {
     build_supercell_dns_reply_with(&map, query)
 }
 
+fn skip_dns_name(data: &[u8], start: usize) -> Option<usize> {
+    let mut offset = start;
+    loop {
+        let len = *data.get(offset)? as usize;
+        if len == 0 {
+            return Some(offset + 1);
+        }
+        if len & 0xc0 == 0xc0 {
+            return Some(offset + 2);
+        }
+        offset = offset.checked_add(1 + len)?;
+        if offset > data.len() {
+            return None;
+        }
+    }
+}
+
+/// Parse the question name and IPv4 answers of a DNS response. Used only to
+/// remember which target IPs belong to whitelisted domains for UDP desync.
+fn parse_dns_response_a(packet: &[u8]) -> Option<(String, Vec<std::net::Ipv4Addr>)> {
+    if packet.len() < 12 {
+        return None;
+    }
+    let flags = u16::from_be_bytes([packet[2], packet[3]]);
+    if flags & 0x8000 == 0 {
+        return None;
+    }
+    let qd = u16::from_be_bytes([packet[4], packet[5]]) as usize;
+    let an = u16::from_be_bytes([packet[6], packet[7]]) as usize;
+    if qd == 0 {
+        return None;
+    }
+    let (name, mut offset) = parse_dns_qname(packet, 12)?;
+    if offset + 4 > packet.len() {
+        return None;
+    }
+    offset += 4;
+    for _ in 1..qd {
+        offset = skip_dns_name(packet, offset)?;
+        if offset + 4 > packet.len() {
+            return None;
+        }
+        offset += 4;
+    }
+    let mut ips = Vec::new();
+    for _ in 0..an {
+        offset = skip_dns_name(packet, offset)?;
+        if offset + 10 > packet.len() {
+            return None;
+        }
+        let rtype = u16::from_be_bytes([packet[offset], packet[offset + 1]]);
+        let class = u16::from_be_bytes([packet[offset + 2], packet[offset + 3]]);
+        let rd_len = u16::from_be_bytes([packet[offset + 8], packet[offset + 9]]) as usize;
+        offset += 10;
+        if offset + rd_len > packet.len() {
+            return None;
+        }
+        if rtype == 1 && class == 1 && rd_len == 4 {
+            ips.push(std::net::Ipv4Addr::new(
+                packet[offset],
+                packet[offset + 1],
+                packet[offset + 2],
+                packet[offset + 3],
+            ));
+        }
+        offset += rd_len;
+    }
+    Some((name, ips))
+}
+
 fn encode_udp_reply(source: std::net::SocketAddr, payload: &[u8]) -> Vec<u8> {
     let mut out = Vec::with_capacity(22 + payload.len());
     out.extend_from_slice(&[0, 0, 0]);
@@ -367,7 +521,12 @@ impl RawTransport for LiveTransport<'_> {
             if oob && !data.is_empty() {
                 // ciadpi send_oob() replaces the split byte with the OOB
                 // character (default 'a') before sending it urgent.
-                let urgent = [b'a'];
+                // The urgent byte is discarded by the server; its value matters
+                // only to the DPI parser. 0xff guarantees the forged TLS record
+                // length (for the pos=4 split) exceeds the remaining payload
+                // regardless of the real record length's low byte, which keeps
+                // Firefox's ~1.9 KiB post-quantum ClientHello opaque to it.
+                let urgent = [0xffu8];
                 let n = unsafe {
                     libc::send(fd, urgent.as_ptr() as *const libc::c_void, 1, libc::MSG_OOB)
                 };
@@ -398,7 +557,7 @@ impl RawTransport for LiveTransport<'_> {
             let mut sent = 0usize;
             if oob && !data.is_empty() {
                 let sock = self.stream.as_raw_socket() as usize;
-                let urgent = [b'a'];
+                let urgent = [0xffu8];
                 let n = unsafe {
                     winsock::send(
                         sock,
@@ -446,7 +605,7 @@ impl RawTransport for LiveTransport<'_> {
             let fd = self.stream.as_raw_fd();
             // Exactly ciadpi send_oob(): prefix + 'a' in one MSG_OOB call.
             let mut combined = prefix.to_vec();
-            combined.push(b'a');
+            combined.push(0xff);
             let n = unsafe {
                 libc::send(
                     fd,
@@ -465,7 +624,7 @@ impl RawTransport for LiveTransport<'_> {
             use std::os::windows::io::AsRawSocket;
             let sock = self.stream.as_raw_socket() as usize;
             let mut combined = prefix.to_vec();
-            combined.push(b'a');
+            combined.push(0xff);
             let mut sent = 0usize;
             while sent < combined.len() {
                 let n = unsafe {
@@ -662,6 +821,7 @@ pub async fn serve_with_router_hedged(
             strategies.truncate(settings.max_parallel.clamp(2, 3));
             tokio::spawn(async move {
                 if let Err(e) = serve_connection_hedged(client, strategies).await {
+                    diag_line(format!("hedged connection failed: {e}"));
                     tracing::warn!(error = %e, "hedged SOCKS5 connection failed");
                 }
             });
@@ -670,6 +830,7 @@ pub async fn serve_with_router_hedged(
                 if let Err(e) =
                     serve_connection_with_strategy(client, Some((*snap.strategy).clone())).await
                 {
+                    diag_line(format!("connection failed: {e}"));
                     tracing::warn!(error = %e, "router SOCKS5 connection failed");
                 }
             });
@@ -816,6 +977,22 @@ pub async fn serve_connection_hedged(
     ))
 }
 
+/// The TUN adapter has IP 198.18.0.1 on the host, so Windows mDNS/SSDP
+/// responders keep emitting multicast packets on that interface. Relaying
+/// them back to the physical LAN lets the host receive its own multicast
+/// (IP_MULTICAST_LOOP) and answer again, creating an endless mDNS storm that
+/// burns CPU and piles up thousands of UDP associations. Only unicast traffic
+/// may cross the tunnel; local multicast/broadcast belongs to the LAN and is
+/// handled by the physical interface directly.
+fn is_relayable_udp_destination(addr: std::net::SocketAddr) -> bool {
+    match addr.ip() {
+        std::net::IpAddr::V4(ip) => {
+            !ip.is_multicast() && !ip.is_broadcast() && !ip.is_unspecified()
+        }
+        std::net::IpAddr::V6(ip) => !ip.is_multicast() && !ip.is_unspecified(),
+    }
+}
+
 fn parse_udp_datagram(packet: &[u8]) -> Option<(Target, Vec<u8>)> {
     if packet.len() < 4 || packet[0] != 0 || packet[1] != 0 || packet[2] != 0 {
         return None;
@@ -864,6 +1041,7 @@ async fn serve_udp_associate(
     mut reader: tokio::net::tcp::OwnedReadHalf,
     mut writer: tokio::net::tcp::OwnedWriteHalf,
     _request: crate::socks5::Request,
+    strategy: Option<Strategy>,
 ) -> io::Result<()> {
     if UDP_ASSOCIATIONS.fetch_add(1, Ordering::AcqRel) >= MAX_UDP_ASSOCIATIONS {
         UDP_ASSOCIATIONS.fetch_sub(1, Ordering::AcqRel);
@@ -877,7 +1055,11 @@ async fn serve_udp_associate(
     // DNS socket for internal-DNS forwarding. All must be protected.
     let client_relay = tokio::net::UdpSocket::bind(("0.0.0.0", 0)).await?;
     let target_socket = tokio::net::UdpSocket::bind(("0.0.0.0", 0)).await?;
-    let dns_socket = tokio::net::UdpSocket::bind(("0.0.0.0", 0)).await?;
+    let dns_socket = if internal_dns_enabled() {
+        Some(tokio::net::UdpSocket::bind(("0.0.0.0", 0)).await?)
+    } else {
+        None
+    };
     #[cfg(unix)]
     {
         use std::os::fd::AsRawFd;
@@ -885,9 +1067,11 @@ async fn serve_udp_associate(
         // on 127.0.0.1). Binding it to the physical interface would break
         // loopback delivery on desktop, so only external sockets are bound.
         let target_fd = target_socket.as_raw_fd();
-        let dns_fd = dns_socket.as_raw_fd();
         let target_ok = protect_fd(target_fd as usize);
-        let dns_ok = protect_fd(dns_fd as usize);
+        let dns_ok = dns_socket
+            .as_ref()
+            .map(|s| protect_fd(s.as_raw_fd() as usize))
+            .unwrap_or(false);
         if let Ok(mut slot) = UDP_PROTECT_TRACE.lock() {
             *slot = format!(
                 "client_ok=true target_ok={target_ok} dns_ok={dns_ok} target_fd={target_fd}"
@@ -898,9 +1082,11 @@ async fn serve_udp_associate(
     {
         use std::os::windows::io::AsRawSocket;
         let target_socket_raw = target_socket.as_raw_socket();
-        let dns_socket_raw = dns_socket.as_raw_socket();
         let target_ok = protect_fd(target_socket_raw as usize);
-        let dns_ok = protect_fd(dns_socket_raw as usize);
+        let dns_ok = dns_socket
+            .as_ref()
+            .map(|s| protect_fd(s.as_raw_socket() as usize))
+            .unwrap_or(false);
         if let Ok(mut slot) = UDP_PROTECT_TRACE.lock() {
             *slot = format!(
                 "client_ok=true target_ok={target_ok} dns_ok={dns_ok} target_fd={target_socket_raw}"
@@ -919,9 +1105,14 @@ async fn serve_udp_associate(
     // desync so the DPI classifies the flow as established media.
     let mut discord_fake_target: Option<std::net::SocketAddr> = None;
     let mut discord_fake_left: u8 = 3;
+    let mut quic_fake_done: HashSet<std::net::SocketAddr> = HashSet::new();
     let mut client_buf = vec![0u8; UDP_BUFFER_SIZE];
     let mut target_buf = vec![0u8; UDP_BUFFER_SIZE];
-    let mut dns_buf = vec![0u8; UDP_BUFFER_SIZE];
+    let mut dns_buf = if dns_socket.is_some() {
+        vec![0u8; UDP_BUFFER_SIZE]
+    } else {
+        Vec::new()
+    };
     let mut control = [0u8; 1];
     let internal_dns_addr = std::net::SocketAddr::new(
         std::net::IpAddr::V4(std::net::Ipv4Addr::new(10, 10, 10, 1)),
@@ -960,9 +1151,12 @@ async fn serve_udp_associate(
                         .and_then(|mut it| it.find(|a| !a.is_ipv6())),
                 };
                 if port == INTERNAL_DNS_PORT {
-                    if let Some(reply) = build_supercell_dns_reply(&payload)
-                        .or_else(|| build_x_dns_reply(&payload))
-                    {
+                    let x_reply = if x_dns_override() {
+                        build_x_dns_reply(&payload)
+                    } else {
+                        None
+                    };
+                    if let Some(reply) = build_supercell_dns_reply(&payload).or(x_reply) {
                         let source = if internal_dns {
                             Some(internal_dns_addr)
                         } else {
@@ -983,27 +1177,55 @@ async fn serve_udp_associate(
                         }
                     }
                     if internal_dns {
-                        // Not a Supercell game name: forward to a regular
-                        // upstream resolver; the reply is re-branded below as
-                        // coming from 10.10.10.1:53.
-                        let idx = DNS_ROUND_ROBIN.fetch_add(1, Ordering::Relaxed) % UPSTREAM_DNS.len();
-                        let upstream = std::net::SocketAddr::new(
-                            std::net::IpAddr::V4(UPSTREAM_DNS[idx]),
-                            INTERNAL_DNS_PORT,
-                        );
-                        let _ = dns_socket.send_to(&payload, upstream).await;
+                        if let Some(sock) = dns_socket.as_ref() {
+                            // Not a Supercell game name: forward to a regular
+                            // upstream resolver; the reply is re-branded below as
+                            // coming from 10.10.10.1:53.
+                            let idx = DNS_ROUND_ROBIN.fetch_add(1, Ordering::Relaxed) % UPSTREAM_DNS.len();
+                            let upstream = std::net::SocketAddr::new(
+                                std::net::IpAddr::V4(UPSTREAM_DNS[idx]),
+                                INTERNAL_DNS_PORT,
+                            );
+                            let _ = sock.send_to(&payload, upstream).await;
+                        }
                         continue;
                     }
                 }
                 if let Some(addr) = resolved {
-                    if port == 443 && payload.first().is_some_and(|b| b & 0xc0 == 0xc0) {
-                        for _ in 0..QUIC_FAKE_COUNT {
-                            let _ = target_socket
-                                .send_to(include_bytes!("../assets/quic_initial.bin"), addr)
-                                .await;
+                    if !is_relayable_udp_destination(addr) {
+                        continue;
+                    }
+                    // UDP desync must only touch traffic of whitelisted domains;
+                    // everything else is relayed untouched so other sites/QUIC
+                    // clients do not get broken by stray fake packets.
+                    let ip_whitelisted = is_whitelisted_ip(addr.ip());
+                    if port == 443
+                        && payload.first().is_some_and(|b| b & 0xc0 == 0xc0)
+                    {
+                        let mut quic_whitelisted = ip_whitelisted || quic_fake_done.contains(&addr);
+                        if !quic_whitelisted {
+                            if let Some(strategy) = strategy.as_ref() {
+                                if let Ok(initial) = crate::quic::decrypt_initial(&payload) {
+                                    if let Some(sni) = initial.sni.as_deref() {
+                                        quic_whitelisted = !strategy.for_host(sni).is_empty();
+                                        if quic_whitelisted {
+                                            if let std::net::IpAddr::V4(ip) = addr.ip() {
+                                                mark_whitelisted_ip(ip);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        if quic_whitelisted && quic_fake_done.insert(addr) {
+                            for _ in 0..QUIC_FAKE_COUNT {
+                                let _ = target_socket
+                                    .send_to(include_bytes!("../assets/quic_initial.bin"), addr)
+                                    .await;
+                            }
                         }
                     }
-                    if is_discord_voice_port(port) {
+                    if ip_whitelisted && is_discord_voice_port(port) {
                         if discord_fake_target != Some(addr) {
                             discord_fake_target = Some(addr);
                             discord_fake_left = 3;
@@ -1021,7 +1243,12 @@ async fn serve_udp_associate(
                     let _ = target_socket.send_to(&payload, addr).await;
                 }
             }
-            received = dns_socket.recv_from(&mut dns_buf) => {
+            received = async {
+                match dns_socket.as_ref() {
+                    Some(sock) => sock.recv_from(&mut dns_buf).await,
+                    None => std::future::pending().await,
+                }
+            } => {
                 let (n, _src) = match received { Ok(v) => v, Err(_) => continue };
                 let Some(client) = client_addr else { continue; };
                 let out = encode_udp_reply(internal_dns_addr, &dns_buf[..n]);
@@ -1032,6 +1259,17 @@ async fn serve_udp_associate(
                 // send can surface as WSAECONNRESET here; keep the association.
                 let (n, src) = match received { Ok(v) => v, Err(_) => continue };
                 let Some(client) = client_addr else { continue; };
+                if src.port() == 53 {
+                    if let (Some(strategy), Some((qname, ips))) =
+                        (strategy.as_ref(), parse_dns_response_a(&target_buf[..n]))
+                    {
+                        if !strategy.for_host(&qname).is_empty() {
+                            for ip in ips {
+                                mark_whitelisted_ip(ip);
+                            }
+                        }
+                    }
+                }
                 let out = encode_udp_reply(src, &target_buf[..n]);
                 let _ = client_relay.send_to(&out, client).await;
             }
@@ -1041,51 +1279,120 @@ async fn serve_udp_associate(
     result
 }
 
+async fn connect_one_protected(addr: std::net::SocketAddr) -> io::Result<TcpStream> {
+    let socket = tokio::net::TcpSocket::new_v4()?;
+    #[cfg(unix)]
+    {
+        use std::os::fd::AsRawFd;
+        if !addr.ip().is_loopback() {
+            let _ = protect_fd(socket.as_raw_fd() as usize);
+        }
+        let mss = MSS_CLAMP.load(Ordering::Acquire);
+        if mss > 0 {
+            let value: libc::c_int = mss as libc::c_int;
+            unsafe {
+                let _ = libc::setsockopt(
+                    socket.as_raw_fd(),
+                    libc::IPPROTO_TCP,
+                    libc::TCP_MAXSEG,
+                    &value as *const _ as *const libc::c_void,
+                    std::mem::size_of::<libc::c_int>() as libc::socklen_t,
+                );
+            }
+        }
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::io::AsRawSocket;
+        if !addr.ip().is_loopback() {
+            let _ = protect_fd(socket.as_raw_socket() as usize);
+        }
+    }
+    match tokio::time::timeout(std::time::Duration::from_secs(4), socket.connect(addr)).await {
+        Ok(Ok(stream)) => Ok(stream),
+        Ok(Err(e)) => Err(e),
+        Err(_) => Err(io::Error::new(
+            io::ErrorKind::TimedOut,
+            format!("connect to {addr} timed out"),
+        )),
+    }
+}
+
 async fn connect_protected(host: &str, port: u16) -> io::Result<TcpStream> {
+    connect_protected_picking(host, port, None, None).await
+}
+
+async fn connect_protected_picking(
+    host: &str,
+    port: u16,
+    preferred: Option<std::net::IpAddr>,
+    exclude: Option<std::net::IpAddr>,
+) -> io::Result<TcpStream> {
     if port == 853 && block_dot() && host == INTERNAL_DNS_HOST {
         return Err(io::Error::new(
             io::ErrorKind::ConnectionRefused,
             "DNS-over-TLS to internal DNS blocked to fall back to plain DNS",
         ));
     }
+    let lookup = tokio::time::timeout(
+        std::time::Duration::from_secs(5),
+        tokio::net::lookup_host((host, port)),
+    )
+    .await;
+    let mut addrs: Vec<std::net::SocketAddr> = match lookup {
+        Ok(Ok(iter)) => iter.filter(|a| !a.is_ipv6()).collect(),
+        Ok(Err(e)) if preferred.is_none() => return Err(e),
+        Err(_) if preferred.is_none() => {
+            return Err(io::Error::new(io::ErrorKind::TimedOut, "DNS lookup timeout"))
+        }
+        _ => Vec::new(),
+    };
+    // The browser may resolve via DoH and get a different (working) address
+    // than the system resolver returns. Keep the original destination IP at
+    // the head of the race whenever it is usable, so we do not replace a good
+    // browser-selected edge with a poisoned or blackholed resolver answer.
+    if let Some(ip) = preferred {
+        if exclude != Some(ip) {
+            addrs.retain(|a| a.ip() != ip);
+            addrs.insert(0, std::net::SocketAddr::new(ip, port));
+        }
+    }
+    if let Some(excluded) = exclude {
+        addrs.retain(|a| a.ip() != excluded);
+    }
+    if addrs.is_empty() {
+        if let Some(ip) = preferred.filter(|ip| Some(*ip) != exclude) {
+            addrs.push(std::net::SocketAddr::new(ip, port));
+        } else {
+            return Err(io::Error::new(
+                io::ErrorKind::AddrNotAvailable,
+                "no address",
+            ));
+        }
+    }
+    // Multi-A hosts such as YouTube and googlevideo often include a few
+    // blackholed/throttled addresses on home ISPs. Trying them sequentially
+    // with a 4s timeout stalled the page for 12-20 seconds before reaching a
+    // working edge. Race them instead with a tiny stagger so the first
+    // (preferred) address still gets priority, while the first live one wins.
+    let mut set = tokio::task::JoinSet::new();
+    for (index, addr) in addrs.into_iter().enumerate() {
+        set.spawn(async move {
+            if index > 0 {
+                tokio::time::sleep(std::time::Duration::from_millis(60 * index as u64)).await;
+            }
+            connect_one_protected(addr).await
+        });
+    }
     let mut last = None;
-    for addr in tokio::net::lookup_host((host, port)).await? {
-        // Android tunnel is IPv4-only; an IPv6 socket can connect but its
-        // response path is not protected by the legacy VPN route.
-        if addr.is_ipv6() {
-            continue;
-        }
-        let socket = tokio::net::TcpSocket::new_v4()?;
-        #[cfg(unix)]
-        {
-            use std::os::fd::AsRawFd;
-            if !addr.ip().is_loopback() {
-                let _ = protect_fd(socket.as_raw_fd() as usize);
+    while let Some(joined) = set.join_next().await {
+        match joined {
+            Ok(Ok(stream)) => {
+                set.abort_all();
+                return Ok(stream);
             }
-            let mss = MSS_CLAMP.load(Ordering::Acquire);
-            if mss > 0 {
-                let value: libc::c_int = mss as libc::c_int;
-                unsafe {
-                    let _ = libc::setsockopt(
-                        socket.as_raw_fd(),
-                        libc::IPPROTO_TCP,
-                        libc::TCP_MAXSEG,
-                        &value as *const _ as *const libc::c_void,
-                        std::mem::size_of::<libc::c_int>() as libc::socklen_t,
-                    );
-                }
-            }
-        }
-        #[cfg(windows)]
-        {
-            use std::os::windows::io::AsRawSocket;
-            if !addr.ip().is_loopback() {
-                let _ = protect_fd(socket.as_raw_socket() as usize);
-            }
-        }
-        match socket.connect(addr).await {
-            Ok(stream) => return Ok(stream),
-            Err(e) => last = Some(e),
+            Ok(Err(e)) => last = Some(e),
+            Err(_) => {}
         }
     }
     Err(last.unwrap_or_else(|| io::Error::new(io::ErrorKind::AddrNotAvailable, "no address")))
@@ -1164,6 +1471,365 @@ pub async fn serve_connection_with_strategy(
         .map(|_| ())
 }
 
+fn record_message_trace(
+    host: &str,
+    sni: &str,
+    target: &TcpStream,
+    rule: &str,
+    primitives: &str,
+    failure: Option<&str>,
+) {
+    let target_ip = target
+        .peer_addr()
+        .map(|a| a.ip().to_string())
+        .unwrap_or_else(|_| "?".into());
+    let sends = if failure.is_none() {
+        send_trace().join("|")
+    } else {
+        String::new()
+    };
+    let suffix = match failure {
+        Some(err) => format!("failure_phase=first-flight error={err}"),
+        None => "failure_phase=ok".to_string(),
+    };
+    if let Ok(mut slot) = CONNECTION_TRACE.lock() {
+        *slot = format!(
+            "host={host} sni={sni} target_ip={target_ip} rule={rule} primitives=[{primitives}] sends=[{sends}] {suffix}"
+        );
+    }
+}
+
+async fn read_first_flight_from_client(client: &mut TcpStream) -> io::Result<Vec<u8>> {
+    let mut first = Vec::with_capacity(8192);
+    let mut buf = [0u8; 4096];
+    let started = tokio::time::Instant::now();
+    loop {
+        if first.len() > 16_384 {
+            break;
+        }
+        if !first.is_empty() {
+            match crate::tls::parse_client_hello(&first) {
+                Ok(_) => break,
+                Err(crate::tls::ParseError::Truncated { .. }) => {}
+                Err(_) => break,
+            }
+        }
+        let remaining = std::time::Duration::from_secs(3).saturating_sub(started.elapsed());
+        if remaining.is_zero() {
+            break;
+        }
+        match tokio::time::timeout(remaining, client.read(&mut buf)).await {
+            Ok(Ok(0)) => break,
+            Ok(Ok(n)) => first.extend_from_slice(&buf[..n]),
+            Ok(Err(e)) => return Err(e),
+            Err(_) => break,
+        }
+    }
+    Ok(first)
+}
+
+async fn read_first_flight_with_target(
+    client: &mut TcpStream,
+    target: &mut TcpStream,
+) -> io::Result<(Vec<u8>, Vec<u8>)> {
+    let mut first = Vec::with_capacity(8192);
+    let mut pending_to_client: Vec<u8> = Vec::new();
+    let mut buf = [0u8; 4096];
+    let mut target_buf = [0u8; 4096];
+    let first_started = tokio::time::Instant::now();
+    loop {
+        if first.len() > 16_384 {
+            break;
+        }
+        if !first.is_empty() {
+            match crate::tls::parse_client_hello(&first) {
+                Ok(_) => break,
+                Err(crate::tls::ParseError::Truncated { .. }) => {}
+                Err(_) => break,
+            }
+        }
+        let remaining =
+            std::time::Duration::from_secs(3).saturating_sub(first_started.elapsed());
+        if remaining.is_zero() {
+            break;
+        }
+        tokio::select! {
+            biased;
+            res = client.read(&mut buf) => {
+                match res {
+                    Ok(0) => break,
+                    Ok(n) => {
+                        first.extend_from_slice(&buf[..n]);
+                        match crate::tls::parse_client_hello(&first) {
+                            Ok(_) => break,
+                            Err(crate::tls::ParseError::Truncated { .. }) => continue,
+                            Err(_) => break,
+                        }
+                    }
+                    Err(e) => return Err(e),
+                }
+            }
+            res = target.read(&mut target_buf) => {
+                match res {
+                    Ok(0) => break,
+                    Ok(n) => {
+                        // Server-first protocol (SMTP/IMAP/game banner):
+                        // forward the greeting immediately instead of
+                        // waiting for a client flight that may never come.
+                        pending_to_client.extend_from_slice(&target_buf[..n]);
+                        break;
+                    }
+                    Err(e) => return Err(e),
+                }
+            }
+            _ = tokio::time::sleep(remaining) => break,
+        }
+    }
+    Ok((first, pending_to_client))
+}
+
+fn fallback_oob_primitives(current: &[crate::strategy::Primitive]) -> Vec<Vec<crate::strategy::Primitive>> {
+    use crate::strategy::Primitive;
+    let is_fixed = current
+        .iter()
+        .any(|p| matches!(p, Primitive::OobFixed { .. }));
+    let candidates = if is_fixed {
+        vec![Primitive::Oob { pos: 5 }, Primitive::Oob { pos: 10 }]
+    } else {
+        vec![Primitive::OobFixed { pos: 4 }, Primitive::Oob { pos: 10 }]
+    };
+    candidates
+        .into_iter()
+        .filter(|candidate| !current.contains(candidate))
+        .map(|candidate| vec![candidate])
+        .collect()
+}
+
+async fn apply_first_flight_and_relay(
+    mut client: TcpStream,
+    mut target: TcpStream,
+    strategy: Option<Strategy>,
+    host: String,
+    port: u16,
+    first: Vec<u8>,
+    pending_to_client: Vec<u8>,
+) -> io::Result<usize> {
+    let mut segments_written = 0usize;
+    let mut diag_host = host.clone();
+    let preferred_ip = target.peer_addr().ok().map(|a| a.ip());
+    if let Some(strategy) = strategy {
+        clear_send_trace();
+        // A desync split must reach the target as separate TCP segments.
+        // Without TCP_NODELAY the kernel can coalesce the two writes.
+        target.set_nodelay(true)?;
+        if !pending_to_client.is_empty() {
+            client.write_all(&pending_to_client).await?;
+            client.flush().await?;
+        }
+
+        if !first.is_empty() {
+            let mut desynced = false;
+            if let Ok(hello) = crate::tls::parse_client_hello(&first) {
+                let sni_opt = hello.sni.clone();
+                let sni_offset = hello.sni_offset;
+                let route_host = sni_opt.clone().unwrap_or_else(|| host.clone());
+                diag_host = route_host.clone();
+                let mut current_prims = strategy.for_host(&route_host).to_vec();
+                if !current_prims.is_empty() {
+                    if let Some(sni) = sni_opt.as_deref() {
+                        let pattern = strategy.matched_pattern(sni).unwrap_or("<default>");
+                        if pattern != "<default>" {
+                            if let Ok(mut trace) = RULE_TRACE.lock() {
+                                trace.push(format!("{sni} -> {pattern}"));
+                                if trace.len() > 20 {
+                                    trace.remove(0);
+                                }
+                            }
+                        }
+                    }
+                    let fallback_prims = fallback_oob_primitives(&current_prims);
+                    let mut fallbacks: Vec<(Vec<crate::strategy::Primitive>, bool)> = Vec::new();
+                    if let Some(first_alt) = fallback_prims.first() {
+                        fallbacks.push((first_alt.clone(), false));
+                    }
+                    // The original primitive is usually right when a
+                    // browser-selected DoH address was the problem; retry it
+                    // on another DNS address before trying more OOB variants.
+                    fallbacks.push((current_prims.clone(), true));
+                    for extra in fallback_prims.iter().skip(1) {
+                        fallbacks.push((extra.clone(), false));
+                    }
+                    let mut attempt = 0u8;
+                    loop {
+                        let plan = if attempt == 0 {
+                            match plan_first_flight(&first, &strategy, &route_host) {
+                                Ok(plan) => plan,
+                                Err(_) => {
+                                    // Invalid position for this ClientHello:
+                                    // leave the connection untouched instead of
+                                    // breaking the site.
+                                    target.write_all(&first).await?;
+                                    target.flush().await?;
+                                    break;
+                                }
+                            }
+                        } else {
+                            match crate::primitives::plan_with_resolved_sni(
+                                &first,
+                                &current_prims,
+                                strategy.position_policy,
+                                sni_offset,
+                            ) {
+                                Ok(plan) => plan,
+                                Err(_) => {
+                                    target.write_all(&first).await?;
+                                    target.flush().await?;
+                                    break;
+                                }
+                            }
+                        };
+                        let prims_desc = current_prims
+                            .iter()
+                            .map(|p| p.label())
+                            .collect::<Vec<_>>()
+                            .join("+");
+                        LAST_FIRST_FLIGHT_SEGMENTS.store(plan.len(), Ordering::Release);
+                        {
+                            let mut transport = LiveTransport {
+                                stream: &mut target,
+                            };
+                            write_raw_segments(&mut transport, &plan)?;
+                        }
+                        target.flush().await?;
+                        segments_written += plan.len();
+                        desynced = true;
+                        if let Ok(addr) = target.peer_addr() {
+                            if let std::net::IpAddr::V4(ip) = addr.ip() {
+                                mark_whitelisted_ip(ip);
+                            }
+                        }
+                        let rule = strategy.matched_pattern(&route_host).unwrap_or("<default>");
+                        record_message_trace(
+                            &host,
+                            sni_opt.as_deref().unwrap_or("?"),
+                            &target,
+                            rule,
+                            &prims_desc,
+                            None,
+                        );
+                        // Wait briefly for the server's first TLS response. If
+                        // the target resets/EOFs before sending a single byte,
+                        // the DPI likely rejected this OOB position; reconnect
+                        // to another edge and retry with a fallback position.
+                        let mut probe = [0u8; 4096];
+                        let probe_result = tokio::time::timeout(
+                            std::time::Duration::from_millis(700),
+                            target.read(&mut probe),
+                        )
+                        .await;
+                        match probe_result {
+                            Ok(Ok(n)) if n > 0 => {
+                                client.write_all(&probe[..n]).await?;
+                                client.flush().await?;
+                                break;
+                            }
+                            other => {
+                                let reason = match &other {
+                                    Ok(Ok(0)) => "eof".to_string(),
+                                    Ok(Err(e)) => format!("error {e}"),
+                                    Err(_) => "timeout".to_string(),
+                                    Ok(Ok(n)) => format!("n={n}"),
+                                };
+                                if let Some((next, alternate_ip)) = fallbacks.first().cloned() {
+                                    fallbacks.remove(0);
+                                    let old_target = target.peer_addr().ok();
+                                    let failed_ip = old_target.map(|a| a.ip());
+                                    let (preferred, exclude) = if alternate_ip {
+                                        (None, failed_ip)
+                                    } else {
+                                        (preferred_ip, None)
+                                    };
+                                    let connect_name =
+                                        sni_opt.clone().unwrap_or_else(|| host.clone());
+                                    let mut reconnected = connect_protected_picking(
+                                        &connect_name,
+                                        port,
+                                        preferred,
+                                        exclude,
+                                    )
+                                    .await;
+                                    if reconnected.is_err() && connect_name != host {
+                                        reconnected = connect_protected_picking(
+                                            &host,
+                                            port,
+                                            preferred,
+                                            exclude,
+                                        )
+                                        .await;
+                                    }
+                                    match reconnected {
+                                        Ok(stream) => {
+                                            stream.set_nodelay(true)?;
+                                            let new_target = stream.peer_addr().ok();
+                                            let next_desc = next
+                                                .iter()
+                                                .map(|p| p.label())
+                                                .collect::<Vec<_>>()
+                                                .join("+");
+                                            diag_line(format!(
+                                                "first-flight retry host={diag_host} attempt={} from_target={} to_target={} primitives=[{next_desc}] reason={reason} hello_len={}",
+                                                attempt.saturating_add(1),
+                                                old_target
+                                                    .map(|a| a.to_string())
+                                                    .unwrap_or_else(|| "?".into()),
+                                                new_target
+                                                    .map(|a| a.to_string())
+                                                    .unwrap_or_else(|| "?".into()),
+                                                first.len(),
+                                            ));
+                                            target = stream;
+                                            current_prims = next;
+                                            attempt = attempt.saturating_add(1);
+                                            continue;
+                                        }
+                                        Err(e) => return Err(e),
+                                    }
+                                }
+                                break;
+                            }
+                        }
+                    }
+                } else {
+                    // Not in the whitelist: resume exact bytes, no desync.
+                    target.write_all(&first).await?;
+                    target.flush().await?;
+                }
+            } else {
+                // Non-TLS or incomplete hello after timeout: resume unchanged.
+                target.write_all(&first).await?;
+                target.flush().await?;
+            }
+            let _ = desynced;
+        }
+    } else if !pending_to_client.is_empty() {
+        client.write_all(&pending_to_client).await?;
+        client.flush().await?;
+    }
+    let target_peer = target
+        .peer_addr()
+        .map(|a| a.to_string())
+        .unwrap_or_else(|_| "?".into());
+    let stats = match relay::relay(client, target).await {
+        Ok(stats) => stats,
+        Err(e) => {
+            diag_line(format!("relay host={diag_host} target={target_peer} error={e}"));
+            return Err(e);
+        }
+    };
+    tracing::debug!(?stats, "SOCKS5 relay done");
+    Ok(segments_written)
+}
+
 /// Same path, returning the number of first-flight segments actually written.
 pub async fn serve_connection_with_strategy_count(
     client: TcpStream,
@@ -1174,7 +1840,7 @@ pub async fn serve_connection_with_strategy_count(
         .await
         .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
     if request.command == 3 {
-        return serve_udp_associate(reader, writer, request)
+        return serve_udp_associate(reader, writer, request, strategy)
             .await
             .map(|_| 0);
     }
@@ -1200,9 +1866,83 @@ pub async fn serve_connection_with_strategy_count(
             }
         }
     }
+    // TUN mode delivers only IP literals to the SOCKS5 server. If the OS
+    // picked a blackholed/throttled edge address for an HTTPS host, connecting
+    // before seeing the TLS SNI used to stall for the full 4s timeout (or fail
+    // outright). Acknowledge the local SOCKS5 client immediately, read the
+    // ClientHello, then resolve the actual SNI and race all of its A records.
+    // Non-whitelisted SNI keeps the original destination IP untouched.
+    let optimistic_tls =
+        strategy.is_some() && matches!(&request.target, Target::Ipv4(_, 443));
+    if optimistic_tls {
+        let requested_addr = match &request.target {
+            Target::Ipv4(ip, port) => Some(std::net::SocketAddr::new(
+                std::net::IpAddr::V4(*ip),
+                *port,
+            )),
+            _ => None,
+        };
+        send_reply(&mut writer, 0, requested_addr)
+            .await
+            .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
+        let mut client = reader
+            .reunite(writer)
+            .map_err(|_| io::Error::other("reunite failed"))?;
+        let first = read_first_flight_from_client(&mut client).await?;
+        let sni = crate::tls::parse_client_hello(&first)
+            .ok()
+            .and_then(|hello| hello.sni);
+        let sni_whitelisted = sni.as_deref().is_some_and(|name| {
+            strategy
+                .as_ref()
+                .is_some_and(|st| !st.for_host(name).is_empty())
+        });
+        let preferred_ip = requested_addr.map(|a| a.ip());
+        let target_result = if sni_whitelisted {
+            let sni_name = sni.as_deref().unwrap_or_default();
+            match connect_protected_picking(sni_name, port, preferred_ip, None).await {
+                Ok(stream) => Ok(stream),
+                Err(sni_err) => match connect_protected_picking(&host, port, None, None).await {
+                    Ok(stream) => Ok(stream),
+                    Err(ip_err) => Err(io::Error::new(
+                        ip_err.kind(),
+                        format!("sni {sni_name}: {sni_err}; fallback {host}: {ip_err}"),
+                    )),
+                },
+            }
+        } else {
+            connect_protected_picking(&host, port, preferred_ip, None).await
+        };
+        let target = match target_result {
+            Ok(stream) => stream,
+            Err(e) => {
+                diag_line(format!("connect {host}:{port} failed: {e}"));
+                if let Some(strategy) = &strategy {
+                    let rule = strategy.matched_pattern(&host).unwrap_or("<default>");
+                    let primitives = strategy
+                        .for_host(&host)
+                        .iter()
+                        .map(|p| p.label())
+                        .collect::<Vec<_>>()
+                        .join("+");
+                    if let Ok(mut slot) = CONNECTION_TRACE.lock() {
+                        *slot = format!(
+                            "host={host} sni={} rule={rule} primitives=[{primitives}] sends=[] failure_phase=connect error={e}",
+                            sni.as_deref().unwrap_or("?")
+                        );
+                    }
+                }
+                return Err(e);
+            }
+        };
+        return apply_first_flight_and_relay(client, target, strategy, host, port, first, Vec::new())
+            .await;
+    }
+
     let mut target = match connect_protected(&host, port).await {
         Ok(stream) => stream,
         Err(e) => {
+            diag_line(format!("connect {host}:{port} failed: {e}"));
             if let Some(strategy) = &strategy {
                 let rule = strategy.matched_pattern(&host).unwrap_or("<default>");
                 let primitives = strategy
@@ -1228,107 +1968,22 @@ pub async fn serve_connection_with_strategy_count(
         .reunite(writer)
         .map_err(|_| io::Error::other("reunite failed"))?;
 
-    let mut segments_written = 0usize;
-    if let Some(strategy) = strategy {
-        clear_send_trace();
-        // A desync split must reach the target as separate TCP segments.
-        // Without TCP_NODELAY the kernel can coalesce the two writes.
-        target.set_nodelay(true)?;
-        let mut first = Vec::with_capacity(8192);
-        let mut buf = [0u8; 4096];
-        loop {
-            let n = tokio::time::timeout(std::time::Duration::from_secs(3), client.read(&mut buf))
-                .await
-                .map_err(|_| io::Error::new(io::ErrorKind::TimedOut, "first flight timeout"))??;
-            if n == 0 {
-                return Ok(0);
-            }
-            first.extend_from_slice(&buf[..n]);
-            let route_host = crate::tls::parse_client_hello(&first)
-                .ok()
-                .and_then(|h| h.sni)
-                .unwrap_or_else(|| host.clone());
-            match plan_first_flight(&first, &strategy, &route_host) {
-                Ok(plan) => {
-                    if let Ok(h) = crate::tls::parse_client_hello(&first) {
-                        if let Some(sni) = h.sni.as_deref() {
-                            let pattern = strategy.matched_pattern(sni).unwrap_or("<default>");
-                            if pattern != "<default>" {
-                                if let Ok(mut trace) = RULE_TRACE.lock() {
-                                    trace.push(format!("{sni} -> {pattern}"));
-                                    if trace.len() > 20 {
-                                        trace.remove(0);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    LAST_FIRST_FLIGHT_SEGMENTS.store(plan.len(), Ordering::Release);
-                    {
-                        let mut transport = LiveTransport {
-                            stream: &mut target,
-                        };
-                        write_raw_segments(&mut transport, &plan)?;
-                    }
-                    target.flush().await?;
-                    let rule = strategy.matched_pattern(&route_host).unwrap_or("<default>");
-                    let primitives = strategy
-                        .for_host(&host)
-                        .iter()
-                        .map(|p| p.label())
-                        .collect::<Vec<_>>()
-                        .join("+");
-                    let sends = send_trace().join("|");
-                    let sni = crate::tls::parse_client_hello(&first)
-                        .ok()
-                        .and_then(|h| h.sni)
-                        .unwrap_or_else(|| "?".into());
-                    let target_ip = target
-                        .peer_addr()
-                        .map(|a| a.ip().to_string())
-                        .unwrap_or_else(|_| "?".into());
-                    if let Ok(mut slot) = CONNECTION_TRACE.lock() {
-                        *slot = format!(
-                            "host={host} sni={sni} target_ip={target_ip} rule={rule} primitives=[{primitives}] sends=[{sends}] failure_phase=ok"
-                        );
-                    }
-                    segments_written += plan.len();
-                    tracing::debug!("first flight written through strategy");
-                    break;
-                }
-                // Incomplete TLS: wait for the next TCP segment (not an error).
-                Err(crate::pipeline::PipelineError::Tls(crate::tls::ParseError::Truncated {
-                    ..
-                })) => continue,
-                Err(e) => {
-                    let rule = strategy.matched_pattern(&route_host).unwrap_or("<default>");
-                    let primitives = strategy
-                        .for_host(&host)
-                        .iter()
-                        .map(|p| p.label())
-                        .collect::<Vec<_>>()
-                        .join("+");
-                    let sni = crate::tls::parse_client_hello(&first)
-                        .ok()
-                        .and_then(|h| h.sni)
-                        .unwrap_or_else(|| "?".into());
-                    let target_ip = target
-                        .peer_addr()
-                        .map(|a| a.ip().to_string())
-                        .unwrap_or_else(|_| "?".into());
-                    if let Ok(mut slot) = CONNECTION_TRACE.lock() {
-                        *slot = format!(
-                            "host={host} sni={sni} target_ip={target_ip} rule={rule} primitives=[{primitives}] sends=[] failure_phase=first-flight error={e}"
-                        );
-                    }
-                    return Err(io::Error::new(io::ErrorKind::InvalidData, e));
-                }
-            }
-        }
+    if strategy.is_some() {
+        let (first, pending_to_client) =
+            read_first_flight_with_target(&mut client, &mut target).await?;
+        apply_first_flight_and_relay(
+            client,
+            target,
+            strategy,
+            host,
+            port,
+            first,
+            pending_to_client,
+        )
+        .await
+    } else {
+        apply_first_flight_and_relay(client, target, None, host, port, Vec::new(), Vec::new()).await
     }
-    let stats = relay::relay(client, target).await?;
-    tracing::debug!(?stats, "SOCKS5 relay done");
-    Ok(segments_written)
 }
 
 #[cfg(test)]
@@ -1386,6 +2041,36 @@ mod udp_tests {
     #[test]
     fn fake_initial_count_matches_ciadpi() {
         assert_eq!(QUIC_FAKE_COUNT, 11, "ciadpi -a 11");
+    }
+
+    #[test]
+    fn udp_relay_skips_multicast_and_broadcast() {
+        use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
+        let unicast = SocketAddr::new(IpAddr::V4(Ipv4Addr::new(142, 250, 1, 2)), 443);
+        assert!(is_relayable_udp_destination(unicast));
+        let mdns = SocketAddr::new(IpAddr::V4(Ipv4Addr::new(224, 0, 0, 251)), 5353);
+        assert!(!is_relayable_udp_destination(mdns));
+        let ssdp = SocketAddr::new(IpAddr::V4(Ipv4Addr::new(239, 255, 255, 250)), 1900);
+        assert!(!is_relayable_udp_destination(ssdp));
+        let broadcast = SocketAddr::new(IpAddr::V4(Ipv4Addr::BROADCAST), 5353);
+        assert!(!is_relayable_udp_destination(broadcast));
+        let unspecified = SocketAddr::new(IpAddr::V4(Ipv4Addr::UNSPECIFIED), 443);
+        assert!(!is_relayable_udp_destination(unspecified));
+        let v6_multicast = SocketAddr::new(
+            IpAddr::V6(Ipv6Addr::new(0xff02, 0, 0, 0, 0, 0, 0, 1)),
+            5353,
+        );
+        assert!(!is_relayable_udp_destination(v6_multicast));
+    }
+
+    #[test]
+    fn fallback_primitive_list_skips_current_and_is_ordered() {
+        use crate::strategy::Primitive;
+        let current = vec![Primitive::Oob { pos: 5 }];
+        let alts = fallback_oob_primitives(&current);
+        assert!(!alts.is_empty());
+        assert_eq!(alts[0], vec![Primitive::OobFixed { pos: 4 }]);
+        assert!(alts.iter().all(|p| p != &current));
     }
 
     #[test]

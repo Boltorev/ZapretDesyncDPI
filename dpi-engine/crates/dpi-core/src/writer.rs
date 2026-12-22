@@ -22,13 +22,15 @@ pub trait RawTransport {
     fn set_ttl(&mut self, ttl: u8) -> io::Result<()>;
     fn delay(&mut self, _millis: u64) {}
 
-    /// ciadpi send_oob(): prefix + OOB char in one MSG_OOB call. The normal
-    /// suffix is written separately by `write_raw_segments`.
+    /// ciadpi send_oob(): prefix + OOB byte in one MSG_OOB call. The normal
+    /// suffix is written separately by `write_raw_segments`. The urgent byte
+    /// value does not reach the server stream; 0xff maximizes the forged TLS
+    /// record length seen by DPI for absolute splits inside the header.
     fn send_oob_urgent(&mut self, prefix: &[u8]) -> io::Result<()> {
         if !prefix.is_empty() {
             self.send(prefix, false)?;
         }
-        self.send(b"a", true)
+        self.send(&[0xff], true)
     }
 }
 

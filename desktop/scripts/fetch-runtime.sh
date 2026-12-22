@@ -2,7 +2,7 @@
 # Downloads the macOS TUN runtime:
 #   - hev-socks5-tunnel (socks5 dataplane)
 #
-# Telegram helper is our own ZapretTgWsProxy, built by scripts/build-tgws.sh.
+# Telegram helper is the official Flowseal/tg-ws-proxy release, fetched by scripts/build-tgws.sh.
 set -eu
 
 HEV_VERSION="${HEV_VERSION:-2.20.0}"
@@ -35,4 +35,4 @@ fi
 chmod +x "$HEV"
 echo "Ready: $HEV"
 
-# ZapretTgWsProxy is built from desktop/tgws by scripts/build-tgws.sh.
+# TgWsProxy (Flowseal/tg-ws-proxy, MIT) is fetched by scripts/build-tgws.sh.

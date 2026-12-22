@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Stdio};
 #[cfg(target_os = "macos")]
 use std::process::Command;
+#[cfg(target_os = "macos")]
 use std::time::{Duration, Instant};
 
 #[cfg_attr(not(windows), allow(dead_code))]
@@ -17,9 +18,15 @@ const HEV_MACOS_DIR: &str = if cfg!(target_arch = "aarch64") {
 
 pub struct TunnelHandle {
     child: Child,
+    #[cfg(windows)]
+    data_dir: PathBuf,
     pub note: Option<String>,
     #[cfg(windows)]
     tun_if_index: Option<u32>,
+    #[cfg(windows)]
+    bypass_ips: Vec<String>,
+    #[cfg(windows)]
+    bypass_specs: Vec<String>,
     #[cfg(windows)]
     pub tun_name: String,
     #[cfg(target_os = "macos")]
@@ -28,12 +35,34 @@ pub struct TunnelHandle {
     state_file: PathBuf,
     #[cfg(target_os = "macos")]
     routes_changed: bool,
-    #[cfg(target_os = "macos")]
-    dns_service: Option<String>,
-    #[cfg(target_os = "macos")]
-    dns_old: Vec<String>,
-    #[cfg(target_os = "macos")]
-    dns_changed: bool,
+}
+
+#[cfg(windows)]
+const BYPASS_STATE_FILE: &str = "bypass_routes.txt";
+
+#[cfg(windows)]
+fn cleanup_stale_bypass_routes(data_dir: &Path) {
+    let path = data_dir.join(BYPASS_STATE_FILE);
+    let Ok(text) = fs::read_to_string(&path) else {
+        return;
+    };
+    for line in text.lines() {
+        let cols: Vec<&str> = line.split_whitespace().collect();
+        if cols.len() == 3 {
+            let _ = platform::hidden_command("route.exe")
+                .args([
+                    "DELETE",
+                    cols[0],
+                    "MASK",
+                    "255.255.255.255",
+                    cols[1],
+                    "IF",
+                    cols[2],
+                ])
+                .output();
+        }
+    }
+    let _ = fs::remove_file(&path);
 }
 
 impl TunnelHandle {
@@ -48,10 +77,15 @@ impl TunnelHandle {
         #[cfg(windows)]
         {
             if let Some(if_index) = self.tun_if_index.take() {
+                for ip in self.bypass_ips.drain(..) {
+                    let _ = platform::hidden_command("route.exe")
+                        .args(["DELETE", &ip])
+                        .output();
+                }
+                let _ = fs::remove_file(self.data_dir.join(BYPASS_STATE_FILE));
                 let script = format!(
                     r#"
 $ErrorActionPreference = 'SilentlyContinue'
-Set-DnsClientServerAddress -InterfaceIndex {if_index} -ResetServerAddresses | Out-Null
 Remove-NetRoute -DestinationPrefix '0.0.0.0/1' -InterfaceIndex {if_index} -PolicyStore ActiveStore -Confirm:$false | Out-Null
 Remove-NetRoute -DestinationPrefix '128.0.0.0/1' -InterfaceIndex {if_index} -PolicyStore ActiveStore -Confirm:$false | Out-Null
 "#
@@ -61,23 +95,6 @@ Remove-NetRoute -DestinationPrefix '128.0.0.0/1' -InterfaceIndex {if_index} -Pol
         }
         #[cfg(target_os = "macos")]
         {
-            if self.dns_changed {
-                if let Some(service) = &self.dns_service {
-                    if self.dns_old.is_empty() {
-                        let _ = platform::command_output(
-                            "/usr/sbin/networksetup",
-                            &["-setdnsservers", service, "Empty"],
-                        );
-                    } else {
-                        let mut args = vec!["-setdnsservers", service.as_str()];
-                        for server in &self.dns_old {
-                            args.push(server.as_str());
-                        }
-                        let _ = platform::command_output("/usr/sbin/networksetup", &args);
-                    }
-                }
-                self.dns_changed = false;
-            }
             if self.routes_changed {
                 for route in ["0.0.0.0/1", "128.0.0.0/1"] {
                     let _ = platform::command_output(
@@ -92,6 +109,57 @@ Remove-NetRoute -DestinationPrefix '128.0.0.0/1' -InterfaceIndex {if_index} -Pol
         let _ = self.child.kill();
         let _ = self.child.wait();
     }
+}
+
+#[cfg(windows)]
+fn snapshot_established_remote_ips() -> Vec<String> {
+    // `Get-NetTCPConnection` takes ~10s on Windows; netstat is instant.
+    let Ok(out) = platform::command_output("netstat.exe", &["-ano", "-p", "TCP"]) else {
+        return Vec::new();
+    };
+    // `tasklist` maps PIDs to image names. Only long-lived OpenCode/AI
+    // connections must stay on the existing physical path when TUN starts;
+    // keeping a browser's established IPs direct would leave its YouTube
+    // connections outside the DPI bypass (throttled/resetting while a fresh
+    // connection to the same IP through TUN works fine).
+    let mut names: std::collections::HashMap<u32, String> = std::collections::HashMap::new();
+    if let Ok(list) = platform::command_output("tasklist.exe", &["/FO", "CSV", "/NH"]) {
+        for line in list.lines() {
+            let cols: Vec<&str> = line.split("\",\"").collect();
+            if cols.len() < 2 {
+                continue;
+            }
+            let name = cols[0].trim_matches('"').to_ascii_lowercase();
+            let pid = cols[1].trim_matches('"').parse::<u32>().unwrap_or(0);
+            if pid != 0 {
+                names.insert(pid, name);
+            }
+        }
+    }
+    let mut ips: Vec<String> = Vec::new();
+    for line in out.lines() {
+        let cols: Vec<&str> = line.split_whitespace().collect();
+        if cols.len() < 5 || !cols[0].eq_ignore_ascii_case("TCP") {
+            continue;
+        }
+        if !cols[3].eq_ignore_ascii_case("ESTABLISHED") {
+            continue;
+        }
+        let pid = cols[4].parse::<u32>().unwrap_or(0);
+        let keep = names
+            .get(&pid)
+            .is_some_and(|name| name.starts_with("opencode"));
+        if !keep {
+            continue;
+        }
+        let Some((host, _port)) = cols[2].rsplit_once(':') else {
+            continue;
+        };
+        if host.parse::<std::net::Ipv4Addr>().is_ok() && !ips.iter().any(|x| x == host) {
+            ips.push(host.to_string());
+        }
+    }
+    ips
 }
 
 pub fn find_hev() -> Option<PathBuf> {
@@ -162,7 +230,7 @@ fn write_hev_config(
     cfg.push_str("  connect-timeout: 8000\n");
     cfg.push_str("  tcp-read-write-timeout: 90000\n");
     cfg.push_str("  udp-read-write-timeout: 30000\n");
-    cfg.push_str("  max-session-count: 512\n");
+    cfg.push_str("  max-session-count: 4096\n");
     cfg.push_str("  wintun-ring-capacity: 524288\n");
     cfg.push_str("  log-file: hev.log\n");
     cfg.push_str("  log-level: info\n");
@@ -181,7 +249,14 @@ fn log_tail(data_dir: &Path) -> String {
         .unwrap_or_default()
 }
 
-pub fn start_tun(data_dir: &Path, port: u16, mtu: u16) -> Result<TunnelHandle, String> {
+pub fn start_tun(
+    data_dir: &Path,
+    port: u16,
+    mtu: u16,
+    physical_if: Option<&platform::DefaultInterface>,
+) -> Result<TunnelHandle, String> {
+    #[cfg(not(windows))]
+    let _ = physical_if;
     #[cfg(windows)]
     {
         if !platform::is_elevated() {
@@ -216,54 +291,116 @@ pub fn start_tun(data_dir: &Path, port: u16, mtu: u16) -> Result<TunnelHandle, S
             .stderr(Stdio::null())
             .spawn()
             .map_err(|e| format!("не удалось запустить hev-socks5-tunnel: {e}"))?;
+        cleanup_stale_bypass_routes(data_dir);
         let mut handle = TunnelHandle {
             child,
+            data_dir: data_dir.to_path_buf(),
             note: None,
             tun_if_index: None,
+            bypass_ips: Vec::new(),
+            bypass_specs: Vec::new(),
             tun_name: "ZapretDPI".to_string(),
         };
-        let deadline = Instant::now() + Duration::from_secs(12);
-        let mut if_index = None;
-        while Instant::now() < deadline {
+        // Wait for the Wintun adapter inside one PowerShell process; spawning
+        // PowerShell on every poll made VPN startup take many seconds.
+        let script = r#"
+$ErrorActionPreference = 'SilentlyContinue'
+$deadline = (Get-Date).AddSeconds(12)
+while ((Get-Date) -lt $deadline) {
+  $n = Get-NetAdapter | Where-Object { $_.Name -eq 'ZapretDPI' -or $_.InterfaceDescription -eq 'Socks5' } | Select-Object -First 1
+  if ($n) {
+    $ip = Get-NetIPAddress -InterfaceIndex $n.ifIndex -AddressFamily IPv4 -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($ip) { Write-Output $n.ifIndex; exit 0 }
+  }
+  Start-Sleep -Milliseconds 150
+}
+"#;
+        let if_index = platform::run_powershell(script)
+            .ok()
+            .and_then(|out| out.lines().find_map(|line| line.trim().parse::<u32>().ok()));
+        let Some(if_index) = if_index else {
             if !handle.is_alive() {
                 return Err(format!(
                     "hev-socks5-tunnel завершился при запуске: {}",
                     log_tail(data_dir)
                 ));
             }
-            let script = r#"
-$ErrorActionPreference = 'SilentlyContinue'
-$n = Get-NetAdapter | Where-Object { $_.Name -eq 'ZapretDPI' -or $_.InterfaceDescription -eq 'Socks5' } | Select-Object -First 1
-if ($n) {
-  $ip = Get-NetIPAddress -InterfaceIndex $n.ifIndex -AddressFamily IPv4 -ErrorAction SilentlyContinue | Select-Object -First 1
-  if ($ip) { Write-Output $n.ifIndex }
-}
-"#;
-            if let Ok(out) = platform::run_powershell(script) {
-                if let Some(value) = out.lines().find_map(|line| line.trim().parse::<u32>().ok()) {
-                    if_index = Some(value);
-                    break;
-                }
-            }
-            std::thread::sleep(Duration::from_millis(300));
-        }
-        let Some(if_index) = if_index else {
             handle.stop();
             return Err("TUN-адаптер ZapretDPI не появился за 12 секунд".to_string());
         };
         handle.tun_if_index = Some(if_index);
+        // Keep already-established TCP connections (for example a long-lived
+        // AI/API stream or a download) on the physical interface: switching
+        // their route into TUN mid-stream would break them because hev opens
+        // a brand-new TCP connection and the server sees a different source
+        // port. New connections still go through TUN as usual.
+        let physical = physical_if;
+        let bypass_ips = if let Some(phys) = physical {
+            snapshot_established_remote_ips()
+                .into_iter()
+                .filter(|ip| {
+                    let ip: std::net::Ipv4Addr = ip.parse().unwrap_or(std::net::Ipv4Addr::UNSPECIFIED);
+                    !ip.is_unspecified()
+                        && !ip.is_loopback()
+                        && !ip.is_private()
+                        && !ip.is_link_local()
+                        && !ip.is_broadcast()
+                        && !ip.is_multicast()
+                        && !ip.is_documentation()
+                })
+                .collect::<Vec<_>>()
+                .into_iter()
+                .map(|ip| (ip, phys))
+                .collect::<Vec<_>>()
+        } else {
+            Vec::new()
+        };
+        let mut bypass_strings = Vec::new();
+        let mut bypass_specs = Vec::new();
+        for (ip, phys) in &bypass_ips {
+            let gateway = if phys.gateway.trim().is_empty() {
+                "0.0.0.0"
+            } else {
+                phys.gateway.trim()
+            };
+            let iface = phys.if_index.to_string();
+            let output = platform::hidden_command("route.exe")
+                .args([
+                    "ADD",
+                    ip,
+                    "MASK",
+                    "255.255.255.255",
+                    gateway,
+                    "METRIC",
+                    "1",
+                    "IF",
+                    &iface,
+                ])
+                .output();
+            if output.is_ok_and(|out| out.status.success()) {
+                bypass_specs.push(format!("{ip} {gateway} {iface}"));
+                bypass_strings.push(ip.clone());
+            }
+        }
+        handle.bypass_ips = bypass_strings;
+        handle.bypass_specs = bypass_specs;
+        if !handle.bypass_specs.is_empty() {
+            let _ = fs::write(
+                data_dir.join(BYPASS_STATE_FILE),
+                handle.bypass_specs.join("\n") + "\n",
+            );
+        }
         let script = format!(
             r#"
 $ErrorActionPreference = 'Stop'
 Set-NetIPInterface -InterfaceIndex {if_index} -InterfaceMetric 1 -AddressFamily IPv4 -ErrorAction SilentlyContinue | Out-Null
 New-NetRoute -DestinationPrefix '0.0.0.0/1' -InterfaceIndex {if_index} -NextHop '0.0.0.0' -RouteMetric 1 -PolicyStore ActiveStore -ErrorAction Stop | Out-Null
 New-NetRoute -DestinationPrefix '128.0.0.0/1' -InterfaceIndex {if_index} -NextHop '0.0.0.0' -RouteMetric 1 -PolicyStore ActiveStore -ErrorAction Stop | Out-Null
-Set-DnsClientServerAddress -InterfaceIndex {if_index} -ServerAddresses '10.10.10.1' -ErrorAction Stop | Out-Null
 "#
         );
         if let Err(e) = platform::run_powershell(&script) {
             handle.stop();
-            return Err(format!("не удалось настроить маршрут/DNS TUN: {e}"));
+            return Err(format!("не удалось настроить маршрут TUN: {e}"));
         }
         return Ok(handle);
     }
@@ -299,7 +436,6 @@ Set-DnsClientServerAddress -InterfaceIndex {if_index} -ServerAddresses '10.10.10
             let _ = fs::set_permissions(&script_path, fs::Permissions::from_mode(0o755));
             let _ = fs::set_permissions(&hev, fs::Permissions::from_mode(0o755));
         }
-        let old = platform::default_interface();
         let _ = write_hev_config(&data_dir, port, mtu, Some(&script_path))?;
         let child = Command::new(&hev)
             .arg("hev-config.yaml")
@@ -315,9 +451,6 @@ Set-DnsClientServerAddress -InterfaceIndex {if_index} -ServerAddresses '10.10.10
             tun_name: String::new(),
             state_file: state_file.clone(),
             routes_changed: false,
-            dns_service: None,
-            dns_old: Vec::new(),
-            dns_changed: false,
         };
         let deadline = Instant::now() + Duration::from_secs(12);
         let mut tun_name = None;
@@ -359,39 +492,8 @@ Set-DnsClientServerAddress -InterfaceIndex {if_index} -ServerAddresses '10.10.10
             handle.stop();
             return Err(format!("не удалось добавить маршрут 128.0.0.0/1 через {tun_name}: {e}"));
         }
-        // Настраиваем DNS активного сетевого сервиса на внутренний DNS
-        // движка, чтобы работали записи Supercell; при ошибке обычный DNS
-        // продолжит работать через тот же туннель.
-        if let Some(iface) = old.as_ref().map(|i| i.name.as_str()) {
-            if let Some(service) = find_network_service(iface) {
-                if let Ok(current) = platform::command_output(
-                    "/usr/sbin/networksetup",
-                    &["-getdnsservers", &service],
-                ) {
-                    let servers: Vec<String> = current
-                        .lines()
-                        .map(str::trim)
-                        .filter(|line| {
-                            !line.is_empty()
-                                && !line.to_lowercase().contains("there aren't any dns servers")
-                        })
-                        .map(str::to_string)
-                        .collect();
-                    if platform::command_output(
-                        "/usr/sbin/networksetup",
-                        &["-setdnsservers", &service, "10.10.10.1"],
-                    )
-                    .is_ok()
-                    {
-                        handle.dns_old = servers;
-                        handle.dns_service = Some(service);
-                        handle.dns_changed = true;
-                    } else {
-                        handle.note = Some("Не удалось сменить DNS сетевого сервиса".into());
-                    }
-                }
-            }
-        }
+        // DNS не меняем: на desktop Supercell-подмена не используется,
+        // системный DNS продолжает работать через физический интерфейс/туннель.
         Ok(handle)
     }
     #[cfg(not(any(windows, target_os = "macos")))]
@@ -404,29 +506,4 @@ Set-DnsClientServerAddress -InterfaceIndex {if_index} -ServerAddresses '10.10.10
 #[cfg(target_os = "macos")]
 fn sh_quote(value: &str) -> String {
     format!("'{}'", value.replace('\'', "'\\''"))
-}
-
-#[cfg(target_os = "macos")]
-fn find_network_service(iface: &str) -> Option<String> {
-    let out = platform::command_output(
-        "/usr/sbin/networksetup",
-        &["-listnetworkserviceorder"],
-    )
-    .ok()?;
-    let needle = format!("Device: {iface})");
-    let lines: Vec<&str> = out.lines().collect();
-    for (idx, line) in lines.iter().enumerate() {
-        if line.contains(&needle) && idx > 0 {
-            let header = lines[idx - 1].trim();
-            let service = header
-                .split_once(") ")
-                .map(|(_, name)| name)
-                .unwrap_or(header)
-                .trim();
-            if !service.is_empty() {
-                return Some(service.to_string());
-            }
-        }
-    }
-    None
 }

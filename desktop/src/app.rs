@@ -1,20 +1,19 @@
 use crate::config::{self, Settings};
 use crate::engine::{self, EngineHandle};
 use crate::platform;
-use crate::supercell;
 use crate::theme;
 use crate::tgws;
 use crate::tunnel::{self, TunnelHandle};
 use crate::widgets;
 use chrono::Local;
 use eframe::egui;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::mpsc::{self, Receiver, Sender};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, OnceLock};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
-pub const APP_VERSION: &str = "2.1.0";
+pub const APP_VERSION: &str = "2.2.0";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum LogLevel {
@@ -113,15 +112,51 @@ impl Status {
     }
 }
 
+static APP_LOG_FILE: OnceLock<Mutex<Option<std::fs::File>>> = OnceLock::new();
+
+pub fn init_app_log(data_dir: &Path) {
+    let path = data_dir.join("app.log");
+    if let Ok(meta) = std::fs::metadata(&path) {
+        if meta.len() > 2 * 1024 * 1024 {
+            let old = data_dir.join("app.log.old");
+            let _ = std::fs::remove_file(&old);
+            let _ = std::fs::rename(&path, &old);
+        }
+    }
+    let file = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(&path)
+        .ok();
+    let slot = APP_LOG_FILE.get_or_init(|| Mutex::new(None));
+    if let Ok(mut guard) = slot.lock() {
+        *guard = file;
+    }
+}
+
+fn append_app_log(entry: &LogEntry) {
+    if let Some(slot) = APP_LOG_FILE.get() {
+        if let Ok(mut guard) = slot.lock() {
+            if let Some(file) = guard.as_mut() {
+                use std::io::Write;
+                let date = Local::now().format("%Y-%m-%d");
+                let _ = writeln!(file, "{} {}", date, entry.to_display_line());
+                let _ = file.flush();
+            }
+        }
+    }
+}
+
 pub fn push_log(
     status: &Arc<Mutex<Status>>,
     level: LogLevel,
     tag: impl Into<String>,
     message: impl Into<String>,
 ) {
+    let entry = LogEntry::new(level, tag, message);
+    append_app_log(&entry);
     if let Ok(mut st) = status.lock() {
-        st.logs
-            .push(LogEntry::new(level, tag, message));
+        st.logs.push(entry);
         if st.logs.len() > 500 {
             let drop = st.logs.len() - 500;
             st.logs.drain(0..drop);
@@ -254,6 +289,7 @@ fn worker_loop(rx: Receiver<Cmd>, status: Arc<Mutex<Status>>, data_dir: PathBuf)
                     ),
                 );
 
+                let mut physical_iface: Option<platform::DefaultInterface> = None;
                 if settings.tun_enabled {
                     match platform::default_interface() {
                         Some(iface) => {
@@ -267,6 +303,7 @@ fn worker_loop(rx: Receiver<Cmd>, status: Arc<Mutex<Status>>, data_dir: PathBuf)
                                     iface.name, iface.if_index
                                 ),
                             );
+                            physical_iface = Some(iface);
                         }
                         None => {
                             let message =
@@ -283,7 +320,7 @@ fn worker_loop(rx: Receiver<Cmd>, status: Arc<Mutex<Status>>, data_dir: PathBuf)
                     platform::set_bind_interface(0);
                 }
 
-                match engine::start(&config_toml, settings.port) {
+                match engine::start(&config_toml, settings.port, &data_dir) {
                     Ok(handle) => {
                         engine = Some(handle);
                         push_log(
@@ -306,7 +343,7 @@ fn worker_loop(rx: Receiver<Cmd>, status: Arc<Mutex<Status>>, data_dir: PathBuf)
 
                 if settings.tun_enabled {
                     push_log(&status, LogLevel::Info, "Tun", "Запуск hev-socks5-tunnel…");
-                    match tunnel::start_tun(&data_dir, settings.port, settings.mtu) {
+                    match tunnel::start_tun(&data_dir, settings.port, settings.mtu, physical_iface.as_ref()) {
                         Ok(handle) => {
                             if let Ok(mut st) = status.lock() {
                                 st.tun_name = handle.tun_name.clone();
@@ -422,7 +459,6 @@ pub struct TelegramUiState {
     pub error: Option<String>,
     pub last_event: Option<String>,
     pub channel: Option<String>,
-    pub secure: Option<bool>,
     pub probing: bool,
 }
 
@@ -435,7 +471,6 @@ impl TelegramUiState {
             error: None,
             last_event: None,
             channel: None,
-            secure: None,
             probing: false,
         }
     }
@@ -486,6 +521,8 @@ impl App {
         theme::install(&cc.egui_ctx);
         let args: Vec<String> = std::env::args().skip(1).collect();
         let data_dir = config::data_dir();
+        let _ = std::fs::create_dir_all(&data_dir);
+        init_app_log(&data_dir);
         let mut settings = config::load_settings(&data_dir);
         if settings.tg_secret.is_empty() {
             settings.tg_secret = generate_secret();
@@ -579,7 +616,6 @@ impl App {
 
     pub fn start_with_current_settings(&mut self) {
         self.log(LogLevel::Info, "MainActivity", "Передаём команду START");
-        self.refresh_supercell();
         if self.settings.port < 1024 {
             self.toast("Порт должен быть в диапазоне 1024–65535");
             return;
@@ -587,17 +623,8 @@ impl App {
         if !self.save_settings_silent() {
             return;
         }
-        let records = supercell::records(&self.settings);
-        let config_toml = config::build_native_config(&self.settings, &records);
+        let config_toml = config::build_native_config(&self.settings);
         self.worker.start(self.settings.clone(), config_toml);
-    }
-
-    pub fn refresh_supercell(&mut self) {
-        let mut logs = Vec::new();
-        supercell::refresh_if_needed(&mut self.settings, &mut logs);
-        for line in logs {
-            self.worker.log(LogLevel::Info, "SupercellDNS", line);
-        }
     }
 
     pub fn restart_if_running(&mut self) {
@@ -846,10 +873,8 @@ impl App {
     pub fn telegram_channel_label(&self) -> String {
         if !self.settings.tg_cf_enabled {
             "напрямую через WS".to_string()
-        } else if self.settings.tg_secure_443 {
-            "Cloudflare TLS 443".to_string()
         } else {
-            "Cloudflare HTTP 80".to_string()
+            "Cloudflare HTTPS 443 (H2 media)".to_string()
         }
     }
 
@@ -925,13 +950,6 @@ impl App {
         }
     }
 
-    pub fn telegram_restart_if_running(&mut self) {
-        if self.telegram.phase == TelegramPhase::Running {
-            self.telegram_stop_internal(None);
-            self.telegram_toggle();
-        }
-    }
-
     pub fn poll_telegram_start(&mut self) {
         let mut outcome: Option<Result<tgws::StartedTelegram, String>> = None;
         let mut clear = false;
@@ -963,7 +981,6 @@ impl App {
                     self.telegram.secret = started.secret;
                     self.telegram.error = None;
                     self.telegram.probing = false;
-                    self.telegram.secure = Some(self.settings.tg_secure_443);
                     self.telegram.channel = Some(self.telegram_channel_label());
                     self.telegram.last_event = None;
                     self.telegram_child = Some(started.child);
@@ -1000,7 +1017,7 @@ impl App {
             if matches!(self.telegram.phase, TelegramPhase::Running | TelegramPhase::Starting) {
                 self.telegram.phase = TelegramPhase::Error;
                 let msg = format!(
-                    "Процесс ZapretTgWsProxy завершился (код {})",
+                    "Процесс TgWsProxy завершился (код {})",
                     status.code().unwrap_or(-1)
                 );
                 self.telegram.error = Some(msg.clone());
@@ -1142,6 +1159,8 @@ pub fn run_gui() -> eframe::Result<()> {
 /// `ZapretDesyncDPI --headless [--tun] [--port 1080] [--duration 30] [--preset NAME] [--config-file PATH]`.
 pub fn run_headless(args: &[String]) -> Result<(), String> {
     let data_dir = config::data_dir();
+    let _ = std::fs::create_dir_all(&data_dir);
+    init_app_log(&data_dir);
     let mut settings = config::load_settings(&data_dir);
     let tun_enabled = args.iter().any(|a| a == "--tun");
     settings.tun_enabled = tun_enabled;
@@ -1167,13 +1186,7 @@ pub fn run_headless(args: &[String]) -> Result<(), String> {
         None
     };
 
-    let mut logs = Vec::new();
-    supercell::refresh_if_needed(&mut settings, &mut logs);
-    for line in &logs {
-        println!("{line}");
-    }
-    let records = supercell::records(&settings);
-    let mut config_toml = config::build_native_config(&settings, &records);
+    let mut config_toml = config::build_native_config(&settings);
     if let Some(pos) = args.iter().position(|a| a == "--config-file") {
         let path = args
             .get(pos + 1)
@@ -1182,15 +1195,17 @@ pub fn run_headless(args: &[String]) -> Result<(), String> {
             .map_err(|e| format!("не удалось прочитать {path}: {e}"))?;
     }
     let mut tun = None;
+    let mut headless_iface: Option<platform::DefaultInterface> = None;
     if tun_enabled {
         let iface = platform::default_interface()
             .ok_or_else(|| "не найден физический интерфейс по умолчанию".to_string())?;
         platform::set_bind_interface(iface.if_index);
         println!("physical interface {} (ifIndex {})", iface.name, iface.if_index);
+        headless_iface = Some(iface);
     } else {
         platform::set_bind_interface(0);
     }
-    let mut engine = match engine::start(&config_toml, settings.port) {
+    let mut engine = match engine::start(&config_toml, settings.port, &data_dir) {
         Ok(handle) => {
             println!("RustRoute SOCKS5 listening on 127.0.0.1:{}", settings.port);
             Some(handle)
@@ -1198,7 +1213,7 @@ pub fn run_headless(args: &[String]) -> Result<(), String> {
         Err(e) => return Err(e),
     };
     if tun_enabled {
-        match tunnel::start_tun(&data_dir, settings.port, settings.mtu) {
+        match tunnel::start_tun(&data_dir, settings.port, settings.mtu, headless_iface.as_ref()) {
             Ok(handle) => {
                 println!("TUN ready: {}", handle.tun_name);
                 tun = Some(handle);

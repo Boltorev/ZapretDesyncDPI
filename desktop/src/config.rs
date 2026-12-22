@@ -1,5 +1,4 @@
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -7,6 +6,7 @@ pub const DEFAULT_PRESET: &str = "PER_HOST_YT";
 const WHITELIST_ASSET: &str = include_str!("../../app/src/main/assets/whitelist_default.txt");
 const BLACKLIST_ASSET: &str = include_str!("../../app/src/main/assets/blacklist_default.txt");
 const FAKE_HELLO_HEX: &str = include_str!("../assets/fake_clienthello.hex");
+const LISTS_VERSION: u32 = 2;
 
 #[derive(Clone, Debug)]
 struct PrimSpec {
@@ -37,15 +37,10 @@ impl PrimSpec {
     }
 }
 
-fn oob3() -> PrimSpec {
-    PrimSpec { kind: "oob", pos: Some(3), ttl: None, payload_hex: None, repeats: None }
+fn oob(pos: usize) -> PrimSpec {
+    PrimSpec { kind: "oob", pos: Some(pos), ttl: None, payload_hex: None, repeats: None }
 }
 
-fn oob6() -> PrimSpec {
-    // Desktop ISP/DPI profile: relative OOB at SNI+6 passes Google/YouTube,
-    // Cloudflare (Discord/X) and Meta hosts where SNI+3 is blocked.
-    PrimSpec { kind: "oob", pos: Some(6), ttl: None, payload_hex: None, repeats: None }
-}
 fn oob_fixed3() -> PrimSpec {
     PrimSpec { kind: "oob_fixed", pos: Some(3), ttl: None, payload_hex: None, repeats: None }
 }
@@ -53,9 +48,10 @@ fn oob_fixed3() -> PrimSpec {
 fn oob_fixed4() -> PrimSpec {
     // Absolute OOB at byte 4 (right after the TLS record header): needed for
     // Google media edges (rr*.googlevideo.com) on desktop ISPs where relative
-    // SNI OOB is filtered.
+    // SNI OOB is filtered for media hosts.
     PrimSpec { kind: "oob_fixed", pos: Some(4), ttl: None, payload_hex: None, repeats: None }
 }
+
 fn split1() -> PrimSpec {
     PrimSpec { kind: "split", pos: Some(1), ttl: None, payload_hex: None, repeats: None }
 }
@@ -86,18 +82,33 @@ fn x_specials() -> Vec<(&'static str, Vec<PrimSpec>)> {
     ]
 }
 
+fn per_host_specials() -> Vec<(&'static str, Vec<PrimSpec>)> {
+    let mut specials = x_specials();
+    // Media hosts rr*.googlevideo.com need absolute OOB right after the TLS
+    // record header; redirector.googlevideo.com accepts relative SNI OOB.
+    specials.push(("redirector.googlevideo.com", vec![oob(13)]));
+    specials.push(("googlevideo.com", vec![oob_fixed4()]));
+    // Login/creator subdomains reject the default relative SNI OOB on many
+    // home ISPs and only accept the absolute split right after the record
+    // header; with oob(5) every page load stalls on them for seconds.
+    specials.push(("accounts.youtube.com", vec![oob_fixed4()]));
+    specials.push(("studio.youtube.com", vec![oob_fixed4()]));
+    specials
+}
+
 fn presets() -> &'static Vec<Preset> {
     use std::sync::OnceLock;
     static PRESETS: OnceLock<Vec<Preset>> = OnceLock::new();
     PRESETS.get_or_init(|| {
-        let mut per_host: Vec<(&'static str, Vec<PrimSpec>)> = Vec::new();
-        per_host.extend(x_specials());
-        per_host.push(("googlevideo.com", vec![oob_fixed4()]));
-        per_host.push(("redirector.googlevideo.com", vec![oob_fixed4()]));
+        // Desktop profile: relative OOB at SNI+5 is the most reliable position
+        // for YouTube/Google, Discord, Cloudflare, Meta and X hosts. SNI+3 is
+        // filtered on many home ISPs and SNI+6 is less stable for YouTube.
+        let default_prims = vec![oob(5)];
+        let per_host = per_host_specials();
         vec![
             Preset {
                 name: "PER_HOST_YT",
-                default: vec![oob6()],
+                default: default_prims.clone(),
                 specials: per_host.clone(),
             },
             Preset {
@@ -105,7 +116,7 @@ fn presets() -> &'static Vec<Preset> {
                 // Desktop profile: the mobile TLSREC trick is blocked on home
                 // ISPs, so keep the working OOB rules while preserving the
                 // preset name and phone UI list.
-                default: vec![oob6()],
+                default: default_prims,
                 specials: per_host,
             },
             Preset { name: "SPLIT1", default: vec![split1()], specials: Vec::new() },
@@ -118,7 +129,7 @@ fn presets() -> &'static Vec<Preset> {
                 specials: Vec::new(),
             },
             Preset { name: "DISORDER1", default: vec![disorder1()], specials: Vec::new() },
-            Preset { name: "OOB3", default: vec![oob3()], specials: Vec::new() },
+            Preset { name: "OOB3", default: vec![oob(3)], specials: Vec::new() },
         ]
     })
 }
@@ -177,19 +188,6 @@ pub fn count_domains(text: &str) -> usize {
         .count()
 }
 
-fn normalize_ipv4(raw: &str) -> Option<String> {
-    let parts: Vec<&str> = raw.trim().split('.').collect();
-    if parts.len() != 4 {
-        return None;
-    }
-    let mut octets = Vec::with_capacity(4);
-    for part in parts {
-        let value: u8 = part.parse().ok()?;
-        octets.push(value.to_string());
-    }
-    Some(octets.join("."))
-}
-
 fn special_for(domain: &str, preset: &Preset) -> Option<Vec<PrimSpec>> {
     let mut best: Option<(&str, &Vec<PrimSpec>)> = None;
     for (base, prims) in &preset.specials {
@@ -202,10 +200,10 @@ fn special_for(domain: &str, preset: &Preset) -> Option<Vec<PrimSpec>> {
     best.map(|(_, prims)| prims.clone())
 }
 
-pub fn build_native_config(
-    settings: &Settings,
-    supercell_records: &BTreeMap<String, Vec<String>>,
-) -> String {
+/// Builds the native strategy TOML. Only domains from the whitelist (and not
+/// excluded by the blacklist) receive desync primitives; every other host
+/// falls through to the empty `default` and is relayed untouched.
+pub fn build_native_config(settings: &Settings) -> String {
     let preset_name = resolve_preset_name(&settings.preset);
     let preset = presets()
         .iter()
@@ -256,7 +254,6 @@ pub fn build_native_config(
     out.push_str("schema = 1\n");
     out.push_str(&format!("name = \"{}\"\n", preset.name));
     out.push_str("position_policy = \"auto\"\n");
-    out.push_str(&format!("dns_block_dot = {}\n", settings.supercell_dns));
     out.push_str("default = []\n");
     for (domain, prims) in &rules {
         out.push('\n');
@@ -264,39 +261,27 @@ pub fn build_native_config(
         let body = prims.iter().map(PrimSpec::to_toml).collect::<Vec<_>>().join(", ");
         out.push_str(&format!("primitives = [{body}]\n"));
     }
-    out.push('\n');
-    out.push_str("[hedging]\n");
-    out.push_str(&format!("enabled = {}\n", settings.hedging));
-    out.push_str(&format!("max_parallel = {}\n", settings.max_parallel.clamp(2, 3)));
-
-    let mut records: Vec<(String, Vec<String>)> = Vec::new();
-    for (raw_host, raw_ips) in supercell_records {
-        let Some(host) = normalize_domain(raw_host) else { continue };
-        let mut ips = Vec::new();
-        for ip in raw_ips {
-            if let Some(ip) = normalize_ipv4(ip) {
-                if !ips.contains(&ip) {
-                    ips.push(ip);
-                }
-            }
-        }
-        if !ips.is_empty() {
-            records.push((host, ips));
-        }
-    }
-    if !records.is_empty() {
-        out.push('\n');
-        out.push_str("[supercell_dns]\n");
-        for (host, ips) in records {
-            let list = ips
-                .iter()
-                .map(|ip| format!("\"{ip}\""))
-                .collect::<Vec<_>>()
-                .join(", ");
-            out.push_str(&format!("\"{host}\" = [{list}]\n"));
-        }
-    }
     out.trim_end().to_string() + "\n"
+}
+
+fn is_covered(domain: &str, existing: &[String]) -> bool {
+    existing
+        .iter()
+        .any(|e| domain == e || domain.ends_with(&format!(".{e}")))
+}
+
+fn merge_default_whitelist(settings: &mut Settings) {
+    let mut existing = normalize_domains(&settings.whitelist);
+    for domain in normalize_domains(WHITELIST_ASSET) {
+        if !is_covered(&domain, &existing) {
+            existing.push(domain);
+        }
+    }
+    settings.whitelist = if existing.is_empty() {
+        String::new()
+    } else {
+        existing.join("\n") + "\n"
+    };
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -307,21 +292,16 @@ pub struct Settings {
     pub port: u16,
     pub tun_enabled: bool,
     pub mtu: u16,
-    pub supercell_dns: bool,
-    pub proxy_bypass: bool,
-    pub hedging: bool,
-    pub max_parallel: u8,
     pub whitelist: String,
     pub blacklist: String,
-    pub supercell_cache: BTreeMap<String, Vec<String>>,
-    pub supercell_cache_at: u64,
+    #[serde(default)]
+    pub lists_version: u32,
     pub autostart_vpn: bool,
     pub autostart_proxy: bool,
     pub language: String,
     pub tg_port: u16,
     pub tg_secret: String,
     pub tg_cf_enabled: bool,
-    pub tg_secure_443: bool,
 }
 
 impl Default for Settings {
@@ -332,21 +312,15 @@ impl Default for Settings {
             port: 1080,
             tun_enabled: true,
             mtu: 1280,
-            supercell_dns: true,
-            proxy_bypass: false,
-            hedging: false,
-            max_parallel: 2,
             whitelist: WHITELIST_ASSET.to_string(),
             blacklist: BLACKLIST_ASSET.to_string(),
-            supercell_cache: BTreeMap::new(),
-            supercell_cache_at: 0,
+            lists_version: LISTS_VERSION,
             autostart_vpn: false,
             autostart_proxy: false,
             language: "system".to_string(),
             tg_port: 1443,
             tg_secret: String::new(),
             tg_cf_enabled: true,
-            tg_secure_443: true,
         }
     }
 }
@@ -387,7 +361,26 @@ pub fn load_settings(dir: &Path) -> Settings {
     let _ = fs::create_dir_all(dir);
     let path = settings_file(dir);
     match fs::read_to_string(&path) {
-        Ok(text) => serde_json::from_str::<Settings>(&text).unwrap_or_default(),
+        Ok(text) => match serde_json::from_str::<Settings>(&text) {
+            Ok(mut settings) => {
+                let mut changed = false;
+                if settings.lists_version < LISTS_VERSION {
+                    merge_default_whitelist(&mut settings);
+                    settings.lists_version = LISTS_VERSION;
+                    changed = true;
+                }
+                settings.preset = resolve_preset_name(&settings.preset);
+                if changed {
+                    let _ = save_settings(dir, &settings);
+                }
+                settings
+            }
+            Err(_) => {
+                let settings = Settings::default();
+                let _ = save_settings(dir, &settings);
+                settings
+            }
+        },
         Err(_) => {
             let settings = Settings::default();
             let _ = save_settings(dir, &settings);
@@ -414,28 +407,62 @@ mod tests {
         assert_eq!(resolve_preset_name("missing"), DEFAULT_PRESET);
         assert_eq!(normalize_domain(" *.Example.COM "), Some("example.com".into()));
         assert!(normalize_domains("a.com\n#x\na.com\n^b.com").len() == 2);
-        let cfg = build_native_config(&settings, &BTreeMap::new());
+        let cfg = build_native_config(&settings);
         assert!(cfg.contains("schema = 1"));
         assert!(cfg.contains("name = \"PER_HOST_YT\""));
-        assert!(cfg.contains("[hedging]"));
+        assert!(cfg.contains("default = []"));
+        assert!(cfg.contains("type = \"oob\", pos = 5"));
+        assert!(cfg.contains("type = \"oob\", pos = 13"));
         assert!(cfg.contains("type = \"oob_fixed\", pos = 4"));
+        assert!(!cfg.contains("dns_block_dot"));
+        assert!(!cfg.contains("supercell_dns"));
     }
 
     #[test]
     fn every_preset_builds_valid_strategy_toml() {
-        let mut supercell = BTreeMap::new();
-        supercell.insert(
-            "game.clashofclans.com".to_string(),
-            vec!["81.17.20.86".to_string()],
-        );
         for preset in preset_names() {
             let mut settings = Settings::default();
             settings.preset = preset.to_string();
-            let cfg = build_native_config(&settings, &supercell);
+            let cfg = build_native_config(&settings);
             let parsed: dpi_core::strategy::Strategy = toml::from_str(&cfg)
                 .unwrap_or_else(|e| panic!("preset {preset} failed to parse: {e}\n{cfg}"));
             assert!(!cfg.is_empty());
             let _ = parsed;
         }
+    }
+
+    #[test]
+    fn only_whitelisted_domains_get_rules() {
+        let mut settings = Settings::default();
+        settings.whitelist = "youtube.com\ngooglevideo.com\n".to_string();
+        settings.blacklist = "example.org\n".to_string();
+        let cfg = build_native_config(&settings);
+        assert!(cfg.contains("[hosts.\"youtube.com\"]"));
+        assert!(cfg.contains("[hosts.\"googlevideo.com\"]"));
+        assert!(!cfg.contains("example.com"));
+        assert!(!cfg.contains("[hosts.\"example.org\"]\nprimitives = [{"));
+        assert!(cfg.contains("default = []"));
+    }
+
+    #[test]
+    fn blacklist_wins_over_whitelist() {
+        let mut settings = Settings::default();
+        settings.whitelist = "example.com\nyoutube.com\n".to_string();
+        settings.blacklist = "example.com\n".to_string();
+        let cfg = build_native_config(&settings);
+        assert!(cfg.contains("[hosts.\"example.com\"]\nprimitives = []"));
+        assert!(cfg.contains("[hosts.\"youtube.com\"]\nprimitives = [{ type = \"oob\", pos = 5 }]"));
+    }
+
+    #[test]
+    fn old_settings_get_new_default_domains() {
+        let mut settings = Settings::default();
+        settings.whitelist = "youtube.com\n".to_string();
+        settings.lists_version = 0;
+        merge_default_whitelist(&mut settings);
+        let domains = normalize_domains(&settings.whitelist);
+        assert!(domains.contains(&"youtube.com".to_string()));
+        assert!(domains.contains(&"jnn-pa.googleapis.com".to_string()));
+        assert!(domains.contains(&"youtube-nocookie.com".to_string()));
     }
 }

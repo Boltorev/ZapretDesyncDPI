@@ -570,23 +570,22 @@ impl App {
                         bottom: 24,
                     })
                     .show(ui, |ui| {
-                        screen_title(ui, "Настройки", Some("Приложения и домены"), 13.0, 0.0);
+                        screen_title(ui, "Настройки", Some("Домены и сеть"), 13.0, 0.0);
 
-                        // Приложения и домены
+                        // Домены
                         ui.add_space(16.0);
                         w::card_frame(18, 16).show(ui, |ui| {
-                            w::section_label(ui, "НАСТРОЙКИ");
-                            if w::text_row_button(ui, "btn_apps", "Приложения", 44.0, true).clicked() {
-                                self.toast("Фильтрация по приложениям доступна в Android-версии");
-                                self.log(
-                                    LogLevel::Info,
-                                    "Settings",
-                                    "Открыт раздел «Приложения» (на десктопе не поддерживается)",
-                                );
-                            }
+                            w::section_label(ui, "СПИСКИ ДОМЕНОВ");
                             if w::text_row_button(ui, "btn_domains", "Домены", 44.0, true).clicked() {
                                 self.open_domains();
                             }
+                            ui.add_space(4.0);
+                            w::paragraph(
+                                ui,
+                                "Фильтрация по приложениям на Windows и macOS не используется: обход применяется только к доменам из белого списка. Выбор приложений есть в Android-версии.",
+                                theme::regular(12.0),
+                                theme::TEXT_SECONDARY,
+                            );
                         });
 
                         // Язык
@@ -631,69 +630,11 @@ impl App {
                             }
                         });
 
-                        // Сеть и DNS
+                        // Сеть
                         ui.add_space(14.0);
                         w::card_frame(18, 16).show(ui, |ui| {
-                            w::section_label(ui, "СЕТЬ И DNS");
+                            w::section_label(ui, "СЕТЬ");
                             ui.add_space(12.0);
-                            let mut supercell = self.settings.supercell_dns;
-                            if w::switch_row(
-                                ui,
-                                "sw_supercell_dns",
-                                "DNS для игр Supercell",
-                                &mut supercell,
-                            ) {
-                                self.settings.supercell_dns = supercell;
-                                self.save_settings_silent();
-                                self.log(
-                                    LogLevel::Info,
-                                    "Settings",
-                                    format!(
-                                        "DNS для игр Supercell: {}",
-                                        if supercell { "включён" } else { "выключен" }
-                                    ),
-                                );
-                                self.toast("DNS для Supercell обновлён. Перезапустите обход, чтобы применить.");
-                                self.restart_if_running();
-                            }
-                            ui.add_space(4.0);
-                            w::paragraph(
-                                ui,
-                                "Clash of Clans, Clash Royale и Brawl Stars получают адреса через dns.nullsproxy.com только для своих игровых доменов — остальные приложения и сайты используют обычный DNS. Игры должны оставаться внутри VPN. Если включён «Персональный DNS», выключите его.",
-                                theme::regular(13.0),
-                                theme::TEXT_SECONDARY,
-                            );
-
-                            ui.add_space(14.0);
-                            let mut bypass = self.settings.proxy_bypass;
-                            if w::switch_row(
-                                ui,
-                                "sw_proxy_bypass",
-                                "Telegram-прокси через обход DPI",
-                                &mut bypass,
-                            ) {
-                                self.settings.proxy_bypass = bypass;
-                                self.save_settings_silent();
-                                self.log(
-                                    LogLevel::Info,
-                                    "Settings",
-                                    format!(
-                                        "Прокси через обход: {}",
-                                        if bypass { "включён" } else { "выключен" }
-                                    ),
-                                );
-                                self.toast("Режим прокси сохранён. Перезапустите обход и прокси.");
-                                self.restart_if_running();
-                            }
-                            ui.add_space(4.0);
-                            w::paragraph(
-                                ui,
-                                "Маршрут прокси через туннель. На части сетей Cloudflare через обход не открывается — если при включённом VPN прокси перестал работать, выключите эту настройку.",
-                                theme::regular(13.0),
-                                theme::TEXT_SECONDARY,
-                            );
-
-                            ui.add_space(14.0);
                             let mut tun = self.settings.tun_enabled;
                             if w::switch_row(
                                 ui,
@@ -784,7 +725,7 @@ impl App {
                             ui.add_space(6.0);
                             w::paragraph(
                                 ui,
-                                "Пресет, правила приложений, свои домены и настройки Telegram — в один файл. Пригодится при переходе на другое устройство.",
+                                "Пресет, свои домены и настройки Telegram — в один файл. Пригодится при переходе на другое устройство.",
                                 theme::regular(13.0),
                                 theme::TEXT_SECONDARY,
                             );
@@ -1035,9 +976,6 @@ impl App {
                             ui.add_space(6.0);
                             let channel_text = match &self.telegram.channel {
                                 None => "Сейчас: канал не выбран".to_string(),
-                                Some(ch) if self.telegram.probing => {
-                                    format!("Сейчас: {ch} · подбираю канал…")
-                                }
                                 Some(ch) => format!("Сейчас: {ch}"),
                             };
                             w::paragraph(
@@ -1046,86 +984,10 @@ impl App {
                                 theme::bold(14.0),
                                 theme::TEXT_PRIMARY,
                             );
-                            ui.add_space(10.0);
-                            let row_w = ui.available_width();
-                            let (row_rect, _) = ui.allocate_exact_size(
-                                Vec2::new(row_w, 40.0),
-                                Sense::hover(),
-                            );
-                            let gap = 2.0;
-                            let half = (row_w - gap) * 0.5;
-                            let left_rect = Rect::from_min_size(
-                                row_rect.min,
-                                Vec2::new(half, row_rect.height()),
-                            );
-                            let right_rect = Rect::from_min_size(
-                                Pos2::new(left_rect.right() + gap, row_rect.top()),
-                                Vec2::new(half, row_rect.height()),
-                            );
-                            let current_secure = self
-                                .telegram
-                                .secure
-                                .unwrap_or(self.settings.tg_secure_443);
-                            if w::button_in_rect(
-                                ui,
-                                left_rect,
-                                "btn_tg_tls",
-                                "TLS 443",
-                                if current_secure {
-                                    ButtonKind::Tonal
-                                } else {
-                                    ButtonKind::Outlined
-                                },
-                                12.0,
-                                20,
-                                true,
-                                false,
-                            )
-                            .clicked()
-                            {
-                                self.settings.tg_secure_443 = true;
-                                self.telegram.secure = Some(true);
-                                self.save_settings_silent();
-                                self.log(
-                                    LogLevel::Info,
-                                    "Telegram",
-                                    "Выбран канал TLS 443",
-                                );
-                                self.toast("Канал выбран для этой сети");
-                                self.telegram_restart_if_running();
-                            }
-                            if w::button_in_rect(
-                                ui,
-                                right_rect,
-                                "btn_tg_http",
-                                "HTTP 80",
-                                if !current_secure {
-                                    ButtonKind::Tonal
-                                } else {
-                                    ButtonKind::Outlined
-                                },
-                                12.0,
-                                20,
-                                true,
-                                false,
-                            )
-                            .clicked()
-                            {
-                                self.settings.tg_secure_443 = false;
-                                self.telegram.secure = Some(false);
-                                self.save_settings_silent();
-                                self.log(
-                                    LogLevel::Info,
-                                    "Telegram",
-                                    "Выбран канал HTTP 80",
-                                );
-                                self.toast("Канал выбран для этой сети");
-                                self.telegram_restart_if_running();
-                            }
                             ui.add_space(8.0);
                             w::paragraph(
                                 ui,
-                                "Канал подбирается автоматически под вашу сеть: на мобильном интернете обычно проходит TLS 443, на домашнем Wi-Fi — HTTP 80. Если канал перестал отдавать данные, приложение само переключится на второй. Ручной выбор запоминается для этой сети.",
+                                "Cloudflare fallback работает через HTTPS (TLS 443) с HTTP/2 для медиа. Если TLS недоступен, клиент сам пробует HTTP 80. Ручной выбор канала не нужен.",
                                 theme::regular(11.0),
                                 theme::TEXT_SECONDARY,
                             );
@@ -1491,7 +1353,7 @@ impl App {
                 // Шапка
                 let title_h = w::line_height(&theme::bold(22.0));
                 let sub_font = theme::regular(12.0);
-                let sub_text = "Белый список — обход DPI включён, чёрный — без обхода. По одному домену на строку.";
+                let sub_text = "Белый список — обход DPI включён, чёрный — без обхода. Остальные сайты не затрагиваются. По одному домену на строку.";
                 let title_w = width - 44.0;
                 let sub_h = w::measure_paragraph(ui, sub_text, sub_font.clone(), title_w);
                 let header_h = (title_h + 2.0 + sub_h).max(56.0);
@@ -1752,7 +1614,7 @@ impl App {
             HAlign::Left,
         );
         ui.add_space(10.0);
-        let text = "Это не анониматор и не VPN-сервис.\n\n• IP-адрес не меняется: сайты, банки и сервисы видят ваш настоящий адрес и страну.\n• Трафик не идёт через чужие серверы: обход работает прямо на компьютере.\n• Приложение обходит DPI-блокировки провайдера (YouTube, Discord, Telegram и т. п.), но не запреты по IP или геолокации.\n• Telegram-прокси тоже локальный: он переупаковывает трафик в WebSocket и не скрывает IP.\n\nИгры Supercell (Clash of Clans, Clash Royale, Brawl Stars)\nДля них включается отдельный DNS dns.nullsproxy.com: он подменяет адрес игрового сервера на прокси Null's Proxy. Это единственное исключение: игровой трафик идёт через прокси Null's Team (Швейцария/Нидерланды), поэтому в бою возможен повышенный пинг. Игры должны оставаться внутри VPN — иначе DNS не применится.\n\nЧего приложение не делает: не меняет страну и IP, не обходит блокировки по IP, не защищает от слежки сайтов и не заменяет полноценный VPN.";
+        let text = "Это не анониматор и не VPN-сервис.\n\n• IP-адрес не меняется: сайты, банки и сервисы видят ваш настоящий адрес и страну.\n• Трафик не идёт через чужие серверы: обход работает прямо на компьютере.\n• Приложение обходит DPI-блокировки провайдера (YouTube, Discord, Telegram и т. п.), но не запреты по IP или геолокации.\n• Обход применяется только к доменам из белого списка: остальные сайты идут без изменений.\n• Telegram-прокси тоже локальный: он переупаковывает трафик в WebSocket и не скрывает IP.\n\nНа Windows и macOS системный DNS не меняется.\n\nЧего приложение не делает: не меняет страну и IP, не обходит блокировки по IP, не защищает от слежки сайтов и не заменяет полноценный VPN.";
         ScrollArea::vertical()
             .id_salt("faq_scroll")
             .max_height(430.0)
@@ -1813,7 +1675,7 @@ impl App {
         ui.add_space(8.0);
         w::paragraph(
             ui,
-            "VPN-режим (TUN) создаёт сетевой адаптер и меняет маршрут/DNS. На Windows запустите приложение от имени администратора; на macOS — через sudo. Либо включите режим только SOCKS5-прокси.",
+            "VPN-режим (TUN) создаёт сетевой адаптер и меняет маршрут. На Windows запустите приложение от имени администратора; на macOS — через sudo. Либо включите режим только SOCKS5-прокси.",
             theme::regular(13.0),
             theme::TEXT_SECONDARY,
         );

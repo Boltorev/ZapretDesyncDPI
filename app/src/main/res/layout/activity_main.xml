@@ -176,6 +176,8 @@
                 android:layout_height="84dp"
                 android:layout_gravity="center"
                 android:contentDescription="@null"
+                android:elevation="9dp"
+                android:scaleType="fitCenter"
                 android:src="@drawable/ic_power" />
         </FrameLayout>
 

@@ -73,12 +73,11 @@
 - Лицензия: Apache License 2.0
 - Назначение: UI-библиотеки Android.
 
-## ZapretTgWsProxy (desktop Windows/macOS helper)
+## TgWsProxy (desktop Windows/macOS Telegram helper)
 
-- Собственный headless-хелпер `ZapretTgWsProxy` (`desktop/tgws/`), собирается из
-  исходников через PyInstaller (Windows x64 и macOS arm64/x86_64).
-- Ядро моста (`desktop/tgws/proxy/`) основано на MIT-исходниках
-  [Flowseal/tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy) (commit 22e3bb1):
-  свой entrypoint, JSON-конфиг, логирование, без трея/автообновления и без
-  загрузки удалённого списка доменов.
-- Лицензия: MIT, текст в `desktop/tgws/LICENSE-flowseal-tg-ws-proxy.txt`.
+- Официальный бинарник [Flowseal/tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy)
+  v1.12.0 (Windows x64 и macOS universal), скачивается скриптами
+  `desktop/scripts/fetch-runtime.ps1` / `desktop/scripts/build-tgws.sh`.
+- Приложение использует его в portable-режиме (`--portable`) со своим JSON-конфигом
+  и данными в `TgWsProxy_data/`.
+- Лицензия: MIT, текст в `desktop/assets/Flowseal-LICENSE.txt`.

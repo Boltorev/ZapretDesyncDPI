@@ -1,5 +1,6 @@
 # Downloads desktop runtimes for Windows x64:
 #   - hev-socks5-tunnel.exe + wintun.dll (TUN dataplane)
+#   - TgWsProxy.exe (official Flowseal/tg-ws-proxy, MIT)
 param(
     [string]$Version = "2.20.0",
     [string]$TgWsVersion = "v1.12.0"
@@ -36,5 +37,14 @@ foreach ($file in @("hev-socks5-tunnel.exe", "wintun.dll")) {
     Write-Host ("Ready: {0} ({1} bytes)" -f $path, (Get-Item $path).Length)
 }
 
-# ZapretTgWsProxy is built from our own source in desktop/tgws
-# (scripts/build-tgws.ps1 for Windows, scripts/build-tgws.sh for macOS).
+# --- Flowseal/tg-ws-proxy (official MIT release) ---
+$tgwsUrl = "https://github.com/Flowseal/tg-ws-proxy/releases/download/$TgWsVersion/TgWsProxy_windows.exe"
+$tgwsPath = Join-Path $runtime "TgWsProxy.exe"
+if (-not (Test-Path $tgwsPath)) {
+    Write-Host "Downloading $tgwsUrl"
+    Invoke-WebRequest -Uri $tgwsUrl -OutFile $tgwsPath -UseBasicParsing
+}
+if (-not (Test-Path $tgwsPath)) {
+    throw "TgWsProxy.exe missing after download"
+}
+Write-Host ("Ready: {0} ({1} bytes)" -f $tgwsPath, (Get-Item $tgwsPath).Length)

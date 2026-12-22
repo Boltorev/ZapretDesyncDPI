@@ -7,10 +7,30 @@ use std::process::{Child, Command, Stdio};
 use std::time::{Duration, Instant};
 
 #[cfg(windows)]
-const BIN_NAME: &str = "ZapretTgWsProxy.exe";
+const BIN_NAME: &str = "TgWsProxy.exe";
 #[cfg(not(windows))]
-const BIN_NAME: &str = "ZapretTgWsProxy";
-const DATA_DIR_NAME: &str = "ZapretTgWsProxy_data";
+const BIN_NAME: &str = "TgWsProxy";
+const DATA_DIR_NAME: &str = "TgWsProxy_data";
+#[cfg(target_os = "macos")]
+const MAC_APP_NAME: &str = "TgWsProxy.app";
+
+fn push_candidates(candidates: &mut Vec<PathBuf>, root: &Path) {
+    candidates.push(root.join(BIN_NAME));
+    candidates.push(root.join("runtime").join(runtime_subdir()).join(BIN_NAME));
+    #[cfg(target_os = "macos")]
+    {
+        let app_exe = Path::new(MAC_APP_NAME)
+            .join("Contents")
+            .join("MacOS")
+            .join(BIN_NAME);
+        candidates.push(root.join("runtime").join(&app_exe));
+        candidates.push(
+            root.join("runtime")
+                .join(runtime_subdir())
+                .join(&app_exe),
+        );
+    }
+}
 
 pub fn find_source() -> Option<PathBuf> {
     if let Some(value) = std::env::var_os("ZAPRET2EASY_TGWS") {
@@ -22,16 +42,22 @@ pub fn find_source() -> Option<PathBuf> {
     let mut candidates: Vec<PathBuf> = Vec::new();
     if let Ok(exe) = std::env::current_exe() {
         if let Some(dir) = exe.parent() {
-            candidates.push(dir.join(BIN_NAME));
-            candidates.push(dir.join("runtime").join(runtime_subdir()).join(BIN_NAME));
+            push_candidates(&mut candidates, dir);
         }
     }
     let manifest = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    candidates.push(manifest.join("runtime").join(runtime_subdir()).join(BIN_NAME));
+    push_candidates(&mut candidates, &manifest);
     if let Ok(cwd) = std::env::current_dir() {
-        candidates.push(cwd.join(BIN_NAME));
-        candidates.push(cwd.join("runtime").join(runtime_subdir()).join(BIN_NAME));
+        push_candidates(&mut candidates, &cwd);
         candidates.push(cwd.join("desktop").join("runtime").join(runtime_subdir()).join(BIN_NAME));
+        #[cfg(target_os = "macos")]
+        {
+            let app_exe = Path::new(MAC_APP_NAME)
+                .join("Contents")
+                .join("MacOS")
+                .join(BIN_NAME);
+            candidates.push(cwd.join("desktop").join("runtime").join(app_exe));
+        }
     }
     candidates.into_iter().find(|p| p.is_file())
 }
@@ -51,22 +77,90 @@ fn runtime_subdir() -> &'static str {
     }
 }
 
+#[cfg(target_os = "macos")]
+fn copy_dir_all(src: &Path, dst: &Path) -> Result<(), String> {
+    use std::os::unix::fs::symlink;
+    fs::create_dir_all(dst)
+        .map_err(|e| format!("не удалось создать {}: {e}", dst.display()))?;
+    let entries = fs::read_dir(src)
+        .map_err(|e| format!("не удалось прочитать {}: {e}", src.display()))?;
+    for entry in entries {
+        let entry = entry.map_err(|e| e.to_string())?;
+        let from = entry.path();
+        let to = dst.join(entry.file_name());
+        let ty = entry.file_type().map_err(|e| e.to_string())?;
+        if ty.is_symlink() {
+            let target = fs::read_link(&from).map_err(|e| e.to_string())?;
+            let _ = fs::remove_file(&to);
+            symlink(&target, &to).map_err(|e| {
+                format!("не удалось создать ссылку {}: {e}", to.display())
+            })?;
+        } else if ty.is_dir() {
+            copy_dir_all(&from, &to)?;
+        } else {
+            fs::copy(&from, &to).map_err(|e| {
+                format!("не удалось скопировать {}: {e}", from.display())
+            })?;
+        }
+    }
+    Ok(())
+}
+
 pub fn staged_exe(data_dir: &Path) -> Result<PathBuf, String> {
     let source = find_source().ok_or_else(|| {
-        "Не найден ZapretTgWsProxy. Соберите его scripts/build-tgws.ps1 (Windows) / scripts/build-tgws.sh (macOS) или положите бинарник рядом с приложением."
+        "Не найден TgWsProxy (Flowseal/tg-ws-proxy). Запустите scripts/fetch-runtime.ps1 (Windows) / scripts/fetch-runtime.sh (macOS) или положите TgWsProxy рядом с приложением."
             .to_string()
     })?;
     let dir = data_dir.join("tgws");
     fs::create_dir_all(&dir)
         .map_err(|e| format!("не удалось создать каталог {}: {e}", dir.display()))?;
+    // Официальный macOS-релиз Flowseal — это .app-бандл с onedir
+    // PyInstaller-рантаймом (Contents/Frameworks и Contents/Resources), а не
+    // одиночный бинарник. Копируем весь бандл в пользовательский каталог,
+    // сохраняя symlink'и фреймворков, и запускаем внутренний исполняемый файл.
+    #[cfg(target_os = "macos")]
+    {
+        if let Some(app_root) = source
+            .ancestors()
+            .find(|p| p.file_name().and_then(|n| n.to_str()) == Some(MAC_APP_NAME))
+        {
+            let dest_app = dir.join(MAC_APP_NAME);
+            let dest = dest_app.join("Contents").join("MacOS").join(BIN_NAME);
+            let need_copy = match (fs::metadata(&source), fs::metadata(&dest)) {
+                (Ok(src), Ok(dst)) => {
+                    src.len() != dst.len()
+                        || match (src.modified(), dst.modified()) {
+                            (Ok(src_m), Ok(dst_m)) => src_m > dst_m,
+                            _ => true,
+                        }
+                }
+                _ => true,
+            };
+            if need_copy {
+                let _ = fs::remove_dir_all(&dest_app);
+                copy_dir_all(app_root, &dest_app)?;
+            }
+            {
+                use std::os::unix::fs::PermissionsExt;
+                let _ = fs::set_permissions(&dest, fs::Permissions::from_mode(0o755));
+            }
+            return Ok(dest);
+        }
+    }
     let dest = dir.join(BIN_NAME);
     let need_copy = match (fs::metadata(&source), fs::metadata(&dest)) {
-        (Ok(src), Ok(dst)) => src.len() != dst.len(),
+        (Ok(src), Ok(dst)) => {
+            src.len() != dst.len()
+                || match (src.modified(), dst.modified()) {
+                    (Ok(src_m), Ok(dst_m)) => src_m > dst_m,
+                    _ => true,
+                }
+        }
         _ => true,
     };
     if need_copy {
         fs::copy(&source, &dest)
-            .map_err(|e| format!("не удалось скопировать ZapretTgWsProxy: {e}"))?;
+            .map_err(|e| format!("не удалось скопировать TgWsProxy: {e}"))?;
     }
     #[cfg(unix)]
     {
@@ -74,40 +168,6 @@ pub fn staged_exe(data_dir: &Path) -> Result<PathBuf, String> {
         let _ = fs::set_permissions(&dest, fs::Permissions::from_mode(0o755));
     }
     Ok(dest)
-}
-
-pub fn existing_instance_running() -> bool {
-    #[cfg(windows)]
-    {
-        let mut cmd = Command::new("tasklist.exe");
-        cmd.args(["/FO", "CSV", "/NH"]);
-        #[cfg(windows)]
-        {
-            use std::os::windows::process::CommandExt;
-            cmd.creation_flags(0x0800_0000);
-        }
-        if let Ok(out) = cmd.output() {
-            let text = String::from_utf8_lossy(&out.stdout).to_lowercase();
-            for line in text.lines() {
-                if let Some(name) = line.split(',').next() {
-                    let name = name.trim_matches('"');
-                    if name.contains("tgwsproxy") {
-                        return true;
-                    }
-                }
-            }
-        }
-        false
-    }
-    #[cfg(target_os = "macos")]
-    {
-        let out = Command::new("/usr/bin/pgrep").args(["-i", "ZapretTgWsProxy"]).output();
-        out.map(|o| o.status.success()).unwrap_or(false)
-    }
-    #[cfg(not(any(windows, target_os = "macos")))]
-    {
-        false
-    }
 }
 
 pub fn pick_free_port(preferred: u16) -> u16 {
@@ -151,6 +211,11 @@ fn write_config(
     } else {
         crate::app::generate_secret()
     };
+    let language = match settings.language.as_str() {
+        "en" => "en",
+        "ru" => "ru",
+        _ => "ru",
+    };
     let config = serde_json::json!({
         "host": "127.0.0.1",
         "port": port,
@@ -163,25 +228,25 @@ fn write_config(
         "log_max_mb": 5.0,
         "check_updates": false,
         "cfproxy": settings.tg_cf_enabled,
-        "h2": false,
+        "h2": true,
         "cfproxy_user_domain_enabled": false,
         "cfproxy_user_domain": [],
         "cfproxy_worker_enabled": false,
         "cfproxy_worker_domain": [],
         "force_test_dc": false,
-        "no_secure": !settings.tg_secure_443,
+        "no_secure": false,
         "appearance": "auto",
-        "language": "en"
+        "language": language
     });
     let text = serde_json::to_string_pretty(&config)
-        .map_err(|e| format!("не удалось сериализовать конфиг ZapretTgWsProxy: {e}"))?;
+        .map_err(|e| format!("не удалось сериализовать конфиг TgWsProxy: {e}"))?;
     let config_path = portable.join("config.json");
     let mut file = fs::File::create(&config_path)
         .map_err(|e| format!("не удалось записать {}: {e}", config_path.display()))?;
     file.write_all(text.as_bytes())
-        .map_err(|e| format!("не удалось записать конфиг ZapretTgWsProxy: {e}"))?;
+        .map_err(|e| format!("не удалось записать конфиг TgWsProxy: {e}"))?;
     // Mark first-run and IPv6 dialogs as already shown so the tray helper
-    // stays invisible in the background while our UI controls it.
+    // starts silently in the background while our UI controls it.
     for marker in [".first_run_done_mtproto", ".ipv6_warned"] {
         let _ = fs::File::create(portable.join(marker));
     }
@@ -199,16 +264,13 @@ pub fn start_blocking(
     preferred_port: u16,
     settings: &Settings,
 ) -> Result<StartedTelegram, String> {
-    if existing_instance_running() {
-        return Err(
-            "ZapretTgWsProxy уже запущен отдельно. Закройте его и попробуйте снова."
-                .to_string(),
-        );
-    }
+    // Never block on a process-name scan: another copy (or Flowseal's tray
+    // helper) may share the image name while being unrelated. If the preferred
+    // port is busy, pick_free_port simply chooses the next free one.
     let exe = staged_exe(data_dir)?;
     let tgws_dir = exe
         .parent()
-        .ok_or_else(|| "Некорректный путь к ZapretTgWsProxy".to_string())?
+        .ok_or_else(|| "Некорректный путь к TgWsProxy".to_string())?
         .to_path_buf();
     let port = pick_free_port(preferred_port);
     write_config(&tgws_dir, port, settings)?;
@@ -243,7 +305,7 @@ pub fn start_blocking(
     }
     let mut child = cmd
         .spawn()
-        .map_err(|e| format!("не удалось запустить ZapretTgWsProxy: {e}"))?;
+        .map_err(|e| format!("не удалось запустить TgWsProxy: {e}"))?;
 
     let addr: SocketAddr = ([127, 0, 0, 1], port).into();
     let deadline = Instant::now() + Duration::from_secs(12);
@@ -269,19 +331,19 @@ pub fn start_blocking(
                     .collect::<Vec<_>>()
                     .join(" | ");
                 return Err(format!(
-                    "ZapretTgWsProxy завершился при запуске (код {}). {}",
+                    "TgWsProxy завершился при запуске (код {}). {}",
                     status.code().unwrap_or(-1),
                     tail
                 ));
             }
             Ok(None) => {}
-            Err(e) => return Err(format!("ошибка ожидания ZapretTgWsProxy: {e}")),
+            Err(e) => return Err(format!("ошибка ожидания TgWsProxy: {e}")),
         }
         std::thread::sleep(Duration::from_millis(200));
     }
     kill_process_tree(&mut child);
     Err(format!(
-        "ZapretTgWsProxy не начал слушать 127.0.0.1:{port} за 12 секунд"
+        "TgWsProxy не начал слушать 127.0.0.1:{port} за 12 секунд"
     ))
 }
 

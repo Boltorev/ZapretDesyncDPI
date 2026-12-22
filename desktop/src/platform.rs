@@ -190,25 +190,12 @@ pub struct DefaultInterface {
 
 #[cfg(windows)]
 pub fn is_elevated() -> bool {
-    let script = "([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)";
-    let utf16: Vec<u8> = script
-        .encode_utf16()
-        .flat_map(|unit| unit.to_le_bytes())
-        .collect();
-    let encoded = base64_encode(&utf16);
-    let out = command_output(
-        "powershell.exe",
-        &[
-            "-NoProfile",
-            "-NonInteractive",
-            "-ExecutionPolicy",
-            "Bypass",
-            "-EncodedCommand",
-            &encoded,
-        ],
-    );
-    out.map(|s| s.trim().eq_ignore_ascii_case("true"))
-        .unwrap_or(false)
+    #[link(name = "shell32")]
+    extern "system" {
+        fn IsUserAnAdmin() -> i32;
+    }
+    // Native check: no PowerShell startup delay on every launch.
+    unsafe { IsUserAnAdmin() != 0 }
 }
 
 #[cfg(not(windows))]

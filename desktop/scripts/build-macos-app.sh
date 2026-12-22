@@ -4,8 +4,8 @@
 # Usage (on macOS, after `cargo build --release`):
 #   sh ./scripts/build-macos-app.sh [arm64|x86_64|universal] [path/to/ZapretDesyncDPI]
 #
-# Runtimes (hev-socks5-tunnel from fetch-runtime.sh, ZapretTgWsProxy from
-# build-tgws.sh) are looked up in desktop/runtime/macos-arm64 and macos-x64.
+# Runtimes (hev-socks5-tunnel from fetch-runtime.sh, official Flowseal
+# TgWsProxy from build-tgws.sh) are looked up in desktop/runtime/macos-arm64 and macos-x64.
 set -eu
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -53,18 +53,28 @@ for sub in $RUNTIME_SUBDIRS; do
   else
     echo "Warning: $HEV not found; TUN mode for $sub will be unavailable." >&2
   fi
-  TGWS="$ROOT/runtime/$sub/ZapretTgWsProxy"
+  TGWS="$ROOT/runtime/$sub/TgWsProxy"
   if [ -f "$TGWS" ]; then
-    cp "$TGWS" "$DEST/ZapretTgWsProxy"
-    chmod +x "$DEST/ZapretTgWsProxy"
-  else
-    echo "Warning: $TGWS not found; Telegram tab will be unavailable for $sub." >&2
+    cp "$TGWS" "$DEST/TgWsProxy"
+    chmod +x "$DEST/TgWsProxy"
   fi
 done
+# Official Flowseal/tg-ws-proxy macOS release is a universal onedir .app.
+TGWS_APP="$ROOT/runtime/TgWsProxy.app"
+if [ -d "$TGWS_APP" ]; then
+  DEST_APP="$APP/Contents/MacOS/runtime/TgWsProxy.app"
+  rm -rf "$DEST_APP"
+  cp -R "$TGWS_APP" "$DEST_APP"
+  chmod +x "$DEST_APP/Contents/MacOS/TgWsProxy"
+else
+  if ! find "$APP/Contents/MacOS/runtime" -type f -name TgWsProxy | grep -q .; then
+    echo "Warning: $TGWS_APP not found; Telegram tab will be unavailable." >&2
+  fi
+fi
 
-# Third-party notices for the bundled own TG WS helper core.
+# Third-party notices for the bundled Flowseal/tg-ws-proxy release.
 mkdir -p "$APP/Contents/Resources/licenses"
-for f in "$ROOT/tgws/LICENSE-flowseal-tg-ws-proxy.txt" "$ROOT/assets/Flowseal-LICENSE.txt"; do
+for f in "$ROOT/assets/Flowseal-LICENSE.txt"; do
   [ -f "$f" ] && cp "$f" "$APP/Contents/Resources/licenses/"
 done
 
@@ -85,7 +95,7 @@ if [ -f "$ROOT/assets/AppIcon.png" ] && command -v iconutil >/dev/null 2>&1; the
   fi
 fi
 
-VERSION="2.1.0"
+VERSION="2.2.0"
 cat > "$APP/Contents/Info.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -127,7 +137,7 @@ ZapretDesyncDPI для macOS — универсальная сборка (Apple 
 3. Запустите «ZapretDesyncDPI». Интерфейс — телефонный (тот же, что в Android-приложении):
    • Главная — большая кнопка включения обхода, пресеты, состояние VPN/SOCKS5;
    • Настройки → Домены — списки доменов;
-   • Telegram — собственный WS-прокси ZapretTgWsProxy (уже внутри bundle).
+   • Telegram — WS-прокси TgWsProxy от Flowseal (уже внутри bundle).
 4. VPN-режим (TUN) требует прав root. Запуск из Терминала:
      sudo "/Applications/ZapretDesyncDPI.app/Contents/MacOS/ZapretDesyncDPI"
    Либо в окне выбора прав включите режим «только SOCKS5-прокси» (127.0.0.1:1080),

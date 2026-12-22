@@ -1,51 +1,40 @@
 #!/bin/sh
-# Builds our own headless TG WS proxy helper (tgws/tgws_main.py + proxy core)
-# into macos/runtime/<subdir>/ZapretTgWsProxy with PyInstaller.
+# Extracts the official Flowseal/tg-ws-proxy release (MIT) from its macOS DMG.
+# The release is a universal onedir .app bundle (PyInstaller): keep the whole
+# TgWsProxy.app in desktop/runtime/TgWsProxy.app, not just Contents/MacOS.
 #
-# Usage: sh ./scripts/build-tgws.sh [arm64|x86_64]
+# Usage: sh ./scripts/build-tgws.sh [arm64|x86_64]   (universal bundle)
 set -eu
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ARCH="${1:-$(uname -m)}"
 case "$ARCH" in
-  arm64|aarch64) SUBDIR="macos-arm64" ;;
-  x86_64|amd64)  SUBDIR="macos-x64" ;;
+  arm64|aarch64|x86_64|amd64|universal) ;;
   *) echo "Unsupported architecture: $ARCH (expected arm64 or x86_64)" >&2; exit 1 ;;
 esac
 
-PYTHON_BIN="${PYTHON_BIN:-python3}"
-VENV="$ROOT/tgws/.build-venv-$ARCH"
-WORK="$ROOT/tgws/.pyinstaller-$ARCH"
-DIST="$ROOT/tgws/dist-$ARCH"
-SPEC="$ROOT/tgws/.spec-$ARCH"
-OUT="$ROOT/runtime/$SUBDIR"
+VERSION="${TGWS_VERSION:-v1.12.0}"
+URL="https://github.com/Flowseal/tg-ws-proxy/releases/download/$VERSION/TgWsProxy_macos_universal.dmg"
+OUT="$ROOT/runtime/TgWsProxy.app"
+mkdir -p "$ROOT/runtime"
 
-mkdir -p "$ROOT/runtime/$SUBDIR"
-if [ ! -x "$VENV/bin/python" ]; then
-  "$PYTHON_BIN" -m venv "$VENV"
+TMPDIR="$(mktemp -d)"
+cleanup() {
+  hdiutil detach "$TMPDIR/mnt" >/dev/null 2>&1 || true
+  rm -rf "$TMPDIR"
+}
+trap cleanup EXIT
+
+echo "Downloading $URL"
+curl -fL --retry 3 -o "$TMPDIR/TgWsProxy.dmg" "$URL"
+mkdir -p "$TMPDIR/mnt"
+hdiutil attach "$TMPDIR/TgWsProxy.dmg" -nobrowse -readonly -mountpoint "$TMPDIR/mnt" >/dev/null
+APP="$(find "$TMPDIR/mnt" -maxdepth 3 -type d -name '*.app' | head -n 1 || true)"
+if [ -z "$APP" ] || [ ! -x "$APP/Contents/MacOS/TgWsProxy" ]; then
+  echo "TgWsProxy.app not found inside DMG" >&2
+  exit 1
 fi
-VPY="$VENV/bin/python"
-"$VPY" -m pip install --disable-pip-version-check -q --upgrade pip
-"$VPY" -m pip install --disable-pip-version-check -q -r "$ROOT/tgws/requirements.txt"
-
-rm -rf "$WORK" "$DIST" "$SPEC"
-mkdir -p "$DIST" "$SPEC"
-(
-  cd "$ROOT/tgws"
-  "$VPY" -m PyInstaller \
-    --noconfirm --clean --onefile \
-    --name ZapretTgWsProxy \
-    --distpath "$DIST" \
-    --workpath "$WORK" \
-    --specpath "$SPEC" \
-    --paths "$ROOT/tgws" \
-    --collect-all certifi \
-    --collect-submodules proxy \
-    --collect-submodules httpx \
-    --collect-submodules h2 \
-    --hidden-import proxy.tg_ws_proxy \
-    tgws_main.py
-)
-cp "$DIST/ZapretTgWsProxy" "$OUT/ZapretTgWsProxy"
-chmod +x "$OUT/ZapretTgWsProxy"
-echo "Ready: $OUT/ZapretTgWsProxy ($(file "$OUT/ZapretTgWsProxy" 2>/dev/null || true))"
+rm -rf "$OUT"
+cp -R "$APP" "$OUT"
+chmod +x "$OUT/Contents/MacOS/TgWsProxy"
+echo "Ready: $OUT (Flowseal/tg-ws-proxy $VERSION, universal app bundle)"
