@@ -15,9 +15,27 @@ struct PrimSpec {
     ttl: Option<u8>,
     payload_hex: Option<&'static str>,
     repeats: Option<u8>,
+    byte: Option<u8>,
+    positions: Option<&'static [usize]>,
+    sni: Option<&'static str>,
+    randomize: Option<bool>,
 }
 
 impl PrimSpec {
+    fn base(kind: &'static str) -> Self {
+        Self {
+            kind,
+            pos: None,
+            ttl: None,
+            payload_hex: None,
+            repeats: None,
+            byte: None,
+            positions: None,
+            sni: None,
+            randomize: None,
+        }
+    }
+
     fn to_toml(&self) -> String {
         let mut s = format!("{{ type = \"{}\"", self.kind);
         if let Some(pos) = self.pos {
@@ -32,46 +50,149 @@ impl PrimSpec {
         if let Some(repeats) = self.repeats {
             s.push_str(&format!(", repeats = {repeats}"));
         }
+        if let Some(byte) = self.byte {
+            if byte != 0xff {
+                s.push_str(&format!(", byte = {byte}"));
+            }
+        }
+        if let Some(positions) = self.positions {
+            let list = positions
+                .iter()
+                .map(|p| p.to_string())
+                .collect::<Vec<_>>()
+                .join(", ");
+            s.push_str(&format!(", positions = [{list}]"));
+        }
+        if let Some(sni) = self.sni {
+            s.push_str(&format!(", sni = \"{sni}\""));
+        }
+        if self.randomize == Some(true) {
+            s.push_str(", randomize = true");
+        }
         s.push_str(" }");
         s
     }
 }
 
 fn oob(pos: usize) -> PrimSpec {
-    PrimSpec { kind: "oob", pos: Some(pos), ttl: None, payload_hex: None, repeats: None }
+    PrimSpec {
+        pos: Some(pos),
+        ..PrimSpec::base("oob")
+    }
+}
+
+fn oob_fixed(pos: usize) -> PrimSpec {
+    PrimSpec {
+        pos: Some(pos),
+        ..PrimSpec::base("oob_fixed")
+    }
 }
 
 fn oob_fixed3() -> PrimSpec {
-    PrimSpec { kind: "oob_fixed", pos: Some(3), ttl: None, payload_hex: None, repeats: None }
+    oob_fixed(3)
 }
 
 fn oob_fixed4() -> PrimSpec {
     // Absolute OOB at byte 4 (right after the TLS record header): needed for
     // Google media edges (rr*.googlevideo.com) on desktop ISPs where relative
     // SNI OOB is filtered for media hosts.
-    PrimSpec { kind: "oob_fixed", pos: Some(4), ttl: None, payload_hex: None, repeats: None }
+    oob_fixed(4)
+}
+
+fn disoob(pos: usize) -> PrimSpec {
+    PrimSpec {
+        pos: Some(pos),
+        ..PrimSpec::base("disoob")
+    }
+}
+
+fn split(pos: usize) -> PrimSpec {
+    PrimSpec {
+        pos: Some(pos),
+        ..PrimSpec::base("split")
+    }
 }
 
 fn split1() -> PrimSpec {
-    PrimSpec { kind: "split", pos: Some(1), ttl: None, payload_hex: None, repeats: None }
+    split(1)
 }
-fn split2() -> PrimSpec {
-    PrimSpec { kind: "split", pos: Some(2), ttl: None, payload_hex: None, repeats: None }
+
+fn disorder(pos: usize) -> PrimSpec {
+    PrimSpec {
+        pos: Some(pos),
+        ..PrimSpec::base("disorder")
+    }
 }
+
 fn disorder1() -> PrimSpec {
-    PrimSpec { kind: "disorder", pos: Some(1), ttl: None, payload_hex: None, repeats: None }
+    disorder(1)
 }
+
+fn disorder_n_13() -> PrimSpec {
+    PrimSpec {
+        positions: Some(&[1, 3]),
+        ..PrimSpec::base("disorder_n")
+    }
+}
+
+fn tlsrec(pos: usize) -> PrimSpec {
+    PrimSpec {
+        pos: Some(pos),
+        ..PrimSpec::base("tlsrec")
+    }
+}
+
 fn tlsrec3() -> PrimSpec {
-    PrimSpec { kind: "tlsrec", pos: Some(3), ttl: None, payload_hex: None, repeats: None }
+    tlsrec(3)
 }
+
+fn tlsrec_n_13() -> PrimSpec {
+    PrimSpec {
+        positions: Some(&[1, 3]),
+        ..PrimSpec::base("tlsrec_n")
+    }
+}
+
 fn fake() -> PrimSpec {
-    PrimSpec { kind: "fake", pos: None, ttl: Some(8), payload_hex: Some(FAKE_HELLO_HEX), repeats: Some(1) }
+    PrimSpec {
+        ttl: Some(8),
+        payload_hex: Some(FAKE_HELLO_HEX),
+        repeats: Some(1),
+        ..PrimSpec::base("fake")
+    }
+}
+
+fn fake_hello(ttl: u8, sni: &'static str) -> PrimSpec {
+    PrimSpec {
+        ttl: Some(ttl),
+        repeats: Some(1),
+        sni: Some(sni),
+        randomize: Some(true),
+        ..PrimSpec::base("fake_hello")
+    }
+}
+
+fn desktop_fallbacks() -> Vec<Vec<PrimSpec>> {
+    // Варианты для адаптивного fallback движка: если основной OOB не
+    // получил ответа сервера, RustRoute сам пробует следующие позиции,
+    // абсолютный OOB, split/tlsrec/disorder/disoob и динамический fake.
+    vec![
+        vec![oob(5)],
+        vec![oob_fixed(4)],
+        vec![oob(3)],
+        vec![split1()],
+        vec![tlsrec3()],
+        vec![disorder_n_13()],
+        vec![disoob(5)],
+        vec![fake_hello(8, "www.google.com")],
+    ]
 }
 
 struct Preset {
     name: &'static str,
     default: Vec<PrimSpec>,
     specials: Vec<(&'static str, Vec<PrimSpec>)>,
+    fallbacks: Vec<Vec<PrimSpec>>,
 }
 
 fn x_specials() -> Vec<(&'static str, Vec<PrimSpec>)> {
@@ -105,11 +226,13 @@ fn presets() -> &'static Vec<Preset> {
         // filtered on many home ISPs and SNI+6 is less stable for YouTube.
         let default_prims = vec![oob(5)];
         let per_host = per_host_specials();
+        let fallbacks = desktop_fallbacks();
         vec![
             Preset {
                 name: "PER_HOST_YT",
                 default: default_prims.clone(),
                 specials: per_host.clone(),
+                fallbacks: fallbacks.clone(),
             },
             Preset {
                 name: "PER_HOST_YT_TLSREC",
@@ -118,18 +241,83 @@ fn presets() -> &'static Vec<Preset> {
                 // preset name and phone UI list.
                 default: default_prims,
                 specials: per_host,
+                fallbacks,
             },
-            Preset { name: "SPLIT1", default: vec![split1()], specials: Vec::new() },
-            Preset { name: "TLSREC", default: vec![tlsrec3()], specials: Vec::new() },
-            Preset { name: "FAKE", default: vec![fake()], specials: Vec::new() },
-            Preset { name: "FAKE_MD5", default: vec![fake()], specials: Vec::new() },
+            Preset {
+                name: "SPLIT1",
+                default: vec![split1()],
+                specials: Vec::new(),
+                fallbacks: Vec::new(),
+            },
+            Preset {
+                name: "TLSREC",
+                default: vec![tlsrec3()],
+                specials: Vec::new(),
+                fallbacks: Vec::new(),
+            },
+            Preset {
+                name: "TLSREC_MULTI",
+                default: vec![tlsrec_n_13()],
+                specials: Vec::new(),
+                fallbacks: Vec::new(),
+            },
+            Preset {
+                name: "DISOOB3",
+                default: vec![disoob(3)],
+                specials: Vec::new(),
+                fallbacks: Vec::new(),
+            },
+            Preset {
+                name: "FAKE",
+                default: vec![fake()],
+                specials: Vec::new(),
+                fallbacks: Vec::new(),
+            },
+            Preset {
+                name: "FAKE_DYNAMIC",
+                default: vec![
+                    fake_hello(8, "www.google.com"),
+                    fake_hello(3, "www.microsoft.com"),
+                ],
+                specials: Vec::new(),
+                fallbacks: Vec::new(),
+            },
+            Preset {
+                name: "FAKE_MD5",
+                default: vec![fake()],
+                specials: Vec::new(),
+                fallbacks: Vec::new(),
+            },
             Preset {
                 name: "MULTIDISORDER",
-                default: vec![split1(), split2()],
+                default: vec![disorder_n_13()],
                 specials: Vec::new(),
+                fallbacks: Vec::new(),
             },
-            Preset { name: "DISORDER1", default: vec![disorder1()], specials: Vec::new() },
-            Preset { name: "OOB3", default: vec![oob(3)], specials: Vec::new() },
+            Preset {
+                name: "DISORDER1",
+                default: vec![disorder1()],
+                specials: Vec::new(),
+                fallbacks: Vec::new(),
+            },
+            Preset {
+                name: "DISORDER_N",
+                default: vec![disorder_n_13()],
+                specials: Vec::new(),
+                fallbacks: Vec::new(),
+            },
+            Preset {
+                name: "OOB3",
+                default: vec![oob(3)],
+                specials: Vec::new(),
+                fallbacks: Vec::new(),
+            },
+            Preset {
+                name: "OOB_FIXED4",
+                default: vec![oob_fixed4()],
+                specials: Vec::new(),
+                fallbacks: Vec::new(),
+            },
         ]
     })
 }
@@ -260,6 +448,22 @@ pub fn build_native_config(settings: &Settings) -> String {
         out.push_str(&format!("[hosts.\"{domain}\"]\n"));
         let body = prims.iter().map(PrimSpec::to_toml).collect::<Vec<_>>().join(", ");
         out.push_str(&format!("primitives = [{body}]\n"));
+        if !prims.is_empty() && !preset.fallbacks.is_empty() {
+            let fallback_toml = preset
+                .fallbacks
+                .iter()
+                .map(|variant| {
+                    let body = variant
+                        .iter()
+                        .map(PrimSpec::to_toml)
+                        .collect::<Vec<_>>()
+                        .join(", ");
+                    format!("[{body}]")
+                })
+                .collect::<Vec<_>>()
+                .join(", ");
+            out.push_str(&format!("fallbacks = [{fallback_toml}]\n"));
+        }
     }
     out.trim_end().to_string() + "\n"
 }
@@ -464,5 +668,21 @@ mod tests {
         assert!(domains.contains(&"youtube.com".to_string()));
         assert!(domains.contains(&"jnn-pa.googleapis.com".to_string()));
         assert!(domains.contains(&"youtube-nocookie.com".to_string()));
+    }
+
+    #[test]
+    fn new_engine_presets_and_fallbacks_are_emitted() {
+        let settings = Settings::default();
+        let cfg = build_native_config(&settings);
+        assert!(cfg.contains("fallbacks = [[{ type = \"oob\", pos = 5 }]"));
+        assert!(cfg.contains("{ type = \"fake_hello\", ttl = 8, repeats = 1, sni = \"www.google.com\", randomize = true }"));
+        for preset in ["TLSREC_MULTI", "DISOOB3", "DISORDER_N", "OOB_FIXED4", "FAKE_DYNAMIC"] {
+            assert!(preset_names().contains(&preset), "missing preset {preset}");
+        }
+        let mut settings = Settings::default();
+        settings.preset = "FAKE_DYNAMIC".into();
+        let cfg = build_native_config(&settings);
+        let parsed: dpi_core::strategy::Strategy = toml::from_str(&cfg).unwrap();
+        parsed.validate().unwrap();
     }
 }

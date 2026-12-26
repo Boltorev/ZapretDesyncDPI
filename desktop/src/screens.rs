@@ -1673,19 +1673,23 @@ impl App {
             HAlign::Left,
         );
         ui.add_space(8.0);
+        #[cfg(target_os = "macos")]
+        let admin_text = "VPN-режим (TUN) создаёт сетевой адаптер и меняет маршрут и требует прав администратора. Нажмите «Перезапустить с правами администратора» — macOS сама запросит пароль (или при следующем запуске приложение предложит его автоматически). Можно также запустить из Terminal: sudo /Applications/ZapretDesyncDPI.app/Contents/MacOS/ZapretDesyncDPI. Кнопка «Только SOCKS5-прокси» поднимает локальный SOCKS5 127.0.0.1:1080 — браузер или Telegram нужно направить на него вручную.";
+        #[cfg(not(target_os = "macos"))]
+        let admin_text = "VPN-режим (TUN) создаёт сетевой адаптер и меняет маршрут. На Windows запустите приложение от имени администратора; на macOS и Linux — через sudo. Либо включите режим только SOCKS5-прокси.";
         w::paragraph(
             ui,
-            "VPN-режим (TUN) создаёт сетевой адаптер и меняет маршрут. На Windows запустите приложение от имени администратора; на macOS и Linux — через sudo. Либо включите режим только SOCKS5-прокси.",
+            admin_text,
             theme::regular(13.0),
             theme::TEXT_SECONDARY,
         );
         ui.add_space(12.0);
-        #[cfg(windows)]
+        #[cfg(any(windows, target_os = "macos"))]
         {
             if w::filled_button(
                 ui,
                 "admin_relaunch",
-                "Перезапустить от администратора",
+                "Перезапустить с правами администратора",
                 40.0,
                 14,
                 true,

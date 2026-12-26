@@ -177,6 +177,7 @@ class ZapretVpnService : VpnService() {
                     if (previous == id) return
                     AppLog.w(TAG, "Р В Р’В Р В Р вЂ№Р В Р’В Р РЋР’ВР В Р’В Р вЂ™Р’ВµР В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’В° Р В Р Р‹Р В РЎвЂњР В Р’В Р вЂ™Р’ВµР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚В: $previous -> $id")
                     DnsResolver.clear()
+                    NativeAutopilot.requestRescan("network changed")
                     scheduleEngineRestartForNetwork()
                 }
 
@@ -282,10 +283,18 @@ default = [{ type = "split", pos = 1 }]"""
                 AppLog.i(TAG, "NativeEngine connection=${NativeEngine.nativeConnectionTrace()}")
                 AppLog.i(TAG, "NativeEngine hedge=${NativeEngine.nativeHedgeStats()}")
                 AppLog.i(TAG, "NativeEngine udpProtect=${NativeEngine.nativeUdpProtect()}")
+                AppLog.i(TAG, "NativeEngine autoTrace=${NativeEngine.nativeAutoTrace()}")
             }.start()
             val activePreset = NativeConfig.resolvePresetName(storedPresetLabel())
             val whitelist = DomainStore.loadWhitelist(this)
             val blacklist = DomainStore.loadBlacklist(this)
+            val autoTuning = !AutopilotStore.isManual() &&
+                activePreset == NativeConfig.DEFAULT_PRESET
+            val autoIndices = if (autoTuning) {
+                com.zapret.byedpi.core.AutoStateStore.indices()
+            } else {
+                NativeConfig.VariantIndices()
+            }
             val supercellRecords = if (SupercellDns.enabled()) supercellMapDns else emptyMap()
             val privateDnsMode = try {
                 android.provider.Settings.Global.getString(contentResolver, "private_dns_mode") ?: ""
@@ -304,9 +313,14 @@ default = [{ type = "split", pos = 1 }]"""
                 whitelist = whitelist,
                 blacklist = blacklist,
                 supercell = supercellRecords,
-                blockDot = blockDot
+                blockDot = blockDot,
+                indices = autoIndices,
+                autoFallbacks = autoTuning
             )
-            AppLog.i(TAG, "Native config preset=$activePreset whitelist=${whitelist.size} blacklist=${blacklist.size} supercell=${supercellRecords.size} privateDns=$privateDnsMode blockDot=$blockDot")
+            AppLog.i(TAG, "Native config preset=$activePreset whitelist=${whitelist.size} blacklist=${blacklist.size} supercell=${supercellRecords.size} privateDns=$privateDnsMode blockDot=$blockDot auto=$autoTuning")
+            if (autoTuning) {
+                AppLog.i(TAG, "AutoPilot config: ${autoIndices.describe()} cfg=${config.length}b")
+            }
             if (NativeEngine.nativeStart(config) != 0) {
                 throw EngineException("nativeStart failed")
             }
@@ -362,6 +376,20 @@ default = [{ type = "split", pos = 1 }]"""
             AppLog.i(TAG, "VPN Р В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’В±Р В Р’В Р РЋРІР‚СћР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљР Р‰Р В РІР‚Р‹Р В Р’В¬Р В РІР‚В¦Р В Р’В°Р В Р’В Р РЋРІР‚С™Р В Р’В Р вЂ™Р’Вµ: TUN -> hev -> SOCKS5 -> NativeEngine")
             TelegramPrefs.setViaBypass(true)
             TelegramProxyService.reload(this)
+            if (autoTuning) {
+                com.zapret.byedpi.service.NativeAutopilot.requestScan(
+                    this,
+                    com.zapret.byedpi.service.NativeAutopilot.Params(
+                        presetName = activePreset,
+                        whitelist = whitelist,
+                        blacklist = blacklist,
+                        supercell = supercellRecords,
+                        blockDot = blockDot,
+                        indices = autoIndices
+                    ),
+                    "start"
+                )
+            }
         } catch (t: Throwable) {
             AppLog.e(TAG, "NativeEngine failed: ${t.message}", t)
             NativeEngine.nativeStop()
@@ -397,7 +425,7 @@ default = [{ type = "split", pos = 1 }]"""
     private fun storedPresetLabel(): String {
         AutopilotStore.manualPreset()?.let { return NativeConfig.resolvePresetName(it) }
         return NativeConfig.resolvePresetName(
-            AutopilotStore.forcedStrategy() ?: EngineConfig.strategies().first().name
+            AutopilotStore.forcedStrategy() ?: NativeConfig.DEFAULT_PRESET
         )
     }
 
@@ -760,6 +788,7 @@ default = [{ type = "split", pos = 1 }]"""
 
     @Synchronized
     private fun stopEngineBlocking(keepError: Boolean) {
+        NativeAutopilot.cancel()
         AppLog.i(TAG, "Р В Р’В Р РЋРІР‚С”Р В Р Р‹Р В РЎвЂњР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р вЂ™Р’В°Р В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’В°Р В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’В»Р В Р’В Р РЋРІР‚ВР В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’ВµР В Р’В Р РЋР’В Р В Р’В Р СћРІР‚ВР В Р’В Р В РІР‚В Р В Р’В Р РЋРІР‚ВР В Р’В Р вЂ™Р’В¶Р В Р’В Р РЋРІР‚СћР В Р’В Р РЋРІР‚СњР В Р вЂ Р В РІР‚С™Р вЂ™Р’В¦")
 
         try {

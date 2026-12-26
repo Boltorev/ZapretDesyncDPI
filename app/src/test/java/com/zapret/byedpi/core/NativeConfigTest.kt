@@ -133,4 +133,59 @@ class NativeConfigTest {
         assertEquals(null, NativeConfig.normalizeDomain("# comment"))
         assertEquals(null, NativeConfig.normalizeDomain("bad domain"))
     }
+
+    @Test
+    fun newPrimitivePresetsSerializeToToml() {
+        val disoob = NativeConfig.build("DISOOB3", listOf("example.com"), emptyList())
+        assertTrue(disoob.contains("primitives = [{ type = \"disoob\", pos = 3 }]"))
+        val multi = NativeConfig.build("TLSREC_MULTI", listOf("example.com"), emptyList())
+        assertTrue(multi.contains("primitives = [{ type = \"tlsrec_n\", positions = [1, 3] }]"))
+        val fake = NativeConfig.build("FAKE_DYNAMIC", listOf("example.com"), emptyList())
+        assertTrue(fake.contains("type = \"fake_hello\""))
+        assertTrue(fake.contains("sni = \"www.google.com\""))
+        assertTrue(fake.contains("randomize = true"))
+        assertTrue(NativeConfig.presetNames.containsAll(listOf("DISOOB3", "TLSREC_MULTI", "DISORDER_N", "FAKE_DYNAMIC", "OOB_FIXED4")))
+        assertEquals("DISOOB3", NativeConfig.resolvePresetName("DISOOB3"))
+    }
+
+    @Test
+    fun autoFallbacksAreGeneratedForPerHostGroups() {
+        val cfg = NativeConfig.build(
+            presetName = "PER_HOST_YT",
+            whitelist = listOf("discord.com", "youtube.com", "instagram.com", "googlevideo.com"),
+            blacklist = emptyList(),
+            autoFallbacks = true
+        )
+        assertTrue(cfg.contains("[hosts.\"discord.com\"]\nprimitives = [{ type = \"oob\", pos = 3 }]\nfallbacks = ["))
+        assertTrue(cfg.contains("[hosts.\"youtube.com\"]\nprimitives = [{ type = \"oob\", pos = 3 }]\nfallbacks = ["))
+        assertTrue(cfg.contains("[hosts.\"instagram.com\"]\nprimitives = [{ type = \"disoob\", pos = 3 }]\nfallbacks = ["))
+        assertTrue(cfg.contains("{ type = \"disoob\", pos = 3 }"))
+        assertTrue(cfg.contains("{ type = \"fake_hello\""))
+        assertTrue(cfg.contains("{ type = \"disorder_n\", positions = [1, 3] }"))
+        assertTrue(cfg.contains("{ type = \"tlsrec_n\", positions = [1, 3] }"))
+    }
+
+    @Test
+    fun selectedVariantChangesPrimaryAndKeepsOthersAsFallbacks() {
+        val cfg = NativeConfig.build(
+            presetName = "PER_HOST_YT",
+            whitelist = listOf("discord.com", "example.com"),
+            blacklist = emptyList(),
+            indices = NativeConfig.VariantIndices(discord = 1),
+            autoFallbacks = true
+        )
+        assertTrue(
+            cfg.contains(
+                "[hosts.\"discord.com\"]\n" +
+                    "primitives = [{ type = \"disoob\", pos = 3 }]\n" +
+                    "fallbacks = [[{ type = \"oob\", pos = 3 }]"
+            )
+        )
+        assertTrue(cfg.contains("[hosts.\"example.com\"]\nprimitives = [{ type = \"oob\", pos = 3 }]\nfallbacks = ["))
+        assertTrue(NativeConfig.variantCount(NativeConfig.Group.DISCORD) >= 8)
+        assertEquals(
+            "disoob:3",
+            NativeConfig.variantLabel(NativeConfig.Group.DISCORD, 1)
+        )
+    }
 }

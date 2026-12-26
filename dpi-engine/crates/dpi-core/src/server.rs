@@ -597,15 +597,15 @@ impl RawTransport for LiveTransport<'_> {
         }
     }
 
-    fn send_oob_urgent(&mut self, prefix: &[u8]) -> io::Result<()> {
+    fn send_oob_urgent(&mut self, prefix: &[u8], urgent: u8) -> io::Result<()> {
         trace_send(prefix.len() + 1, true);
         #[cfg(unix)]
         {
             use std::os::fd::AsRawFd;
             let fd = self.stream.as_raw_fd();
-            // Exactly ciadpi send_oob(): prefix + 'a' in one MSG_OOB call.
+            // Exactly ciadpi send_oob(): prefix + urgent byte in one MSG_OOB call.
             let mut combined = prefix.to_vec();
-            combined.push(0xff);
+            combined.push(urgent);
             let n = unsafe {
                 libc::send(
                     fd,
@@ -624,7 +624,7 @@ impl RawTransport for LiveTransport<'_> {
             use std::os::windows::io::AsRawSocket;
             let sock = self.stream.as_raw_socket() as usize;
             let mut combined = prefix.to_vec();
-            combined.push(0xff);
+            combined.push(urgent);
             let mut sent = 0usize;
             while sent < combined.len() {
                 let n = unsafe {
@@ -660,7 +660,7 @@ impl RawTransport for LiveTransport<'_> {
                     }
                 }
             }
-            let _ = self.send(b"a", true);
+            let _ = self.send(&[urgent], true);
             Ok(())
         }
     }
@@ -1588,21 +1588,110 @@ async fn read_first_flight_with_target(
     Ok((first, pending_to_client))
 }
 
-fn fallback_oob_primitives(current: &[crate::strategy::Primitive]) -> Vec<Vec<crate::strategy::Primitive>> {
+fn fallback_oob_primitives(
+    current: &[crate::strategy::Primitive],
+) -> Vec<Vec<crate::strategy::Primitive>> {
     use crate::strategy::Primitive;
     let is_fixed = current
         .iter()
-        .any(|p| matches!(p, Primitive::OobFixed { .. }));
+        .any(|p| matches!(p, Primitive::OobFixed { .. } | Primitive::DisoobFixed { .. }));
     let candidates = if is_fixed {
-        vec![Primitive::Oob { pos: 5 }, Primitive::Oob { pos: 10 }]
+        vec![
+            Primitive::Oob {
+                pos: 5,
+                byte: 0xff,
+            },
+            Primitive::Oob {
+                pos: 10,
+                byte: 0xff,
+            },
+        ]
     } else {
-        vec![Primitive::OobFixed { pos: 4 }, Primitive::Oob { pos: 10 }]
+        vec![
+            Primitive::OobFixed {
+                pos: 4,
+                byte: 0xff,
+            },
+            Primitive::Oob {
+                pos: 10,
+                byte: 0xff,
+            },
+        ]
     };
     candidates
         .into_iter()
         .filter(|candidate| !current.contains(candidate))
         .map(|candidate| vec![candidate])
         .collect()
+}
+
+/// In-memory per-host memory of the last auto-selected variant. Reset whenever
+/// the strategy is hot-swapped so indices never point at a different list.
+static AUTO_PREF: std::sync::Mutex<Option<std::collections::HashMap<String, usize>>> =
+    std::sync::Mutex::new(None);
+static AUTO_TRACE: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
+
+pub fn reset_auto_selector() {
+    if let Ok(mut guard) = AUTO_PREF.lock() {
+        *guard = Some(std::collections::HashMap::new());
+    }
+    if let Ok(mut trace) = AUTO_TRACE.lock() {
+        trace.clear();
+    }
+}
+
+pub fn auto_selector_trace() -> String {
+    AUTO_TRACE
+        .lock()
+        .map(|trace| trace.clone())
+        .unwrap_or_default()
+}
+
+fn set_auto_trace(text: impl Into<String>) {
+    if let Ok(mut trace) = AUTO_TRACE.lock() {
+        *trace = text.into();
+    }
+}
+
+fn learned_variant(host: &str) -> Option<usize> {
+    let guard = AUTO_PREF.lock().ok()?;
+    guard.as_ref()?.get(host).copied()
+}
+
+fn note_auto_success(host: &str, variant: usize) {
+    if let Ok(mut guard) = AUTO_PREF.lock() {
+        guard
+            .get_or_insert_with(Default::default)
+            .insert(host.to_string(), variant);
+    }
+    set_auto_trace(format!("last=success host={host} variant={variant}"));
+}
+
+fn clear_auto_pref(host: &str) {
+    if let Ok(mut guard) = AUTO_PREF.lock() {
+        if let Some(map) = guard.as_mut() {
+            map.remove(host);
+        }
+    }
+    set_auto_trace(format!("last=failed host={host}"));
+}
+
+fn auto_variants_for(
+    strategy: &Strategy,
+    route_host: &str,
+    current: &[crate::strategy::Primitive],
+) -> Vec<Vec<crate::strategy::Primitive>> {
+    let mut variants = strategy.variants_for_host(route_host);
+    variants.retain(|variant| !variant.is_empty());
+    if variants.is_empty() {
+        variants.push(current.to_vec());
+    }
+    for extra in fallback_oob_primitives(current) {
+        if !variants.contains(&extra) {
+            variants.push(extra);
+        }
+    }
+    variants
 }
 
 async fn apply_first_flight_and_relay(
@@ -1634,8 +1723,8 @@ async fn apply_first_flight_and_relay(
                 let sni_offset = hello.sni_offset;
                 let route_host = sni_opt.clone().unwrap_or_else(|| host.clone());
                 diag_host = route_host.clone();
-                let mut current_prims = strategy.for_host(&route_host).to_vec();
-                if !current_prims.is_empty() {
+                let primary_prims = strategy.for_host(&route_host).to_vec();
+                if !primary_prims.is_empty() {
                     if let Some(sni) = sni_opt.as_deref() {
                         let pattern = strategy.matched_pattern(sni).unwrap_or("<default>");
                         if pattern != "<default>" {
@@ -1647,45 +1736,54 @@ async fn apply_first_flight_and_relay(
                             }
                         }
                     }
-                    let fallback_prims = fallback_oob_primitives(&current_prims);
-                    let mut fallbacks: Vec<(Vec<crate::strategy::Primitive>, bool)> = Vec::new();
-                    if let Some(first_alt) = fallback_prims.first() {
-                        fallbacks.push((first_alt.clone(), false));
+                    let variants = auto_variants_for(&strategy, &route_host, &primary_prims);
+                    let mut order: Vec<usize> = Vec::with_capacity(variants.len());
+                    if let Some(learned) =
+                        learned_variant(&route_host).filter(|i| *i < variants.len())
+                    {
+                        order.push(learned);
                     }
-                    // The original primitive is usually right when a
-                    // browser-selected DoH address was the problem; retry it
-                    // on another DNS address before trying more OOB variants.
-                    fallbacks.push((current_prims.clone(), true));
-                    for extra in fallback_prims.iter().skip(1) {
-                        fallbacks.push((extra.clone(), false));
+                    for idx in 0..variants.len() {
+                        if !order.contains(&idx) {
+                            order.push(idx);
+                        }
                     }
+                    let first_variant = order[0];
+                    let mut current_variant = first_variant;
+                    let mut current_prims = variants[first_variant].clone();
+                    // Same-IP fallback variants first, then retry the primary
+                    // variant on another DNS address, then the rest.
+                    let mut retries: Vec<(usize, bool)> = Vec::new();
+                    if order.len() > 1 {
+                        retries.push((order[1], false));
+                    }
+                    retries.push((first_variant, true));
+                    for &idx in order.iter().skip(2) {
+                        retries.push((idx, false));
+                    }
+                    retries.truncate(9);
                     let mut attempt = 0u8;
                     loop {
-                        let plan = if attempt == 0 {
-                            match plan_first_flight(&first, &strategy, &route_host) {
-                                Ok(plan) => plan,
-                                Err(_) => {
-                                    // Invalid position for this ClientHello:
-                                    // leave the connection untouched instead of
-                                    // breaking the site.
-                                    target.write_all(&first).await?;
-                                    target.flush().await?;
-                                    break;
+                        let plan = match crate::primitives::plan_with_resolved_sni(
+                            &first,
+                            &current_prims,
+                            strategy.position_policy,
+                            sni_offset,
+                        ) {
+                            Ok(plan) => plan,
+                            Err(_) => {
+                                // Invalid position for this ClientHello. Try
+                                // another fallback without touching the target;
+                                // if none is valid, leave the connection as-is.
+                                if let Some((next_variant, _)) = retries.first().cloned() {
+                                    retries.remove(0);
+                                    current_variant = next_variant;
+                                    current_prims = variants[next_variant].clone();
+                                    continue;
                                 }
-                            }
-                        } else {
-                            match crate::primitives::plan_with_resolved_sni(
-                                &first,
-                                &current_prims,
-                                strategy.position_policy,
-                                sni_offset,
-                            ) {
-                                Ok(plan) => plan,
-                                Err(_) => {
-                                    target.write_all(&first).await?;
-                                    target.flush().await?;
-                                    break;
-                                }
+                                target.write_all(&first).await?;
+                                target.flush().await?;
+                                break;
                             }
                         };
                         let prims_desc = current_prims
@@ -1719,8 +1817,8 @@ async fn apply_first_flight_and_relay(
                         );
                         // Wait briefly for the server's first TLS response. If
                         // the target resets/EOFs before sending a single byte,
-                        // the DPI likely rejected this OOB position; reconnect
-                        // to another edge and retry with a fallback position.
+                        // the DPI likely rejected this split; try the next
+                        // adaptive fallback (and another edge if needed).
                         let mut probe = [0u8; 4096];
                         let probe_result = tokio::time::timeout(
                             std::time::Duration::from_millis(700),
@@ -1729,6 +1827,7 @@ async fn apply_first_flight_and_relay(
                         .await;
                         match probe_result {
                             Ok(Ok(n)) if n > 0 => {
+                                note_auto_success(&route_host, current_variant);
                                 client.write_all(&probe[..n]).await?;
                                 client.flush().await?;
                                 break;
@@ -1740,8 +1839,12 @@ async fn apply_first_flight_and_relay(
                                     Err(_) => "timeout".to_string(),
                                     Ok(Ok(n)) => format!("n={n}"),
                                 };
-                                if let Some((next, alternate_ip)) = fallbacks.first().cloned() {
-                                    fallbacks.remove(0);
+                                if let Some((next_variant, alternate_ip)) = retries.first().cloned()
+                                {
+                                    retries.remove(0);
+                                    set_auto_trace(format!(
+                                        "last=retry host={route_host} from_variant={current_variant} to_variant={next_variant} alt_ip={alternate_ip} reason={reason}"
+                                    ));
                                     let old_target = target.peer_addr().ok();
                                     let failed_ip = old_target.map(|a| a.ip());
                                     let (preferred, exclude) = if alternate_ip {
@@ -1771,14 +1874,16 @@ async fn apply_first_flight_and_relay(
                                         Ok(stream) => {
                                             stream.set_nodelay(true)?;
                                             let new_target = stream.peer_addr().ok();
-                                            let next_desc = next
+                                            let next_prims = &variants[next_variant];
+                                            let next_desc = next_prims
                                                 .iter()
                                                 .map(|p| p.label())
                                                 .collect::<Vec<_>>()
                                                 .join("+");
                                             diag_line(format!(
-                                                "first-flight retry host={diag_host} attempt={} from_target={} to_target={} primitives=[{next_desc}] reason={reason} hello_len={}",
+                                                "first-flight retry host={diag_host} attempt={} variant={} from_target={} to_target={} primitives=[{next_desc}] reason={reason} hello_len={}",
                                                 attempt.saturating_add(1),
+                                                next_variant,
                                                 old_target
                                                     .map(|a| a.to_string())
                                                     .unwrap_or_else(|| "?".into()),
@@ -1788,13 +1893,15 @@ async fn apply_first_flight_and_relay(
                                                 first.len(),
                                             ));
                                             target = stream;
-                                            current_prims = next;
+                                            current_variant = next_variant;
+                                            current_prims = next_prims.clone();
                                             attempt = attempt.saturating_add(1);
                                             continue;
                                         }
                                         Err(e) => return Err(e),
                                     }
                                 }
+                                clear_auto_pref(&route_host);
                                 break;
                             }
                         }
@@ -2066,10 +2173,10 @@ mod udp_tests {
     #[test]
     fn fallback_primitive_list_skips_current_and_is_ordered() {
         use crate::strategy::Primitive;
-        let current = vec![Primitive::Oob { pos: 5 }];
+        let current = vec![Primitive::Oob { pos: 5, byte: 0xff }];
         let alts = fallback_oob_primitives(&current);
         assert!(!alts.is_empty());
-        assert_eq!(alts[0], vec![Primitive::OobFixed { pos: 4 }]);
+        assert_eq!(alts[0], vec![Primitive::OobFixed { pos: 4, byte: 0xff }]);
         assert!(alts.iter().all(|p| p != &current));
     }
 

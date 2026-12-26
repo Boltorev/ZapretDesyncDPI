@@ -1,6 +1,6 @@
 # ZapretDesyncDPI для Windows, macOS и Linux
 
-Десктопный порт ZapretDesyncDPI v2.2.0: тот же движок обхода DPI RustRoute (`dpi-core`),
+Десктопный порт ZapretDesyncDPI v2.3.0: тот же движок обхода DPI RustRoute (`dpi-core`),
 телефонный интерфейс (прямоугольник 412×915, светлая тема Material 3, шрифт Roboto,
 нижние вкладки «Главная», «Telegram», «Настройки», «Логи»), пресеты, белый/чёрный списки
 доменов и локальный Telegram WS-прокси. DNS для игр Supercell на Windows, macOS и Linux не
@@ -9,7 +9,12 @@
 ## Возможности
 
 - **Обход DPI на RustRoute**: пресеты `PER_HOST_YT`, `PER_HOST_YT_TLSREC`, `SPLIT1`,
-  `TLSREC`, `FAKE`, `FAKE_MD5`, `MULTIDISORDER`, `DISORDER1`, `OOB3`.
+  `TLSREC`, `FAKE`, `FAKE_MD5`, `MULTIDISORDER`, `DISORDER1`, `OOB3`, а также
+  новые `TLSREC_MULTI`, `DISOOB3`, `DISORDER_N`, `OOB_FIXED4`, `FAKE_DYNAMIC`.
+  Для per-host профиля добавлены адаптивные fallbacks: если основной OOB/split
+  не получил ответ сервера, движок пробует `oob_fixed`, `split`, `tlsrec`,
+  `disorder_n`, `disoob` и динамический `fake_hello` с подменой SNI и
+  рандомизацией TLS-полей.
   Десктопный профиль по умолчанию (`PER_HOST_YT`) использует относительный OOB по SNI+5,
   который проходит YouTube, Discord, X и Meta на домашних сетях, где SNI+3 блокируется;
   для Google media (`rr*.googlevideo.com`) используется абсолютный OOB в позиции 4,
@@ -104,14 +109,17 @@ cargo build --release
 
 ## Запуск
 
-- **GUI:** обычный запуск `ZapretDesyncDPI`. Окно имеет телефонный размер 412×915 и
-  автоматически центрируется на экране; если экран ниже, высота уменьшается до доступной.
+- **GUI:** обычный запуск `ZapretDesyncDPI`. Стартовый размер подбирается под
+  экран (с запасом под строку меню macOS/Dock и заголовок окна), окно можно
+  свободно менять по размеру и разворачивать; нижняя панель вкладок остаётся
+  доступной.
 - **Только SOCKS5-прокси (без прав администратора):** «Настройки» → выключить
   «VPN-режим (TUN через hev-socks5-tunnel)» → на «Главной» нажать большую красную кнопку.
   Прокси слушает `127.0.0.1:1080` (порт меняется в `settings.json`).
 - **VPN (TUN):** Windows — запуск от имени администратора (кнопка в диалоге сама перезапустит
-  приложение через UAC); macOS — `sudo ./ZapretDesyncDPI`; Linux — `./start-tun.sh`
-  (или `sudo ./ZapretDesyncDPI`).
+  приложение через UAC); macOS — приложение само запросит пароль администратора через
+  системное окно macOS и перезапустится с нужными правами (также можно `sudo ./ZapretDesyncDPI`);
+  Linux — `./start-tun.sh` (или `sudo ./ZapretDesyncDPI`).
 - **Headless для диагностики:**
   `ZapretDesyncDPI --headless [--tun] [--port 1080] [--preset PER_HOST_YT] [--duration 30] [--config-file path]`.
 

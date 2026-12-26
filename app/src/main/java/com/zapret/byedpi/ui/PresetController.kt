@@ -6,8 +6,9 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.zapret.byedpi.R
 import com.zapret.byedpi.core.AppLog
+import com.zapret.byedpi.core.AutoStateStore
 import com.zapret.byedpi.core.AutopilotStore
-import com.zapret.byedpi.core.EngineConfig
+import com.zapret.byedpi.core.NativeConfig
 import com.zapret.byedpi.core.VpnPhase
 import com.zapret.byedpi.core.VpnRuntime
 import com.zapret.byedpi.service.VpnController
@@ -35,8 +36,8 @@ class PresetController(
         // label -> значение пресета; пустое значение = «Авто».
         val items = mutableListOf<Pair<String, String>>()
         items += activity.getString(R.string.autopilot_preset_auto) to ""
-        for (strategy in EngineConfig.strategies()) {
-            items += strategy.name to strategy.name
+        for (name in NativeConfig.presetNames) {
+            items += name to name
         }
         if (AutopilotStore.hasValidCustom()) {
             items += displayName("AUTOPILOT_CUSTOM") to "AUTOPILOT_CUSTOM"
@@ -57,6 +58,8 @@ class PresetController(
 
     fun resetToAuto() {
         AutopilotStore.resetToAuto()
+        // «Авто» — свежий подбор под текущую сеть; ручные пресеты это не трогают.
+        AutoStateStore.reset()
         AppLog.i(
             "Autopilot",
             "Сброс к автоматике: ${AutopilotStore.forcedStrategy() ?: "автовыбор"}"

@@ -101,16 +101,23 @@ class TelegramProxyService : Service() {
         private const val PROBE_SAMPLE_MS = 6_000L
 
         /** Сколько секунд без CF-соединения, прежде чем считать канал мёртвым. */
-        private const val PROBE_NO_CF_MS = 30_000L
+        private const val PROBE_NO_CF_MS = 35_000L
 
-        /** Сколько секунд без данных при живом CF — канал слабый. */
-        private const val PROBE_NO_DATA_MS = 45_000L
+        /** Сколько секунд без новых данных при живом CF — канал слабый. */
+        private const val PROBE_NO_DATA_MS = 50_000L
 
         /** Не переключать транспорт автоподбором чаще раза в минуту. */
         private const val PROBE_SWITCH_COOLDOWN_MS = 60_000L
 
-        /** Сколько данных достаточно, чтобы признать канал рабочим в подборе. */
-        private const val PROBE_GOOD_BYTES = 8 * 1024L
+        /**
+         * Сколько данных достаточно, чтобы признать канал рабочим в подборе.
+         *
+         * 178 B от Cloudflare — это страница ошибки, а не рабочий канал;
+         * 2 КБ уже отсекают такой ответ, но не заставляют ждать 8 КБ,
+         * из-за которых нормальный TLS-канал с небольшим трафиком успевал
+         * считаться «мёртвым» и переключался на нерабочий HTTP/80.
+         */
+        private const val PROBE_GOOD_BYTES = 2 * 1024L
 
         /** Сколько раз автоподбор может переключить канал за один подбор. */
         private const val PROBE_MAX_SWITCHES = 1
@@ -408,7 +415,11 @@ class TelegramProxyService : Service() {
                     probeTried.clear()
                     probeFinished = false
                     manualChannel = false
+                    lastProbeSwitchAt = 0L
                     stallCount = 0
+                    lastStallAt = 0L
+                    cfOverride = null
+                    cfOverrideUntil = 0L
                     AppLog.i(
                         TAG,
                         "Перезапуск прокси после смены сети (${networkKindForLog()})"
@@ -431,8 +442,8 @@ class TelegramProxyService : Service() {
         networkKind = detectNetworkKind()
         TelegramPrefs.setSecureFor(networkKind, secure)
         secureOverride = secure
-        // Ручной выбор уважаем: автоподбор не перетирает его сразу,
-        // но watchdog при долгом застое всё равно попробует второй канал.
+        // Ручной выбор уважаем: автоподбор и watchdog не перетирают его,
+        // пока пользователь сам не переключит канал или не сменится сеть.
         probeDone = true
         probeFinished = true
         probeSwitches = 0
@@ -484,6 +495,8 @@ class TelegramProxyService : Service() {
             probeFinished = false
             manualChannel = false
             foreignVpnWarned = false
+            lastProbeSwitchAt = 0L
+            lastStallAt = 0L
             networkKind = detectNetworkKind()
             // Новая попытка пользователя отменяет старую ошибку: красная
             // шторка о прошлой неудаче не должна висеть в уведомлениях.
@@ -491,11 +504,13 @@ class TelegramProxyService : Service() {
         }
         val port = TelegramPrefs.port()
         val saved = TelegramPrefs.secureFor(networkKind)
-        // Autoprobe always starts with HTTP/80: it is the most reliable
-        // channel on both home Wi-Fi and mobile carriers.
+        // Начинаем с сохранённого рабочего канала этой сети, если он уже
+        // известен. HTTP/80 по умолчанию — только для незнакомой сети:
+        // иначе после успешного TLS-сеанса каждый новый запуск начинался
+        // с заведомо нерабочего HTTP и ждал переключения.
         val secure = secureOverride
-            ?: if (!probeFinished && !manualChannel) false
-            else (saved ?: TelegramPrefs.secureFallback())
+            ?: saved
+            ?: if (!probeFinished && !manualChannel) false else TelegramPrefs.secureFallback()
         /*
          * Временное отключение Cloudflare действует только CF_OVERRIDE_MS.
          * Если оно истекло — снова пробуем CF: direct-режим на сетях,
@@ -899,16 +914,12 @@ class TelegramProxyService : Service() {
                     val decision = when {
                         // Данные пошли — канал найден.
                         down >= PROBE_GOOD_BYTES -> "good"
-                        // HTTP/80 часто отдаёт первые килобайты, но не добивает
-                        // до 8 КБ за окно пробы. Для 80 любой реальный down —
-                        // достаточный признак; для 443 порог остаётся строгим.
-                        !effectiveSecure && down > 0L -> "good"
                         // Клиенты есть, а ни одного CF-соединения не открылось.
                         clientsWork && cf <= 0L && elapsed >= PROBE_NO_CF_MS -> "dead"
-                        // CF-соединения есть, но данных мало: 178 B от Cloudflare
-                        // не означают рабочий канал. Ждём реальный объём.
+                        // CF-соединения есть, но данных мало/нет дольше окна:
+                        // 178 B от Cloudflare не означают рабочий канал.
                         clientsWork && cf > 0L && down < PROBE_GOOD_BYTES &&
-                            elapsed >= PROBE_NO_DATA_MS -> "dead"
+                            now - lastProgressAt >= PROBE_NO_DATA_MS -> "dead"
                         // Клиентов нет вовсе — проверять нечего, ждём Telegram.
                         total <= 0L && elapsed >= NO_CLIENTS_MS -> "idle"
                         else -> ""
@@ -928,6 +939,7 @@ class TelegramProxyService : Service() {
                             probeDone = true
                             probeFinished = true
                             secureOverride = null
+                            stallCount = 0
                             rememberChannel(effectiveSecure, "автоподбор: канал рабочий")
                             TelegramRuntime.update { it.copy(probing = false) }
                             AppLog.i(
@@ -996,7 +1008,7 @@ class TelegramProxyService : Service() {
                             probeDone = true
                             probeFinished = true
                             TelegramRuntime.update { it.copy(probing = false) }
-                            if (fallback != effectiveSecure) {
+                            if (fallback != effectiveSecure && !probeTried.contains(fallback)) {
                                 AppLog.w(
                                     TAG,
                                     "автоподбор: оба канала не дали данных " +
@@ -1025,7 +1037,7 @@ class TelegramProxyService : Service() {
                  * или отправка вверх), а вниз ничего не приходит. Тихий
                  * прокси с живым соединением зависанием не считаем.
                  */
-                if (!downGrew && active > 0 && (attempts || stuckPool) &&
+                if (probeDone && !downGrew && active > 0 && (attempts || stuckPool) &&
                     now - lastProgressAt >= STALL_MS
                 ) {
                     val stalledSec = (now - lastProgressAt) / 1000
@@ -1097,6 +1109,11 @@ class TelegramProxyService : Service() {
      */
     private fun restartProxy(reason: String, asStall: Boolean = true) {
         val now = System.currentTimeMillis()
+        // Старый stats-поток обязан выйти до старта нового, иначе после
+        // перезапуска (особенно по смене сети) остаётся старый watchdog
+        // с устаревшими lastDown/elapsed и решениями о канале.
+        statsRunning = false
+        statsGeneration++
         if (asStall) {
             if (now - lastStallAt > STALL_RESET_MS) stallCount = 0
             stallCount++
@@ -1104,23 +1121,32 @@ class TelegramProxyService : Service() {
 
             /*
              * Второй застой подряд: транспорт не пропускает трафик.
-             * Пробуем противоположный — у операторов и сетей по-разному:
-             * где-то режут TLS по SNI, где-то HTTP на 80.
+             * Пробуем противоположный, но НЕ запоминаем его как рабочий и
+             * обязательно проверяем автоподбором. Иначе случайный застой
+             * навсегда переключал прокси на нерабочий канал (и сохранял его
+             * в prefs для этой сети).
              */
-            if (stallCount >= 2 && secureOverride == null) {
+            if (stallCount >= 2 && secureOverride == null && !manualChannel) {
                 val next = !effectiveSecure
                 secureOverride = next
-                rememberChannel(next, "watchdog: переключение транспорта")
+                probeDone = false
+                probeFinished = false
+                probeTried.clear()
+                probeSwitches = 0
+                lastProbeSwitchAt = now
+                stallCount = 0
+                lastStallAt = 0L
                 AppLog.w(
                     TAG,
-                    "watchdog: $reason — переключаю транспорт на ${channelLabelFor(next)}"
+                    "watchdog: $reason — пробую ${channelLabelFor(next)} (с проверкой)"
                 )
-                // Тихая смена канала: сообщение остаётся в уведомлении прокси,
-                // а не всплывает отдельной шторкой.
+                // Сообщение остаётся в уведомлении прокси, а не всплывает
+                // отдельной шторкой.
                 TelegramRuntime.update {
                     it.copy(
                         channel = channelLabelFor(next),
                         secure = next,
+                        probing = true,
                         lastEvent = getString(
                             R.string.telegram_channel_switched,
                             channelLabelFor(next)
@@ -1128,7 +1154,7 @@ class TelegramProxyService : Service() {
                     )
                 }
                 updateNotification()
-            } else if (stallCount >= 4 && cfOverride == null) {
+            } else if (stallCount >= 4 && cfOverride == null && !manualChannel) {
                 /*
                  * Оба транспорта не отдают данные. Пробуем direct, но
                  * ВРЕМЕННО: через 5 минут снова вернёмся на Cloudflare.

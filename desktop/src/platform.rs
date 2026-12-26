@@ -346,7 +346,7 @@ pub fn detect_conflict() -> Option<String> {
     None
 }
 
-#[cfg_attr(not(windows), allow(dead_code))]
+#[cfg_attr(not(any(windows, target_os = "macos")), allow(dead_code))]
 pub fn relaunch_elevated(args: &[&str]) -> Result<(), String> {
     #[cfg(windows)]
     {
@@ -406,8 +406,55 @@ pub fn relaunch_elevated(args: &[&str]) -> Result<(), String> {
     }
     #[cfg(target_os = "macos")]
     {
-        let _ = args;
-        Err("На macOS запустите приложение через sudo, чтобы включить TUN-режим".to_string())
+        fn shell_quote(value: &str) -> String {
+            format!("'{}'", value.replace('\'', "'\\''"))
+        }
+        let exe = std::env::current_exe()
+            .map_err(|e| format!("не удалось найти exe: {e}"))?;
+        let mut shell = String::new();
+        // Сохраняем домашний каталог пользователя: настройки, whitelist/blacklist
+        // и логи должны остаться теми же, что и при обычном запуске.
+        if let Ok(home) = std::env::var("HOME") {
+            if !home.is_empty() {
+                shell.push_str(&format!("export HOME={}; ", shell_quote(&home)));
+            }
+        }
+        if let Ok(path) = std::env::var("PATH") {
+            if !path.is_empty() {
+                shell.push_str(&format!("export PATH={}; ", shell_quote(&path)));
+            }
+        }
+        shell.push_str("nohup ");
+        shell.push_str(&shell_quote(&exe.to_string_lossy()));
+        for arg in args {
+            shell.push(' ');
+            shell.push_str(&shell_quote(arg));
+        }
+        shell.push_str(" </dev/null >/dev/null 2>&1 &");
+        let escaped = shell.replace('\\', "\\\\").replace('"', "\\\"");
+        let script = format!(
+            "do shell script \"{}\" with administrator privileges",
+            escaped
+        );
+        let output = Command::new("osascript")
+            .arg("-e")
+            .arg(&script)
+            .output()
+            .map_err(|e| format!("не удалось вызвать osascript: {e}"))?;
+        if output.status.success() {
+            Ok(())
+        } else {
+            let stderr = String::from_utf8_lossy(&output.stderr);
+            let stderr = stderr.trim();
+            Err(format!(
+                "запуск с правами администратора отменён или не удался{}",
+                if stderr.is_empty() {
+                    " (osascript завершился с ошибкой)".to_string()
+                } else {
+                    format!(": {stderr}")
+                }
+            ))
+        }
     }
     #[cfg(target_os = "linux")]
     {

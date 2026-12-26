@@ -164,7 +164,7 @@ async fn serve_connection_applies_oob_without_hanging() {
     let strategy = Strategy {
         schema: 1,
         name: "live-oob".into(),
-        default: vec![Primitive::Oob { pos: 3 }],
+        default: vec![Primitive::Oob { pos: 3, byte: 0xff }],
         position_policy: PositionPolicy::Fixed,
         hosts: IndexMap::new(),
     };
@@ -192,6 +192,76 @@ async fn serve_connection_applies_oob_without_hanging() {
     assert_eq!(got[3], b'a');
     assert_eq!(&got[4..], &hello[3..]);
     client.shutdown().await.ok();
+}
+
+#[tokio::test]
+async fn serve_connection_retries_configured_fallback() {
+    use dpi_core::strategy::HostRule;
+
+    let target = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let target_port = target.local_addr().unwrap().port();
+    let server = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let server_port = server.local_addr().unwrap().port();
+
+    let mut hosts = IndexMap::new();
+    hosts.insert(
+        "localhost".to_string(),
+        HostRule {
+            primitives: vec![Primitive::Fake {
+                ttl: 8,
+                payload_hex: "00".into(),
+                repeats: 1,
+            }],
+            fallbacks: vec![
+                vec![Primitive::Split { pos: 1 }, Primitive::Split { pos: 2 }],
+            ],
+        },
+    );
+    let strategy = Strategy {
+        schema: 1,
+        name: "live-fallback".into(),
+        default: vec![],
+        position_policy: PositionPolicy::Fixed,
+        hosts,
+    };
+
+    let target_task = tokio::spawn(async move {
+        let (mut first, _) = target.accept().await.unwrap();
+        let mut buf = [0u8; 4096];
+        let _ = first.read(&mut buf).await.unwrap();
+        // Simulate a DPI-rejected attempt: close without any server bytes.
+        drop(first);
+
+        let (mut second, _) = target.accept().await.unwrap();
+        let hello = dpi_core::tls::build_test_client_hello("localhost");
+        let mut got = vec![0u8; hello.len()];
+        second.read_exact(&mut got).await.unwrap();
+        assert_eq!(got.first(), Some(&0x16));
+        second.write_all(b"server-hello").await.unwrap();
+    });
+    tokio::spawn(async move {
+        let (client, _) = server.accept().await.unwrap();
+        serve_connection_with_strategy(client, Some(strategy))
+            .await
+            .unwrap();
+    });
+
+    let mut client = TcpStream::connect(("127.0.0.1", server_port))
+        .await
+        .unwrap();
+    socks_connect(&mut client, target_port).await;
+    let hello = dpi_core::tls::build_test_client_hello("localhost");
+    client.write_all(&hello).await.unwrap();
+    let mut reply = [0u8; 12];
+    tokio::time::timeout(
+        std::time::Duration::from_secs(5),
+        client.read_exact(&mut reply),
+    )
+    .await
+    .expect("fallback retry stalled")
+    .unwrap();
+    assert_eq!(&reply, b"server-hello");
+    target_task.await.unwrap();
 }
 
 #[tokio::test]

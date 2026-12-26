@@ -29,6 +29,7 @@ object NativeEngine {
     external fun nativeHedgeStats(): String
     external fun nativeUdpProtect(): String
     external fun nativeUdpProbe(): String
+    external fun nativeAutoTrace(): String
 }
 
 

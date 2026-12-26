@@ -15,12 +15,13 @@ mod widgets;
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "macos"))]
     {
-        // Double-clicking the exe should immediately ask for administrator
-        // rights once, instead of opening the UI and requiring a manual
-        // relaunch from the dialog. Headless/diagnostic and explicit opt-out
-        // modes stay non-elevated.
+        // Double-clicking the app should immediately ask for administrator
+        // rights once (UAC on Windows, native password prompt on macOS),
+        // instead of opening the UI and requiring a manual relaunch from the
+        // dialog or Terminal. Headless/diagnostic and explicit opt-out modes
+        // stay non-elevated.
         let skip_elevate = args
             .iter()
             .any(|a| a == "--headless" || a == "--no-elevate");

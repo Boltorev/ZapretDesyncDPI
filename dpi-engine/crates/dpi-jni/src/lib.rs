@@ -199,6 +199,7 @@ pub extern "system" fn Java_com_zapret_byedpi_core_NativeEngine_nativeStart(
     );
     server::set_supercell_dns(supercell);
     server::set_block_dot(block_dot);
+    server::reset_auto_selector();
     if let Ok(mut slot) = CONFIG_HOSTS.lock() {
         *slot = config_hosts(&strategy);
     }
@@ -280,6 +281,7 @@ pub extern "system" fn Java_com_zapret_byedpi_core_NativeEngine_nativeUpdateConf
     if let Ok(mut slot) = CONFIG_HOSTS.lock() {
         *slot = config_hosts(&strategy);
     }
+    dpi_core::server::reset_auto_selector();
     router().switch(strategy);
     0
 }
@@ -384,6 +386,17 @@ pub extern "system" fn Java_com_zapret_byedpi_core_NativeEngine_nativeConfigHost
     _class: JClass,
 ) -> jstring {
     let text = CONFIG_HOSTS.lock().map(|s| s.clone()).unwrap_or_default();
+    env.new_string(text)
+        .map(|s| s.into_raw())
+        .unwrap_or(std::ptr::null_mut())
+}
+
+#[no_mangle]
+pub extern "system" fn Java_com_zapret_byedpi_core_NativeEngine_nativeAutoTrace(
+    env: JNIEnv,
+    _class: JClass,
+) -> jstring {
+    let text = dpi_core::server::auto_selector_trace();
     env.new_string(text)
         .map(|s| s.into_raw())
         .unwrap_or(std::ptr::null_mut())

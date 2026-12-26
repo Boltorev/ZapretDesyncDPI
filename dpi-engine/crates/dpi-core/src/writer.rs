@@ -22,15 +22,15 @@ pub trait RawTransport {
     fn set_ttl(&mut self, ttl: u8) -> io::Result<()>;
     fn delay(&mut self, _millis: u64) {}
 
-    /// ciadpi send_oob(): prefix + OOB byte in one MSG_OOB call. The normal
+    /// ciadpi send_oob(): prefix + urgent byte in one MSG_OOB call. The normal
     /// suffix is written separately by `write_raw_segments`. The urgent byte
     /// value does not reach the server stream; 0xff maximizes the forged TLS
     /// record length seen by DPI for absolute splits inside the header.
-    fn send_oob_urgent(&mut self, prefix: &[u8]) -> io::Result<()> {
+    fn send_oob_urgent(&mut self, prefix: &[u8], urgent: u8) -> io::Result<()> {
         if !prefix.is_empty() {
             self.send(prefix, false)?;
         }
-        self.send(&[0xff], true)
+        self.send(&[urgent], true)
     }
 }
 
@@ -56,7 +56,8 @@ pub fn write_raw_segments<T: RawTransport>(
                     transport.delay(p.delay_ms);
                 }
             }
-            let result = transport.send_oob_urgent(prefix_data);
+            let urgent = segment.urgent.unwrap_or(0xff);
+            let result = transport.send_oob_urgent(prefix_data, urgent);
             if let Err(error) = result {
                 if prefix_ttl.is_some() {
                     let _ = transport.set_ttl(DEFAULT_TTL);
@@ -73,12 +74,14 @@ pub fn write_raw_segments<T: RawTransport>(
             if segment.delay_ms > 0 {
                 transport.delay(segment.delay_ms);
             }
-            let result = transport.send(&segment.data, false);
-            if let Err(error) = result {
-                if old_ttl.is_some() {
-                    let _ = transport.set_ttl(DEFAULT_TTL);
+            if !segment.data.is_empty() {
+                let result = transport.send(&segment.data, false);
+                if let Err(error) = result {
+                    if old_ttl.is_some() {
+                        let _ = transport.set_ttl(DEFAULT_TTL);
+                    }
+                    return Err(error);
                 }
-                return Err(error);
             }
             if old_ttl.is_some() {
                 transport.set_ttl(DEFAULT_TTL)?;
@@ -195,6 +198,76 @@ mod tests {
     }
 
     #[test]
+    fn raw_transport_oob_uses_segment_urgent_byte() {
+        #[derive(Default)]
+        struct Fake {
+            events: Vec<(Vec<u8>, bool, Option<u8>)>,
+        }
+        impl RawTransport for Fake {
+            fn send(&mut self, data: &[u8], oob: bool) -> io::Result<()> {
+                self.events.push((data.to_vec(), oob, None));
+                Ok(())
+            }
+            fn set_ttl(&mut self, _ttl: u8) -> io::Result<()> {
+                Ok(())
+            }
+            fn send_oob_urgent(&mut self, prefix: &[u8], urgent: u8) -> io::Result<()> {
+                self.events.push((prefix.to_vec(), true, Some(urgent)));
+                Ok(())
+            }
+        }
+        let hello = b"\x16\x03\x01\x00\x02hi";
+        let segments = plan(
+            hello,
+            &[Primitive::Oob {
+                pos: 3,
+                byte: 0x61,
+            }],
+        )
+        .unwrap();
+        let mut f = Fake::default();
+        write_raw_segments(&mut f, &segments).unwrap();
+        assert_eq!(f.events.len(), 2);
+        assert_eq!(f.events[0], (hello[..3].to_vec(), true, Some(0x61)));
+        assert_eq!(f.events[1], (hello[3..].to_vec(), false, None));
+    }
+
+    #[test]
+    fn raw_transport_disoob_sends_tail_then_oob_prefix() {
+        #[derive(Default)]
+        struct Fake {
+            events: Vec<(Vec<u8>, bool, Option<u8>)>,
+        }
+        impl RawTransport for Fake {
+            fn send(&mut self, data: &[u8], oob: bool) -> io::Result<()> {
+                self.events.push((data.to_vec(), oob, None));
+                Ok(())
+            }
+            fn set_ttl(&mut self, _ttl: u8) -> io::Result<()> {
+                Ok(())
+            }
+            fn send_oob_urgent(&mut self, prefix: &[u8], urgent: u8) -> io::Result<()> {
+                self.events.push((prefix.to_vec(), true, Some(urgent)));
+                Ok(())
+            }
+        }
+        let hello = b"\x16\x03\x01\x00\x02hi";
+        let segments = plan(
+            hello,
+            &[Primitive::Disoob {
+                pos: 3,
+                byte: 0xff,
+            }],
+        )
+        .unwrap();
+        let mut f = Fake::default();
+        write_raw_segments(&mut f, &segments).unwrap();
+        assert_eq!(f.events.len(), 2);
+        assert_eq!(f.events[0], (hello[3..].to_vec(), false, None));
+        assert_eq!(f.events[1], (hello[..3].to_vec(), true, Some(0xff)));
+    }
+
+    #[test]
     fn raw_transport_oob_flag_is_real() {
         struct Fake {
             flags: Vec<bool>,
@@ -209,7 +282,7 @@ mod tests {
             }
         }
         let hello = b"\x16\x03\x01\x00\x02hi";
-        let segments = plan(hello, &[Primitive::Oob { pos: 3 }]).unwrap();
+        let segments = plan(hello, &[Primitive::Oob { pos: 3, byte: 0xff }]).unwrap();
         let mut f = Fake { flags: Vec::new() };
         write_raw_segments(&mut f, &segments).unwrap();
         assert_eq!(f.flags, vec![false, true, false]);
@@ -218,7 +291,7 @@ mod tests {
     #[test]
     fn oob_is_set_only_on_second_segment() {
         let hello = b"\x16\x03\x01\x00\x02hi";
-        let segments = plan(hello, &[Primitive::Oob { pos: 3 }]).unwrap();
+        let segments = plan(hello, &[Primitive::Oob { pos: 3, byte: 0xff }]).unwrap();
         let mut sink = FakeSink::default();
         write_segments(&mut sink, &segments).unwrap();
         assert_eq!(sink.events[0], Event::Write(hello[..3].to_vec(), false));

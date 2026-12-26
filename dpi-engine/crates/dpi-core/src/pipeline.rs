@@ -130,7 +130,8 @@ mod tests {
         hosts.insert(
             host.to_string(),
             crate::strategy::HostRule {
-                primitives: vec![Primitive::Oob { pos: 3 }],
+                primitives: vec![Primitive::Oob { pos: 3, byte: 0xff }],
+                fallbacks: vec![],
             },
         );
         Strategy {
@@ -149,7 +150,8 @@ mod tests {
         hosts.insert(
             "pbs.twimg.com".to_string(),
             crate::strategy::HostRule {
-                primitives: vec![Primitive::Oob { pos: 3 }],
+                primitives: vec![Primitive::Oob { pos: 3, byte: 0xff }],
+                fallbacks: vec![],
             },
         );
         let strategy = Strategy {

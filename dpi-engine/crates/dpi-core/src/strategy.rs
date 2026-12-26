@@ -54,10 +54,26 @@ pub enum Primitive {
     },
     Oob {
         pos: usize,
+        #[serde(default = "default_oob_byte")]
+        byte: u8,
     },
     /// OOB split at an absolute byte position, even under Auto/Oracle policy.
     OobFixed {
         pos: usize,
+        #[serde(default = "default_oob_byte")]
+        byte: u8,
+    },
+    /// OOB split with the tail sent before the OOB prefix (ByeDPI `--disoob`).
+    Disoob {
+        pos: usize,
+        #[serde(default = "default_oob_byte")]
+        byte: u8,
+    },
+    /// Absolute-position variant of `disoob` (ignores the auto/SNI shift).
+    DisoobFixed {
+        pos: usize,
+        #[serde(default = "default_oob_byte")]
+        byte: u8,
     },
     Fake {
         ttl: u8,
@@ -65,9 +81,24 @@ pub enum Primitive {
         #[serde(default = "default_repeats")]
         repeats: u8,
     },
+    /// Fake ClientHello derived from the real first flight (ByeDPI `-Q rand` + `-n`).
+    FakeHello {
+        ttl: u8,
+        #[serde(default = "default_repeats")]
+        repeats: u8,
+        #[serde(default)]
+        sni: Option<String>,
+        #[serde(default)]
+        randomize: bool,
+    },
     #[serde(rename = "tlsrec")]
     TlsRec {
         pos: usize,
+    },
+    /// Split a TLS handshake into several records at multiple positions.
+    #[serde(rename = "tlsrec_n")]
+    TlsRecN {
+        positions: Vec<usize>,
     },
     /// Fragmentation into N segments at absolute/SNI-relative positions.
     #[serde(rename = "split_n")]
@@ -76,10 +107,35 @@ pub enum Primitive {
         #[serde(default)]
         jitter_ms: u64,
     },
+    /// Split into N segments at several positions and send them in reverse order.
+    #[serde(rename = "disorder_n")]
+    DisorderN {
+        positions: Vec<usize>,
+    },
 }
 
 fn default_repeats() -> u8 {
     1
+}
+
+fn default_oob_byte() -> u8 {
+    0xff
+}
+
+pub fn valid_fake_sni(sni: &str) -> bool {
+    let sni = sni.trim();
+    if sni.is_empty() || sni.len() > 253 || !sni.is_ascii() {
+        return false;
+    }
+    sni.split('.').all(|label| {
+        !label.is_empty()
+            && label.len() <= 63
+            && !label.starts_with('-')
+            && !label.ends_with('-')
+            && label
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b == b'-')
+    })
 }
 
 impl Primitive {
@@ -89,9 +145,14 @@ impl Primitive {
             Primitive::Disorder { .. } => "disorder",
             Primitive::Oob { .. } => "oob",
             Primitive::OobFixed { .. } => "oob_fixed",
+            Primitive::Disoob { .. } => "disoob",
+            Primitive::DisoobFixed { .. } => "disoob_fixed",
             Primitive::Fake { .. } => "fake",
+            Primitive::FakeHello { .. } => "fake_hello",
             Primitive::TlsRec { .. } => "tlsrec",
+            Primitive::TlsRecN { .. } => "tlsrec_n",
             Primitive::SplitN { .. } => "split_n",
+            Primitive::DisorderN { .. } => "disorder_n",
         }
     }
 
@@ -99,12 +160,28 @@ impl Primitive {
         match self {
             Primitive::Split { pos }
             | Primitive::Disorder { pos }
-            | Primitive::Oob { pos }
-            | Primitive::OobFixed { pos }
+            | Primitive::Oob { pos, .. }
+            | Primitive::OobFixed { pos, .. }
+            | Primitive::Disoob { pos, .. }
+            | Primitive::DisoobFixed { pos, .. }
             | Primitive::TlsRec { pos } => {
                 if *pos == 0 {
                     return Err(StrategyError::Invalid(format!(
                         "{} position must be > 0",
+                        self.label()
+                    )));
+                }
+            }
+            Primitive::TlsRecN { positions } | Primitive::DisorderN { positions } => {
+                if positions.is_empty() || positions[0] == 0 {
+                    return Err(StrategyError::Invalid(format!(
+                        "{} needs non-zero positions",
+                        self.label()
+                    )));
+                }
+                if positions.windows(2).any(|w| w[0] >= w[1]) {
+                    return Err(StrategyError::Invalid(format!(
+                        "{} positions must be strictly increasing",
                         self.label()
                     )));
                 }
@@ -138,6 +215,29 @@ impl Primitive {
                 }
                 decode_hex(payload_hex)?;
             }
+            Primitive::FakeHello {
+                ttl,
+                repeats,
+                sni,
+                randomize,
+            } => {
+                if *ttl == 0 {
+                    return Err(StrategyError::Invalid("fake_hello ttl must be > 0".into()));
+                }
+                if *repeats == 0 {
+                    return Err(StrategyError::Invalid(
+                        "fake_hello repeats must be > 0".into(),
+                    ));
+                }
+                if let Some(sni) = sni {
+                    if !valid_fake_sni(sni) {
+                        return Err(StrategyError::Invalid(
+                            "fake_hello sni must be a valid ASCII hostname".into(),
+                        ));
+                    }
+                }
+                let _ = randomize;
+            }
         }
         Ok(())
     }
@@ -147,6 +247,10 @@ impl Primitive {
 pub struct HostRule {
     #[serde(default)]
     pub primitives: Vec<Primitive>,
+    /// Ordered automatic fallbacks tried when the primary primitive does not
+    /// receive a TLS response (per-host adaptive retry).
+    #[serde(default)]
+    pub fallbacks: Vec<Vec<Primitive>>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -190,6 +294,11 @@ impl Strategy {
             .default
             .iter()
             .chain(self.hosts.values().flat_map(|rule| rule.primitives.iter()))
+            .chain(
+                self.hosts
+                    .values()
+                    .flat_map(|rule| rule.fallbacks.iter().flatten()),
+            )
         {
             primitive.validate()?;
         }
@@ -235,6 +344,25 @@ impl Strategy {
             return &self.hosts[pattern].primitives;
         }
         &self.default
+    }
+
+    /// Automatic fallbacks configured for the matched host rule.
+    pub fn fallbacks_for_host(&self, host: &str) -> &[Vec<Primitive>] {
+        if let Some(pattern) = self.matched_pattern(host) {
+            return &self.hosts[pattern].fallbacks;
+        }
+        &[]
+    }
+
+    /// Primary rule followed by all configured fallbacks, deduplicated in order.
+    pub fn variants_for_host(&self, host: &str) -> Vec<Vec<Primitive>> {
+        let mut out = vec![self.for_host(host).to_vec()];
+        for variant in self.fallbacks_for_host(host) {
+            if !out.contains(variant) {
+                out.push(variant.clone());
+            }
+        }
+        out
     }
 }
 
@@ -283,7 +411,7 @@ primitives = [{ type = "oob", pos = 3 }]
 "#;
         let s: Strategy = toml::from_str(text).unwrap();
         s.validate().unwrap();
-        assert_eq!(s.for_host("cdn.discord.com"), &[Primitive::Oob { pos: 3 }]);
+        assert_eq!(s.for_host("cdn.discord.com"), &[Primitive::Oob { pos: 3, byte: 0xff }]);
         assert_eq!(s.for_host("api.x.com"), &[Primitive::Split { pos: 1 }]);
     }
 
@@ -294,12 +422,14 @@ primitives = [{ type = "oob", pos = 3 }]
             "redirector.googlevideo.com".into(),
             HostRule {
                 primitives: vec![Primitive::Split { pos: 1 }, Primitive::Disorder { pos: 1 }],
+                fallbacks: vec![],
             },
         );
         hosts.insert(
             "googlevideo.com".into(),
             HostRule {
                 primitives: vec![Primitive::Split { pos: 1 }],
+                fallbacks: vec![],
             },
         );
         let s = Strategy {
@@ -369,17 +499,19 @@ primitives = [{ type = "split", pos = 1 }]
     #[test]
     fn most_specific_pattern_wins_and_boundary_is_respected() {
         let mut hosts = IndexMap::new();
-        hosts.insert("google.com".into(), HostRule { primitives: vec![] });
+        hosts.insert("google.com".into(), HostRule { primitives: vec![], fallbacks: vec![] });
         hosts.insert(
             "youtube.com".into(),
             HostRule {
-                primitives: vec![Primitive::Oob { pos: 3 }],
+                primitives: vec![Primitive::Oob { pos: 3, byte: 0xff }],
+                fallbacks: vec![],
             },
         );
         hosts.insert(
             ".x.com".into(),
             HostRule {
                 primitives: vec![Primitive::TlsRec { pos: 1 }],
+                fallbacks: vec![],
             },
         );
         let s = Strategy {
@@ -404,11 +536,105 @@ primitives = [{ type = "split", pos = 1 }]
         let s = Strategy::load(path).unwrap();
         assert_eq!(s.name, "per_host_yt");
         assert_eq!(s.for_host("api.x.com"), &[Primitive::Split { pos: 1 }]);
-        assert_eq!(s.for_host("cdn.discord.com"), &[Primitive::Oob { pos: 3 }]);
+        assert_eq!(s.for_host("cdn.discord.com"), &[Primitive::Oob { pos: 3, byte: 0xff }]);
         assert_eq!(
             s.for_host("redirector.googlevideo.com"),
-            &[Primitive::Oob { pos: 3 }]
+            &[Primitive::Oob { pos: 3, byte: 0xff }]
         );
+    }
+
+    #[test]
+    fn parses_fallbacks_and_returns_deduplicated_variants() {
+        let text = r#"
+schema = 1
+name = "adaptive"
+default = [{ type = "split", pos = 1 }]
+[hosts."youtube.com"]
+primitives = [{ type = "oob", pos = 3 }]
+fallbacks = [
+  [{ type = "split", pos = 1 }],
+  [{ type = "oob", pos = 3 }],
+  [{ type = "fake_hello", ttl = 8, sni = "www.google.com", randomize = true }],
+  [{ type = "disoob", pos = 2, byte = 97 }],
+]
+"#;
+        let strategy: Strategy = toml::from_str(text).unwrap();
+        strategy.validate().unwrap();
+        let variants = strategy.variants_for_host("www.youtube.com");
+        assert_eq!(variants.len(), 4);
+        assert_eq!(
+            variants[1],
+            vec![Primitive::Split { pos: 1 }]
+        );
+        assert_eq!(
+            variants[2],
+            vec![Primitive::FakeHello {
+                ttl: 8,
+                repeats: 1,
+                sni: Some("www.google.com".into()),
+                randomize: true,
+            }]
+        );
+        assert_eq!(
+            variants[3],
+            vec![Primitive::Disoob {
+                pos: 2,
+                byte: 97,
+            }]
+        );
+        assert_eq!(
+            Primitive::Oob {
+                pos: 3,
+                byte: 0xff,
+            }
+            .validate()
+            .unwrap(),
+            ()
+        );
+    }
+
+    #[test]
+    fn oob_defaults_to_ff_and_accepts_custom_byte() {
+        let default: Primitive = toml::from_str(r#"type = "oob"
+pos = 3"#)
+        .unwrap();
+        assert_eq!(default, Primitive::Oob { pos: 3, byte: 0xff });
+        let custom: Primitive = toml::from_str(r#"type = "disoob_fixed"
+pos = 4
+byte = 97"#)
+        .unwrap();
+        assert_eq!(custom, Primitive::DisoobFixed { pos: 4, byte: 97 });
+    }
+
+    #[test]
+    fn parses_inline_auto_config_generated_by_android() {
+        let text = r#"
+schema = 1
+name = "PER_HOST_YT"
+position_policy = "auto"
+dns_block_dot = false
+default = []
+
+[hosts."discord.com"]
+primitives = [{ type = "oob", pos = 3 }]
+fallbacks = [[{ type = "disoob", pos = 3 }], [{ type = "disorder_n", positions = [1, 3] }], [{ type = "fake_hello", ttl = 8, repeats = 1, sni = "www.google.com", randomize = true }], [{ type = "tlsrec_n", positions = [1, 3] }], [{ type = "split_n", positions = [1, 2] }], [{ type = "oob_fixed", pos = 4 }], [{ type = "oob", pos = 3, byte = 97 }]]
+
+[hedging]
+enabled = false
+max_parallel = 2
+"#;
+        let strategy: Strategy = toml::from_str(text).unwrap();
+        strategy.validate().unwrap();
+        let variants = strategy.variants_for_host("discord.com");
+        assert_eq!(variants.len(), 8);
+        assert!(matches!(
+            variants[6][0],
+            Primitive::OobFixed { pos: 4, byte: 0xff }
+        ));
+        assert!(matches!(
+            variants[7][0],
+            Primitive::Oob { pos: 3, byte: 97 }
+        ));
     }
 
     #[test]
@@ -425,7 +651,7 @@ primitives = [{ type = "oob_fixed", pos = 3 }]
         s.validate().unwrap();
         assert_eq!(
             s.for_host("api.x.com"),
-            &[Primitive::OobFixed { pos: 3 }]
+            &[Primitive::OobFixed { pos: 3, byte: 0xff }]
         );
     }
 

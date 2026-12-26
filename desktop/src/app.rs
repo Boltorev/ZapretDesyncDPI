@@ -13,7 +13,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
-pub const APP_VERSION: &str = "2.2.0";
+pub const APP_VERSION: &str = "2.3.0";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum LogLevel {
@@ -838,7 +838,7 @@ impl App {
         self.start_with_current_settings();
     }
 
-    #[cfg_attr(not(windows), allow(dead_code))]
+    #[cfg_attr(not(any(windows, target_os = "macos")), allow(dead_code))]
     pub fn try_relaunch_elevated(&mut self) {
         self.modal = Modal::None;
         match platform::relaunch_elevated(&["--elevated-start"]) {
@@ -1061,11 +1061,15 @@ impl eframe::App for App {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         if !self.positioned {
             if let Some(mon) = ctx.input(|i| i.viewport().monitor_size) {
-                let inner_h = (mon.y - 96.0).clamp(640.0, 915.0);
-                if (inner_h - 915.0).abs() > 1.0 {
-                    ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(egui::vec2(412.0, inner_h)));
-                }
-                let outer_w = 428.0_f32.min(mon.x);
+                // Оставляем запас на строку меню macOS, Dock и заголовок окна,
+                // но не фиксируем размер: окно можно тянуть и разворачивать,
+                // чтобы нижняя панель вкладок всегда была доступна.
+                let inner_w = 430.0_f32.min((mon.x - 24.0).max(360.0));
+                let inner_h = (mon.y - 140.0).clamp(520.0, 900.0);
+                ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(egui::vec2(
+                    inner_w, inner_h,
+                )));
+                let outer_w = inner_w + 16.0;
                 let outer_h = inner_h + 39.0;
                 let x = ((mon.x - outer_w) * 0.5).max(0.0);
                 let y = ((mon.y - outer_h) * 0.5).max(0.0);
@@ -1143,9 +1147,9 @@ pub fn run_gui() -> eframe::Result<()> {
         viewport: egui::ViewportBuilder::default()
             .with_title("ZapretDesyncDPI")
             .with_icon(icon)
-            .with_inner_size([412.002, 915.0])
-            .with_min_inner_size([360.0, 640.0])
-            .with_resizable(false),
+            .with_inner_size([430.0, 860.0])
+            .with_min_inner_size([360.0, 520.0])
+            .with_resizable(true),
         ..Default::default()
     };
     eframe::run_native(

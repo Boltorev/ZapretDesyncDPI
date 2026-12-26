@@ -12,6 +12,8 @@ pub struct Segment {
     pub data: Vec<u8>,
     pub kind: SegmentKind,
     pub ttl: Option<u8>,
+    /// TCP urgent byte for OOB segments.
+    pub urgent: Option<u8>,
     /// Stage-4 placeholder. No producer sets this yet; delay order is not
     /// covered by the current fake-socket tests.
     pub delay_ms: u64,
@@ -23,6 +25,7 @@ impl Segment {
             data,
             kind: SegmentKind::Normal,
             ttl: None,
+            urgent: None,
             delay_ms: 0,
         }
     }
@@ -91,6 +94,7 @@ pub fn plan_with_policy(
                     data: tail[..local].to_vec(),
                     kind: SegmentKind::Normal,
                     ttl: None,
+                    urgent: None,
                     delay_ms: delay,
                 });
                 tail = &tail[local..];
@@ -98,11 +102,64 @@ pub fn plan_with_policy(
             }
             continue;
         }
+        if let Primitive::DisorderN { positions } = primitive {
+            let start = offset;
+            let end = offset + tail.len();
+            let mut cuts = Vec::with_capacity(positions.len());
+            for &position in positions {
+                if position == 0 || position <= start || position >= end {
+                    return Err(StrategyError::Invalid(format!(
+                        "disorder_n position {position} outside cursor {}..{end}",
+                        start + 1
+                    )));
+                }
+                cuts.push(position - start);
+            }
+            let mut chunks = Vec::with_capacity(cuts.len() + 1);
+            let mut prev = 0usize;
+            for cut in cuts {
+                chunks.push(tail[prev..cut].to_vec());
+                prev = cut;
+            }
+            chunks.push(tail[prev..].to_vec());
+            for chunk in chunks.into_iter().rev() {
+                out.push(Segment::normal(chunk));
+            }
+            tail = &[];
+            offset = end;
+            continue;
+        }
+        if let Primitive::TlsRecN { positions } = primitive {
+            if tail.len() < 5 || tail[0] != 0x16 {
+                return Err(StrategyError::Invalid(
+                    "tlsrec_n requires a TLS handshake record".into(),
+                ));
+            }
+            let mut local_positions = Vec::with_capacity(positions.len());
+            for &position in positions {
+                if position <= offset || position >= offset + tail.len() {
+                    return Err(StrategyError::Invalid(format!(
+                        "tlsrec_n position {position} outside cursor {}..{}",
+                        offset + 1,
+                        offset + tail.len()
+                    )));
+                }
+                local_positions.push(position - offset);
+            }
+            for record in tls_records_many(tail, &local_positions)? {
+                out.push(Segment::normal(record));
+            }
+            tail = &[];
+            offset = bytes.len();
+            continue;
+        }
         let pos = match primitive {
             Primitive::Split { pos }
             | Primitive::Disorder { pos }
-            | Primitive::Oob { pos }
-            | Primitive::OobFixed { pos }
+            | Primitive::Oob { pos, .. }
+            | Primitive::OobFixed { pos, .. }
+            | Primitive::Disoob { pos, .. }
+            | Primitive::DisoobFixed { pos, .. }
             | Primitive::TlsRec { pos } => {
                 if *pos == 0 {
                     return Err(StrategyError::Invalid("position 0".into()));
@@ -114,7 +171,11 @@ pub fn plan_with_policy(
                 }
                 *pos - offset
             }
-            Primitive::SplitN { .. } | Primitive::Fake { .. } => 0,
+            Primitive::SplitN { .. }
+            | Primitive::DisorderN { .. }
+            | Primitive::TlsRecN { .. }
+            | Primitive::Fake { .. }
+            | Primitive::FakeHello { .. } => 0,
         };
         match primitive {
             Primitive::Split { .. } => {
@@ -154,7 +215,7 @@ pub fn plan_with_policy(
                     tail = &[];
                 }
             }
-            Primitive::Oob { .. } | Primitive::OobFixed { .. } => {
+            Primitive::Oob { byte, .. } | Primitive::OobFixed { byte, .. } => {
                 if pos >= tail.len() {
                     return Err(StrategyError::Invalid(format!(
                         "position {pos} outside 1..{}",
@@ -166,9 +227,31 @@ pub fn plan_with_policy(
                     data: tail[pos..].to_vec(),
                     kind: SegmentKind::Oob,
                     ttl: None,
+                    urgent: Some(*byte),
                     delay_ms: 0,
                 });
                 tail = &[];
+                offset = bytes.len();
+            }
+            Primitive::Disoob { byte, .. } | Primitive::DisoobFixed { byte, .. } => {
+                if pos >= tail.len() {
+                    return Err(StrategyError::Invalid(format!(
+                        "position {pos} outside 1..{}",
+                        tail.len()
+                    )));
+                }
+                // ByeDPI --disoob: send the tail first, then prefix+urgent.
+                out.push(Segment::normal(tail[pos..].to_vec()));
+                out.push(Segment::normal(tail[..pos].to_vec()));
+                out.push(Segment {
+                    data: Vec::new(),
+                    kind: SegmentKind::Oob,
+                    ttl: None,
+                    urgent: Some(*byte),
+                    delay_ms: 0,
+                });
+                tail = &[];
+                offset = bytes.len();
             }
             Primitive::TlsRec { .. } => {
                 if pos >= tail.len() {
@@ -181,8 +264,11 @@ pub fn plan_with_policy(
                 out.push(Segment::normal(first));
                 out.push(Segment::normal(second));
                 tail = &[];
+                offset = bytes.len();
             }
-            Primitive::SplitN { .. } => unreachable!("handled above"),
+            Primitive::SplitN { .. } | Primitive::DisorderN { .. } | Primitive::TlsRecN { .. } => {
+                unreachable!("handled above")
+            }
             Primitive::Fake {
                 ttl,
                 payload_hex,
@@ -194,6 +280,25 @@ pub fn plan_with_policy(
                         data: fake.clone(),
                         kind: SegmentKind::Fake,
                         ttl: Some(*ttl),
+                        urgent: None,
+                        delay_ms: 0,
+                    });
+                }
+            }
+            Primitive::FakeHello {
+                ttl,
+                repeats,
+                sni,
+                randomize,
+            } => {
+                let fake = crate::tls::forge_client_hello(bytes, sni.as_deref(), *randomize)
+                    .map_err(|e| StrategyError::Invalid(format!("fake_hello: {e}")))?;
+                for _ in 0..*repeats {
+                    out.push(Segment {
+                        data: fake.clone(),
+                        kind: SegmentKind::Fake,
+                        ttl: Some(*ttl),
+                        urgent: None,
                         delay_ms: 0,
                     });
                 }
@@ -237,9 +342,20 @@ fn shift_primitive(primitive: &Primitive, base: usize) -> Primitive {
     match primitive {
         Primitive::Split { pos } => Primitive::Split { pos: base + pos },
         Primitive::Disorder { pos } => Primitive::Disorder { pos: base + pos },
-        Primitive::Oob { pos } => Primitive::Oob { pos: base + pos },
+        Primitive::Oob { pos, byte } => Primitive::Oob {
+            pos: base + pos,
+            byte: *byte,
+        },
         Primitive::OobFixed { .. } => primitive.clone(),
+        Primitive::Disoob { pos, byte } => Primitive::Disoob {
+            pos: base + pos,
+            byte: *byte,
+        },
+        Primitive::DisoobFixed { .. } => primitive.clone(),
         Primitive::TlsRec { pos } => Primitive::TlsRec { pos: base + pos },
+        Primitive::TlsRecN { positions } => Primitive::TlsRecN {
+            positions: positions.iter().map(|p| base + p).collect(),
+        },
         Primitive::SplitN {
             positions,
             jitter_ms,
@@ -247,7 +363,10 @@ fn shift_primitive(primitive: &Primitive, base: usize) -> Primitive {
             positions: positions.iter().map(|p| base + p).collect(),
             jitter_ms: *jitter_ms,
         },
-        Primitive::Fake { .. } => primitive.clone(),
+        Primitive::DisorderN { positions } => Primitive::DisorderN {
+            positions: positions.iter().map(|p| base + p).collect(),
+        },
+        Primitive::Fake { .. } | Primitive::FakeHello { .. } => primitive.clone(),
     }
 }
 
@@ -257,9 +376,48 @@ fn needs_position(primitive: &Primitive) -> bool {
         Primitive::Split { .. }
             | Primitive::Disorder { .. }
             | Primitive::Oob { .. }
+            | Primitive::Disoob { .. }
             | Primitive::TlsRec { .. }
+            | Primitive::TlsRecN { .. }
             | Primitive::SplitN { .. }
+            | Primitive::DisorderN { .. }
     )
+}
+
+fn tls_records_many(bytes: &[u8], positions: &[usize]) -> Result<Vec<Vec<u8>>, StrategyError> {
+    if bytes.len() < 5 || bytes[0] != 0x16 {
+        return Err(StrategyError::Invalid(
+            "tlsrec requires a TLS handshake record".into(),
+        ));
+    }
+    let version = [bytes[1], bytes[2]];
+    let body = &bytes[5..];
+    if body.is_empty() {
+        return Err(StrategyError::Invalid("tlsrec empty record".into()));
+    }
+    let mut out = Vec::with_capacity(positions.len() + 1);
+    let mut prev = 0usize;
+    for &pos in positions {
+        if pos == 0 || pos <= prev || pos >= body.len() {
+            return Err(StrategyError::Invalid("tlsrec position too large".into()));
+        }
+        let chunk = &body[prev..pos];
+        let mut record = Vec::with_capacity(5 + chunk.len());
+        record.push(0x16);
+        record.extend_from_slice(&version);
+        record.extend_from_slice(&(chunk.len() as u16).to_be_bytes());
+        record.extend_from_slice(chunk);
+        out.push(record);
+        prev = pos;
+    }
+    let tail = &body[prev..];
+    let mut record = Vec::with_capacity(5 + tail.len());
+    record.push(0x16);
+    record.extend_from_slice(&version);
+    record.extend_from_slice(&(tail.len() as u16).to_be_bytes());
+    record.extend_from_slice(tail);
+    out.push(record);
+    Ok(out)
 }
 
 #[cfg(test)]
@@ -273,7 +431,7 @@ mod oob_fixed_tests {
         assert!(sni > 10);
         let plan = plan_with_resolved_sni(
             &h,
-            &[Primitive::OobFixed { pos: 3 }],
+            &[Primitive::OobFixed { pos: 3, byte: 0xff }],
             PositionPolicy::Auto,
             Some(sni),
         )
@@ -289,7 +447,7 @@ mod oob_fixed_tests {
         let h = crate::tls::build_test_client_hello("api.x.com");
         let plan = plan_with_resolved_sni(
             &h,
-            &[Primitive::OobFixed { pos: 4 }],
+            &[Primitive::OobFixed { pos: 4, byte: 0xff }],
             PositionPolicy::Auto,
             None,
         )
@@ -301,7 +459,7 @@ mod oob_fixed_tests {
         // A genuine relative primitive still requires the SNI anchor.
         let err = plan_with_resolved_sni(
             &h,
-            &[Primitive::Oob { pos: 1 }],
+            &[Primitive::Oob { pos: 1, byte: 0xff }],
             PositionPolicy::Auto,
             None,
         )
@@ -375,7 +533,7 @@ mod tests {
     #[test]
     fn oob_splits_and_marks_second_segment() {
         let h = hello();
-        let plan = plan(&h, &[Primitive::Oob { pos: 4 }]).unwrap();
+        let plan = plan(&h, &[Primitive::Oob { pos: 4, byte: 0xff }]).unwrap();
         assert_eq!(plan.len(), 2);
         assert_eq!(plan[0].kind, SegmentKind::Normal);
         assert_eq!(plan[1].kind, SegmentKind::Oob);
@@ -430,10 +588,10 @@ mod tests {
         for primitive in [
             Primitive::Split { pos: 0 },
             Primitive::Disorder { pos: 0 },
-            Primitive::Oob { pos: 0 },
+            Primitive::Oob { pos: 0, byte: 0xff },
             Primitive::TlsRec { pos: 0 },
             Primitive::Split { pos: h.len() },
-            Primitive::Oob { pos: h.len() },
+            Primitive::Oob { pos: h.len(), byte: 0xff },
             Primitive::TlsRec { pos: h.len() },
             Primitive::Split { pos: h.len() + 1 },
         ] {
@@ -471,6 +629,87 @@ mod tests {
         assert_eq!(empty_plan.len(), 1);
         assert!(empty_plan[0].data.is_empty());
         assert!(plan(&[], &[Primitive::Split { pos: 1 }]).is_err());
+    }
+
+    #[test]
+    fn disoob_sends_tail_prefix_then_oob_prefix() {
+        let h = hello();
+        let plan = plan(
+            &h,
+            &[Primitive::Disoob {
+                pos: 4,
+                byte: 0x61,
+            }],
+        )
+        .unwrap();
+        assert_eq!(plan.len(), 3);
+        assert_eq!(plan[0].data, h[4..]);
+        assert_eq!(plan[1].data, h[..4]);
+        assert_eq!(plan[2].kind, SegmentKind::Oob);
+        assert!(plan[2].data.is_empty());
+        assert_eq!(plan[2].urgent, Some(0x61));
+    }
+
+    #[test]
+    fn disorder_n_sends_segments_in_reverse_order() {
+        let h = hello();
+        let plan = plan(
+            &h,
+            &[Primitive::DisorderN {
+                positions: vec![2, 5],
+            }],
+        )
+        .unwrap();
+        assert_eq!(plan.len(), 3);
+        assert_eq!(plan[0].data, h[5..]);
+        assert_eq!(plan[1].data, h[2..5]);
+        assert_eq!(plan[2].data, h[..2]);
+        assert_eq!(
+            plan.iter().rev().flat_map(|s| s.data.clone()).collect::<Vec<_>>(),
+            h
+        );
+    }
+
+    #[test]
+    fn tlsrec_n_builds_valid_records_for_all_positions() {
+        let h = hello();
+        let plan = plan(
+            &h,
+            &[Primitive::TlsRecN {
+                positions: vec![1, 4],
+            }],
+        )
+        .unwrap();
+        assert_eq!(plan.len(), 3);
+        assert!(plan.iter().all(|s| s.data[0] == 0x16));
+        let mut rebuilt = Vec::new();
+        for segment in &plan {
+            let len = u16::from_be_bytes([segment.data[3], segment.data[4]]) as usize;
+            assert_eq!(segment.data.len(), 5 + len);
+            rebuilt.extend_from_slice(&segment.data[5..]);
+        }
+        assert_eq!(rebuilt, h[5..]);
+    }
+
+    #[test]
+    fn fake_hello_uses_real_hello_with_replaced_sni() {
+        let h = hello();
+        let plan = plan(
+            &h,
+            &[Primitive::FakeHello {
+                ttl: 8,
+                repeats: 1,
+                sni: Some("www.google.com".into()),
+                randomize: true,
+            }],
+        )
+        .unwrap();
+        assert_eq!(plan.len(), 2);
+        assert_eq!(plan[0].kind, SegmentKind::Fake);
+        assert_eq!(plan[0].ttl, Some(8));
+        let parsed = crate::tls::parse_client_hello(&plan[0].data).unwrap();
+        assert_eq!(parsed.sni.as_deref(), Some("www.google.com"));
+        assert_eq!(plan[1].data, h);
     }
 
     #[test]

@@ -32,6 +32,7 @@ pub struct TlsExtension {
 pub struct TlsClientHello {
     pub record_version: u16,
     pub handshake_version: u16,
+    pub random: [u8; 32],
     pub session_id: Vec<u8>,
     pub cipher_suites: Vec<u16>,
     pub compression_methods: Vec<u8>,
@@ -114,7 +115,7 @@ pub fn parse_client_hello(bytes: &[u8]) -> Result<TlsClientHello, ParseError> {
         });
     }
     let handshake_version = r.u16()?;
-    let _random = r.take(32)?;
+    let random: [u8; 32] = r.take(32)?.try_into().expect("random is 32 bytes");
     let session_len = r.u8()? as usize;
     if session_len > 32 {
         return Err(ParseError::BadLength {
@@ -186,6 +187,7 @@ pub fn parse_client_hello(bytes: &[u8]) -> Result<TlsClientHello, ParseError> {
     Ok(TlsClientHello {
         record_version,
         handshake_version,
+        random,
         session_id,
         cipher_suites,
         compression_methods,
@@ -335,6 +337,135 @@ impl TlsReassembler {
     }
 }
 
+/// Build a fake ClientHello from the real first flight.
+///
+/// This mirrors ByeDPI's `-n` (fake SNI) and `-Q rand` (randomized TLS fields)
+/// without changing the original cipher list or extension order. The fake
+/// packet never reaches the server; it only has to look like a valid
+/// ClientHello to the DPI parser.
+pub fn forge_client_hello(
+    bytes: &[u8],
+    sni: Option<&str>,
+    randomize: bool,
+) -> Result<Vec<u8>, ParseError> {
+    let hello = parse_client_hello(bytes)?;
+    let replacement_sni = match sni {
+        Some(name) => {
+            validate_hostname(name)?;
+            Some(name.to_ascii_lowercase())
+        }
+        None => hello.sni.clone(),
+    };
+
+    let mut random = hello.random;
+    let mut session_id = hello.session_id.clone();
+    if randomize {
+        let mut state = fnv1a64(bytes) | 1;
+        for byte in random.iter_mut() {
+            *byte = xorshift_byte(&mut state);
+        }
+        for byte in session_id.iter_mut() {
+            *byte = xorshift_byte(&mut state);
+        }
+    }
+
+    let mut extensions = hello.extensions.clone();
+    if let Some(name) = replacement_sni.as_deref() {
+        let Some(ext) = extensions.iter_mut().find(|ext| ext.kind == 0x0000) else {
+            return Err(ParseError::BadSni {
+                detail: "fake SNI requested for ClientHello without SNI".into(),
+            });
+        };
+        let raw_name = name.as_bytes();
+        let mut sni_data = Vec::with_capacity(raw_name.len() + 5);
+        sni_data.extend_from_slice(&((raw_name.len() + 3) as u16).to_be_bytes());
+        sni_data.push(0);
+        sni_data.extend_from_slice(&(raw_name.len() as u16).to_be_bytes());
+        sni_data.extend_from_slice(raw_name);
+        ext.data = sni_data;
+    }
+
+    let mut ext_bytes = Vec::new();
+    for ext in &extensions {
+        if ext.data.len() > u16::MAX as usize {
+            return Err(ParseError::BadLength {
+                detail: "extension too long".into(),
+            });
+        }
+        ext_bytes.extend_from_slice(&ext.kind.to_be_bytes());
+        ext_bytes.extend_from_slice(&(ext.data.len() as u16).to_be_bytes());
+        ext_bytes.extend_from_slice(&ext.data);
+    }
+    if ext_bytes.len() > u16::MAX as usize {
+        return Err(ParseError::BadLength {
+            detail: "extensions block too long".into(),
+        });
+    }
+
+    let mut body = Vec::new();
+    body.extend_from_slice(&hello.handshake_version.to_be_bytes());
+    body.extend_from_slice(&random);
+    body.push(session_id.len() as u8);
+    body.extend_from_slice(&session_id);
+    let suites_len = hello.cipher_suites.len() * 2;
+    if suites_len > u16::MAX as usize {
+        return Err(ParseError::BadLength {
+            detail: "cipher suites block too long".into(),
+        });
+    }
+    body.extend_from_slice(&(suites_len as u16).to_be_bytes());
+    for suite in &hello.cipher_suites {
+        body.extend_from_slice(&suite.to_be_bytes());
+    }
+    body.push(hello.compression_methods.len() as u8);
+    body.extend_from_slice(&hello.compression_methods);
+    if !extensions.is_empty() {
+        body.extend_from_slice(&(ext_bytes.len() as u16).to_be_bytes());
+        body.extend_from_slice(&ext_bytes);
+    }
+
+    if body.len() > 0x00ff_ffff {
+        return Err(ParseError::BadLength {
+            detail: "handshake too long".into(),
+        });
+    }
+    let mut handshake = Vec::with_capacity(4 + body.len());
+    handshake.push(0x01);
+    handshake.push((body.len() >> 16) as u8);
+    handshake.push((body.len() >> 8) as u8);
+    handshake.push(body.len() as u8);
+    handshake.extend_from_slice(&body);
+    if handshake.len() > u16::MAX as usize {
+        return Err(ParseError::BadLength {
+            detail: "record too long".into(),
+        });
+    }
+    let mut record = Vec::with_capacity(5 + handshake.len());
+    record.push(0x16);
+    record.extend_from_slice(&hello.record_version.to_be_bytes());
+    record.extend_from_slice(&(handshake.len() as u16).to_be_bytes());
+    record.extend_from_slice(&handshake);
+    Ok(record)
+}
+
+fn fnv1a64(bytes: &[u8]) -> u64 {
+    let mut hash = 0xcbf2_9ce4_8422_2325u64;
+    for byte in bytes {
+        hash ^= u64::from(*byte);
+        hash = hash.wrapping_mul(0x0000_0100_0000_01b3);
+    }
+    hash
+}
+
+fn xorshift_byte(state: &mut u64) -> u8 {
+    let mut x = *state;
+    x ^= x << 13;
+    x ^= x >> 7;
+    x ^= x << 17;
+    *state = x;
+    (x >> 24) as u8
+}
+
 /// Deterministic test ClientHello; tests only.
 pub fn build_test_client_hello(sni: &str) -> Vec<u8> {
     fn ext(kind: u16, data: &[u8]) -> Vec<u8> {
@@ -421,5 +552,31 @@ mod tests {
     fn rejects_bad_sni() {
         assert!(validate_hostname("e    E-freshwork").is_err());
         assert!(validate_hostname("api.x.com").is_ok());
+    }
+
+    #[test]
+    fn forged_client_hello_replaces_sni_and_keeps_wire_lengths_valid() {
+        let real = build_test_client_hello("api.x.com");
+        let parsed_real = parse_client_hello(&real).unwrap();
+        let fake = forge_client_hello(&real, Some("www.google.com"), true).unwrap();
+        let parsed_fake = parse_client_hello(&fake).unwrap();
+        assert_eq!(parsed_fake.sni.as_deref(), Some("www.google.com"));
+        assert_ne!(parsed_fake.random, parsed_real.random);
+        assert_eq!(parsed_fake.handshake_version, parsed_real.handshake_version);
+        assert_eq!(parsed_fake.cipher_suites, parsed_real.cipher_suites);
+        assert_eq!(fake[0], 0x16);
+        let record_len = u16::from_be_bytes([fake[3], fake[4]]) as usize;
+        assert_eq!(record_len, fake.len() - 5);
+    }
+
+    #[test]
+    fn forged_client_hello_can_keep_fields_unchanged() {
+        let real = build_test_client_hello("api.x.com");
+        let fake = forge_client_hello(&real, Some("api.x.com"), false).unwrap();
+        let parsed_real = parse_client_hello(&real).unwrap();
+        let parsed_fake = parse_client_hello(&fake).unwrap();
+        assert_eq!(parsed_fake.random, parsed_real.random);
+        assert_eq!(parsed_fake.session_id, parsed_real.session_id);
+        assert_eq!(fake, real);
     }
 }

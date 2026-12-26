@@ -46,7 +46,7 @@ fn ciadpi_oracle_deltas_match_plan() {
         };
         let p = match primitive {
             "split" => Primitive::Split { pos: delta },
-            "oob" => Primitive::Oob { pos: delta },
+            "oob" => Primitive::Oob { pos: delta, byte: 0xff },
             "disorder" => Primitive::Disorder { pos: delta },
             _ => unreachable!(),
         };

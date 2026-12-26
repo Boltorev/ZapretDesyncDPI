@@ -4,8 +4,8 @@ import android.app.Application
 import com.zapret.byedpi.core.AppLog
 import com.zapret.byedpi.core.AutopilotStore
 import com.zapret.byedpi.core.DomainStore
-import com.zapret.byedpi.core.EngineConfig
 import com.zapret.byedpi.core.LocaleManager
+import com.zapret.byedpi.core.NativeConfig
 import com.zapret.byedpi.core.Prefs
 import com.zapret.byedpi.core.VpnRuntime
 import com.zapret.byedpi.util.NotificationHelper
@@ -42,17 +42,17 @@ class ZapretApp : Application() {
         val forced = AutopilotStore.forcedStrategy()
         val storedPreset = when {
             AutopilotStore.isManual() ->
-                AutopilotStore.manualPreset() ?: EngineConfig.strategies().first().name
+                AutopilotStore.manualPreset() ?: NativeConfig.DEFAULT_PRESET
             forced != null -> forced
-            else -> EngineConfig.strategies().first().name
+            else -> NativeConfig.DEFAULT_PRESET
         }
         VpnRuntime.update {
             it.copy(presetName = storedPreset)
         }
 
         AppLog.i(TAG, "Приложение запущено")
-        val firstStrategy = EngineConfig.strategies().first()
-        AppLog.i(TAG, "Стратегия по умолчанию: ${firstStrategy.name}")
+        val firstStrategy = NativeConfig.presetNames.first()
+        AppLog.i(TAG, "Стратегия по умолчанию: $firstStrategy")
     }
 
     companion object {
