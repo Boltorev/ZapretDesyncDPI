@@ -1,89 +1,151 @@
 # ZapretDesyncDPI
 
-> Продвинутый обход DPI на Android. Собственный нативный движок **RustRoute** на Rust.
+[![Latest release](https://img.shields.io/github/v/release/Boltorev/ZapretDesyncDPI?display_name=tag&sort=semver)](https://github.com/Boltorev/ZapretDesyncDPI/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux-2ea043)](#скачать)
+[![RustRoute engine](https://img.shields.io/badge/engine-RustRoute-000000?logo=rust)](https://github.com/Boltorev/RustRoute)
 
-## ⚠️ Важное примечание для пользователей ZapretByeDPI
+Кроссплатформенный GUI для обхода DPI на **Android, Windows, macOS и Linux**.
+Работает на собственном нативном движке [RustRoute](https://github.com/Boltorev/RustRoute),
+не требует root на Android и настраивается одной кнопкой.
 
-Это **новое приложение**, а не обновление поверх старого. Движок переписан
-с нуля на Rust (RustRoute). Рекомендуется:
+[English version](README.en.md)
 
-1. Удалить старую версию ZapretByeDPI (`com.zapret.byedpi`) с устройства.
-2. Скачать и установить этот APK.
-3. Настройки не переносятся — это чистый старт для новой архитектуры.
+<p align="center">
+  <img src="docs/screenshots/android-home.png" width="205" alt="Главная">
+  <img src="docs/screenshots/android-telegram.png" width="205" alt="Telegram WS-прокси">
+  <img src="docs/screenshots/android-settings.png" width="205" alt="Настройки">
+  <img src="docs/screenshots/android-domains.png" width="205" alt="Списки доменов">
+</p>
 
 ## Возможности
 
-- 🔒 **Полностью нативный движок RustRoute** — никаких сторонних C-бинарников
-  (ByeDPI/ciadpi удалены)
-- 🛡️ **Desync TCP**: OOB, Split, Disorder, Fake, TLS Record Fragmentation
-- 🎥 **QUIC/UDP**: нативная десинхронизация Initial-пакетов (YouTube,
-  Chrome QUIC) — 11 фейковых Initial перед реальным (паритет с ciadpi `-K u -a 11`)
-- 🔄 **Hot-swap стратегий**: смена стратегии без разрыва активных соединений
-- 🧠 **Умный автоподбор**: таксономия ошибок, per-host память с TTL,
-  HEDGE_GATE для проблемных хостов
-- 📦 **Оптимизированная сборка**: LTO, strip, opt-level="z"
+- **Один движок для всех платформ** — [RustRoute](https://github.com/Boltorev/RustRoute):
+  TCP/TLS-десинхронизация, OOB/Disorder/Fake/TLS record fragmentation, обработка
+  QUIC Initial (v1/v2), per-host правила и адаптивные fallbacks.
+- **Android** — без root, одна кнопка включения VPN, автоматический подбор
+  стратегий (6 групп хостов), hot-swap конфигурации, Per-App VPN, белый и
+  чёрный списки доменов, DNS для игр Supercell.
+- **Windows, macOS, Linux** — тот же движок и интерфейс: VPN (TUN) через
+  `hev-socks5-tunnel` или режим только SOCKS5-прокси `127.0.0.1:1080`.
+  Окно изменяется по размеру и разворачивается.
+- **macOS** — приложение само запрашивает права администратора через системное
+  окно и перезапускается с нужными правами; ручной `sudo` не нужен.
+- **Telegram WS-прокси** — локальный MTProto → WebSocket прокси, встроенный
+  автоподбор канала (TLS 443 / HTTP 80), ручной выбор и защита от переключения
+  на нерабочий канал.
+- **Интерфейс на русском, английском и китайском**, локальные журналы,
+  резервное копирование настроек и пресетов.
 
-## Как это работает
+## Скачать
 
+Актуальные сборки — на странице **[Releases](https://github.com/Boltorev/ZapretDesyncDPI/releases/latest)**.
+
+| Платформа | Файл | Комментарий |
+|---|---|---|
+| Android | `ZapretDesyncDPI-2.3.0-universal.apk` | Подходит почти для любого устройства |
+| Android | `ZapretDesyncDPI-2.3.0-arm64-v8a.apk` | Для современных ARM64-смартфонов |
+| Android | `ZapretDesyncDPI-2.3.0-armeabi-v7a.apk` | Для старых 32-битных ARM |
+| Android | `ZapretDesyncDPI-2.3.0-x86_64.apk`, `...-x86.apk` | Для x86/x86_64-устройств и эмуляторов |
+| Windows x64 | `ZapretDesyncDPI-2.3.0-windows-x64.zip` | Распаковать и запустить `ZapretDesyncDPI.exe` |
+| macOS universal | `ZapretDesyncDPI-2.3.0-macOS-universal.zip` | Apple Silicon + Intel, `.app` внутри |
+| Linux x64 | `ZapretDesyncDPI-2.3.0-linux-x64.tar.gz` | Внутри `start-tun.sh` и SOCKS5-режим |
+| Проверка | `SHA256SUMS.txt` | Контрольные суммы всех файлов релиза |
+
+## Быстрый старт
+
+### Android
+
+1. Установите APK (если не знаете архитектуру — `universal` или `arm64-v8a`).
+2. Откройте приложение и нажмите большую кнопку питания.
+3. Подтвердите запрос VPN — обход включится автоматически.
+
+### Windows
+
+1. Распакуйте архив полностью.
+2. Запустите `ZapretDesyncDPI.exe` от имени администратора и нажмите кнопку
+   питания. Приложение само предложит повышение прав через UAC.
+
+### macOS
+
+1. Распакуйте архив и перетащите `ZapretDesyncDPI.app` в `Applications`.
+2. При необходимости снимите карантин:
+   `xattr -dr com.apple.quarantine "/Applications/ZapretDesyncDPI.app"`.
+3. Запустите приложение — оно само запросит пароль администратора macOS и
+   перезапустится с нужными правами.
+
+### Linux
+
+```sh
+tar -xzf ZapretDesyncDPI-2.3.0-linux-x64.tar.gz
+cd ZapretDesyncDPI-2.3.0-linux-x64
+./start-tun.sh          # VPN-режим (TUN), запросит sudo
+./ZapretDesyncDPI       # только SOCKS5-прокси 127.0.0.1:1080
 ```
-App → VpnService (TUN) → hev-socks5-tunnel → RustRoute (SOCKS5) → Target
-                                              ↑
-                              TCP desync + QUIC fake replay
-```
 
-RustRoute принимает SOCKS5-соединения, применяет десинк-примитивы к TCP
-(разбиение ClientHello, OOB-байт, фейки) и подменяет QUIC Initial-пакеты
-на 11 фейковых + реальный.
+## Telegram WS-прокси
 
-## Установка
+Вкладка **Telegram** поднимает локальный прокси на `127.0.0.1:1443` и умеет
+применить его в Telegram одной кнопкой. Канал Cloudflare выбирается
+автоматически под текущую сеть (TLS 443 или HTTP 80); при простое прокси
+проверяет альтернативный канал, не запоминая мёртвый.
 
-1. Скачайте APK из раздела **Releases** (выберите под вашу архитектуру).
-2. Разрешите установку из неизвестных источников.
-3. Установите APK.
-4. Запустите приложение, нажмите «Подключиться».
-5. Разрешите VPN-соединение.
+## Антивирусы и доверие
 
-## Какой APK выбрать
+DPI-обходчики и VPN-инструменты нередко вызывают эвристические срабатывания
+антивирусов. Все сборки проекта открыты, не содержат телеметрии, подписаны
+одним release-ключом и публикуются вместе с `SHA256SUMS.txt`.
 
-- **arm64-v8a** — для большинства современных Android-устройств (рекомендуется)
-- **armeabi-v7a** — для старых 32-битных устройств
-- **x86_64** — для эмуляторов и некоторых планшетов
-- **x86** — для старых эмуляторов
-- **universal** — все архитектуры в одном APK (большой размер)
-
-Если не знаете, что выбрать — берите **universal** или **arm64-v8a**.
+Как проверить файл, собрать из исходников и что делать при ложном срабатывании —
+в [`docs/ANTIVIRUS.md`](docs/ANTIVIRUS.md).
 
 ## Известные ограничения
 
-- **X/Twitter и i.ytimg.com на мобильном LTE**: прямой TLS **без VPN** к
-  `x.com` и `i.ytimg.com` на проверенной LTE-сети не завершается (Read timed
-  out), при этом контрольный `example.com` проходит 2/2. Приложение X может
-  показывать «Нет подключения» и не грузить новые записи; X в браузере через
-  VPN работает. Это ограничение сети/CDN, не RustRoute.
-- **Превью YouTube (`i.ytimg.com`)**: на мобильном LTE превью могут оставаться
-  серыми; без VPN YouTube также сообщает `ERR_QUIC_PROTOCOL_ERROR`. Видео и
-  аватары (`yt3.ggpht.com`) при этом работают.
-- **DNS-остаток**: в фоновой аналитике Chromium возможен
-  `ERR_NAME_NOT_RESOLVED`; на основной трафик не влияет.
-- **Stage 4 native TUN**: отложен; используется hev-socks5-tunnel.
-- **Stage 5 proxy egress**: заблокирован на Gate 0; существующий Telegram
-  WS-прокси — MTProto-only и не является универсальным прокси.
+- Приложение не является VPN для анонимности: это инструмент обхода DPI и
+  сетевых замедлений. Он не скрывает IP и не заменяет полноценный VPN.
+- Некоторые направления (например, `x.com` или `i.ytimg.com` на отдельных
+  LTE-сетях) могут ограничиваться со стороны сети/CDN — это не ошибка движка.
+- Telegram WS-прокси работает только с Telegram; для остального трафика
+  используйте VPN-режим.
+- Логи и настройки хранятся локально; при сообщении об ошибке прикладывайте их
+  из раздела «Логи» или из каталога данных приложения.
 
-## Для разработчиков
+## Сборка из исходников
 
-- Rust-ядро: `dpi-engine/` (workspace: `dpi-core`, `dpi-jni`, `dpi-sim`)
-- Android-приложение: `app/`
-- Сборка: `./gradlew assembleRelease`
-- Rust-тесты: `cargo test --workspace`
-- ADR: `dpi-engine/docs/`
+```sh
+# Android (нужны JDK 17+ и Android SDK)
+./gradlew assembleRelease
 
-## Лицензия
+# Desktop (Rust 1.82+)
+cd desktop
+cargo build --release
+```
 
-MIT. См. [`LICENSE`](LICENSE) и [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+Движок живёт в отдельном репозитории
+**[Boltorev/RustRoute](https://github.com/Boltorev/RustRoute)** и собирается
+командой `cargo test --workspace --all-targets`.
 
-## Благодарности
+## Поддержать проект
 
-- Проект [zapret](https://github.com/bol-van/zapret) — вдохновение
-- [ByeDPI (ciadpi)](https://github.com/hufrea/byedpi) — идейный предшественник: использовался в ранних версиях ZapretByeDPI, его подход к TCP/QUIC-десинхронизации и OOB повлиял на RustRoute
-- [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel) — TUN-to-SOCKS5 мост
-- Сообществу за тестирование
+Если ZapretDesyncDPI помогает — поставьте звезду репозиторию, поделитесь
+ссылкой с друзьями и сообщайте о проблемах в [Issues](https://github.com/Boltorev/ZapretDesyncDPI/issues)
+или [Discussions](https://github.com/Boltorev/ZapretDesyncDPI/discussions).
+Отдельная звезда [RustRoute](https://github.com/Boltorev/RustRoute) помогает
+движку находить Rust-разработчиков.
+
+## Структура
+
+- `app/` — Android-приложение (Kotlin, JNI);
+- `desktop/` — desktop-приложение (Rust, egui/eframe);
+- `dpi-engine/` — движок RustRoute (также доступен как отдельный репозиторий);
+- `docs/` — документация и скриншоты;
+- `release-notes-*.md` — заметки к релизам.
+
+## Лицензия и благодарности
+
+MIT. Подробности — в [`LICENSE`](LICENSE) и [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+Идейные предшественники и компоненты: [zapret](https://github.com/bol-van/zapret),
+[ByeDPI / ciadpi](https://github.com/hufrea/byedpi),
+[hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel),
+[TgWsProxy / Flowseal](https://github.com/Flowseal/tg-ws-proxy).

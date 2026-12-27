@@ -1,0 +1,89 @@
+name: Сообщение об ошибке / Bug report
+description: Приложение не работает, ошибка подключения или подозрение на баг
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за отчёт! Пожалуйста, заполните поля ниже. Не прикладывайте личные данные, пароли и полные списки посещённых сайтов.
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Платформа
+      options:
+        - Android
+        - Windows
+        - macOS
+        - Linux
+        - Другое
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Версия приложения
+      placeholder: "например, 2.3.0"
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: Устройство / версия ОС
+      placeholder: "например, Xiaomi 22071212AG, Android 15; Windows 11 23H2; macOS 15"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: network
+    attributes:
+      label: Тип сети
+      options:
+        - Wi-Fi
+        - Мобильная сеть (LTE/4G/5G)
+        - Проводной интернет
+        - Другое / не знаю
+    validations:
+      required: false
+
+  - type: dropdown
+    id: source
+    attributes:
+      label: Откуда установлен файл
+      options:
+        - GitHub Releases
+        - Собрано из исходников
+        - Другое
+    validations:
+      required: true
+
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: Что произошло
+      description: Опишите шаги, ожидаемое и фактическое поведение.
+      placeholder: "1. Запустил...\n2. Нажал...\n3. Получил..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Логи и ошибки
+      description: Для Android — «Логи → Скачать»; для desktop — app.log/engine.log из каталога данных приложения.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Проверки
+      options:
+        - label: Я скачал файл из официального релиза или собрал его из исходников
+          required: true
+        - label: Я проверил(а), что проблема не связана с блокировкой со стороны сайта/провайдера
+          required: false

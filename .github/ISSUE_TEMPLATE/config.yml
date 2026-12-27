@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Вопросы и обсуждения / Discussions
+    url: https://github.com/Boltorev/ZapretDesyncDPI/discussions
+    about: Задайте вопрос, поделитесь опытом или предложите идею.
+  - name: Движок RustRoute
+    url: https://github.com/Boltorev/RustRoute
+    about: Исходники и документация движка для разработчиков.
+  - name: Антивирусы и проверка файлов
+    url: https://github.com/Boltorev/ZapretDesyncDPI/blob/successor/docs/ANTIVIRUS.md
+    about: Хеши, подпись APK, сборка из исходников и ложные срабатывания.

@@ -1,0 +1,32 @@
+name: Идея или улучшение / Feature request
+description: Предложить новую возможность или улучшение
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Платформа
+      options:
+        - Android
+        - Windows
+        - macOS
+        - Linux
+        - Все / движок RustRoute
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: Что хочется добавить или улучшить
+      description: Опишите задачу и почему это было бы полезно.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативы и дополнительный контекст
+    validations:
+      required: false
