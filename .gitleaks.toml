@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Historical false positives and protocol fixtures"
+regexTarget = "match"
+regexes = [
+  '''api\.x\.com control ok,[\s\S]*?t_socks=''',
+]

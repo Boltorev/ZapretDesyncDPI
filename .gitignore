@@ -28,6 +28,11 @@ Thumbs.db
 # release signing (never commit)
 keystore/
 keystore.properties
+*.jks
+*.keystore
+*.b64
+.env
+.env.*
 release-notes.md
 
 # local nested engine git metadata (kept out of the app repo)

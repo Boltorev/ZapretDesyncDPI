@@ -1,0 +1,18 @@
+# Pinned SHA-256 hashes for upstream desktop runtime downloads.
+# Format: <sha256>  <upstream asset name>
+# Update this file together with the version variables in fetch-runtime.* and
+# build-tgws.*; downloads are rejected when a hash does not match.
+
+# heiher/hev-socks5-tunnel 2.20.0
+34fb2bef8000c2c6f948694caeaaf90ee0c307a124e8e436485953804b06c99d  hev-socks5-tunnel-win-x64.zip
+b7baaaa87de590ec169808e5aba1fc40ebbd47baaaa870b5e8dbac52cf71edfc  hev-socks5-tunnel.exe
+e5da8447dc2c320edc0fc52fa01885c103de8c118481f683643cacc3220dafce  wintun.dll
+69ef4cd913bc0aaaaa38464c36c548ececf926a55d3d7406ddd1150f8d099a99  hev-socks5-tunnel-darwin-arm64
+42a1c1d659f0bf00544b0276d6e897e03cc8e2ff6118e07b28fae6dc311cee57  hev-socks5-tunnel-darwin-x86_64
+e41895a668b2c1d3f80d3e84ea4f1280cd2c54dd8adfadc59d29351d1a76c528  hev-socks5-tunnel-linux-x86_64
+092c9fd2d6ceddec16450821c8b60e7b9d52e7671e5dd810d8df12c776519073  hev-socks5-tunnel-linux-arm64
+
+# Flowseal/tg-ws-proxy v1.12.0
+859575ced24c65fadfa189bef8c75611f3f0a149633e553320434625fa84d67a  TgWsProxy_windows.exe
+566c470e6eafef5c7d37dfb7d2829863c4e1666f00b888f248b619e793be334d  TgWsProxy_macos_universal.dmg
+abbd37b12cf0acadeacc893a2d5b2612545b6aa4637863f2008c8503dda29e87  TgWsProxy_linux_amd64

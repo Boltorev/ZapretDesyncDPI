@@ -6,6 +6,17 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+// Release signing: local keystore.properties first, otherwise CI env fallback.
+// CI decodes ANDROID_KEYSTORE_BASE64 into a temp path and exports
+// ANDROID_KEYSTORE_PATH plus the three credential env vars below.
+def releaseKeystoreProperties = project.rootProject.file('keystore.properties')
+def ciKeystorePath = System.getenv('ANDROID_KEYSTORE_PATH')
+def ciKeystorePassword = System.getenv('ANDROID_KEYSTORE_PASSWORD')
+def ciKeyAlias = System.getenv('ANDROID_KEY_ALIAS')
+def ciKeyPassword = System.getenv('ANDROID_KEY_PASSWORD')
+def hasCiReleaseSigning = ciKeystorePath && ciKeystorePassword && ciKeyAlias && ciKeyPassword
+def hasReleaseSigning = releaseKeystoreProperties.exists() || hasCiReleaseSigning
+
 android {
     // namespace — пакет, в котором генерируются R и BuildConfig.
     // Он же используется как package в манифесте (в manifest пакет не пишем).
@@ -51,22 +62,28 @@ android {
 
     signingConfigs {
         release {
-            def kpFile = project.rootProject.file('keystore.properties')
-            if (kpFile.exists()) {
+            if (releaseKeystoreProperties.exists()) {
                 def kp = new Properties()
-                kpFile.withInputStream { kp.load(it) }
+                releaseKeystoreProperties.withInputStream { kp.load(it) }
                 storeFile project.rootProject.file(kp['storeFile'])
                 storePassword kp['storePassword']
                 keyAlias kp['keyAlias']
                 keyPassword kp['keyPassword']
+            } else if (hasCiReleaseSigning) {
+                storeFile project.rootProject.file(ciKeystorePath)
+                storePassword ciKeystorePassword
+                keyAlias ciKeyAlias
+                keyPassword ciKeyPassword
             }
         }
     }
 
     buildTypes {
         release {
-            if (project.rootProject.file('keystore.properties').exists()) {
+            if (hasReleaseSigning) {
                 signingConfig signingConfigs.release
+            } else {
+                logger.warn('Release signing is not configured: keystore.properties and CI signing env vars are missing; APK will be unsigned')
             }
             // На этапе 2 обфускация не нужна: проще читать стектрейсы.
             minifyEnabled false

@@ -1,12 +1,14 @@
 # Downloads desktop runtimes for Windows x64:
 #   - hev-socks5-tunnel.exe + wintun.dll (TUN dataplane)
 #   - TgWsProxy.exe (official Flowseal/tg-ws-proxy, MIT)
+# All downloads and extracted binaries are checked against upstream-hashes.txt.
 param(
     [string]$Version = "2.20.0",
     [string]$TgWsVersion = "v1.12.0"
 )
 
 $ErrorActionPreference = "Stop"
+. "$PSScriptRoot/upstream-hash.ps1"
 $root = Split-Path -Parent $PSScriptRoot
 $runtime = Join-Path $root "runtime\windows-x64"
 New-Item -ItemType Directory -Force -Path $runtime | Out-Null
@@ -20,6 +22,7 @@ if (-not (Test-Path $zipPath)) {
     Write-Host "Downloading $hevUrl"
     Invoke-WebRequest -Uri $hevUrl -OutFile $zipPath -UseBasicParsing
 }
+Assert-UpstreamHash $zipPath "hev-socks5-tunnel-win-x64.zip"
 
 $extract = Join-Path $root "runtime\_extract_win"
 if (Test-Path $extract) { Remove-Item -Recurse -Force $extract }
@@ -34,6 +37,7 @@ foreach ($file in @("hev-socks5-tunnel.exe", "wintun.dll")) {
     if (-not (Test-Path $path)) {
         throw "Runtime file missing after extraction: $file"
     }
+    Assert-UpstreamHash $path $file
     Write-Host ("Ready: {0} ({1} bytes)" -f $path, (Get-Item $path).Length)
 }
 
@@ -41,8 +45,14 @@ foreach ($file in @("hev-socks5-tunnel.exe", "wintun.dll")) {
 $tgwsUrl = "https://github.com/Flowseal/tg-ws-proxy/releases/download/$TgWsVersion/TgWsProxy_windows.exe"
 $tgwsPath = Join-Path $runtime "TgWsProxy.exe"
 if (-not (Test-Path $tgwsPath)) {
+    $tmpPath = Join-Path $runtime "TgWsProxy.exe.download"
+    if (Test-Path $tmpPath) { Remove-Item -Force $tmpPath }
     Write-Host "Downloading $tgwsUrl"
-    Invoke-WebRequest -Uri $tgwsUrl -OutFile $tgwsPath -UseBasicParsing
+    Invoke-WebRequest -Uri $tgwsUrl -OutFile $tmpPath -UseBasicParsing
+    Assert-UpstreamHash $tmpPath "TgWsProxy_windows.exe"
+    Move-Item -Force $tmpPath $tgwsPath
+} else {
+    Assert-UpstreamHash $tgwsPath "TgWsProxy_windows.exe"
 }
 if (-not (Test-Path $tgwsPath)) {
     throw "TgWsProxy.exe missing after download"

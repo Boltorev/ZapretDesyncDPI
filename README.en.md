@@ -124,6 +124,28 @@ The engine lives in a separate repository,
 **[Boltorev/RustRoute](https://github.com/Boltorev/RustRoute)**, and is tested
 with `cargo test --workspace --all-targets`.
 
+## Release verification
+
+Releases built by the GitHub Actions `Release` workflow ship with
+`SHA256SUMS.txt` and build provenance attestations for every release file.
+Verify a downloaded release with:
+
+```sh
+VERSION=2.3.1   # replace with the release version
+sha256sum -c SHA256SUMS.txt
+gh attestation verify "ZapretDesyncDPI-${VERSION}-universal.apk" --repo Boltorev/ZapretDesyncDPI
+apksigner verify --print-certs "ZapretDesyncDPI-${VERSION}-universal.apk"
+```
+
+Expected APK signing certificate SHA-256 fingerprint:
+
+`2d4789a1a4ba04568a88e2bb7b673b01e181c8a9251a204bf11d95d69065541b`
+
+The `v2.3.0` release was built before the release workflow was introduced and
+has no attestations; SHA-256 checksums and the APK signature can still be
+verified. Maintainer commands and the secrets checklist are in
+[`docs/RELEASING.md`](docs/RELEASING.md) (Russian).
+
 ## Support the project
 
 If ZapretDesyncDPI helps you, star the repository, share it with friends and

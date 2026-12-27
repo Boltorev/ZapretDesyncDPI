@@ -2,9 +2,12 @@
 # Extracts the official Flowseal/tg-ws-proxy release (MIT) from its macOS DMG.
 # The release is a universal onedir .app bundle (PyInstaller): keep the whole
 # TgWsProxy.app in desktop/runtime/TgWsProxy.app, not just Contents/MacOS.
+# The downloaded DMG is verified against upstream-hashes.txt before mounting.
 #
 # Usage: sh ./scripts/build-tgws.sh [arm64|x86_64]   (universal bundle)
 set -eu
+
+. "$(dirname "$0")/upstream-hash.sh"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ARCH="${1:-$(uname -m)}"
@@ -27,6 +30,7 @@ trap cleanup EXIT
 
 echo "Downloading $URL"
 curl -fL --retry 3 -o "$TMPDIR/TgWsProxy.dmg" "$URL"
+upstream_verify "$TMPDIR/TgWsProxy.dmg" "TgWsProxy_macos_universal.dmg"
 mkdir -p "$TMPDIR/mnt"
 hdiutil attach "$TMPDIR/TgWsProxy.dmg" -nobrowse -readonly -mountpoint "$TMPDIR/mnt" >/dev/null
 APP="$(find "$TMPDIR/mnt" -maxdepth 3 -type d -name '*.app' | head -n 1 || true)"

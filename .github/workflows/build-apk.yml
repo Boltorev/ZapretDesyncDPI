@@ -2,8 +2,8 @@ name: Build APK
 
 on:
   push:
-    branches: [ main, master ]
-    # Правки документации не должны запускать сборку APK.
+    branches: [successor]
+    # Пересобираем debug APK только при изменениях, влияющих на сборку.
     paths-ignore:
       - '**.md'
       - 'docs/**'
@@ -21,26 +21,24 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
         with:
           distribution: temurin
           java-version: '17'
 
-      # На образе ubuntu-latest Android SDK уже есть (ANDROID_HOME,
+      # На runner ubuntu-latest Android SDK уже есть (ANDROID_HOME,
       # platforms;android-34, build-tools;35.0.0), но sdkmanager не всегда
-      # попадает в PATH, а предустановленный NDK — 27.3, тогда как проект
-      # собран под 27.0.12077973. Поэтому sdkmanager ищем вручную, а NDK
-      # доставляем сами. Сторонние actions для SDK не используем.
+      # доступен в PATH. Устанавливаем нужный NDK 27.0.12077973.
       - name: Locate Android SDK
         run: |
           echo "ANDROID_HOME=${ANDROID_HOME}"
           ls "${ANDROID_HOME}/cmdline-tools" || true
           find "${ANDROID_HOME}/cmdline-tools" -maxdepth 3 -name sdkmanager -type f || true
 
-      - name: Install NDK 27.0.12077973
+      - name: Install Android SDK components
         run: |
           set -e
           SDKMANAGER="$(find "${ANDROID_HOME}/cmdline-tools" -maxdepth 3 -name sdkmanager -type f | head -n1)"
@@ -57,7 +55,7 @@ jobs:
           echo "NDK dirs:" && ls "${ANDROID_HOME}/ndk"
 
       - name: Set up Gradle cache
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@8379f6a1328ee0e06e2bb424dadb7b159856a326 # v4.4.0
 
       - name: Make gradlew executable
         run: chmod +x gradlew
@@ -69,9 +67,9 @@ jobs:
         run: ls -lh app/build/outputs/apk/debug/
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
         with:
-          name: ZapretByeDPI-debug
+          name: ZapretDesyncDPI-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14

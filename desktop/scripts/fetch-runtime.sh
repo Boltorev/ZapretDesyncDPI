@@ -8,6 +8,8 @@
 #   Linux   -> scripts/build-tgws-linux.sh
 set -eu
 
+. "$(dirname "$0")/upstream-hash.sh"
+
 HEV_VERSION="${HEV_VERSION:-2.20.0}"
 OS="$(uname -s)"
 ARCH="${1:-$(uname -m)}"
@@ -50,6 +52,7 @@ if [ ! -s "$HEV" ]; then
     echo "Downloading $URL"
     curl -fL --retry 3 "$URL" -o "$HEV"
 fi
+upstream_verify "$HEV" "$ASSET"
 chmod +x "$HEV"
 echo "Ready: $HEV"
 

@@ -1,0 +1,58 @@
+# Packages the Windows x64 release zip with the same layout as the 2.3.0 release.
+param(
+    [Parameter(Mandatory = $true)][string]$Version,
+    [string]$Binary = ""
+)
+
+$ErrorActionPreference = "Stop"
+$root = Split-Path -Parent $PSScriptRoot
+$repo = Split-Path -Parent $root
+$dist = Join-Path $root "dist"
+$name = "ZapretDesyncDPI-$Version-windows-x64"
+$stage = Join-Path $dist $name
+$zip = Join-Path $dist "$name.zip"
+
+if (-not $Binary) {
+    $candidates = @(
+        (Join-Path $root "target\x86_64-pc-windows-msvc\release\ZapretDesyncDPI.exe"),
+        (Join-Path $root "target\release\ZapretDesyncDPI.exe")
+    )
+    $Binary = $candidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+}
+if (-not $Binary -or -not (Test-Path -LiteralPath $Binary)) {
+    throw "ZapretDesyncDPI.exe not found; build the desktop release first"
+}
+
+$required = @(
+    $Binary,
+    (Join-Path $root "runtime\windows-x64\hev-socks5-tunnel.exe"),
+    (Join-Path $root "runtime\windows-x64\wintun.dll"),
+    (Join-Path $root "runtime\windows-x64\TgWsProxy.exe"),
+    (Join-Path $root "README.md"),
+    (Join-Path $repo "release-notes-$Version.md"),
+    (Join-Path $repo "THIRD_PARTY_NOTICES.md"),
+    (Join-Path $repo "LICENSE"),
+    (Join-Path $root "assets\Flowseal-LICENSE.txt")
+)
+foreach ($p in $required) {
+    if (-not (Test-Path -LiteralPath $p -PathType Leaf)) {
+        throw "Required packaging input is missing: $p"
+    }
+}
+
+if (Test-Path -LiteralPath $stage) { Remove-Item -Recurse -Force $stage }
+New-Item -ItemType Directory -Force -Path (Join-Path $stage "licenses") | Out-Null
+Copy-Item -LiteralPath $Binary -Destination (Join-Path $stage "ZapretDesyncDPI.exe")
+Copy-Item -LiteralPath (Join-Path $root "runtime\windows-x64\hev-socks5-tunnel.exe") -Destination $stage
+Copy-Item -LiteralPath (Join-Path $root "runtime\windows-x64\wintun.dll") -Destination $stage
+Copy-Item -LiteralPath (Join-Path $root "runtime\windows-x64\TgWsProxy.exe") -Destination $stage
+Copy-Item -LiteralPath (Join-Path $root "README.md") -Destination $stage
+Copy-Item -LiteralPath (Join-Path $repo "release-notes-$Version.md") -Destination $stage
+Copy-Item -LiteralPath (Join-Path $repo "THIRD_PARTY_NOTICES.md") -Destination $stage
+Copy-Item -LiteralPath (Join-Path $repo "LICENSE") -Destination $stage
+Copy-Item -LiteralPath (Join-Path $root "assets\Flowseal-LICENSE.txt") -Destination (Join-Path $stage "licenses\Flowseal-LICENSE.txt")
+
+if (Test-Path -LiteralPath $zip) { Remove-Item -Force $zip }
+Compress-Archive -Path $stage -DestinationPath $zip -Force
+Remove-Item -Recurse -Force $stage
+Write-Host "Packaged: $zip ($((Get-Item -LiteralPath $zip).Length) bytes)"
