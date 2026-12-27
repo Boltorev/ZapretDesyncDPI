@@ -125,6 +125,27 @@ cargo build --release
 **[Boltorev/RustRoute](https://github.com/Boltorev/RustRoute)** и собирается
 командой `cargo test --workspace --all-targets`.
 
+## Проверка релиза
+
+Релизы, собранные через GitHub Actions workflow `Release`, публикуются с
+контрольными суммами `SHA256SUMS.txt` и build provenance attestations для всех
+файлов. Проверить скачанный релиз можно так:
+
+```sh
+VERSION=2.4.0   # подставьте версию релиза
+sha256sum -c SHA256SUMS.txt
+gh attestation verify "ZapretDesyncDPI-${VERSION}-universal.apk" --repo Boltorev/ZapretDesyncDPI
+apksigner verify --print-certs "ZapretDesyncDPI-${VERSION}-universal.apk"
+```
+
+Ожидаемый SHA-256 отпечаток сертификата APK:
+
+`2d4789a1a4ba04568a88e2bb7b673b01e181c8a9251a204bf11d95d69065541b`
+
+Релиз `v2.3.0` был собран до внедрения release workflow, поэтому attestations
+для него нет — доступны проверка SHA-256 и подписи APK. Команды и памятка по
+секретам для мейнтейнера — в [`docs/RELEASING.md`](docs/RELEASING.md).
+
 ## Поддержать проект
 
 Если ZapretDesyncDPI помогает — поставьте звезду репозиторию, поделитесь
