@@ -1,0 +1,259 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish GitHub Release (false = dry-run: build assets and attestations only)"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  EXPECTED_APK_CERT_SHA256: 2d4789a1a4ba04568a88e2bb7b673b01e181c8a9251a204bf11d95d69065541b
+
+jobs:
+  guard:
+    name: Version guard
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      version_code: ${{ steps.version.outputs.version_code }}
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+      - name: Check tag, versionCode and app/desktop versions
+        id: version
+        run: python3 scripts/check-release-version.py
+
+  android:
+    name: Android release APKs
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android SDK components
+        run: |
+          set -e
+          SDKMANAGER="$(find "${ANDROID_HOME}/cmdline-tools" -maxdepth 3 -name sdkmanager -type f | head -n1)"
+          if [ -z "$SDKMANAGER" ]; then
+            echo "sdkmanager not found in ${ANDROID_HOME}/cmdline-tools" >&2
+            exit 1
+          fi
+          echo "sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install \
+            "ndk;27.0.12077973" \
+            "platforms;android-34" \
+            "build-tools;35.0.0"
+          echo "NDK dirs:" && ls "${ANDROID_HOME}/ndk"
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@8379f6a1328ee0e06e2bb424dadb7b159856a326 # v4.4.0
+
+      - name: Decode release keystore into runner temp
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          missing=()
+          [ -n "${ANDROID_KEYSTORE_BASE64:-}" ] || missing+=("ANDROID_KEYSTORE_BASE64")
+          [ -n "${ANDROID_KEYSTORE_PASSWORD:-}" ] || missing+=("ANDROID_KEYSTORE_PASSWORD")
+          [ -n "${ANDROID_KEY_ALIAS:-}" ] || missing+=("ANDROID_KEY_ALIAS")
+          [ -n "${ANDROID_KEY_PASSWORD:-}" ] || missing+=("ANDROID_KEY_PASSWORD")
+          if [ "${#missing[@]}" -gt 0 ]; then
+            echo "::error::Missing required signing secrets: ${missing[*]}"
+            exit 1
+          fi
+          KEYSTORE_PATH="$RUNNER_TEMP/release.keystore"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '\r\n' | base64 --decode > "$KEYSTORE_PATH"
+          if [ ! -s "$KEYSTORE_PATH" ]; then
+            echo "::error::Decoded release keystore is empty"
+            rm -f "$KEYSTORE_PATH"
+            exit 1
+          fi
+          chmod 600 "$KEYSTORE_PATH"
+          echo "ANDROID_KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+          echo "Release keystore decoded to runner temp"
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Build signed release APKs
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon --stacktrace assembleRelease
+
+      - name: Verify APK certificate and stage release assets
+        shell: bash
+        env:
+          VERSION: ${{ needs.guard.outputs.version }}
+          EXPECTED_CERT: ${{ env.EXPECTED_APK_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          APKSIGNER="${ANDROID_HOME}/build-tools/35.0.0/apksigner"
+          if [ ! -x "$APKSIGNER" ]; then
+            echo "::error::apksigner not found at $APKSIGNER"
+            exit 1
+          fi
+          mkdir -p release-assets
+          for pair in \
+            "arm64-v8a:app-arm64-v8a-release.apk" \
+            "universal:app-universal-release.apk" \
+            "armeabi-v7a:app-armeabi-v7a-release.apk" \
+            "x86_64:app-x86_64-release.apk" \
+            "x86:app-x86-release.apk"; do
+            abi="${pair%%:*}"
+            src="app/build/outputs/apk/release/${pair#*:}"
+            if [ ! -f "$src" ]; then
+              echo "::error::Missing built APK: $src"
+              exit 1
+            fi
+            out="release-assets/ZapretDesyncDPI-${VERSION}-${abi}.apk"
+            cp "$src" "$out"
+            fp="$("$APKSIGNER" verify --print-certs "$out" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | head -n1 | tr -d '\r' | tr 'A-F' 'a-f')"
+            if [ "$fp" != "$EXPECTED_CERT" ]; then
+              echo "::error file=$out::APK signing certificate SHA-256 mismatch: got '$fp', expected '$EXPECTED_CERT'"
+              exit 1
+            fi
+            echo "Verified signature: $out ($fp)"
+          done
+
+      - name: Upload Android release assets
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: asset-android
+          path: release-assets/*.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Remove temporary keystore
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/release.keystore" "${ANDROID_KEYSTORE_PATH:-}" 2>/dev/null || true
+
+  desktop:
+    name: Desktop release assets
+    needs: guard
+    uses: ./.github/workflows/desktop.yml
+
+  release:
+    name: Checksums, attestations and release
+    needs: [guard, android, desktop]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      PUBLISH: ${{ github.event_name == 'push' || inputs.publish == true }}
+      VERSION: ${{ needs.guard.outputs.version }}
+      TAG: ${{ needs.guard.outputs.tag }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+
+      - name: Download release assets
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
+        with:
+          pattern: asset-*
+          merge-multiple: true
+          path: release-assets
+
+      - name: Validate expected release asset set
+        shell: bash
+        run: |
+          set -euo pipefail
+          for abi in arm64-v8a armeabi-v7a x86_64 x86 universal; do
+            f="release-assets/ZapretDesyncDPI-${VERSION}-${abi}.apk"
+            [ -f "$f" ] || { echo "::error::Missing release asset: $f"; exit 1; }
+          done
+          for suffix in windows-x64.zip macOS-universal.zip linux-x64.tar.gz; do
+            f="release-assets/ZapretDesyncDPI-${VERSION}-${suffix}"
+            [ -f "$f" ] || { echo "::error::Missing release asset: $f"; exit 1; }
+          done
+          count="$(find release-assets -maxdepth 1 -type f | wc -l | tr -d ' ')"
+          if [ "$count" -ne 8 ]; then
+            echo "::error::Expected 8 release assets, found $count"
+            find release-assets -maxdepth 1 -type f -printf '%f\n' | sort
+            exit 1
+          fi
+
+      - name: Generate SHA256SUMS.txt
+        working-directory: release-assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          LC_ALL=C sha256sum ZapretDesyncDPI-* | LC_ALL=C sort -k2 > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Build release body
+        shell: bash
+        run: python3 scripts/build-release-body.py --version "$VERSION" --repo "$GITHUB_REPOSITORY" --out release-body.md
+
+      - name: Attest build provenance for all release files
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: release-assets/*
+
+      - name: Upload dry-run assets
+        if: env.PUBLISH != 'true'
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: release-dry-run-assets
+          path: release-assets/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Publish GitHub Release
+        if: env.PUBLISH == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GH_REPO" >/dev/null 2>&1; then
+            echo "::error::Release $TAG already exists; refusing to overwrite"
+            exit 1
+          fi
+          if [ "${{ github.event_name }}" = "push" ]; then
+            gh release create "$TAG" release-assets/* \
+              --repo "$GH_REPO" \
+              --title "ZapretDesyncDPI $VERSION" \
+              --notes-file release-body.md \
+              --verify-tag
+          else
+            gh release create "$TAG" release-assets/* \
+              --repo "$GH_REPO" \
+              --title "ZapretDesyncDPI $VERSION" \
+              --notes-file release-body.md \
+              --target "$GITHUB_SHA"
+          fi
