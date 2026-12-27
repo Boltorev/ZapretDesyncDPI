@@ -35,7 +35,7 @@ def read(rel: str) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--tag", default=None, help="git tag to verify (e.g. v2.3.0)")
+    parser.add_argument("--tag", default=None, help="git tag to verify (e.g. v2.3.1)")
     args = parser.parse_args()
 
     tag = args.tag

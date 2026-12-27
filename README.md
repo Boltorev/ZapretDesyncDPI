@@ -43,13 +43,13 @@
 
 | Платформа | Файл | Комментарий |
 |---|---|---|
-| Android | `ZapretDesyncDPI-2.3.0-universal.apk` | Подходит почти для любого устройства |
-| Android | `ZapretDesyncDPI-2.3.0-arm64-v8a.apk` | Для современных ARM64-смартфонов |
-| Android | `ZapretDesyncDPI-2.3.0-armeabi-v7a.apk` | Для старых 32-битных ARM |
-| Android | `ZapretDesyncDPI-2.3.0-x86_64.apk`, `...-x86.apk` | Для x86/x86_64-устройств и эмуляторов |
-| Windows x64 | `ZapretDesyncDPI-2.3.0-windows-x64.zip` | Распаковать и запустить `ZapretDesyncDPI.exe` |
-| macOS universal | `ZapretDesyncDPI-2.3.0-macOS-universal.zip` | Apple Silicon + Intel, `.app` внутри |
-| Linux x64 | `ZapretDesyncDPI-2.3.0-linux-x64.tar.gz` | Внутри `start-tun.sh` и SOCKS5-режим |
+| Android | `ZapretDesyncDPI-2.3.1-universal.apk` | Подходит почти для любого устройства |
+| Android | `ZapretDesyncDPI-2.3.1-arm64-v8a.apk` | Для современных ARM64-смартфонов |
+| Android | `ZapretDesyncDPI-2.3.1-armeabi-v7a.apk` | Для старых 32-битных ARM |
+| Android | `ZapretDesyncDPI-2.3.1-x86_64.apk`, `...-x86.apk` | Для x86/x86_64-устройств и эмуляторов |
+| Windows x64 | `ZapretDesyncDPI-2.3.1-windows-x64.zip` | Распаковать и запустить `ZapretDesyncDPI.exe` |
+| macOS universal | `ZapretDesyncDPI-2.3.1-macOS-universal.zip` | Apple Silicon + Intel, `.app` внутри |
+| Linux x64 | `ZapretDesyncDPI-2.3.1-linux-x64.tar.gz` | Внутри `start-tun.sh` и SOCKS5-режим |
 | Проверка | `SHA256SUMS.txt` | Контрольные суммы всех файлов релиза |
 
 ## Быстрый старт
@@ -77,8 +77,8 @@
 ### Linux
 
 ```sh
-tar -xzf ZapretDesyncDPI-2.3.0-linux-x64.tar.gz
-cd ZapretDesyncDPI-2.3.0-linux-x64
+tar -xzf ZapretDesyncDPI-2.3.1-linux-x64.tar.gz
+cd ZapretDesyncDPI-2.3.1-linux-x64
 ./start-tun.sh          # VPN-режим (TUN), запросит sudo
 ./ZapretDesyncDPI       # только SOCKS5-прокси 127.0.0.1:1080
 ```
@@ -143,7 +143,8 @@ apksigner verify --print-certs "ZapretDesyncDPI-${VERSION}-universal.apk"
 `2d4789a1a4ba04568a88e2bb7b673b01e181c8a9251a204bf11d95d69065541b`
 
 Релиз `v2.3.0` был собран до внедрения release workflow, поэтому attestations
-для него нет — доступны проверка SHA-256 и подписи APK. Команды и памятка по
+для него нет — доступны проверка SHA-256 и подписи APK. Начиная с `v2.3.1`
+релизы собираются через workflow и имеют attestations. Команды и памятка по
 секретам для мейнтейнера — в [`docs/RELEASING.md`](docs/RELEASING.md).
 
 ## Поддержать проект

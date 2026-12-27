@@ -17,7 +17,7 @@ VPN/TUN-интерфейс, работает с сетевыми пакетам�
 Windows (PowerShell):
 
 ```powershell
-Get-FileHash .\ZapretDesyncDPI-2.3.0-windows-x64.zip -Algorithm SHA256
+Get-FileHash .\ZapretDesyncDPI-2.3.1-windows-x64.zip -Algorithm SHA256
 ```
 
 Linux:
@@ -29,13 +29,13 @@ sha256sum -c SHA256SUMS.txt
 macOS:
 
 ```sh
-shasum -a 256 ZapretDesyncDPI-2.3.0-macOS-universal.zip
+shasum -a 256 ZapretDesyncDPI-2.3.1-macOS-universal.zip
 ```
 
 3. **Проверьте подпись APK** (если установлен Android SDK build-tools):
 
 ```sh
-apksigner verify --print-certs ZapretDesyncDPI-2.3.0-universal.apk
+apksigner verify --print-certs ZapretDesyncDPI-2.3.1-universal.apk
 ```
 
 Все APK проекта подписаны одним и тем же release-ключом.

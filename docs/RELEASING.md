@@ -1,8 +1,8 @@
 # Release pipeline
 
-Следующая публикация после 2.3.0 — **2.3.1** (если не будет отдельного решения
-об изменении номера). Релизы приложения собираются в GitHub Actions workflow
-`.github/workflows/release.yml`.
+Релиз **2.3.1** — первый, собранный и опубликованный через этот workflow.
+Релиз 2.3.0 был собран до его внедрения. Workflow `.github/workflows/release.yml`
+описывает сборку, подпись, аттестацию и публикацию.
 
 ## Как это работает
 
@@ -72,7 +72,8 @@ Remove-Item "$env:TEMP\release.keystore.b64"
 
 ## Проверка перед релизом
 
-1. Обновите версию во всех местах:
+1. Обновите версию во всех местах (при следующем релизе — **2.3.2**; для
+   первого релиза через этот workflow использована **2.3.1**):
    - `app/build.gradle`: `versionName` и `versionCode`;
    - `desktop/Cargo.toml`: `version` (и `desktop/Cargo.lock` после `cargo check`);
    - `desktop/src/app.rs`: `APP_VERSION`;
