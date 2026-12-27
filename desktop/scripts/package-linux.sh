@@ -11,7 +11,7 @@ name="ZapretDesyncDPI-$VERSION-linux-x64"
 stage="$ROOT/dist/$name"
 archive="$ROOT/dist/$name.tar.gz"
 
-[ -x "$BIN" ] || { echo "Desktop binary not found or not executable: $BIN" >&2; exit 1; }
+[ -f "$BIN" ] || { echo "Desktop binary not found: $BIN" >&2; exit 1; }
 for p in \
   "$ROOT/runtime/linux-x64/hev-socks5-tunnel" \
   "$ROOT/runtime/linux-x64/TgWsProxy" \

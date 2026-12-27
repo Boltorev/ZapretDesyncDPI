@@ -132,7 +132,7 @@ cargo build --release
 файлов. Проверить скачанный релиз можно так:
 
 ```sh
-VERSION=2.4.0   # подставьте версию релиза
+VERSION=2.3.1   # подставьте версию релиза
 sha256sum -c SHA256SUMS.txt
 gh attestation verify "ZapretDesyncDPI-${VERSION}-universal.apk" --repo Boltorev/ZapretDesyncDPI
 apksigner verify --print-certs "ZapretDesyncDPI-${VERSION}-universal.apk"

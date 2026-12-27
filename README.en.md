@@ -131,7 +131,7 @@ Releases built by the GitHub Actions `Release` workflow ship with
 Verify a downloaded release with:
 
 ```sh
-VERSION=2.4.0   # replace with the release version
+VERSION=2.3.1   # replace with the release version
 sha256sum -c SHA256SUMS.txt
 gh attestation verify "ZapretDesyncDPI-${VERSION}-universal.apk" --repo Boltorev/ZapretDesyncDPI
 apksigner verify --print-certs "ZapretDesyncDPI-${VERSION}-universal.apk"

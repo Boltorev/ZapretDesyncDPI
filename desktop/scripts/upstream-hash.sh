@@ -1,13 +1,20 @@
 # Shared SHA-256 verification helpers for desktop runtime downloads.
 # Source from POSIX shell scripts: . "$(dirname "$0")/upstream-hash.sh"
 
+if [ -n "${BASH_SOURCE:-}" ]; then
+    _upstream_hash_src="$BASH_SOURCE"
+else
+    _upstream_hash_src="$0"
+fi
+UPSTREAM_HASH_MANIFEST="$(CDPATH= cd -- "$(dirname -- "$_upstream_hash_src")" && pwd)/upstream-hashes.txt"
+unset _upstream_hash_src
+
 upstream_manifest() {
-    printf '%s\n' "$(cd "$(dirname "$0")" && pwd)/upstream-hashes.txt"
+    printf '%s\n' "$UPSTREAM_HASH_MANIFEST"
 }
 
 upstream_pinned_hash() {
     asset="$1"
-    manifest="$(upstream_manifest)"
     awk -v asset="$asset" '
         length($0) > 66 && substr($0, 65, 2) == "  " {
             name = substr($0, 67)
@@ -16,7 +23,7 @@ upstream_pinned_hash() {
                 exit
             }
         }
-    ' "$manifest"
+    ' "$UPSTREAM_HASH_MANIFEST"
 }
 
 upstream_sha256() {
@@ -33,7 +40,7 @@ upstream_verify() {
     asset="$2"
     expected="$(upstream_pinned_hash "$asset")"
     if [ -z "$expected" ]; then
-        echo "No pinned SHA-256 for '$asset' in $(upstream_manifest)" >&2
+        echo "No pinned SHA-256 for '$asset' in $UPSTREAM_HASH_MANIFEST" >&2
         exit 1
     fi
     if [ ! -f "$file" ]; then

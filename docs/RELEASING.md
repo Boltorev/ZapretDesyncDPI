@@ -1,6 +1,7 @@
 # Release pipeline
 
-Релизы приложения собираются в GitHub Actions workflow
+Следующая публикация после 2.3.0 — **2.3.1** (если не будет отдельного решения
+об изменении номера). Релизы приложения собираются в GitHub Actions workflow
 `.github/workflows/release.yml`.
 
 ## Как это работает
