@@ -408,4 +408,60 @@
     <string name="domains_count_whitelist">В белом списке: %1$d</string>
     <string name="domains_count_blacklist">В чёрном списке: %1$d</string>
     <string name="domains_saved_both">Сохранено: белый %1$d, чёрный %2$d</string>
+
+    <!-- AMOLED и расписание тем -->
+    <string name="theme_amoled">AMOLED</string>
+    <string name="theme_amoled_desc">Чистый чёрный фон для OLED и электро-синий акцент</string>
+    <string name="theme_schedule_title">Авто день/ночь</string>
+    <string name="theme_schedule_hint">Днём: %1$s · Ночью: %2$s</string>
+    <string name="theme_day_button">День: %1$s</string>
+    <string name="theme_night_button">Ночь: %1$s</string>
+    <string name="theme_choose_day">Дневная тема</string>
+    <string name="theme_choose_night">Ночная тема</string>
+
+    <!-- Проверка стратегии -->
+    <string name="strategy_check_button">Проверить стратегию</string>
+    <string name="strategy_check_need_vpn">Сначала включите обход (VPN), затем повторите проверку</string>
+    <string name="strategy_check_running">Проверяю…</string>
+    <string name="strategy_report_title">Проверка стратегии</string>
+    <string name="strategy_report_preset">Пресет: %1$s · движок: %2$s</string>
+    <string name="strategy_report_summary">Успешно: %1$d из %2$d · время: %3$d мс</string>
+    <string name="strategy_row_ok">OK</string>
+    <string name="strategy_row_fail">ошибка</string>
+    <string name="strategy_row_ms">%1$d мс</string>
+    <string name="strategy_row_http">HTTP %1$d</string>
+    <string name="strategy_rule_unknown">правило не определено</string>
+    <string name="strategy_report_empty">Нет данных</string>
+
+    <!-- Онбординг -->
+    <string name="onboarding_title">Быстрый старт</string>
+    <string name="onboarding_vpn_on">✓ Разрешение VPN уже выдано</string>
+    <string name="onboarding_vpn_off">• Разрешение VPN запросится при первом включении</string>
+    <string name="onboarding_notif_on">✓ Уведомления разрешены</string>
+    <string name="onboarding_notif_off">• Разрешите уведомления — статус будет виден в шторке</string>
+    <string name="onboarding_battery_on">✓ Оптимизация батареи отключена</string>
+    <string name="onboarding_battery_off">• Отключите оптимизацию батареи в Настройках</string>
+    <string name="onboarding_proxy_hint">• Telegram-прокси можно применить в разделе Telegram</string>
+    <string name="onboarding_start_vpn">Включить VPN</string>
+    <string name="onboarding_later">Позже</string>
+    <string name="onboarding_settings">Настройки</string>
+
+    <!-- Виджет -->
+    <string name="widget_label">ZapretDesyncDPI</string>
+    <string name="widget_description">Быстрое управление VPN и Telegram-прокси</string>
+    <string name="widget_vpn_title">VPN</string>
+    <string name="widget_proxy_title">Telegram</string>
+    <string name="widget_status_on">Работает</string>
+    <string name="widget_status_off">Выключен</string>
+    <string name="widget_status_starting">Запускается</string>
+    <string name="widget_status_stopping">Останавливается</string>
+    <string name="widget_status_error">Ошибка</string>
+
+    <!-- Поиск в настройках и журнал -->
+    <string name="settings_search_hint">Поиск по настройкам…</string>
+    <string name="settings_search_empty">Ничего не найдено</string>
+    <string name="log_tag_all">Все теги</string>
+    <string name="log_limit_title">ЖУРНАЛ</string>
+    <string name="log_limit_hint">Сколько последних записей хранить</string>
+    <string name="log_limit_format">%1$d записей</string>
 </resources>

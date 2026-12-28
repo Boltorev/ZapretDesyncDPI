@@ -178,6 +178,51 @@
         <item name="zpPowerBusyEnd">@color/ruby_power_busy_end</item>
     </style>
 
+
+    <!-- AMOLED: pure black background with an electric blue accent -->
+    <style name="Theme.ZapretDesyncDPI.Amoled" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/amoled_brand</item>
+        <item name="colorOnPrimary">@color/amoled_on_brand</item>
+        <item name="colorPrimaryContainer">@color/amoled_brand_container</item>
+        <item name="colorOnPrimaryContainer">@color/amoled_on_brand_container</item>
+        <item name="colorSurface">@color/amoled_surface</item>
+        <item name="colorOnSurface">@color/amoled_text_primary</item>
+        <item name="colorSurfaceVariant">@color/amoled_card</item>
+        <item name="colorOnSurfaceVariant">@color/amoled_text_secondary</item>
+        <item name="colorOutline">@color/amoled_outline</item>
+        <item name="android:colorBackground">@color/amoled_surface</item>
+        <item name="android:windowBackground">@color/amoled_surface</item>
+        <item name="android:statusBarColor">@color/amoled_brand_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="zpSurface">@color/amoled_surface</item>
+        <item name="zpCard">@color/amoled_card</item>
+        <item name="zpOutline">@color/amoled_outline</item>
+        <item name="zpTextPrimary">@color/amoled_text_primary</item>
+        <item name="zpTextSecondary">@color/amoled_text_secondary</item>
+        <item name="zpBrand">@color/amoled_brand</item>
+        <item name="zpBrandDark">@color/amoled_brand_dark</item>
+        <item name="zpBrandContainer">@color/amoled_brand_container</item>
+        <item name="zpOnBrandContainer">@color/amoled_on_brand_container</item>
+        <item name="zpStateOn">@color/amoled_state_on</item>
+        <item name="zpStateOff">@color/amoled_state_off</item>
+        <item name="zpStateBusy">@color/amoled_state_busy</item>
+        <item name="zpWarningBg">@color/amoled_warning_bg</item>
+        <item name="zpWarningStroke">@color/amoled_warning_stroke</item>
+        <item name="zpWarningText">@color/amoled_warning_text</item>
+        <item name="zpBadgeBg">@color/amoled_badge_bg</item>
+        <item name="zpBadgeText">@color/amoled_badge_text</item>
+        <item name="zpLogBg">@color/amoled_log_bg</item>
+        <item name="zpLogText">@color/amoled_log_text</item>
+        <item name="zpPowerOffStart">@color/amoled_power_off_start</item>
+        <item name="zpPowerOffEnd">@color/amoled_power_off_end</item>
+        <item name="zpPowerOnStart">@color/amoled_power_on_start</item>
+        <item name="zpPowerOnEnd">@color/amoled_power_on_end</item>
+        <item name="zpActiveText">@color/amoled_power_on_text</item>
+        <item name="zpPowerIcon">@color/white</item>
+        <item name="zpPowerBusyStart">@color/amoled_power_busy_start</item>
+        <item name="zpPowerBusyEnd">@color/amoled_power_busy_end</item>
+    </style>
+
     <!-- Закат -->
     <style name="Theme.ZapretDesyncDPI.Sunset" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/sunset_brand</item>

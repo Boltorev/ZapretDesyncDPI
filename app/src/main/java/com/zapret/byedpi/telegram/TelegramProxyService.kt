@@ -1317,6 +1317,10 @@ class TelegramProxyService : Service() {
             // Уведомления запрещены пользователем — прокси всё равно работает.
         } catch (_: Throwable) {
         }
+        try {
+            com.zapret.byedpi.widget.ZapretWidgetProvider.refresh(this)
+        } catch (_: Throwable) {
+        }
     }
 
     private fun startForegroundCompat() {

@@ -5,6 +5,7 @@ import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.widget.ArrayAdapter
 import android.widget.RadioButton
 import android.widget.TextView
 import android.widget.Toast
@@ -86,6 +87,7 @@ class SettingsActivity : ZapretActivity() {
 
         setupLanguageSection()
         setupPersonalizationSection()
+        setupScheduleSection()
 
         // Автозапуск: сохраняем сразу, отдельной кнопки не нужно.
         binding.swAutostartVpn.isChecked = Autostart.vpnEnabled()
@@ -107,6 +109,8 @@ class SettingsActivity : ZapretActivity() {
         }
 
         setupNetworkSection()
+        setupLogLimitSection()
+        setupSettingsSearch()
 
         binding.bottomNav.setOnItemSelectedListener { item ->
             BottomNavNavigator.navigate(this, R.id.nav_settings, item.itemId)
@@ -297,13 +301,146 @@ class SettingsActivity : ZapretActivity() {
                 card.strokeWidth = (2f * density).toInt().coerceAtLeast(2)
             }
             card.setOnClickListener {
-                if (theme.id == ThemeManager.currentId()) return@setOnClickListener
+                if (theme.id == ThemeManager.currentId() && !ThemeManager.scheduleEnabled()) {
+                    return@setOnClickListener
+                }
                 pendingScrollY = binding.settingsScroll.scrollY
                 ThemeManager.setTheme(this, theme.id)
                 recreate()
             }
             container.addView(row)
         }
+    }
+
+    private fun setupScheduleSection() {
+        updateScheduleUi()
+        binding.swThemeSchedule.setOnCheckedChangeListener { _, checked ->
+            if (checked == ThemeManager.scheduleEnabled()) return@setOnCheckedChangeListener
+            pendingScrollY = binding.settingsScroll.scrollY
+            ThemeManager.setSchedule(this, checked)
+            recreate()
+        }
+        binding.btnThemeDay.setOnClickListener { chooseScheduleTheme(true) }
+        binding.btnThemeNight.setOnClickListener { chooseScheduleTheme(false) }
+    }
+
+    private fun updateScheduleUi() {
+        val day = themeTitle(ThemeManager.dayThemeId())
+        val night = themeTitle(ThemeManager.nightThemeId())
+        binding.swThemeSchedule.isChecked = ThemeManager.scheduleEnabled()
+        binding.tvThemeScheduleHint.text = getString(R.string.theme_schedule_hint, day, night)
+        binding.btnThemeDay.text = getString(R.string.theme_day_button, day)
+        binding.btnThemeNight.text = getString(R.string.theme_night_button, night)
+    }
+
+    private fun themeTitle(id: String): String {
+        val option = ThemeManager.themes.firstOrNull { it.id == id }
+        return if (option != null) getString(option.titleRes) else id
+    }
+
+    private fun chooseScheduleTheme(day: Boolean) {
+        val current = if (day) ThemeManager.dayThemeId() else ThemeManager.nightThemeId()
+        val options = ThemeManager.themes
+        val labels = options.map { getString(it.titleRes) }.toTypedArray()
+        val checked = options.indexOfFirst { it.id == current }.coerceAtLeast(0)
+        AlertDialog.Builder(this)
+            .setTitle(if (day) R.string.theme_choose_day else R.string.theme_choose_night)
+            .setSingleChoiceItems(labels, checked) { dialog, which ->
+                dialog.dismiss()
+                val id = options[which].id
+                if (id == current) return@setSingleChoiceItems
+                ThemeManager.setScheduleTheme(this, day, id)
+                updateScheduleUi()
+                if (ThemeManager.scheduleEnabled()) {
+                    pendingScrollY = binding.settingsScroll.scrollY
+                    recreate()
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun setupLogLimitSection() {
+        val limits = intArrayOf(200, 500, 1000, 2000)
+        val labels = limits.map { getString(R.string.log_limit_format, it) }
+        binding.spLogLimit.adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_item,
+            labels
+        ).also {
+            it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        }
+        val current = AppLog.maxEntries()
+        val index = limits.indexOf(current).let { if (it >= 0) it else 1 }
+        binding.spLogLimit.setSelection(index, false)
+        binding.spLogLimit.onItemSelectedListener =
+            object : android.widget.AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(
+                    parent: android.widget.AdapterView<*>?,
+                    view: View?,
+                    position: Int,
+                    id: Long
+                ) {
+                    val limit = limits[position]
+                    if (limit != AppLog.maxEntries()) {
+                        AppLog.setMaxEntries(limit)
+                        AppLog.i(TAG, "Лимит журнала: $limit")
+                    }
+                }
+
+                override fun onNothingSelected(parent: android.widget.AdapterView<*>?) = Unit
+            }
+    }
+
+    private fun setupSettingsSearch() {
+        binding.etSettingsSearch.addTextChangedListener(
+            object : android.text.TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    filterSettings(s?.toString().orEmpty())
+                }
+                override fun afterTextChanged(s: android.text.Editable?) = Unit
+            }
+        )
+    }
+
+    private fun filterSettings(rawQuery: String) {
+        val query = rawQuery.trim().lowercase(Locale.getDefault())
+        val content = binding.settingsContent
+        var firstMatch: View? = null
+        var anyMatch = false
+        for (i in 0 until content.childCount) {
+            val child = content.getChildAt(i)
+            if (child !is MaterialCardView) continue
+            val matches = query.isEmpty() || cardSearchText(child).contains(query)
+            child.visibility = if (matches) View.VISIBLE else View.GONE
+            if (matches) {
+                anyMatch = true
+                if (query.isNotEmpty() && firstMatch == null) firstMatch = child
+            }
+        }
+        binding.tvSettingsNoResults.visibility =
+            if (query.isNotEmpty() && !anyMatch) View.VISIBLE else View.GONE
+        if (query.isNotEmpty() && firstMatch != null) {
+            val target = firstMatch
+            binding.settingsScroll.post {
+                binding.settingsScroll.smoothScrollTo(0, target.top.coerceAtLeast(0))
+            }
+        }
+    }
+
+    private fun cardSearchText(view: View): String {
+        val sb = StringBuilder()
+        fun collect(v: View) {
+            when (v) {
+                is TextView -> sb.append(v.text).append(' ')
+                is android.view.ViewGroup -> {
+                    for (i in 0 until v.childCount) collect(v.getChildAt(i))
+                }
+            }
+        }
+        collect(view)
+        return sb.toString().lowercase(Locale.getDefault())
     }
 
     /** Перезапускает обход, если он запущен: новые настройки читаются при старте. */

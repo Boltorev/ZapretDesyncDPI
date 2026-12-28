@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.zapret.byedpi.core.AppLog
 import com.zapret.byedpi.core.LocaleManager
 import com.zapret.byedpi.core.ThemeManager
+import com.zapret.byedpi.util.NotificationHelper
 
 /**
  * Базовая Activity: применяет выбранную тему до super.onCreate и следит,
@@ -24,6 +25,7 @@ open class ZapretActivity : AppCompatActivity() {
         LocaleManager.applyIfNeeded(this)
         if (appliedThemeId != ThemeManager.currentId()) {
             AppLog.i(TAG, "Тема изменилась — пересоздаём экран")
+            NotificationHelper.refreshActive(this)
             recreate()
         }
     }

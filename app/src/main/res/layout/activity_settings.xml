@@ -16,6 +16,7 @@
         android:fillViewport="true">
 
         <LinearLayout
+            android:id="@+id/settingsContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -38,6 +39,33 @@
                 android:text="@string/settings_subtitle"
                 android:textColor="?attr/zpTextSecondary"
                 android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/etSettingsSearch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="?attr/zpCard"
+                android:hint="@string/settings_search_hint"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:maxLines="1"
+                android:padding="12dp"
+                android:saveEnabled="false"
+                android:textColor="?attr/zpTextPrimary"
+                android:textColorHint="?attr/zpTextSecondary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvSettingsNoResults"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:gravity="center"
+                android:text="@string/settings_search_empty"
+                android:textColor="?attr/zpTextSecondary"
+                android:textSize="14sp"
+                android:visibility="gone" />
 
             <!-- Приложения и домены -->
             <com.google.android.material.card.MaterialCardView
@@ -195,6 +223,49 @@
                         android:textColor="?attr/zpTextSecondary"
                         android:textSize="13sp" />
 
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/swThemeSchedule"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:saveEnabled="false"
+                        android:text="@string/theme_schedule_title"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tvThemeScheduleHint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="?attr/zpTextSecondary"
+                        android:textSize="12sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnThemeDay"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:layout_weight="1"
+                            android:maxLines="1"
+                            android:textSize="12sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnThemeNight"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:maxLines="1"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
                     <LinearLayout
                         android:id="@+id/themeList"
                         android:layout_width="match_parent"
@@ -327,6 +398,47 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:text="@string/autostart_proxy" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Размер журнала -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                app:cardBackgroundColor="?attr/zpCard"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:strokeColor="?attr/zpOutline"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        style="@style/TextAppearance.Zapret.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/log_limit_title" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/log_limit_hint"
+                        android:textColor="?attr/zpTextSecondary"
+                        android:textSize="13sp" />
+
+                    <Spinner
+                        android:id="@+id/spLogLimit"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="?attr/zpCard"
+                        android:padding="8dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

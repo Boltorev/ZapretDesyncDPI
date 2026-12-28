@@ -530,6 +530,10 @@ object NotificationHelper {
             val problem = problemMessages[target] ?: continue
             postProblem(app, target, problem)
         }
+        try {
+            com.zapret.byedpi.widget.ZapretWidgetProvider.refresh(app)
+        } catch (_: Throwable) {
+        }
     }
 
     /** Убирает сообщение о проблеме (при выключении службы). */
@@ -567,6 +571,10 @@ object NotificationHelper {
         try {
             NotificationManagerCompat.from(context).notify(target.id, notification)
         } catch (_: SecurityException) {
+        }
+        try {
+            com.zapret.byedpi.widget.ZapretWidgetProvider.refresh(context)
+        } catch (_: Throwable) {
         }
     }
 

@@ -18,6 +18,9 @@ import com.zapret.byedpi.util.NotificationHelper
  */
 object ThemeManager {
     private const val KEY_THEME = "ui_theme"
+    private const val KEY_SCHEDULE = "ui_theme_schedule"
+    private const val KEY_DAY_THEME = "ui_theme_day"
+    private const val KEY_NIGHT_THEME = "ui_theme_night"
 
     data class ThemeOption(
         val id: String,
@@ -50,6 +53,12 @@ object ThemeManager {
             themeRes = R.style.Theme_ZapretDesyncDPI_Ruby,
             titleRes = R.string.theme_ruby,
             descriptionRes = R.string.theme_ruby_desc
+        ))
+        add(ThemeOption(
+            id = "amoled",
+            themeRes = R.style.Theme_ZapretDesyncDPI_Amoled,
+            titleRes = R.string.theme_amoled,
+            descriptionRes = R.string.theme_amoled_desc
         ))
         add(ThemeOption(
             id = "sunset",
@@ -86,8 +95,38 @@ object ThemeManager {
     }
 
     fun currentId(): String {
+        if (scheduleEnabled()) {
+            val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+            val scheduled = if (hour in 7..18) dayThemeId() else nightThemeId()
+            if (themes.any { it.id == scheduled }) return scheduled
+        }
         val stored = Prefs.getString(KEY_THEME, "default")
         return if (themes.any { it.id == stored }) stored else "default"
+    }
+
+    fun scheduleEnabled(): Boolean = Prefs.getBool(KEY_SCHEDULE, false)
+
+    fun dayThemeId(): String {
+        val stored = Prefs.getString(KEY_DAY_THEME, "default")
+        return if (themes.any { it.id == stored }) stored else "default"
+    }
+
+    fun nightThemeId(): String {
+        val stored = Prefs.getString(KEY_NIGHT_THEME, "midnight")
+        return if (themes.any { it.id == stored }) stored else "midnight"
+    }
+
+    fun setSchedule(context: Context, enabled: Boolean) {
+        Prefs.putBool(KEY_SCHEDULE, enabled)
+        AppLog.i(TAG, "Расписание день/ночь: ${if (enabled) "включено" else "выключено"}")
+        NotificationHelper.refreshActive(context)
+    }
+
+    fun setScheduleTheme(context: Context, day: Boolean, id: String) {
+        if (themes.none { it.id == id }) return
+        Prefs.putString(if (day) KEY_DAY_THEME else KEY_NIGHT_THEME, id)
+        AppLog.i(TAG, "${if (day) "Дневная" else "Ночная"} тема: $id")
+        NotificationHelper.refreshActive(context)
     }
 
     fun currentOption(): ThemeOption =
@@ -98,6 +137,7 @@ object ThemeManager {
     fun setTheme(context: Context, id: String) {
         if (themes.none { it.id == id }) return
         Prefs.putString(KEY_THEME, id)
+        Prefs.putBool(KEY_SCHEDULE, false)
         AppLog.i(TAG, "Тема оформления: $id")
         NotificationHelper.refreshActive(context)
     }

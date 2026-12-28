@@ -34,9 +34,10 @@ with no root required on Android and one-button startup.
 - **Telegram WS proxy** — local MTProto → WebSocket proxy with automatic
   channel selection (TLS 443 / HTTP 80), manual choice and protection against
   switching to a dead channel.
-- **UI in Russian, English and Chinese**, 8 color themes plus Material You
-  dynamic colors, logs with live network/DNS/proxy diagnostics,
-  report sharing/copying, settings and preset backup.
+- **UI in Russian, English and Chinese**, 9 color themes plus Material You
+  dynamic colors and a day/night schedule, home screen widget, logs with live
+  network/DNS/proxy diagnostics and a strategy check, log filters, settings
+  search, settings and preset backup.
 
 ## Download
 

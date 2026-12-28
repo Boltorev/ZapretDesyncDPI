@@ -63,8 +63,21 @@ data class LogEntry(
  * перерисовывается, а запись можно делать из любого потока.
  */
 object AppLog {
-    private const val MAX_ENTRIES = 500
+    const val KEY_MAX_ENTRIES = "log_max_entries"
+    const val DEFAULT_MAX_ENTRIES = 500
     private const val LOGCAT_PREFIX = "Zapret"
+
+    /** Сколько последних записей хранить (настраивается в Настройках). */
+    fun maxEntries(): Int =
+        Prefs.getString(KEY_MAX_ENTRIES, DEFAULT_MAX_ENTRIES.toString())
+            .toIntOrNull()
+            ?.coerceIn(100, 5000)
+            ?: DEFAULT_MAX_ENTRIES
+
+    fun setMaxEntries(limit: Int) {
+        Prefs.putString(KEY_MAX_ENTRIES, limit.coerceIn(100, 5000).toString())
+        _entries.update { current -> current.takeLast(maxEntries()) }
+    }
 
     private val _entries = MutableStateFlow<List<LogEntry>>(emptyList())
     val entries: StateFlow<List<LogEntry>> = _entries.asStateFlow()
@@ -94,7 +107,7 @@ object AppLog {
         )
 
         // takeLast не даёт журналу расти бесконечно.
-        _entries.update { current -> (current + entry).takeLast(MAX_ENTRIES) }
+        _entries.update { current -> (current + entry).takeLast(maxEntries()) }
 
         // Дублируем в Logcat для отладки через adb.
         // Android ограничивает тег 23 символами на старых версиях — подстрахуемся.

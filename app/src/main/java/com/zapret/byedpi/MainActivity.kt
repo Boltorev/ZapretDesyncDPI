@@ -43,6 +43,7 @@ import com.zapret.byedpi.nativebridge.HevBridge
 import com.zapret.byedpi.service.VpnController
 import com.zapret.byedpi.ui.BottomNavNavigator
 import com.zapret.byedpi.ui.PresetController
+import com.zapret.byedpi.ui.SettingsActivity
 import com.zapret.byedpi.ui.ZapretActivity
 import com.zapret.byedpi.util.LogExporter
 import kotlinx.coroutines.Dispatchers
@@ -79,6 +80,8 @@ class MainActivity : ZapretActivity() {
 
         /** Отладка/автотесты через adb: сразу включить VPN. */
         const val EXTRA_START_VPN = "zapret_start_vpn"
+
+        private const val KEY_ONBOARDING_DONE = "onboarding_done"
 
         /** Отладка/автотесты через adb: открыть Автопилот и запустить проверку. */
             }
@@ -194,6 +197,13 @@ class MainActivity : ZapretActivity() {
         binding.btnVpnConflictFix.setOnClickListener { openVpnSettings() }
 
         binding.btnFaq.setOnClickListener { showFaq() }
+
+        if (savedInstanceState == null &&
+            !intent.getBooleanExtra(EXTRA_START_VPN, false) &&
+            !com.zapret.byedpi.core.Prefs.getBool(KEY_ONBOARDING_DONE, false)
+        ) {
+            showOnboarding()
+        }
 
         /*
          * Автотесты через adb на устройствах, где shell не может
@@ -655,6 +665,37 @@ class MainActivity : ZapretActivity() {
                     " — он может мешать обходу и Telegram-прокси"
             )
         }
+    }
+
+    /** Первый запуск: короткий чек-лист что уже готово и что сделать. */
+    private fun showOnboarding() {
+        com.zapret.byedpi.core.Prefs.putBool(KEY_ONBOARDING_DONE, true)
+        val vpnGranted = try {
+            VpnService.prepare(this) == null
+        } catch (_: Throwable) {
+            false
+        }
+        val notifGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+        val batteryOk = PowerHelper.isIgnoringBatteryOptimizations(this)
+        val message = buildString {
+            appendLine(getString(if (vpnGranted) R.string.onboarding_vpn_on else R.string.onboarding_vpn_off))
+            appendLine(getString(if (notifGranted) R.string.onboarding_notif_on else R.string.onboarding_notif_off))
+            appendLine(getString(if (batteryOk) R.string.onboarding_battery_on else R.string.onboarding_battery_off))
+            append(getString(R.string.onboarding_proxy_hint))
+        }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.onboarding_title)
+            .setMessage(message)
+            .setPositiveButton(R.string.onboarding_start_vpn) { _, _ -> beginStartFlow() }
+            .setNeutralButton(R.string.onboarding_settings) { _, _ ->
+                startActivity(Intent(this, SettingsActivity::class.java))
+            }
+            .setNegativeButton(R.string.onboarding_later, null)
+            .show()
     }
 
     /** Открывает системный экран VPN, где сторонний VPN можно отключить. */

@@ -203,6 +203,35 @@
     <color name="rose_power_busy_start">#E3A23A</color>
     <color name="rose_power_busy_end">#8D5A0A</color>
 
+    <!-- AMOLED / чистый чёрный с электро-синим акцентом -->
+    <color name="amoled_surface">#000000</color>
+    <color name="amoled_card">#0A0B0E</color>
+    <color name="amoled_outline">#20232A</color>
+    <color name="amoled_text_primary">#F5F7FA</color>
+    <color name="amoled_text_secondary">#9AA3B2</color>
+    <color name="amoled_brand">#4C9AFF</color>
+    <color name="amoled_on_brand">#041A33</color>
+    <color name="amoled_brand_dark">#000000</color>
+    <color name="amoled_brand_container">#0D2038</color>
+    <color name="amoled_on_brand_container">#D6E8FF</color>
+    <color name="amoled_state_on">#3DDC97</color>
+    <color name="amoled_state_off">#FF6B7A</color>
+    <color name="amoled_state_busy">#F5C451</color>
+    <color name="amoled_warning_bg">#1D1708</color>
+    <color name="amoled_warning_stroke">#4A3B17</color>
+    <color name="amoled_warning_text">#F5D98B</color>
+    <color name="amoled_badge_bg">#0D1B2E</color>
+    <color name="amoled_badge_text">#A8CDFF</color>
+    <color name="amoled_log_bg">#000000</color>
+    <color name="amoled_log_text">#CFE3FF</color>
+    <color name="amoled_power_off_start">#8F3345</color>
+    <color name="amoled_power_off_end">#3A1018</color>
+    <color name="amoled_power_on_start">#4C9AFF</color>
+    <color name="amoled_power_on_end">#0B4FB3</color>
+    <color name="amoled_power_busy_start">#D9A63A</color>
+    <color name="amoled_power_busy_end">#6A4B0F</color>
+    <color name="amoled_power_on_text">#6CB4FF</color>
+
     <!-- Стандартная тема: градиенты главной кнопки -->
     <color name="power_off_start">#D34B46</color>
     <color name="power_off_end">#7E1E24</color>

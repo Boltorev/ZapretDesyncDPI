@@ -404,4 +404,60 @@
     <string name="domains_count_whitelist">白名单：%1$d</string>
     <string name="domains_count_blacklist">黑名单：%1$d</string>
     <string name="domains_saved_both">已保存：白名单 %1$d，黑名单 %2$d</string>
+
+    <!-- AMOLED 与主题日程 -->
+    <string name="theme_amoled">AMOLED</string>
+    <string name="theme_amoled_desc">纯黑 OLED 背景与电光蓝点缀</string>
+    <string name="theme_schedule_title">自动日/夜间主题</string>
+    <string name="theme_schedule_hint">白天：%1$s · 夜间：%2$s</string>
+    <string name="theme_day_button">白天：%1$s</string>
+    <string name="theme_night_button">夜间：%1$s</string>
+    <string name="theme_choose_day">白天主题</string>
+    <string name="theme_choose_night">夜间主题</string>
+
+    <!-- 策略检测 -->
+    <string name="strategy_check_button">检测策略</string>
+    <string name="strategy_check_need_vpn">请先开启绕过（VPN），然后再检测</string>
+    <string name="strategy_check_running">正在检测…</string>
+    <string name="strategy_report_title">策略检测</string>
+    <string name="strategy_report_preset">预设：%1$s · 引擎：%2$s</string>
+    <string name="strategy_report_summary">成功：%1$d/%2$d · 耗时：%3$d 毫秒</string>
+    <string name="strategy_row_ok">OK</string>
+    <string name="strategy_row_fail">失败</string>
+    <string name="strategy_row_ms">%1$d 毫秒</string>
+    <string name="strategy_row_http">HTTP %1$d</string>
+    <string name="strategy_rule_unknown">未识别规则</string>
+    <string name="strategy_report_empty">无数据</string>
+
+    <!-- 首次引导 -->
+    <string name="onboarding_title">快速开始</string>
+    <string name="onboarding_vpn_on">✓ 已授予 VPN 权限</string>
+    <string name="onboarding_vpn_off">• 首次开启时将请求 VPN 权限</string>
+    <string name="onboarding_notif_on">✓ 已允许通知</string>
+    <string name="onboarding_notif_off">• 允许通知后可在通知栏查看状态</string>
+    <string name="onboarding_battery_on">✓ 已关闭电池优化</string>
+    <string name="onboarding_battery_off">• 请在设置中关闭电池优化</string>
+    <string name="onboarding_proxy_hint">• 可在 Telegram 页面应用 Telegram 代理</string>
+    <string name="onboarding_start_vpn">开启 VPN</string>
+    <string name="onboarding_later">稍后</string>
+    <string name="onboarding_settings">设置</string>
+
+    <!-- 桌面小部件 -->
+    <string name="widget_label">ZapretDesyncDPI</string>
+    <string name="widget_description">快速控制 VPN 和 Telegram 代理</string>
+    <string name="widget_vpn_title">VPN</string>
+    <string name="widget_proxy_title">Telegram</string>
+    <string name="widget_status_on">运行中</string>
+    <string name="widget_status_off">已关闭</string>
+    <string name="widget_status_starting">启动中</string>
+    <string name="widget_status_stopping">停止中</string>
+    <string name="widget_status_error">错误</string>
+
+    <!-- 设置搜索与日志 -->
+    <string name="settings_search_hint">搜索设置…</string>
+    <string name="settings_search_empty">未找到结果</string>
+    <string name="log_tag_all">全部标签</string>
+    <string name="log_limit_title">日志</string>
+    <string name="log_limit_hint">保留最近日志条数</string>
+    <string name="log_limit_format">%1$d 条</string>
 </resources>

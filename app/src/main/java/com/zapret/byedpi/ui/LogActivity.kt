@@ -13,6 +13,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
+import com.google.android.material.chip.Chip
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
@@ -30,7 +31,9 @@ import com.zapret.byedpi.core.DiagnosticsReporter
 import com.zapret.byedpi.core.LogEntry
 import com.zapret.byedpi.core.LogLevel
 import com.zapret.byedpi.core.NetworkDiagnostics
+import com.zapret.byedpi.core.StrategyChecker
 import com.zapret.byedpi.core.ThemeManager
+import com.zapret.byedpi.core.VpnPhase
 import com.zapret.byedpi.core.VpnRuntime
 import com.zapret.byedpi.databinding.ActivityLogBinding
 import com.zapret.byedpi.telegram.TelegramRuntime
@@ -62,6 +65,8 @@ class LogActivity : ZapretActivity() {
     private var unseenNewEntries = false
     private var pendingNewEntries = false
     private var networkCallbackRegistered = false
+    private var selectedTag: String? = null
+    private var renderedTags: List<String> = emptyList()
 
     private val connectivityCallback = object : ConnectivityManager.NetworkCallback() {
         override fun onAvailable(network: Network) = requestDiagnosticsRefresh()
@@ -102,6 +107,7 @@ class LogActivity : ZapretActivity() {
         binding.btnClear.setOnClickListener { confirmClear() }
         binding.btnDiagnosticsCheck.setOnClickListener { runDiagnostics() }
         binding.btnCopyDiagnostics.setOnClickListener { copyDiagnostics() }
+        binding.btnCheckStrategy.setOnClickListener { runStrategyCheck() }
         binding.btnDiagnosticsDetails.setOnClickListener { showDiagnosticsDetails() }
         binding.btnShareLog.setOnClickListener { shareLog() }
         binding.btnNewLogs.setOnClickListener {
@@ -179,6 +185,7 @@ class LogActivity : ZapretActivity() {
                             previous.isNotEmpty() &&
                             (entries.size > previous.size ||
                                 entries.lastOrNull() != previous.lastOrNull())
+                        updateTagChips()
                         render()
                         pendingNewEntries = false
                     }
@@ -311,6 +318,73 @@ class LogActivity : ZapretActivity() {
         clipboard.setPrimaryClip(ClipData.newPlainText("ZapretDesyncDPI diagnostics", text))
     }
 
+    private fun runStrategyCheck() {
+        if (VpnRuntime.state.value.phase != VpnPhase.RUNNING) {
+            Toast.makeText(this, R.string.strategy_check_need_vpn, Toast.LENGTH_LONG).show()
+            return
+        }
+        binding.btnCheckStrategy.isEnabled = false
+        binding.btnCheckStrategy.text = getString(R.string.strategy_check_running)
+        lifecycleScope.launch {
+            val report = withContext(Dispatchers.IO) { StrategyChecker.run() }
+            if (isFinishing || isDestroyed) return@launch
+            binding.btnCheckStrategy.isEnabled = true
+            binding.btnCheckStrategy.text = getString(R.string.strategy_check_button)
+            showStrategyReport(report)
+        }
+    }
+
+    private fun formatStrategyReport(report: StrategyChecker.Report): String = buildString {
+        appendLine(getString(R.string.strategy_report_preset, report.preset, report.engine))
+        appendLine(
+            getString(
+                R.string.strategy_report_summary,
+                report.rows.count { it.ok },
+                report.rows.size,
+                report.elapsedMs
+            )
+        )
+        if (report.rows.isEmpty()) {
+            appendLine()
+            append(getString(R.string.strategy_report_empty))
+            return@buildString
+        }
+        appendLine()
+        for (row in report.rows) {
+            val status = if (row.ok) {
+                val http = row.httpCode?.let { getString(R.string.strategy_row_http, it) }
+                    ?: getString(R.string.strategy_row_ok)
+                "${getString(R.string.strategy_row_ok)} ($http, ${getString(R.string.strategy_row_ms, row.ms)})"
+            } else {
+                "${getString(R.string.strategy_row_fail)}: ${row.failure.orEmpty()} " +
+                    "(${getString(R.string.strategy_row_ms, row.ms)})"
+            }
+            val ruleText = buildString {
+                if (!row.rule.isNullOrBlank()) {
+                    append(row.rule)
+                    if (!row.primitives.isNullOrBlank()) append(' ').append(row.primitives)
+                } else {
+                    append(getString(R.string.strategy_rule_unknown))
+                }
+            }
+            appendLine("• ${row.host} — $status · $ruleText")
+        }
+        setLength(length - 1)
+    }
+
+    private fun showStrategyReport(report: StrategyChecker.Report) {
+        val text = formatStrategyReport(report)
+        AlertDialog.Builder(this)
+            .setTitle(R.string.strategy_report_title)
+            .setMessage(text)
+            .setNegativeButton(R.string.diagnostics_copy) { _, _ ->
+                copyToClipboard(text)
+                Toast.makeText(this, R.string.diagnostics_copied, Toast.LENGTH_SHORT).show()
+            }
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
+    }
+
     private fun showDiagnosticsDetails() {
         val snapshot = diagnostics
         if (snapshot == null) {
@@ -379,10 +453,37 @@ class LogActivity : ZapretActivity() {
         }
     }
 
+    private fun updateTagChips() {
+        val tags = allEntries.map { it.tag }.distinct().sorted()
+        if (tags == renderedTags) return
+        renderedTags = tags
+        if (selectedTag != null && selectedTag !in tags) selectedTag = null
+        binding.chipTags.removeAllViews()
+        addTagChip(null, getString(R.string.log_tag_all))
+        for (tag in tags) addTagChip(tag, tag)
+    }
+
+    private fun addTagChip(tag: String?, label: String) {
+        val chip = Chip(this).apply {
+            text = label
+            isCheckable = true
+            isChecked = tag == selectedTag
+            textSize = 12f
+            setOnCheckedChangeListener { _, checked ->
+                if (checked) {
+                    selectedTag = tag
+                    render()
+                }
+            }
+        }
+        binding.chipTags.addView(chip)
+    }
+
     private fun filteredEntries(): List<LogEntry> {
         val query = binding.etSearch.text?.toString()?.trim()?.lowercase().orEmpty()
         return allEntries.asSequence()
             .filter { levelFilter == null || it.level == levelFilter }
+            .filter { selectedTag == null || it.tag == selectedTag }
             .filter {
                 query.isEmpty() ||
                     it.tag.lowercase().contains(query) ||
@@ -394,7 +495,10 @@ class LogActivity : ZapretActivity() {
     private fun render() {
         val filtered = filteredEntries()
         val wasAtBottom = !binding.rvLog.canScrollVertically(1)
-        adapter.submit(filtered)
+        adapter.submit(
+            filtered,
+            binding.etSearch.text?.toString()?.trim().orEmpty()
+        )
         binding.tvCount.text = getString(
             R.string.log_count,
             filtered.size,
