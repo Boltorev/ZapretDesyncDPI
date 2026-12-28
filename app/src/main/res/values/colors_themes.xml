@@ -110,9 +110,9 @@
     <color name="sunset_log_text">#FFD6C9</color>
     <color name="sunset_power_off_start">#EE7354</color>
     <color name="sunset_power_off_end">#A33244</color>
-    <color name="sunset_power_on_start">#2A9D8F</color>
-    <color name="sunset_power_on_end">#145C55</color>
-    <color name="sunset_power_on_text">#1F7A70</color>
+    <color name="sunset_power_on_start">#E99A3A</color>
+    <color name="sunset_power_on_end">#B84A27</color>
+    <color name="sunset_power_on_text">#9C3F12</color>
     <color name="sunset_power_busy_start">#E3A23A</color>
     <color name="sunset_power_busy_end">#8D5A0A</color>
 
