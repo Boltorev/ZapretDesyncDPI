@@ -5,6 +5,7 @@ import android.content.Context
 import android.graphics.Color
 import androidx.appcompat.view.ContextThemeWrapper
 import com.zapret.byedpi.R
+import com.zapret.byedpi.util.NotificationHelper
 
 /**
  * Персонализация оформления: выбирает одну из встроенных тем.
@@ -85,10 +86,11 @@ object ThemeManager {
 
     fun themeRes(): Int = currentOption().themeRes
 
-    fun setTheme(id: String) {
+    fun setTheme(context: Context, id: String) {
         if (themes.none { it.id == id }) return
         Prefs.putString(KEY_THEME, id)
         AppLog.i(TAG, "Тема оформления: $id")
+        NotificationHelper.refreshActive(context)
     }
 
     fun apply(activity: Activity) {

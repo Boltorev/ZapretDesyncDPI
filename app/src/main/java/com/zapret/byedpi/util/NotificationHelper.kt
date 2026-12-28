@@ -145,7 +145,15 @@ object NotificationHelper {
         name: String,
         description: String
     ) {
-        if (manager.getNotificationChannel(id) != null) return
+        val existing = manager.getNotificationChannel(id)
+        if (existing != null) {
+            // Название/описание могли смениться вместе с языком интерфейса.
+            // Пользовательские важность/звук при этом не трогаем.
+            existing.name = name
+            existing.description = description
+            manager.createNotificationChannel(existing)
+            return
+        }
         // minSdk = 26, поэтому NotificationChannel доступен всегда.
         val channel = NotificationChannel(id, name, NotificationManager.IMPORTANCE_LOW).apply {
             this.description = description
@@ -164,7 +172,13 @@ object NotificationHelper {
         name: String,
         description: String
     ) {
-        if (manager.getNotificationChannel(id) != null) return
+        val existing = manager.getNotificationChannel(id)
+        if (existing != null) {
+            existing.name = name
+            existing.description = description
+            manager.createNotificationChannel(existing)
+            return
+        }
         // DEFAULT, а не LOW: о проблеме нужно узнать сразу.
         val channel = NotificationChannel(id, name, NotificationManager.IMPORTANCE_DEFAULT).apply {
             this.description = description
@@ -390,6 +404,7 @@ object NotificationHelper {
             .setSilent(true)
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
             .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setGroup(GROUP_PROXY)
             .setGroupSummary(true)
 
@@ -476,6 +491,44 @@ object NotificationHelper {
             manager.notify(target.problemId, builder.build())
         } catch (_: SecurityException) {
             // Уведомления запрещены — ничего не поделать.
+        }
+    }
+
+    /**
+     * Перекрашивает уже показанные уведомления после смены темы или языка.
+     * Заново публикует только те уведомления, которые реально есть в шторке
+     * или относятся к активной службе, поэтому лишних уведомлений не создаёт.
+     */
+    fun refreshActive(context: Context) {
+        val app = context
+        val manager = NotificationManagerCompat.from(app)
+        val shownIds = try {
+            manager.activeNotifications.map { it.id }.toSet()
+        } catch (_: Throwable) {
+            emptySet()
+        }
+        for (target in Target.values()) {
+            val active = isActive(target)
+            if (active || target.id in shownIds) {
+                val notification = when (target) {
+                    Target.VPN -> buildVpn(
+                        app,
+                        VpnRuntime.state.value,
+                        swipeable = !active
+                    )
+                    Target.PROXY -> buildProxy(
+                        app,
+                        TelegramRuntime.state.value,
+                        swipeable = !active
+                    )
+                }
+                try {
+                    manager.notify(target.id, notification)
+                } catch (_: SecurityException) {
+                }
+            }
+            val problem = problemMessages[target] ?: continue
+            postProblem(app, target, problem)
         }
     }
 

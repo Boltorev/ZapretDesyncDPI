@@ -556,6 +556,9 @@ default = [{ type = "split", pos = 1 }]"""
             return
         }
         updateNotification()
+        // Старое сообщение о проблеме больше не актуально: пользователь
+        // запускает обход заново. Если снова не выйдет — придёт новое.
+        NotificationHelper.clearProblem(this, NotificationHelper.Target.VPN)
         startNativeTunnel()
     }
 

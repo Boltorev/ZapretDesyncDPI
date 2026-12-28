@@ -25,6 +25,7 @@ import com.zapret.byedpi.core.VpnRuntime
 import com.zapret.byedpi.databinding.ActivitySettingsBinding
 import com.zapret.byedpi.service.VpnController
 import com.zapret.byedpi.telegram.TelegramPrefs
+import com.zapret.byedpi.util.NotificationHelper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -135,11 +136,14 @@ class SettingsActivity : ZapretActivity() {
 
     private fun doImport(uri: Uri) {
         lifecycleScope.launch {
+            val themeBefore = ThemeManager.currentId()
             val count = withContext(Dispatchers.IO) { SettingsBackup.import(this@SettingsActivity, uri) }
             if (count < 0) {
                 Toast.makeText(this@SettingsActivity, R.string.backup_import_fail, Toast.LENGTH_LONG).show()
                 return@launch
             }
+            val themeChanged = ThemeManager.currentId() != themeBefore
+            if (themeChanged) NotificationHelper.refreshActive(this@SettingsActivity)
             binding.swAutostartVpn.isChecked = Autostart.vpnEnabled()
             binding.swAutostartProxy.isChecked = Autostart.proxyEnabled()
             Toast.makeText(this@SettingsActivity, R.string.backup_import_ok, Toast.LENGTH_LONG).show()
@@ -151,6 +155,10 @@ class SettingsActivity : ZapretActivity() {
                 com.zapret.byedpi.core.VpnPhase.RUNNING
             ) {
                 VpnController.restartAsync(this@SettingsActivity)
+            }
+            if (themeChanged) {
+                pendingScrollY = binding.settingsScroll.scrollY
+                recreate()
             }
         }
     }
@@ -291,7 +299,7 @@ class SettingsActivity : ZapretActivity() {
             card.setOnClickListener {
                 if (theme.id == ThemeManager.currentId()) return@setOnClickListener
                 pendingScrollY = binding.settingsScroll.scrollY
-                ThemeManager.setTheme(theme.id)
+                ThemeManager.setTheme(this, theme.id)
                 recreate()
             }
             container.addView(row)
@@ -323,6 +331,10 @@ class SettingsActivity : ZapretActivity() {
             }
             val changed = tag != current
             LocaleManager.set(tag)
+            // Названия каналов и уже показанные уведомления — на новом языке.
+            val localized = LocaleManager.wrap(applicationContext)
+            NotificationHelper.createChannel(localized)
+            NotificationHelper.refreshActive(localized)
             Toast.makeText(this, R.string.language_saved, Toast.LENGTH_SHORT).show()
             if (changed) {
                 // Пересоздаём экран: attachBaseContext применит новую локаль.
