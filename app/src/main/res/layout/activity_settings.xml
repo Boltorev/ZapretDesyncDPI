@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface"
+    android:background="?attr/zpSurface"
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
@@ -27,7 +27,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/nav_settings"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/zpTextPrimary"
                 android:textSize="30sp"
                 android:textStyle="bold" />
 
@@ -35,7 +35,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/settings_subtitle"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/zpTextSecondary"
                 android:textSize="13sp" />
 
             <!-- Приложения и домены -->
@@ -43,10 +43,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="@color/card"
+                app:cardBackgroundColor="?attr/zpCard"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/outline"
+                app:strokeColor="?attr/zpOutline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -95,10 +95,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                app:cardBackgroundColor="@color/card"
+                app:cardBackgroundColor="?attr/zpCard"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/outline"
+                app:strokeColor="?attr/zpOutline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -118,7 +118,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:text="@string/language_hint"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/zpTextSecondary"
                         android:textSize="13sp" />
 
                     <RadioGroup
@@ -163,15 +163,55 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Персонализация: выбор темы оформления -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                app:cardBackgroundColor="?attr/zpCard"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:strokeColor="?attr/zpOutline"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        style="@style/TextAppearance.Zapret.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/personalization_title" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/personalization_hint"
+                        android:textColor="?attr/zpTextSecondary"
+                        android:textSize="13sp" />
+
+                    <LinearLayout
+                        android:id="@+id/themeList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
             <!-- Сеть и DNS -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                app:cardBackgroundColor="@color/card"
+                app:cardBackgroundColor="?attr/zpCard"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/outline"
+                app:strokeColor="?attr/zpOutline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -198,7 +238,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="@string/supercell_dns_hint"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/zpTextSecondary"
                         android:textSize="13sp" />
 
                     <TextView
@@ -206,7 +246,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:textColor="@color/text_primary"
+                        android:textColor="?attr/zpTextPrimary"
                         android:textSize="12sp" />
 
                     <com.google.android.material.button.MaterialButton
@@ -216,6 +256,14 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="@string/supercell_refresh" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/supercell_refresh_hint"
+                        android:textColor="?attr/zpTextSecondary"
+                        android:textSize="12sp" />
 
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/swProxyBypass"
@@ -229,7 +277,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="@string/proxy_bypass_hint"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/zpTextSecondary"
                         android:textSize="13sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -239,10 +287,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                app:cardBackgroundColor="@color/card"
+                app:cardBackgroundColor="?attr/zpCard"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/outline"
+                app:strokeColor="?attr/zpOutline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -262,7 +310,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:text="@string/autostart_hint"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/zpTextSecondary"
                         android:textSize="13sp" />
 
                     <com.google.android.material.materialswitch.MaterialSwitch
@@ -286,10 +334,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                app:cardBackgroundColor="@color/card"
+                app:cardBackgroundColor="?attr/zpCard"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/outline"
+                app:strokeColor="?attr/zpOutline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -309,7 +357,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:text="@string/backup_hint"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/zpTextSecondary"
                         android:textSize="13sp" />
 
                     <LinearLayout
@@ -344,7 +392,7 @@
                 android:layout_marginTop="18dp"
                 android:gravity="center"
                 android:text="@string/footer"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/zpTextSecondary"
                 android:textSize="11sp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
@@ -353,7 +401,7 @@
         android:id="@+id/bottomNav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/card"
+        android:background="?attr/zpCard"
         android:elevation="8dp"
         app:itemHorizontalTranslationEnabled="false"
         app:itemIconTint="@color/bottom_nav_item"

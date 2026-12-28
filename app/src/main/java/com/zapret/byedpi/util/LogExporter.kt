@@ -202,6 +202,20 @@ object LogExporter {
     }
 
     /**
+     * Сохраняет полный отчёт в cache/shared_logs и возвращает файл для
+     * отправки через FileProvider: так системное меню «Поделиться» всегда
+     * получает вложение, а не огромный текст, упирающийся в лимит Binder.
+     */
+    fun writeShareFile(context: Context): File {
+        val dir = File(context.cacheDir, "shared_logs")
+        if (!dir.exists()) dir.mkdirs()
+        dir.listFiles()?.forEach { it.delete() }
+        val file = File(dir, suggestFileName())
+        file.writeText(buildReport(context), Charsets.UTF_8)
+        return file
+    }
+
+    /**
      * Версия отчёта для отправки через «Поделиться»: ограничиваем размер,
      * чтобы не упереться в лимит Binder при передаче большого текста.
      */

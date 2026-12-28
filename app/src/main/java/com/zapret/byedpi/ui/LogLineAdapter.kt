@@ -1,5 +1,7 @@
 package com.zapret.byedpi.ui
 
+import com.zapret.byedpi.core.ThemeManager
+
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
@@ -39,13 +41,13 @@ class LogLineAdapter : RecyclerView.Adapter<LogLineAdapter.Holder>() {
         fun bind(entry: LogEntry) {
             binding.tvLogLine.text = entry.toDisplayLine()
             val color = when (entry.level) {
-                LogLevel.ERROR -> R.color.state_off
-                LogLevel.WARN -> R.color.state_busy
-                LogLevel.INFO -> R.color.log_text
-                LogLevel.DEBUG -> R.color.text_secondary
+                LogLevel.ERROR -> R.attr.zpStateOff
+                LogLevel.WARN -> R.attr.zpStateBusy
+                LogLevel.INFO -> R.attr.zpLogText
+                LogLevel.DEBUG -> R.attr.zpTextSecondary
             }
             binding.tvLogLine.setTextColor(
-                ContextCompat.getColor(binding.root.context, color)
+                ThemeManager.resolveColor(binding.root.context, color)
             )
         }
     }

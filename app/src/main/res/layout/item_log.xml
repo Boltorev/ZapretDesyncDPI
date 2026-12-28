@@ -6,5 +6,5 @@
     android:fontFamily="monospace"
     android:paddingTop="2dp"
     android:paddingBottom="2dp"
-    android:textColor="@color/log_text"
+    android:textColor="?attr/zpLogText"
     android:textSize="11sp" />

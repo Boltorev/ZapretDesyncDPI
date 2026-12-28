@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/surface"
+    android:background="?attr/zpSurface"
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
@@ -28,7 +28,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/telegram_title"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/zpTextPrimary"
                 android:textSize="30sp"
                 android:textStyle="bold" />
 
@@ -37,17 +37,17 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:text="@string/telegram_subtitle"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/zpTextSecondary"
                 android:textSize="13sp" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="@color/card"
+                app:cardBackgroundColor="?attr/zpCard"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/outline"
+                app:strokeColor="?attr/zpOutline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -68,7 +68,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:text="@string/telegram_status_off"
-                        android:textColor="@color/state_off"
+                        android:textColor="?attr/zpStateOff"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -79,7 +79,7 @@
                         android:layout_marginTop="4dp"
                         android:fontFamily="monospace"
                         android:textIsSelectable="true"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/zpTextSecondary"
                         android:textSize="11sp" />
 
                     <!-- Последнее событие прокси: смена канала, перезапуск, подсказка -->
@@ -88,7 +88,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/zpTextSecondary"
                         android:textSize="12sp"
                         android:visibility="gone"
                         tools:text="Канал переключён на Cloudflare HTTP 80, прокси перезапущен" />
@@ -102,7 +102,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:textColor="@color/state_busy"
+                        android:textColor="?attr/zpStateBusy"
                         android:textSize="12sp"
                         android:textStyle="bold"
                         android:visibility="gone"
@@ -120,7 +120,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/telegram_cf_hint"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/zpTextSecondary"
                         android:textSize="11sp" />
 
                     <com.google.android.material.button.MaterialButton
@@ -162,7 +162,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="@string/telegram_hint"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/zpTextSecondary"
                         android:textSize="12sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -171,10 +171,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                app:cardBackgroundColor="@color/card"
+                app:cardBackgroundColor="?attr/zpCard"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
-                app:strokeColor="@color/outline"
+                app:strokeColor="?attr/zpOutline"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -195,7 +195,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:text="@string/telegram_channel_unknown"
-                        android:textColor="@color/text_primary"
+                        android:textColor="?attr/zpTextPrimary"
                         android:textSize="14sp"
                         android:textStyle="bold"
                         tools:text="Сейчас: Cloudflare TLS 443" />
@@ -234,7 +234,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="@string/telegram_channel_auto_hint"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/zpTextSecondary"
                         android:textSize="11sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -245,7 +245,7 @@
                 android:layout_marginTop="18dp"
                 android:gravity="center"
                 android:text="@string/footer"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/zpTextSecondary"
                 android:textSize="11sp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
@@ -254,7 +254,7 @@
         android:id="@+id/bottomNav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/card"
+        android:background="?attr/zpCard"
         android:elevation="8dp"
         app:itemHorizontalTranslationEnabled="false"
         app:itemIconTint="@color/bottom_nav_item"

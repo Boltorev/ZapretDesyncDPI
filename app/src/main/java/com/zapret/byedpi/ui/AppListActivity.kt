@@ -17,7 +17,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-class AppListActivity : AppCompatActivity() {
+class AppListActivity : ZapretActivity() {
     override fun attachBaseContext(newBase: android.content.Context) {
         super.attachBaseContext(com.zapret.byedpi.core.LocaleManager.wrap(newBase))
     }

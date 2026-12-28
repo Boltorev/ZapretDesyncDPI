@@ -1,9 +1,14 @@
 package com.zapret.byedpi.ui
 
 import android.content.Intent
+import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Bundle
+import android.view.View
+import android.widget.RadioButton
+import android.widget.TextView
 import android.widget.Toast
+import com.google.android.material.card.MaterialCardView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -14,6 +19,7 @@ import com.zapret.byedpi.core.Autostart
 import com.zapret.byedpi.core.LocaleManager
 import com.zapret.byedpi.core.SettingsBackup
 import com.zapret.byedpi.core.SupercellDns
+import com.zapret.byedpi.core.ThemeManager
 import com.zapret.byedpi.core.VpnPhase
 import com.zapret.byedpi.core.VpnRuntime
 import com.zapret.byedpi.databinding.ActivitySettingsBinding
@@ -32,7 +38,7 @@ import java.util.Locale
  * Автозапуск по умолчанию выключен: пользователь сам отмечает, что поднимать
  * после перезагрузки — VPN, Telegram-прокси или и то и другое.
  */
-class SettingsActivity : AppCompatActivity() {
+class SettingsActivity : ZapretActivity() {
     override fun attachBaseContext(newBase: android.content.Context) {
         super.attachBaseContext(com.zapret.byedpi.core.LocaleManager.wrap(newBase))
     }
@@ -72,10 +78,12 @@ class SettingsActivity : AppCompatActivity() {
             startActivity(Intent(this, DomainListActivity::class.java))
         }
         binding.btnDiagnostics.setOnClickListener {
-            startActivity(Intent(this, DiagnosticsActivity::class.java))
+            // Проверка и диагностика теперь живут вместе с журналом.
+            startActivity(Intent(this, LogActivity::class.java))
         }
 
         setupLanguageSection()
+        setupPersonalizationSection()
 
         // Автозапуск: сохраняем сразу, отдельной кнопки не нужно.
         binding.swAutostartVpn.isChecked = Autostart.vpnEnabled()
@@ -220,6 +228,50 @@ class SettingsActivity : AppCompatActivity() {
                 getString(R.string.supercell_status_loaded, status.records, status.total)
         }
         binding.tvSupercellStatus.text = text
+    }
+
+    private fun setupPersonalizationSection() {
+        val container = binding.themeList
+        container.removeAllViews()
+        val density = resources.displayMetrics.density
+        val selectedId = ThemeManager.currentId()
+        for (theme in ThemeManager.themes) {
+            val row = layoutInflater.inflate(R.layout.item_theme_option, container, false)
+            val card = row as MaterialCardView
+            val swatchBg = row.findViewById<View>(R.id.swatchBg)
+            val swatchAccent = row.findViewById<View>(R.id.swatchAccent)
+            val name = row.findViewById<TextView>(R.id.tvThemeName)
+            val description = row.findViewById<TextView>(R.id.tvThemeDescription)
+            val radio = row.findViewById<RadioButton>(R.id.rbThemeChoice)
+
+            val surface = ThemeManager.resolveColorForTheme(this, theme.themeRes, R.attr.zpSurface)
+            val outline = ThemeManager.resolveColorForTheme(this, theme.themeRes, R.attr.zpOutline)
+            val brand = ThemeManager.resolveColorForTheme(this, theme.themeRes, R.attr.zpBrand)
+            swatchBg.background = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadius = 12f * density
+                setColor(surface)
+                setStroke((1f * density).toInt().coerceAtLeast(1), outline)
+            }
+            swatchAccent.background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(brand)
+            }
+            name.text = getString(theme.titleRes)
+            description.text = getString(theme.descriptionRes)
+            val selected = theme.id == selectedId
+            radio.isChecked = selected
+            if (selected) {
+                card.setStrokeColor(ThemeManager.resolveColor(this, R.attr.zpBrand))
+                card.strokeWidth = (2f * density).toInt().coerceAtLeast(2)
+            }
+            card.setOnClickListener {
+                if (theme.id == ThemeManager.currentId()) return@setOnClickListener
+                ThemeManager.setTheme(theme.id)
+                recreate()
+            }
+            container.addView(row)
+        }
     }
 
     /** Перезапускает обход, если он запущен: новые настройки читаются при старте. */

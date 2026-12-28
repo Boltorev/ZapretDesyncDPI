@@ -1,5 +1,7 @@
 package com.zapret.byedpi.ui
 
+import com.zapret.byedpi.core.ThemeManager
+
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
@@ -20,7 +22,7 @@ import com.zapret.byedpi.telegram.TelegramState
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 
-class TelegramActivity : AppCompatActivity() {
+class TelegramActivity : ZapretActivity() {
     override fun attachBaseContext(newBase: android.content.Context) {
         super.attachBaseContext(com.zapret.byedpi.core.LocaleManager.wrap(newBase))
     }
@@ -87,10 +89,10 @@ class TelegramActivity : AppCompatActivity() {
 
     private fun renderTelegram(state: TelegramState) {
         val color = when (state.phase) {
-            TelegramPhase.RUNNING -> R.color.state_on
-            TelegramPhase.STARTING -> R.color.state_busy
-            TelegramPhase.ERROR -> R.color.state_off
-            TelegramPhase.STOPPED -> R.color.text_secondary
+            TelegramPhase.RUNNING -> R.attr.zpStateOn
+            TelegramPhase.STARTING -> R.attr.zpStateBusy
+            TelegramPhase.ERROR -> R.attr.zpStateOff
+            TelegramPhase.STOPPED -> R.attr.zpTextSecondary
         }
         val status = when (state.phase) {
             TelegramPhase.RUNNING -> getString(R.string.telegram_status_running, state.port)
@@ -102,7 +104,7 @@ class TelegramActivity : AppCompatActivity() {
             TelegramPhase.STOPPED -> getString(R.string.telegram_status_off)
         }
         binding.tvTelegramStatus.text = status
-        binding.tvTelegramStatus.setTextColor(ContextCompat.getColor(this, color))
+        binding.tvTelegramStatus.setTextColor(ThemeManager.resolveColor(this, color))
 
         val secret = state.secret
         if (secret.isNullOrBlank()) {

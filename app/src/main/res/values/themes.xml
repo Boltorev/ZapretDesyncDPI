@@ -1,11 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!--
-      Р‘Р°Р·РѕРІР°СЏ С‚РµРјР° Material 3.
-      NoActionBar: СЃРІРѕР№ Р·Р°РіРѕР»РѕРІРѕРє РІ layout, Р±РµР· СЃРёСЃС‚РµРјРЅРѕРіРѕ ActionBar.
-      DayNight: СЃРІРµС‚Р»Р°СЏ/С‚С‘РјРЅР°СЏ С‚РµРјР° РІС‹Р±РёСЂР°РµС‚СЃСЏ СЃРёСЃС‚РµРјРѕР№.
-    -->
+    <!-- Базовая (стандартная) тема Material 3: как в приложении и раньше. -->
     <style name="Theme.ZapretDesyncDPI" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/brand_green</item>
         <item name="colorOnPrimary">@color/white</item>
@@ -20,17 +16,180 @@
         <item name="android:windowBackground">@color/surface</item>
         <item name="android:statusBarColor">@color/brand_dark</item>
         <item name="android:windowLightStatusBar">false</item>
+
+        <item name="zpSurface">@color/surface</item>
+        <item name="zpCard">@color/card</item>
+        <item name="zpOutline">@color/outline</item>
+        <item name="zpTextPrimary">@color/text_primary</item>
+        <item name="zpTextSecondary">@color/text_secondary</item>
+        <item name="zpBrand">@color/brand_green</item>
+        <item name="zpBrandDark">@color/brand_dark</item>
+        <item name="zpBrandContainer">@color/brand_green_container</item>
+        <item name="zpOnBrandContainer">@color/brand_on_container</item>
+        <item name="zpStateOn">@color/state_on</item>
+        <item name="zpStateOff">@color/state_off</item>
+        <item name="zpStateBusy">@color/state_busy</item>
+        <item name="zpWarningBg">@color/warning_bg</item>
+        <item name="zpWarningStroke">@color/warning_stroke</item>
+        <item name="zpWarningText">@color/warning_text</item>
+        <item name="zpBadgeBg">@color/badge_bg</item>
+        <item name="zpBadgeText">@color/badge_text</item>
+        <item name="zpLogBg">@color/log_bg</item>
+        <item name="zpLogText">@color/log_text</item>
+    </style>
+
+    <!-- Полночь -->
+    <style name="Theme.ZapretDesyncDPI.Midnight" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/midnight_brand</item>
+        <item name="colorOnPrimary">@color/midnight_on_brand</item>
+        <item name="colorPrimaryContainer">@color/midnight_brand_container</item>
+        <item name="colorOnPrimaryContainer">@color/midnight_on_brand_container</item>
+        <item name="colorSurface">@color/midnight_surface</item>
+        <item name="colorOnSurface">@color/midnight_text_primary</item>
+        <item name="colorSurfaceVariant">@color/midnight_card</item>
+        <item name="colorOnSurfaceVariant">@color/midnight_text_secondary</item>
+        <item name="colorOutline">@color/midnight_outline</item>
+        <item name="android:colorBackground">@color/midnight_surface</item>
+        <item name="android:windowBackground">@color/midnight_surface</item>
+        <item name="android:statusBarColor">@color/midnight_brand_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="zpSurface">@color/midnight_surface</item>
+        <item name="zpCard">@color/midnight_card</item>
+        <item name="zpOutline">@color/midnight_outline</item>
+        <item name="zpTextPrimary">@color/midnight_text_primary</item>
+        <item name="zpTextSecondary">@color/midnight_text_secondary</item>
+        <item name="zpBrand">@color/midnight_brand</item>
+        <item name="zpBrandDark">@color/midnight_brand_dark</item>
+        <item name="zpBrandContainer">@color/midnight_brand_container</item>
+        <item name="zpOnBrandContainer">@color/midnight_on_brand_container</item>
+        <item name="zpStateOn">@color/midnight_state_on</item>
+        <item name="zpStateOff">@color/midnight_state_off</item>
+        <item name="zpStateBusy">@color/midnight_state_busy</item>
+        <item name="zpWarningBg">@color/midnight_warning_bg</item>
+        <item name="zpWarningStroke">@color/midnight_warning_stroke</item>
+        <item name="zpWarningText">@color/midnight_warning_text</item>
+        <item name="zpBadgeBg">@color/midnight_badge_bg</item>
+        <item name="zpBadgeText">@color/midnight_badge_text</item>
+        <item name="zpLogBg">@color/midnight_log_bg</item>
+        <item name="zpLogText">@color/midnight_log_text</item>
+    </style>
+
+    <!-- Океан -->
+    <style name="Theme.ZapretDesyncDPI.Ocean" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/ocean_brand</item>
+        <item name="colorOnPrimary">@color/ocean_on_brand</item>
+        <item name="colorPrimaryContainer">@color/ocean_brand_container</item>
+        <item name="colorOnPrimaryContainer">@color/ocean_on_brand_container</item>
+        <item name="colorSurface">@color/ocean_surface</item>
+        <item name="colorOnSurface">@color/ocean_text_primary</item>
+        <item name="colorSurfaceVariant">@color/ocean_card</item>
+        <item name="colorOnSurfaceVariant">@color/ocean_text_secondary</item>
+        <item name="colorOutline">@color/ocean_outline</item>
+        <item name="android:colorBackground">@color/ocean_surface</item>
+        <item name="android:windowBackground">@color/ocean_surface</item>
+        <item name="android:statusBarColor">@color/ocean_brand_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="zpSurface">@color/ocean_surface</item>
+        <item name="zpCard">@color/ocean_card</item>
+        <item name="zpOutline">@color/ocean_outline</item>
+        <item name="zpTextPrimary">@color/ocean_text_primary</item>
+        <item name="zpTextSecondary">@color/ocean_text_secondary</item>
+        <item name="zpBrand">@color/ocean_brand</item>
+        <item name="zpBrandDark">@color/ocean_brand_dark</item>
+        <item name="zpBrandContainer">@color/ocean_brand_container</item>
+        <item name="zpOnBrandContainer">@color/ocean_on_brand_container</item>
+        <item name="zpStateOn">@color/ocean_state_on</item>
+        <item name="zpStateOff">@color/ocean_state_off</item>
+        <item name="zpStateBusy">@color/ocean_state_busy</item>
+        <item name="zpWarningBg">@color/ocean_warning_bg</item>
+        <item name="zpWarningStroke">@color/ocean_warning_stroke</item>
+        <item name="zpWarningText">@color/ocean_warning_text</item>
+        <item name="zpBadgeBg">@color/ocean_badge_bg</item>
+        <item name="zpBadgeText">@color/ocean_badge_text</item>
+        <item name="zpLogBg">@color/ocean_log_bg</item>
+        <item name="zpLogText">@color/ocean_log_text</item>
+    </style>
+
+    <!-- Закат -->
+    <style name="Theme.ZapretDesyncDPI.Sunset" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/sunset_brand</item>
+        <item name="colorOnPrimary">@color/sunset_on_brand</item>
+        <item name="colorPrimaryContainer">@color/sunset_brand_container</item>
+        <item name="colorOnPrimaryContainer">@color/sunset_on_brand_container</item>
+        <item name="colorSurface">@color/sunset_surface</item>
+        <item name="colorOnSurface">@color/sunset_text_primary</item>
+        <item name="colorSurfaceVariant">@color/sunset_card</item>
+        <item name="colorOnSurfaceVariant">@color/sunset_text_secondary</item>
+        <item name="colorOutline">@color/sunset_outline</item>
+        <item name="android:colorBackground">@color/sunset_surface</item>
+        <item name="android:windowBackground">@color/sunset_surface</item>
+        <item name="android:statusBarColor">@color/sunset_brand_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="zpSurface">@color/sunset_surface</item>
+        <item name="zpCard">@color/sunset_card</item>
+        <item name="zpOutline">@color/sunset_outline</item>
+        <item name="zpTextPrimary">@color/sunset_text_primary</item>
+        <item name="zpTextSecondary">@color/sunset_text_secondary</item>
+        <item name="zpBrand">@color/sunset_brand</item>
+        <item name="zpBrandDark">@color/sunset_brand_dark</item>
+        <item name="zpBrandContainer">@color/sunset_brand_container</item>
+        <item name="zpOnBrandContainer">@color/sunset_on_brand_container</item>
+        <item name="zpStateOn">@color/sunset_state_on</item>
+        <item name="zpStateOff">@color/sunset_state_off</item>
+        <item name="zpStateBusy">@color/sunset_state_busy</item>
+        <item name="zpWarningBg">@color/sunset_warning_bg</item>
+        <item name="zpWarningStroke">@color/sunset_warning_stroke</item>
+        <item name="zpWarningText">@color/sunset_warning_text</item>
+        <item name="zpBadgeBg">@color/sunset_badge_bg</item>
+        <item name="zpBadgeText">@color/sunset_badge_text</item>
+        <item name="zpLogBg">@color/sunset_log_bg</item>
+        <item name="zpLogText">@color/sunset_log_text</item>
+    </style>
+
+    <!-- Лаванда -->
+    <style name="Theme.ZapretDesyncDPI.Lavender" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/lavender_brand</item>
+        <item name="colorOnPrimary">@color/lavender_on_brand</item>
+        <item name="colorPrimaryContainer">@color/lavender_brand_container</item>
+        <item name="colorOnPrimaryContainer">@color/lavender_on_brand_container</item>
+        <item name="colorSurface">@color/lavender_surface</item>
+        <item name="colorOnSurface">@color/lavender_text_primary</item>
+        <item name="colorSurfaceVariant">@color/lavender_card</item>
+        <item name="colorOnSurfaceVariant">@color/lavender_text_secondary</item>
+        <item name="colorOutline">@color/lavender_outline</item>
+        <item name="android:colorBackground">@color/lavender_surface</item>
+        <item name="android:windowBackground">@color/lavender_surface</item>
+        <item name="android:statusBarColor">@color/lavender_brand_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="zpSurface">@color/lavender_surface</item>
+        <item name="zpCard">@color/lavender_card</item>
+        <item name="zpOutline">@color/lavender_outline</item>
+        <item name="zpTextPrimary">@color/lavender_text_primary</item>
+        <item name="zpTextSecondary">@color/lavender_text_secondary</item>
+        <item name="zpBrand">@color/lavender_brand</item>
+        <item name="zpBrandDark">@color/lavender_brand_dark</item>
+        <item name="zpBrandContainer">@color/lavender_brand_container</item>
+        <item name="zpOnBrandContainer">@color/lavender_on_brand_container</item>
+        <item name="zpStateOn">@color/lavender_state_on</item>
+        <item name="zpStateOff">@color/lavender_state_off</item>
+        <item name="zpStateBusy">@color/lavender_state_busy</item>
+        <item name="zpWarningBg">@color/lavender_warning_bg</item>
+        <item name="zpWarningStroke">@color/lavender_warning_stroke</item>
+        <item name="zpWarningText">@color/lavender_warning_text</item>
+        <item name="zpBadgeBg">@color/lavender_badge_bg</item>
+        <item name="zpBadgeText">@color/lavender_badge_text</item>
+        <item name="zpLogBg">@color/lavender_log_bg</item>
+        <item name="zpLogText">@color/lavender_log_text</item>
     </style>
 
     <!--
-      РњРµР»РєРёР№ Р·Р°РіРѕР»РѕРІРѕРє РєР°СЂС‚РѕС‡РєРё: В«РЎРћРЎРўРћРЇРќРР•В», В«Р–РЈР РќРђР›В» Рё С‚.Рї.
-      РќР°СЃР»РµРґСѓРµРј СЂР°Р·РјРµСЂ/С€СЂРёС„С‚ РѕС‚ Material 3, РјРµРЅСЏРµРј С†РІРµС‚ Рё С‚СЂРµРєРёРЅРі.
+      Мелкий заголовок карточки: «СОСТОЯНИЕ», «ЖУРНАЛ» и т.п.
+      Наследуем размер/шрифт от Material 3, меняем цвет и трекинг.
     -->
     <style name="TextAppearance.Zapret.Label" parent="TextAppearance.Material3.LabelSmall">
         <item name="android:textAllCaps">true</item>
         <item name="android:letterSpacing">0.12</item>
-        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textColor">?attr/zpTextSecondary</item>
     </style>
 
 </resources>
-

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Цвета, которые меняются выбранной темой оформления. -->
+    <attr name="zpSurface" format="color" />
+    <attr name="zpCard" format="color" />
+    <attr name="zpOutline" format="color" />
+    <attr name="zpTextPrimary" format="color" />
+    <attr name="zpTextSecondary" format="color" />
+    <attr name="zpBrand" format="color" />
+    <attr name="zpBrandDark" format="color" />
+    <attr name="zpBrandContainer" format="color" />
+    <attr name="zpOnBrandContainer" format="color" />
+    <attr name="zpStateOn" format="color" />
+    <attr name="zpStateOff" format="color" />
+    <attr name="zpStateBusy" format="color" />
+    <attr name="zpWarningBg" format="color" />
+    <attr name="zpWarningStroke" format="color" />
+    <attr name="zpWarningText" format="color" />
+    <attr name="zpBadgeBg" format="color" />
+    <attr name="zpBadgeText" format="color" />
+    <attr name="zpLogBg" format="color" />
+    <attr name="zpLogText" format="color" />
+</resources>

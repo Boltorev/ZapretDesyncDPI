@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Полночь / Midnight -->
+    <color name="midnight_surface">#080B14</color>
+    <color name="midnight_card">#111827</color>
+    <color name="midnight_outline">#25324A</color>
+    <color name="midnight_text_primary">#F1F5FF</color>
+    <color name="midnight_text_secondary">#94A3C4</color>
+    <color name="midnight_brand">#8B7CFF</color>
+    <color name="midnight_on_brand">#090C16</color>
+    <color name="midnight_brand_dark">#050812</color>
+    <color name="midnight_brand_container">#1D2442</color>
+    <color name="midnight_on_brand_container">#E4DEFF</color>
+    <color name="midnight_state_on">#5EEAD4</color>
+    <color name="midnight_state_off">#FB7185</color>
+    <color name="midnight_state_busy">#FBBF24</color>
+    <color name="midnight_warning_bg">#2A2110</color>
+    <color name="midnight_warning_stroke">#5C4A1D</color>
+    <color name="midnight_warning_text">#FDE68A</color>
+    <color name="midnight_badge_bg">#1A2340</color>
+    <color name="midnight_badge_text">#B9C8FF</color>
+    <color name="midnight_log_bg">#050810</color>
+    <color name="midnight_log_text">#C7D2FE</color>
+
+    <!-- Океан / Ocean -->
+    <color name="ocean_surface">#061820</color>
+    <color name="ocean_card">#0B2631</color>
+    <color name="ocean_outline">#184251</color>
+    <color name="ocean_text_primary">#E6F8FA</color>
+    <color name="ocean_text_secondary">#8FB8C2</color>
+    <color name="ocean_brand">#2DD4BF</color>
+    <color name="ocean_on_brand">#042F2E</color>
+    <color name="ocean_brand_dark">#031018</color>
+    <color name="ocean_brand_container">#103A44</color>
+    <color name="ocean_on_brand_container">#CFFAFE</color>
+    <color name="ocean_state_on">#34D399</color>
+    <color name="ocean_state_off">#FB7185</color>
+    <color name="ocean_state_busy">#FBBF24</color>
+    <color name="ocean_warning_bg">#2B2410</color>
+    <color name="ocean_warning_stroke">#5C4A1D</color>
+    <color name="ocean_warning_text">#FDE68A</color>
+    <color name="ocean_badge_bg">#0E303B</color>
+    <color name="ocean_badge_text">#A5F3FC</color>
+    <color name="ocean_log_bg">#031015</color>
+    <color name="ocean_log_text">#A7F3D0</color>
+
+    <!-- Закат / Sunset -->
+    <color name="sunset_surface">#FFF6F0</color>
+    <color name="sunset_card">#FFFFFF</color>
+    <color name="sunset_outline">#F2D8CC</color>
+    <color name="sunset_text_primary">#2A1610</color>
+    <color name="sunset_text_secondary">#8B6255</color>
+    <color name="sunset_brand">#E76F51</color>
+    <color name="sunset_on_brand">#FFFFFF</color>
+    <color name="sunset_brand_dark">#7A2E1F</color>
+    <color name="sunset_brand_container">#FFE0D4</color>
+    <color name="sunset_on_brand_container">#4A180D</color>
+    <color name="sunset_state_on">#2A9D8F</color>
+    <color name="sunset_state_off">#D64545</color>
+    <color name="sunset_state_busy">#D98E04</color>
+    <color name="sunset_warning_bg">#FFF3D6</color>
+    <color name="sunset_warning_stroke">#F0C97A</color>
+    <color name="sunset_warning_text">#664500</color>
+    <color name="sunset_badge_bg">#FFE6DC</color>
+    <color name="sunset_badge_text">#9C3D27</color>
+    <color name="sunset_log_bg">#24130E</color>
+    <color name="sunset_log_text">#FFD6C9</color>
+
+    <!-- Лаванда / Lavender -->
+    <color name="lavender_surface">#F7F4FF</color>
+    <color name="lavender_card">#FFFFFF</color>
+    <color name="lavender_outline">#E4DBF8</color>
+    <color name="lavender_text_primary">#211832</color>
+    <color name="lavender_text_secondary">#776890</color>
+    <color name="lavender_brand">#7C5CFF</color>
+    <color name="lavender_on_brand">#FFFFFF</color>
+    <color name="lavender_brand_dark">#38286F</color>
+    <color name="lavender_brand_container">#EBE3FF</color>
+    <color name="lavender_on_brand_container">#2A1B5A</color>
+    <color name="lavender_state_on">#2E9D72</color>
+    <color name="lavender_state_off">#D64B6A</color>
+    <color name="lavender_state_busy">#D08A1F</color>
+    <color name="lavender_warning_bg">#FFF5D9</color>
+    <color name="lavender_warning_stroke">#EFD38D</color>
+    <color name="lavender_warning_text">#644800</color>
+    <color name="lavender_badge_bg">#EFE7FF</color>
+    <color name="lavender_badge_text">#5936B8</color>
+    <color name="lavender_log_bg">#19142D</color>
+    <color name="lavender_log_text">#DDD3FF</color>
+</resources>

@@ -20,7 +20,7 @@ import kotlinx.coroutines.launch
  *  - белый список — домены, для которых применяется обход DPI;
  *  - чёрный список — домены без desync (приоритетнее белого).
  */
-class DomainListActivity : AppCompatActivity() {
+class DomainListActivity : ZapretActivity() {
     override fun attachBaseContext(newBase: android.content.Context) {
         super.attachBaseContext(com.zapret.byedpi.core.LocaleManager.wrap(newBase))
     }

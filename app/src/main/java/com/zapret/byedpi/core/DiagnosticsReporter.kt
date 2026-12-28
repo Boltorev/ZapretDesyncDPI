@@ -13,14 +13,20 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Человекочитаемая сводка для экрана «Проверка и диагностика».
- * Не заменяет полный отчёт LogExporter, но отвечает на главные вопросы:
- * есть ли сеть, какой DNS/Private DNS, поднят ли VPN, загружены ли адреса
- * Null's Proxy и что сейчас делает Telegram WS-прокси.
+ * Сводка для карточки «Проверка и диагностика» на экране журнала.
+ * Короткие строки видны сразу, подробности открываются кнопкой «Подробнее».
  */
 object DiagnosticsReporter {
 
-    fun build(context: Context, check: NetworkDiagnostics.Report): String {
+    data class Snapshot(
+        val ok: Boolean,
+        val statusTitle: String,
+        val summary: List<String>,
+        val warnings: List<String>,
+        val details: String
+    )
+
+    fun collect(context: Context, check: NetworkDiagnostics.Report): Snapshot {
         val state = VpnRuntime.state.value
         val telegram = TelegramRuntime.state.value
         val supercell = SupercellDns.status()
@@ -28,6 +34,50 @@ object DiagnosticsReporter {
         val physical = NetworkDiagnostics.physicalNetworks(context)
         val privateDnsMode = readSetting(context, "private_dns_mode")
         val privateDnsSpecifier = readSetting(context, "private_dns_specifier")
+        val hasInternet = NetworkDiagnostics.hasInternet(context)
+        val vpnLabel = vpnPhaseLabel(state.phase)
+        val tgLabel = telegramPhaseLabel(telegram.phase)
+        val netLabel = when (check.network) {
+            "wifi" -> "Wi-Fi"
+            "cellular" -> "мобильный интернет"
+            "ethernet" -> "Ethernet"
+            "vpn" -> "VPN"
+            "none" -> "нет сети"
+            else -> check.network
+        }
+        val dnsOk = check.dns.startsWith("ok")
+        val warnings = buildList {
+            if (!check.ok) add("Проверка сети/DNS не пройдена: ${check.dns}")
+            if (!hasInternet) add("Нет подключения к интернету.")
+            if (!supercell.enabled && SupercellDns.hasInstalledGame(context)) {
+                add("Найдена игра Supercell, но DNS-подмена выключена.")
+            }
+            if (supercell.enabled && !supercell.complete) {
+                add("Загружены не все записи DNS Supercell (${supercell.records} из ${supercell.total}).")
+            }
+            if (privateDnsMode == "hostname" && privateDnsSpecifier.isNotBlank() &&
+                !privateDnsSpecifier.equals(SupercellDns.SERVER, ignoreCase = true)
+            ) {
+                add("Строгий Private DNS ($privateDnsSpecifier) может обходить перехват DNS Supercell.")
+            }
+            if (state.phase == VpnPhase.ERROR) {
+                add("VPN: ${state.errorMessage ?: "ошибка"}")
+            }
+            if (telegram.phase == com.zapret.byedpi.telegram.TelegramPhase.ERROR) {
+                add("Telegram WS-прокси: ${telegram.error ?: "ошибка"}")
+            }
+        }
+        val statusTitle = when {
+            !check.ok || !hasInternet -> "Есть проблема"
+            warnings.isNotEmpty() -> "Работает, есть замечания"
+            else -> "Всё работает"
+        }
+        val summary = listOf(
+            "Сеть: $netLabel · DNS: ${if (dnsOk) "OK" else "проблема"} · интернет: ${if (hasInternet) "есть" else "нет"}",
+            "VPN: $vpnLabel · TUN: ${state.tunName ?: "—"} · Supercell DNS: ${supercell.records}/${supercell.total}",
+            "Telegram: $tgLabel · ${telegram.channel ?: "канал не выбран"}${if (telegram.probing) " (подбор)" else ""}"
+        )
+
         val hevStats = try {
             HevBridge.statsOrNull()
         } catch (_: Throwable) {
@@ -38,8 +88,7 @@ object DiagnosticsReporter {
         } catch (_: Throwable) {
             null
         }
-
-        return buildString {
+        val details = buildString {
             appendLine("Проверка ZapretDesyncDPI")
             appendLine("Версия: ${appVersion()}")
             appendLine("Время: ${formatTime(System.currentTimeMillis())}")
@@ -48,10 +97,10 @@ object DiagnosticsReporter {
 
             appendLine("СЕТЬ")
             appendLine("  Итог проверки: ${if (check.ok) "OK" else "ЕСТЬ ПРОБЛЕМА"}")
-            appendLine("  Сеть: ${check.network}")
+            appendLine("  Сеть: $netLabel")
             appendLine("  DNS-тест: ${check.dns}")
             appendLine("  Маршрут: ${check.route}")
-            appendLine("  Интернет: ${if (NetworkDiagnostics.hasInternet(context)) "есть" else "НЕТ"}")
+            appendLine("  Интернет: ${if (hasInternet) "есть" else "НЕТ"}")
             if (physical.isEmpty()) {
                 appendLine("  Физические сети: нет")
             } else {
@@ -64,8 +113,10 @@ object DiagnosticsReporter {
                     )
                 }
             }
-            appendLine("  Private DNS: ${privateDnsMode.ifBlank { "не задан" }}" +
-                if (privateDnsSpecifier.isNotBlank()) " ($privateDnsSpecifier)" else "")
+            appendLine(
+                "  Private DNS: ${privateDnsMode.ifBlank { "не задан" }}" +
+                    if (privateDnsSpecifier.isNotBlank()) " ($privateDnsSpecifier)" else ""
+            )
             appendLine()
 
             appendLine("VPN")
@@ -74,16 +125,8 @@ object DiagnosticsReporter {
             appendLine("  Движок: ${state.engineLabel ?: "—"}")
             appendLine("  TUN: ${state.tunName ?: "—"}")
             appendLine("  SOCKS5: ${EngineConfig.SOCKS_HOST}:${EngineConfig.SOCKS_PORT}")
-            if (state.errorMessage.isNullOrBlank()) {
-                appendLine("  Ошибка: нет")
-            } else {
-                appendLine("  Ошибка: ${state.errorMessage}")
-            }
-            if (state.lastEvent.isNullOrBlank()) {
-                appendLine("  Событие: —")
-            } else {
-                appendLine("  Событие: ${state.lastEvent}")
-            }
+            appendLine("  Ошибка: ${state.errorMessage ?: "нет"}")
+            appendLine("  Событие: ${state.lastEvent ?: "—"}")
             val nativeRunning = try {
                 NativeEngine.nativeIsRunning() != 0
             } catch (_: Throwable) {
@@ -99,9 +142,7 @@ object DiagnosticsReporter {
                 // Нативный движок мог ещё не загрузиться.
             }
             if (hevStats != null && hevStats.size >= 4) {
-                appendLine(
-                    "  TUN трафик: tx=${hevStats[1]} байт, rx=${hevStats[3]} байт"
-                )
+                appendLine("  TUN трафик: tx=${hevStats[1]} байт, rx=${hevStats[3]} байт")
             } else {
                 appendLine("  TUN трафик: нет данных")
             }
@@ -117,24 +158,8 @@ object DiagnosticsReporter {
             } else {
                 appendLine("  Обновлено: ещё не загружалось")
             }
-            if (supercellRecords.isNotEmpty()) {
-                for ((host, ips) in supercellRecords) {
-                    appendLine("    • $host -> ${ips.joinToString()}")
-                }
-            }
-            if (!supercell.enabled && SupercellDns.hasInstalledGame(context)) {
-                appendLine("  ⚠ Найдена игра Supercell, но DNS-подмена выключена.")
-            }
-            if (supercell.enabled && !supercell.complete) {
-                appendLine("  ⚠ Загружены не все записи — нажмите «Обновить DNS» в настройках.")
-            }
-            if (privateDnsMode == "hostname" && privateDnsSpecifier.isNotBlank() &&
-                !privateDnsSpecifier.equals(SupercellDns.SERVER, ignoreCase = true)
-            ) {
-                appendLine(
-                    "  ⚠ Строгий Private DNS ($privateDnsSpecifier) может обходить " +
-                        "встроенный DNS-перехват Supercell."
-                )
+            for ((host, ips) in supercellRecords) {
+                appendLine("    • $host -> ${ips.joinToString()}")
             }
             if (privateDnsMode == "hostname" &&
                 privateDnsSpecifier.equals(SupercellDns.SERVER, ignoreCase = true)
@@ -149,7 +174,10 @@ object DiagnosticsReporter {
             appendLine("  Канал: ${telegram.channel ?: "—"}${if (telegram.probing) " (подбор)" else ""}")
             appendLine("  Ошибка: ${telegram.error ?: "нет"}")
             appendLine("  Событие: ${telegram.lastEvent ?: "—"}")
-            appendLine("  Через обход: ${if (TelegramPrefs.viaBypass()) "да" else "нет"}; CF: ${if (TelegramPrefs.cfEnabled()) "да" else "нет"}")
+            appendLine(
+                "  Через обход: ${if (TelegramPrefs.viaBypass()) "да" else "нет"}; " +
+                    "CF: ${if (TelegramPrefs.cfEnabled()) "да" else "нет"}"
+            )
             appendLine(
                 "  Запомненный канал: Wi-Fi=${channelPref(TelegramPrefs.NET_WIFI)}, " +
                     "мобильный=${channelPref(TelegramPrefs.NET_CELL)}"
@@ -158,9 +186,37 @@ object DiagnosticsReporter {
                 appendLine("  Статистика: $tgStats")
             }
             appendLine()
-            appendLine("Полный отчёт с логами — кнопка «Поделиться логом».")
+            if (warnings.isNotEmpty()) {
+                appendLine("ЗАМЕЧАНИЯ")
+                for (warning in warnings) appendLine("  • $warning")
+            } else {
+                appendLine("ЗАМЕЧАНИЙ НЕТ")
+            }
         }
+        return Snapshot(
+            ok = check.ok && hasInternet && warnings.isEmpty(),
+            statusTitle = statusTitle,
+            summary = summary,
+            warnings = warnings,
+            details = details
+        )
     }
+
+    private fun vpnPhaseLabel(phase: VpnPhase): String = when (phase) {
+        VpnPhase.RUNNING -> "работает"
+        VpnPhase.STARTING -> "запускается"
+        VpnPhase.STOPPING -> "останавливается"
+        VpnPhase.ERROR -> "ошибка"
+        VpnPhase.STOPPED -> "остановлен"
+    }
+
+    private fun telegramPhaseLabel(phase: com.zapret.byedpi.telegram.TelegramPhase): String =
+        when (phase) {
+            com.zapret.byedpi.telegram.TelegramPhase.RUNNING -> "работает"
+            com.zapret.byedpi.telegram.TelegramPhase.STARTING -> "запускается"
+            com.zapret.byedpi.telegram.TelegramPhase.ERROR -> "ошибка"
+            com.zapret.byedpi.telegram.TelegramPhase.STOPPED -> "остановлен"
+        }
 
     private fun readSetting(context: Context, key: String): String = try {
         Settings.Global.getString(context.contentResolver, key) ?: ""

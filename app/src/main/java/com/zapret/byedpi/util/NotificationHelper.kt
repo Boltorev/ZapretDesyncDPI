@@ -1,5 +1,7 @@
 package com.zapret.byedpi.util
 
+import com.zapret.byedpi.core.ThemeManager
+
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -252,9 +254,9 @@ object NotificationHelper {
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_shield)
             .setColor(
-                ContextCompat.getColor(
+                ThemeManager.resolveColor(
                     context,
-                    if (state.phase == VpnPhase.ERROR) R.color.state_off else R.color.brand_green
+                    if (state.phase == VpnPhase.ERROR) R.attr.zpStateOff else R.attr.zpBrand
                 )
             )
             .setContentTitle(context.getString(R.string.app_name))
@@ -378,9 +380,9 @@ object NotificationHelper {
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setSmallIcon(R.drawable.ic_nav_logs)
             .setColor(
-                ContextCompat.getColor(
+                ThemeManager.resolveColor(
                     context,
-                    if (state.phase == TelegramPhase.ERROR) R.color.state_off else R.color.brand_green
+                    if (state.phase == TelegramPhase.ERROR) R.attr.zpStateOff else R.attr.zpBrand
                 )
             )
             .setContentIntent(openPending)
@@ -451,7 +453,7 @@ object NotificationHelper {
             .setSmallIcon(
                 if (target == Target.VPN) R.drawable.ic_stat_shield else R.drawable.ic_nav_logs
             )
-            .setColor(ContextCompat.getColor(context, R.color.state_off))
+            .setColor(ThemeManager.resolveColor(context, R.attr.zpStateOff))
             .setContentTitle(title)
             .setContentText(message)
             .setStyle(NotificationCompat.BigTextStyle().bigText(message))

@@ -1,5 +1,7 @@
 package com.zapret.byedpi
 
+import com.zapret.byedpi.core.ThemeManager
+
 import android.Manifest
 import android.app.Activity
 import android.content.Intent
@@ -39,6 +41,7 @@ import com.zapret.byedpi.nativebridge.HevBridge
 import com.zapret.byedpi.service.VpnController
 import com.zapret.byedpi.ui.BottomNavNavigator
 import com.zapret.byedpi.ui.PresetController
+import com.zapret.byedpi.ui.ZapretActivity
 import com.zapret.byedpi.util.LogExporter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -63,7 +66,7 @@ import kotlinx.coroutines.withContext
  * Логика запуска туннеля лежит в ZapretVpnService; Activity только
  * показывает состояние и отправляет команды через VpnController.
  */
-class MainActivity : AppCompatActivity() {
+class MainActivity : ZapretActivity() {
     override fun attachBaseContext(newBase: android.content.Context) {
         super.attachBaseContext(com.zapret.byedpi.core.LocaleManager.wrap(newBase))
     }
@@ -420,7 +423,7 @@ class MainActivity : AppCompatActivity() {
     private data class StatusUi(
         val labelRes: Int,
         val hintRes: Int,
-        val colorRes: Int,
+        val colorAttr: Int,
         val vpnValueRes: Int
     )
 
@@ -428,35 +431,35 @@ class MainActivity : AppCompatActivity() {
         VpnPhase.STOPPED -> StatusUi(
             R.string.power_label_off,
             R.string.power_hint_off,
-            R.color.state_off,
+            R.attr.zpStateOff,
             R.string.state_value_stopped
         )
 
         VpnPhase.STARTING -> StatusUi(
             R.string.power_label_starting,
             R.string.power_hint_starting,
-            R.color.state_busy,
+            R.attr.zpStateBusy,
             R.string.state_value_starting
         )
 
         VpnPhase.RUNNING -> StatusUi(
             R.string.power_label_running,
             R.string.power_hint_running,
-            R.color.state_on,
+            R.attr.zpStateOn,
             R.string.state_value_running
         )
 
         VpnPhase.STOPPING -> StatusUi(
             R.string.power_label_stopping,
             R.string.power_hint_stopping,
-            R.color.state_busy,
+            R.attr.zpStateBusy,
             R.string.state_value_stopping
         )
 
         VpnPhase.ERROR -> StatusUi(
             R.string.power_label_error,
             R.string.power_hint_error,
-            R.color.state_off,
+            R.attr.zpStateOff,
             R.string.state_value_error
         )
     }
@@ -464,7 +467,7 @@ class MainActivity : AppCompatActivity() {
     private fun render(state: VpnState) {
         currentState = state
         val ui = statusFor(state.phase)
-        val stateColor = ContextCompat.getColor(this, ui.colorRes)
+        val stateColor = ThemeManager.resolveColor(this, ui.colorAttr)
 
         // Большой круг: цвет зависит от состояния.
         binding.powerCircle.backgroundTintList = ColorStateList.valueOf(stateColor)

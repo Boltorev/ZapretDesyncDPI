@@ -1,5 +1,7 @@
 package com.zapret.byedpi.ui
 
+import com.zapret.byedpi.core.ThemeManager
+
 import android.content.Context
 import android.graphics.Typeface
 import android.view.View
@@ -37,7 +39,7 @@ object ServiceTableView {
                 verdictLine(
                     ctx,
                     ctx.getString(R.string.autopilot_report_empty),
-                    R.color.text_secondary,
+                    R.attr.zpTextSecondary,
                     bold = false
                 )
             )
@@ -80,7 +82,7 @@ object ServiceTableView {
                 report.criticalPassed,
                 report.criticalTotal
             )
-            setTextColor(ContextCompat.getColor(ctx, R.color.text_primary))
+            setTextColor(ContextCompat.getColor(ctx, R.attr.zpTextPrimary))
             textSize = 13f
             typeface = Typeface.DEFAULT_BOLD
             setPadding(0, dp(ctx, 10), 0, dp(ctx, 2))
@@ -93,30 +95,30 @@ object ServiceTableView {
 
         val header = TableRow(ctx)
         header.addView(
-            cell(ctx, ctx.getString(R.string.autopilot_col_domain), R.color.text_secondary, bold = true)
+            cell(ctx, ctx.getString(R.string.autopilot_col_domain), R.attr.zpTextSecondary, bold = true)
         )
         header.addView(
             cell(
                 ctx, ctx.getString(R.string.autopilot_col_http),
-                R.color.text_secondary, bold = true, minWidthDp = 46
+                R.attr.zpTextSecondary, bold = true, minWidthDp = 46
             )
         )
         header.addView(
             cell(
                 ctx, ctx.getString(R.string.autopilot_col_tls12),
-                R.color.text_secondary, bold = true, minWidthDp = 52
+                R.attr.zpTextSecondary, bold = true, minWidthDp = 52
             )
         )
         header.addView(
             cell(
                 ctx, ctx.getString(R.string.autopilot_col_tls13),
-                R.color.text_secondary, bold = true, minWidthDp = 56
+                R.attr.zpTextSecondary, bold = true, minWidthDp = 56
             )
         )
         header.addView(
             cell(
                 ctx, ctx.getString(R.string.autopilot_col_rtt),
-                R.color.text_secondary, bold = true, minWidthDp = 54
+                R.attr.zpTextSecondary, bold = true, minWidthDp = 54
             )
         )
         table.addView(header)
@@ -132,7 +134,7 @@ object ServiceTableView {
                 cell(
                     ctx,
                     domainText,
-                    if (row.critical) R.color.text_primary else R.color.text_secondary,
+                    if (row.critical) R.attr.zpTextPrimary else R.attr.zpTextSecondary,
                     bold = row.critical
                 )
             )
@@ -143,7 +145,7 @@ object ServiceTableView {
                 cell(
                     ctx,
                     row.http.rttMs?.let { "$it ms" } ?: "—",
-                    R.color.text_secondary,
+                    R.attr.zpTextSecondary,
                     minWidthDp = 54
                 )
             )
@@ -194,7 +196,7 @@ object ServiceTableView {
         minWidthDp: Int = 0
     ): TextView = TextView(ctx).apply {
         this.text = text
-        setTextColor(ContextCompat.getColor(ctx, colorRes))
+        setTextColor(ThemeManager.resolveColor(ctx, colorRes))
         textSize = 11f
         typeface = Typeface.MONOSPACE
         if (bold) setTypeface(Typeface.MONOSPACE, Typeface.BOLD)
@@ -211,7 +213,7 @@ object ServiceTableView {
         bold: Boolean
     ): TextView = TextView(ctx).apply {
         this.text = text
-        setTextColor(ContextCompat.getColor(ctx, colorRes))
+        setTextColor(ThemeManager.resolveColor(ctx, colorRes))
         textSize = 14f
         typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
         setPadding(0, dp(ctx, 1), 0, dp(ctx, 1))
@@ -233,16 +235,16 @@ object ServiceTableView {
     }
 
     private fun verdictColor(verdict: ServiceVerdict): Int = when (verdict) {
-        ServiceVerdict.OK -> R.color.state_on
-        ServiceVerdict.PARTIAL -> R.color.state_busy
-        ServiceVerdict.FAIL -> R.color.state_off
+        ServiceVerdict.OK -> R.attr.zpStateOn
+        ServiceVerdict.PARTIAL -> R.attr.zpStateBusy
+        ServiceVerdict.FAIL -> R.attr.zpStateOff
     }
 
     private fun statusColor(status: ProbeStatus): Int = when (status) {
-        ProbeStatus.OK -> R.color.state_on
-        ProbeStatus.FAIL -> R.color.state_off
-        ProbeStatus.TIMEOUT -> R.color.state_busy
-        ProbeStatus.UNSUP -> R.color.text_secondary
+        ProbeStatus.OK -> R.attr.zpStateOn
+        ProbeStatus.FAIL -> R.attr.zpStateOff
+        ProbeStatus.TIMEOUT -> R.attr.zpStateBusy
+        ProbeStatus.UNSUP -> R.attr.zpTextSecondary
     }
 
     private fun dp(ctx: Context, value: Int): Int =
