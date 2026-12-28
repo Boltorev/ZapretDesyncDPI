@@ -218,6 +218,7 @@ object SupercellDns {
         }
     }
 
+    @Synchronized
     private fun refreshBlocking() {
         val deadline = System.currentTimeMillis() + REFRESH_BUDGET_MS
         // Все пять хостов спрашиваем параллельно: последовательный обход

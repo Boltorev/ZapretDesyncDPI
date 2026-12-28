@@ -235,8 +235,10 @@ class ZapretVpnService : VpnService() {
         Thread {
             try {
                 val old = supercellMapDns
-                SupercellDns.invalidate()
-                val fresh = SupercellDns.prepareBlocking()
+                // Не сбрасываем timestamp кэша: иначе параллельный старт VPN
+                // увидит кэш устаревшим и будет ждать DoT/DoH до создания TUN.
+                // Просто обновляем записи в фоне, а старт берёт свежий кэш.
+                val fresh = SupercellDns.refreshNow()
                 if (fresh.isNotEmpty() && fresh != old) {
                     AppLog.i(
                         TAG,
