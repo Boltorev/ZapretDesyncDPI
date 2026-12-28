@@ -21,6 +21,7 @@ import com.zapret.byedpi.core.DnsResolver
 import com.zapret.byedpi.core.EngineConfig
 import com.zapret.byedpi.core.NativeEngine
 import com.zapret.byedpi.core.NativeConfig
+import com.zapret.byedpi.core.NetworkDiagnostics
 import com.zapret.byedpi.core.DomainStore
 import com.zapret.byedpi.core.Prefs
 import com.zapret.byedpi.core.SupercellDns
@@ -409,6 +410,23 @@ default = [{ type = "split", pos = 1 }]"""
     private fun startTunnel() {
         if (starting || stopping || tunnel != null || tun2Socks != null) {
             AppLog.d(TAG, "start ignored: already running")
+            return
+        }
+        if (!NetworkDiagnostics.hasInternet(this)) {
+            val message = getString(R.string.vpn_no_internet)
+            AppLog.w(TAG, message)
+            VpnRuntime.update {
+                it.copy(
+                    phase = VpnPhase.ERROR,
+                    errorMessage = message,
+                    lastEvent = message,
+                    engineLabel = null,
+                    tunName = null,
+                    startedAt = null
+                )
+            }
+            VpnTileService.refresh(this)
+            stopSelf()
             return
         }
         starting = true

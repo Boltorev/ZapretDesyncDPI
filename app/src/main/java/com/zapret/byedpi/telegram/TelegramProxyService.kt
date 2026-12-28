@@ -122,14 +122,18 @@ class TelegramProxyService : Service() {
         /** Сколько раз автоподбор может переключить канал за один подбор. */
         private const val PROBE_MAX_SWITCHES = 1
 
-        @Volatile
-        private var working = false
+        /**
+         * Сколько после последней попытки клиента считаем канал активным.
+         *
+         * Без этого простаивающие соединения Telegram (фоновые сокеты без
+         * пользовательского трафика) принимались за «мёртвый» канал, и
+         * автоподбор бесконечно переключал транспорт, хотя данные просто
+         * никто не запрашивал.
+         */
+        private const val PROBE_ATTEMPT_FRESH_MS = 20_000L
 
-        @Volatile
-        private var stopRequested = false
-
-        @Volatile
-        private var statsRunning = false
+        /** После какого молчания клиента сбрасываем серию попыток. */
+        private const val ATTEMPT_STREAK_GAP_MS = 30_000L
 
         fun start(context: Context) {
             val intent = Intent(context, TelegramProxyService::class.java)
@@ -177,6 +181,19 @@ class TelegramProxyService : Service() {
             }
         }
     }
+
+    /**
+     * Флаги экземпляра службы, а не companion object: после stopSelf/start
+     * старая служба и новый экземпляр не должны видеть состояние друг друга.
+     */
+    @Volatile
+    private var working = false
+
+    @Volatile
+    private var stopRequested = false
+
+    @Volatile
+    private var statsRunning = false
 
     /** Когда watchdog последний раз перезапускал прокси (антидребезг). */
     @Volatile
@@ -802,6 +819,7 @@ class TelegramProxyService : Service() {
     // Статистика, автоподбор канала и watchdog
     // -----------------------------------------------------------------------
 
+    @Synchronized
     private fun startStatsLogger() {
         if (statsRunning) return
         statsRunning = true
@@ -813,6 +831,8 @@ class TelegramProxyService : Service() {
             var lastSampleAt = System.currentTimeMillis()
             val startedAt = lastSampleAt
             var lastProgressAt = lastSampleAt
+            var lastAttemptAt = startedAt
+            var attemptsSince = 0L
             var goodBytes = 0L
             var modeSaved = false
 
@@ -852,6 +872,8 @@ class TelegramProxyService : Service() {
                             "таймеры сброшены, перезапуск не нужен"
                     )
                     lastProgressAt = now
+                    lastAttemptAt = now
+                    attemptsSince = 0L
                     lastDown = down
                     lastUp = up
                     lastTotal = total
@@ -882,9 +904,23 @@ class TelegramProxyService : Service() {
                 }
 
                 val downGrew = down > lastDown
+                val attempts = total != lastTotal || up > lastUp
+                if (attempts) {
+                    lastAttemptAt = now
+                    if (attemptsSince == 0L) attemptsSince = now
+                } else if (attemptsSince > 0L &&
+                    now - lastAttemptAt > ATTEMPT_STREAK_GAP_MS
+                ) {
+                    // Клиент молчит — старая серия попыток не должна
+                    // превращаться в «застой» после долгого простоя.
+                    attemptsSince = 0L
+                }
                 if (downGrew) {
                     goodBytes += (down - lastDown).coerceAtLeast(0L)
                     lastProgressAt = now
+                    // Пошёл трафик вниз — отсчёт возможного застоя
+                    // начинается заново, а не с момента прошлой загрузки.
+                    attemptsSince = if (attempts) now else 0L
                     /*
                      * Канал реально отдал данные (порог GOOD_DOWNLOAD_BYTES):
                      * сбрасываем счётчик застоев и один раз за запуск
@@ -908,18 +944,35 @@ class TelegramProxyService : Service() {
                     }
                 }
 
+                // Время непрерывных попыток клиента без роста down.
+                val stallFor = if (attemptsSince > 0L) {
+                    (now - maxOf(lastProgressAt, attemptsSince)).coerceAtLeast(0L)
+                } else {
+                    0L
+                }
+
                 // --- Автоподбор канала под новую сеть ---------------------
                 if (!probeDone) {
                     val clientsWork = total >= 2 || active >= 1
+                    val activityFresh =
+                        attempts || now - lastAttemptAt <= PROBE_ATTEMPT_FRESH_MS
                     val decision = when {
                         // Данные пошли — канал найден.
                         down >= PROBE_GOOD_BYTES -> "good"
-                        // Клиенты есть, а ни одного CF-соединения не открылось.
-                        clientsWork && cf <= 0L && elapsed >= PROBE_NO_CF_MS -> "dead"
-                        // CF-соединения есть, но данных мало/нет дольше окна:
-                        // 178 B от Cloudflare не означают рабочий канал.
-                        clientsWork && cf > 0L && down < PROBE_GOOD_BYTES &&
-                            now - lastProgressAt >= PROBE_NO_DATA_MS -> "dead"
+                        // Клиенты пробуют, но ни одного CF-соединения не открылось.
+                        activityFresh && clientsWork && cf <= 0L &&
+                            stallFor >= PROBE_NO_CF_MS -> "dead"
+                        // CF-соединение есть, клиенты реально пытаются, но
+                        // данных мало/нет дольше окна (178 B от Cloudflare —
+                        // ещё не рабочий канал).
+                        activityFresh && clientsWork && cf > 0L &&
+                            down < PROBE_GOOD_BYTES &&
+                            stallFor >= PROBE_NO_DATA_MS -> "dead"
+                        // Клиенты молчат (например, Telegram просто держит
+                        // фоновые соединения) — это не мёртвый канал, не
+                        // переключаем транспорт впустую.
+                        !activityFresh &&
+                            now - lastAttemptAt >= PROBE_NO_DATA_MS -> "idle"
                         // Клиентов нет вовсе — проверять нечего, ждём Telegram.
                         total <= 0L && elapsed >= NO_CLIENTS_MS -> "idle"
                         else -> ""
@@ -931,7 +984,7 @@ class TelegramProxyService : Service() {
                             TelegramRuntime.update { it.copy(probing = false) }
                             AppLog.i(
                                 TAG,
-                                "автоподбор: за ${elapsed / 1000}с ни одного клиента — " +
+                                "автоподбор: трафика клиентов нет ${(now - lastAttemptAt) / 1000}с — " +
                                     "проверку канала откладываю"
                             )
                         }
@@ -1030,17 +1083,18 @@ class TelegramProxyService : Service() {
                     }
                 }
 
-                val attempts = total != lastTotal || up > lastUp
                 val stuckPool = active >= STUCK_ACTIVE
+                val stuckIdleFor = if (stuckPool) now - lastProgressAt else 0L
                 /*
                  * Зависание — это когда клиент пробует (новые соединения
                  * или отправка вверх), а вниз ничего не приходит. Тихий
                  * прокси с живым соединением зависанием не считаем.
                  */
-                if (probeDone && !downGrew && active > 0 && (attempts || stuckPool) &&
-                    now - lastProgressAt >= STALL_MS
+                if (probeDone && !downGrew && active > 0 &&
+                    ((attempts && stallFor >= STALL_MS) ||
+                        (stuckPool && stuckIdleFor >= STALL_MS))
                 ) {
-                    val stalledSec = (now - lastProgressAt) / 1000
+                    val stalledSec = maxOf(stallFor, stuckIdleFor) / 1000
                     if (now - lastRestartAt < RESTART_COOLDOWN_MS) {
                         AppLog.w(
                             TAG,

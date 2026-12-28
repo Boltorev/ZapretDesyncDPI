@@ -83,6 +83,7 @@
 
     <!-- Ошибки и разрешения -->
     <string name="vpn_permission_denied">Без разрешения VPN туннель создать нельзя.</string>
+    <string name="vpn_no_internet">Нет подключения к интернету — VPN не запущен.</string>
     <string name="vpn_prepare_error">Не удалось запросить разрешение VPN: %1$s</string>
 
     <!-- Этап 4: настройки -->

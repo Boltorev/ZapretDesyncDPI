@@ -63,6 +63,34 @@ object NetworkDiagnostics {
         )
     }
 
+    /**
+     * Есть ли сейчас сеть с доступом в интернет (кроме нашей VPN-сети).
+     *
+     * Нужна перед запуском VPN: без Wi-Fi/мобильного интернета туннель
+     * поднимать бессмысленно — приложение не должно показывать «работает»
+     * при выключенной сети. Проверяем все физические сети, а не только
+     * activeNetwork: при включённом VPN activeNetwork — это уже наш TUN.
+     */
+    fun hasInternet(context: Context): Boolean {
+        return try {
+            val manager = context.getSystemService(Context.CONNECTIVITY_SERVICE)
+                as? ConnectivityManager ?: return false
+            var hasPhysicalInternet = false
+            for (network in manager.allNetworks) {
+                val caps = manager.getNetworkCapabilities(network) ?: continue
+                if (caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) continue
+                if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) continue
+                if (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) return true
+                // Валидация Google может быть недоступна у оператора, но
+                // сеть с INTERNET всё равно даёт шанс туннелю заработать.
+                hasPhysicalInternet = true
+            }
+            hasPhysicalInternet
+        } catch (t: Throwable) {
+            false
+        }
+    }
+
     private fun activeNetwork(context: Context): String {
         return try {
             val manager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager

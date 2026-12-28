@@ -3,7 +3,10 @@ package com.zapret.byedpi.core
 import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.Socket
+import java.util.concurrent.Callable
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import javax.net.ssl.SSLContext
 import javax.net.ssl.SSLSocket
 import kotlin.random.Random
@@ -138,7 +141,10 @@ object SupercellDns {
         loadCacheIfNeeded()
         val age = System.currentTimeMillis() -
             (Prefs.getString(KEY_CACHE_AT, "0").toLongOrNull() ?: 0L)
-        val stale = cache.isEmpty() || age > CACHE_TTL_MS
+        // Частичный кэш (например, после обрыва на первом хосте) тоже
+        // считаем устаревшим: иначе остальные игры получат реальные IP.
+        val incomplete = HOSTS.any { cache[it].isNullOrEmpty() }
+        val stale = incomplete || age > CACHE_TTL_MS
 
         if (stale) {
             refreshBlocking()
@@ -182,44 +188,60 @@ object SupercellDns {
     }
 
     private fun refreshBlocking() {
-        val fresh = LinkedHashMap<String, List<String>>()
         val deadline = System.currentTimeMillis() + REFRESH_BUDGET_MS
-        var misses = 0
-        for (host in HOSTS) {
-            if (System.currentTimeMillis() >= deadline) break
-            val ips = queryDot(host, deadline)
-            if (ips.isNotEmpty()) {
-                fresh[host] = ips
-                misses = 0
-            } else {
-                misses++
-                // Не теряем прошлый рабочий ответ: адреса прокси меняются
-                // редко, а без записи игра снова упрётся в гео-блокировку.
-                cache[host]?.let { fresh[host] = it }
-                // Два промаха подряд — скорее всего, DoT недоступен целиком.
-                if (misses >= 2) break
+        // Все пять хостов спрашиваем параллельно: последовательный обход
+        // на медленной сети/DoT не укладывался в общий бюджет, и в кэш
+        // попадали только первые один-два хоста. Остальные игры потом
+        // получали реальные IP и упирались в гео-блокировку.
+        val pool = Executors.newFixedThreadPool(HOSTS.size) { runnable ->
+            Thread(runnable, "supercell-dns").apply { isDaemon = true }
+        }
+        val fresh = LinkedHashMap<String, List<String>>()
+        try {
+            val futures = HOSTS.associateWith { host ->
+                pool.submit(Callable { queryDot(host, deadline) })
             }
+            for (host in HOSTS) {
+                val ips = try {
+                    futures.getValue(host).get(REFRESH_BUDGET_MS + 500L, TimeUnit.MILLISECONDS)
+                } catch (_: Throwable) {
+                    emptyList()
+                }
+                if (ips.isNotEmpty()) fresh[host] = ips
+            }
+        } finally {
+            pool.shutdownNow()
         }
         if (fresh.isEmpty()) {
-            AppLog.w(TAG, "DoT $SERVER не ответил — оставляю прошлый кэш")
+            AppLog.w(TAG, "DoT/DoH $SERVER не ответил — оставляю прошлый кэш")
             return
         }
         synchronized(this) {
-            cache.clear()
-            cache.putAll(fresh)
+            // Не удаляем прошлые записи: если один из хостов не ответил,
+            // его старый рабочий адрес всё ещё лучше реального IP игры.
+            for ((host, ips) in fresh) cache[host] = ips
         }
-        saveCache()
+        val missing = HOSTS.filter { cache[it].isNullOrEmpty() }
+        saveCache(complete = missing.isEmpty())
         AppLog.i(
             TAG,
             "DNS Supercell обновлён: " +
                 fresh.entries.joinToString { "${it.key} -> ${it.value.first()}" }
         )
+        if (missing.isNotEmpty()) {
+            AppLog.w(TAG, "DNS Supercell: нет записей для ${missing.joinToString()}")
+        }
     }
 
-    private fun saveCache() {
+    private fun saveCache(complete: Boolean) {
         val raw = cache.entries.joinToString("\n") { (host, ips) -> "$host=${ips.joinToString(",")}" }
         Prefs.putString(KEY_CACHE, raw)
-        Prefs.putString(KEY_CACHE_AT, System.currentTimeMillis().toString())
+        // Время последнего полного обновления: частичный кэш должен
+        // перепроверяться при следующем старте, а не жить 12 часов.
+        Prefs.putString(
+            KEY_CACHE_AT,
+            if (complete) System.currentTimeMillis().toString() else "0"
+        )
     }
 
     // -----------------------------------------------------------------------
@@ -237,7 +259,7 @@ object SupercellDns {
             AppLog.w(TAG, "Не удалось разрешить $SERVER: ${t.message}")
             emptyList()
         }
-        if (servers.isEmpty()) return emptyList()
+        if (servers.isEmpty()) return queryDoh(host, deadline)
 
         val id = Random.nextInt(1, 0xffff)
         val query = buildQuery(id, host)

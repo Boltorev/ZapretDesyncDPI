@@ -79,6 +79,7 @@
 
     <!-- Errors and permissions -->
     <string name="vpn_permission_denied">The tunnel cannot be created without VPN permission.</string>
+    <string name="vpn_no_internet">No internet connection — VPN was not started.</string>
     <string name="vpn_prepare_error">Could not request VPN permission: %1$s</string>
 
     <!-- Settings -->

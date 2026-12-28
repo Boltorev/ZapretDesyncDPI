@@ -3,7 +3,9 @@ package com.zapret.byedpi.service
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.ContextCompat
+import com.zapret.byedpi.R
 import com.zapret.byedpi.core.AppLog
+import com.zapret.byedpi.core.NetworkDiagnostics
 import com.zapret.byedpi.core.VpnPhase
 import com.zapret.byedpi.core.VpnRuntime
 import kotlinx.coroutines.CoroutineScope
@@ -66,6 +68,22 @@ object VpnController {
 
     /** Запускает ZapretVpnService как foreground-службу. */
     fun start(context: Context) {
+        if (!NetworkDiagnostics.hasInternet(context)) {
+            val message = context.getString(R.string.vpn_no_internet)
+            AppLog.w(TAG, message)
+            VpnRuntime.update {
+                it.copy(
+                    phase = VpnPhase.ERROR,
+                    errorMessage = message,
+                    lastEvent = message,
+                    engineLabel = null,
+                    tunName = null,
+                    startedAt = null
+                )
+            }
+            VpnTileService.refresh(context)
+            return
+        }
         val intent = Intent(context, ZapretVpnService::class.java).apply {
             action = ZapretVpnService.ACTION_START
         }
