@@ -43,13 +43,13 @@ Get the latest builds from the **[Releases](https://github.com/Boltorev/ZapretDe
 
 | Platform | Asset | Notes |
 |---|---|---|
-| Android | `ZapretDesyncDPI-2.3.1-universal.apk` | Works on almost any device |
-| Android | `ZapretDesyncDPI-2.3.1-arm64-v8a.apk` | Modern ARM64 phones |
-| Android | `ZapretDesyncDPI-2.3.1-armeabi-v7a.apk` | Older 32-bit ARM devices |
-| Android | `ZapretDesyncDPI-2.3.1-x86_64.apk`, `...-x86.apk` | x86/x86_64 devices and emulators |
-| Windows x64 | `ZapretDesyncDPI-2.3.1-windows-x64.zip` | Extract and run `ZapretDesyncDPI.exe` |
-| macOS universal | `ZapretDesyncDPI-2.3.1-macOS-universal.zip` | Apple Silicon + Intel, `.app` inside |
-| Linux x64 | `ZapretDesyncDPI-2.3.1-linux-x64.tar.gz` | Includes `start-tun.sh` and SOCKS5 mode |
+| Android | `ZapretDesyncDPI-2.3.2-universal.apk` | Works on almost any device |
+| Android | `ZapretDesyncDPI-2.3.2-arm64-v8a.apk` | Modern ARM64 phones |
+| Android | `ZapretDesyncDPI-2.3.2-armeabi-v7a.apk` | Older 32-bit ARM devices |
+| Android | `ZapretDesyncDPI-2.3.2-x86_64.apk`, `...-x86.apk` | x86/x86_64 devices and emulators |
+| Windows x64 | `ZapretDesyncDPI-2.3.2-windows-x64.zip` | Extract and run `ZapretDesyncDPI.exe` |
+| macOS universal | `ZapretDesyncDPI-2.3.2-macOS-universal.zip` | Apple Silicon + Intel, `.app` inside |
+| Linux x64 | `ZapretDesyncDPI-2.3.2-linux-x64.tar.gz` | Includes `start-tun.sh` and SOCKS5 mode |
 | Checksums | `SHA256SUMS.txt` | SHA-256 hashes for every release asset |
 
 ## Quick start
@@ -77,8 +77,8 @@ Get the latest builds from the **[Releases](https://github.com/Boltorev/ZapretDe
 ### Linux
 
 ```sh
-tar -xzf ZapretDesyncDPI-2.3.1-linux-x64.tar.gz
-cd ZapretDesyncDPI-2.3.1-linux-x64
+tar -xzf ZapretDesyncDPI-2.3.2-linux-x64.tar.gz
+cd ZapretDesyncDPI-2.3.2-linux-x64
 ./start-tun.sh          # VPN/TUN mode, asks for sudo
 ./ZapretDesyncDPI       # SOCKS5-only mode on 127.0.0.1:1080
 ```
@@ -131,7 +131,7 @@ Releases built by the GitHub Actions `Release` workflow ship with
 Verify a downloaded release with:
 
 ```sh
-VERSION=2.3.1   # replace with the release version
+VERSION=2.3.2   # replace with the release version
 sha256sum -c SHA256SUMS.txt
 gh attestation verify "ZapretDesyncDPI-${VERSION}-universal.apk" --repo Boltorev/ZapretDesyncDPI
 apksigner verify --print-certs "ZapretDesyncDPI-${VERSION}-universal.apk"
