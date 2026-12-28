@@ -70,6 +70,7 @@ class SettingsActivity : ZapretActivity() {
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         binding.bottomNav.selectedItemId = R.id.nav_settings
         setContentView(binding.root)
+        restoreScrollPosition(savedInstanceState)
 
         binding.btnApps.setOnClickListener {
             startActivity(Intent(this, AppListActivity::class.java))
@@ -154,8 +155,30 @@ class SettingsActivity : ZapretActivity() {
         }
     }
 
+    /** Возвращает экран настроек на то же место после пересоздания (смена темы/языка). */
+    private fun restoreScrollPosition(savedInstanceState: Bundle?) {
+        val target = if (pendingScrollY >= 0) {
+            pendingScrollY
+        } else {
+            savedInstanceState?.getInt(KEY_SCROLL_Y, -1) ?: -1
+        }
+        pendingScrollY = -1
+        if (target > 0) {
+            binding.settingsScroll.post { binding.settingsScroll.scrollTo(0, target) }
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (::binding.isInitialized) {
+            outState.putInt(KEY_SCROLL_Y, binding.settingsScroll.scrollY)
+        }
+    }
+
     companion object {
         private const val TAG = "Settings"
+        private const val KEY_SCROLL_Y = "settings_scroll_y"
+        private var pendingScrollY = -1
     }
 
     /**
@@ -267,6 +290,7 @@ class SettingsActivity : ZapretActivity() {
             }
             card.setOnClickListener {
                 if (theme.id == ThemeManager.currentId()) return@setOnClickListener
+                pendingScrollY = binding.settingsScroll.scrollY
                 ThemeManager.setTheme(theme.id)
                 recreate()
             }
@@ -302,6 +326,7 @@ class SettingsActivity : ZapretActivity() {
             Toast.makeText(this, R.string.language_saved, Toast.LENGTH_SHORT).show()
             if (changed) {
                 // Пересоздаём экран: attachBaseContext применит новую локаль.
+                pendingScrollY = binding.settingsScroll.scrollY
                 recreate()
             }
         }
