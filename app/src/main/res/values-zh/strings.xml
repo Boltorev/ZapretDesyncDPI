@@ -87,6 +87,7 @@
     <string name="diagnostics_check_short">检查</string>
     <string name="diagnostics_details">详情</string>
     <string name="diagnostics_share">分享日志</string>
+    <string name="diagnostics_share_short">分享</string>
     <string name="diagnostics_share_failed">无法准备用于分享的日志</string>
     <string name="diagnostics_running">正在检查网络和 DNS…</string>
     <string name="supercell_refresh">刷新 DNS</string>
@@ -99,10 +100,16 @@
     <string name="theme_midnight_desc">深邃靛蓝与柔和紫罗兰点缀</string>
     <string name="theme_ocean">海洋</string>
     <string name="theme_ocean_desc">深青绿色调与海风般的清爽点缀</string>
+    <string name="theme_ruby">红宝石</string>
+    <string name="theme_ruby_desc">深酒红宝石风格与猩红光泽</string>
     <string name="theme_sunset">日落</string>
-    <string name="theme_sunset_desc">温暖的蜜桃色与陶土色点缀</string>
+    <string name="theme_sunset_desc">温暖蜜桃色背景与陶土色点缀</string>
     <string name="theme_lavender">薰衣草</string>
     <string name="theme_lavender_desc">浅薰衣草色主题与柔和紫罗兰点缀</string>
+    <string name="theme_sky">天空</string>
+    <string name="theme_sky_desc">浅天空蓝主题，轻盈通透的背景</string>
+    <string name="theme_rose">玫瑰</string>
+    <string name="theme_rose_desc">浅粉玫瑰主题与莓果色点缀</string>
     <string name="supercell_status_off">记录缓存：空（DNS 替换已关闭）</string>
     <string name="supercell_status_off_with_cache">DNS 替换已关闭 · 已缓存 %1$d/%2$d 个主机</string>
     <string name="supercell_status_game_off">检测到 Supercell 游戏，但 DNS 替换已关闭</string>

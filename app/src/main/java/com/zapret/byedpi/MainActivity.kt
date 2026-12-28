@@ -6,7 +6,9 @@ import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.LayerDrawable
 import android.net.Uri
 import android.net.VpnService
 import android.os.Build
@@ -469,8 +471,8 @@ class MainActivity : ZapretActivity() {
         val ui = statusFor(state.phase)
         val stateColor = ThemeManager.resolveColor(this, ui.colorAttr)
 
-        // Большой круг: цвет зависит от состояния.
-        binding.powerCircle.backgroundTintList = ColorStateList.valueOf(stateColor)
+        // Большой круг: объёмный градиент, свой для каждой темы и состояния.
+        applyPowerButton(state.phase)
 
         binding.tvPowerLabel.setText(ui.labelRes)
         binding.tvPowerLabel.setTextColor(stateColor)
@@ -508,6 +510,44 @@ class MainActivity : ZapretActivity() {
         updateUptime()
         updateTraffic()
         refreshVpnConflictBanner()
+    }
+
+    /**
+     * Главная кнопка: мягкое цветное «сияние» по краю + внутренний градиент.
+     * Пара цветов берётся из атрибутов темы, поэтому у каждой палитры своя
+     * палитра состояний «выключено / включено / ожидание».
+     */
+    private fun applyPowerButton(phase: VpnPhase) {
+        val (startAttr, endAttr) = when (phase) {
+            VpnPhase.RUNNING -> R.attr.zpPowerOnStart to R.attr.zpPowerOnEnd
+            VpnPhase.STARTING, VpnPhase.STOPPING -> R.attr.zpPowerBusyStart to R.attr.zpPowerBusyEnd
+            VpnPhase.STOPPED, VpnPhase.ERROR -> R.attr.zpPowerOffStart to R.attr.zpPowerOffEnd
+        }
+        val start = ThemeManager.resolveColor(this, startAttr)
+        val end = ThemeManager.resolveColor(this, endAttr)
+        val density = resources.displayMetrics.density
+        val inset = (8f * density).toInt()
+
+        val halo = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(Color.argb(52, Color.red(start), Color.green(start), Color.blue(start)))
+        }
+        val circle = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            gradientType = GradientDrawable.LINEAR_GRADIENT
+            orientation = GradientDrawable.Orientation.TL_BR
+            colors = intArrayOf(start, end)
+            setStroke(
+                (1.5f * density).toInt().coerceAtLeast(1),
+                Color.argb(72, 255, 255, 255)
+            )
+        }
+        val layers = LayerDrawable(arrayOf(halo, circle)).apply {
+            setLayerInset(1, inset, inset, inset, inset)
+        }
+        binding.powerCircle.background = layers
+        binding.powerCircle.backgroundTintList = null
+        binding.powerIcon.setColorFilter(Color.WHITE)
     }
 
     private fun updateUptime() {

@@ -91,6 +91,7 @@
     <string name="diagnostics_check_short">Проверить</string>
     <string name="diagnostics_details">Подробнее</string>
     <string name="diagnostics_share">Поделиться логом</string>
+    <string name="diagnostics_share_short">Поделиться</string>
     <string name="diagnostics_share_failed">Не удалось подготовить лог для отправки</string>
     <string name="diagnostics_running">Проверяю сеть и DNS…</string>
     <string name="supercell_refresh">Обновить DNS</string>
@@ -103,10 +104,16 @@
     <string name="theme_midnight_desc">Глубокий индиго и мягкий фиолетовый акцент</string>
     <string name="theme_ocean">Океан</string>
     <string name="theme_ocean_desc">Тёмно-бирюзовые оттенки и морской бриз</string>
+    <string name="theme_ruby">Рубин</string>
+    <string name="theme_ruby_desc">Глубокий бордово-рубиновый стиль с алым свечением</string>
     <string name="theme_sunset">Закат</string>
-    <string name="theme_sunset_desc">Тёплый персиковый и терракотовый акцент</string>
+    <string name="theme_sunset_desc">Тёплый персиковый фон и терракотовый акцент</string>
     <string name="theme_lavender">Лаванда</string>
     <string name="theme_lavender_desc">Светлая сиреневая тема с мягким фиолетовым</string>
+    <string name="theme_sky">Небо</string>
+    <string name="theme_sky_desc">Светлая голубая тема с воздушным оттенком</string>
+    <string name="theme_rose">Роза</string>
+    <string name="theme_rose_desc">Светлая пудрово-розовая тема с ягодным акцентом</string>
     <string name="supercell_status_off">Кэш записей: пусто (подмена выключена)</string>
     <string name="supercell_status_off_with_cache">Подмена выключена · в кэше %1$d из %2$d хостов</string>
     <string name="supercell_status_game_off">Найдена игра Supercell, но подмена DNS выключена</string>

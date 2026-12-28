@@ -87,6 +87,7 @@
     <string name="diagnostics_check_short">Check</string>
     <string name="diagnostics_details">Details</string>
     <string name="diagnostics_share">Share log</string>
+    <string name="diagnostics_share_short">Share</string>
     <string name="diagnostics_share_failed">Could not prepare the log for sharing</string>
     <string name="diagnostics_running">Checking network and DNS…</string>
     <string name="supercell_refresh">Refresh DNS</string>
@@ -99,10 +100,16 @@
     <string name="theme_midnight_desc">Deep indigo with a soft violet accent</string>
     <string name="theme_ocean">Ocean</string>
     <string name="theme_ocean_desc">Dark teal tones with a sea-breeze accent</string>
+    <string name="theme_ruby">Ruby</string>
+    <string name="theme_ruby_desc">Deep burgundy-ruby style with a scarlet glow</string>
     <string name="theme_sunset">Sunset</string>
-    <string name="theme_sunset_desc">Warm peach and terracotta accents</string>
+    <string name="theme_sunset_desc">Warm peach-tinted backgrounds with terracotta accents</string>
     <string name="theme_lavender">Lavender</string>
     <string name="theme_lavender_desc">Soft light lavender with a gentle violet accent</string>
+    <string name="theme_sky">Sky</string>
+    <string name="theme_sky_desc">Light sky-blue theme with an airy tinted background</string>
+    <string name="theme_rose">Rose</string>
+    <string name="theme_rose_desc">Light blush-rose theme with a berry accent</string>
     <string name="supercell_status_off">Record cache: empty (DNS override is off)</string>
     <string name="supercell_status_off_with_cache">DNS override is off · %1$d of %2$d hosts cached</string>
     <string name="supercell_status_game_off">A Supercell game is installed, but DNS override is off</string>

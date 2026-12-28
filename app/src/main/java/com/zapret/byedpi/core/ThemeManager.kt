@@ -44,6 +44,12 @@ object ThemeManager {
             descriptionRes = R.string.theme_ocean_desc
         ),
         ThemeOption(
+            id = "ruby",
+            themeRes = R.style.Theme_ZapretDesyncDPI_Ruby,
+            titleRes = R.string.theme_ruby,
+            descriptionRes = R.string.theme_ruby_desc
+        ),
+        ThemeOption(
             id = "sunset",
             themeRes = R.style.Theme_ZapretDesyncDPI_Sunset,
             titleRes = R.string.theme_sunset,
@@ -54,6 +60,18 @@ object ThemeManager {
             themeRes = R.style.Theme_ZapretDesyncDPI_Lavender,
             titleRes = R.string.theme_lavender,
             descriptionRes = R.string.theme_lavender_desc
+        ),
+        ThemeOption(
+            id = "sky",
+            themeRes = R.style.Theme_ZapretDesyncDPI_Sky,
+            titleRes = R.string.theme_sky,
+            descriptionRes = R.string.theme_sky_desc
+        ),
+        ThemeOption(
+            id = "rose",
+            themeRes = R.style.Theme_ZapretDesyncDPI_Rose,
+            titleRes = R.string.theme_rose,
+            descriptionRes = R.string.theme_rose_desc
         )
     )
 

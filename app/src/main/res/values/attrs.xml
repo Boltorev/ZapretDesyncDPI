@@ -20,4 +20,11 @@
     <attr name="zpBadgeText" format="color" />
     <attr name="zpLogBg" format="color" />
     <attr name="zpLogText" format="color" />
+    <!-- Градиенты главной кнопки для состояний «выключено / включено / ожидание». -->
+    <attr name="zpPowerOffStart" format="color" />
+    <attr name="zpPowerOffEnd" format="color" />
+    <attr name="zpPowerOnStart" format="color" />
+    <attr name="zpPowerOnEnd" format="color" />
+    <attr name="zpPowerBusyStart" format="color" />
+    <attr name="zpPowerBusyEnd" format="color" />
 </resources>

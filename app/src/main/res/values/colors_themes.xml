@@ -12,7 +12,7 @@
     <color name="midnight_brand_container">#1D2442</color>
     <color name="midnight_on_brand_container">#E4DEFF</color>
     <color name="midnight_state_on">#5EEAD4</color>
-    <color name="midnight_state_off">#FB7185</color>
+    <color name="midnight_state_off">#FDA4AF</color>
     <color name="midnight_state_busy">#FBBF24</color>
     <color name="midnight_warning_bg">#2A2110</color>
     <color name="midnight_warning_stroke">#5C4A1D</color>
@@ -21,6 +21,12 @@
     <color name="midnight_badge_text">#B9C8FF</color>
     <color name="midnight_log_bg">#050810</color>
     <color name="midnight_log_text">#C7D2FE</color>
+    <color name="midnight_power_off_start">#B9557A</color>
+    <color name="midnight_power_off_end">#4A1F3C</color>
+    <color name="midnight_power_on_start">#A78BFA</color>
+    <color name="midnight_power_on_end">#5B21B6</color>
+    <color name="midnight_power_busy_start">#F0B95B</color>
+    <color name="midnight_power_busy_end">#8A5A14</color>
 
     <!-- Океан / Ocean -->
     <color name="ocean_surface">#061820</color>
@@ -34,7 +40,7 @@
     <color name="ocean_brand_container">#103A44</color>
     <color name="ocean_on_brand_container">#CFFAFE</color>
     <color name="ocean_state_on">#34D399</color>
-    <color name="ocean_state_off">#FB7185</color>
+    <color name="ocean_state_off">#FDA4AF</color>
     <color name="ocean_state_busy">#FBBF24</color>
     <color name="ocean_warning_bg">#2B2410</color>
     <color name="ocean_warning_stroke">#5C4A1D</color>
@@ -43,33 +49,73 @@
     <color name="ocean_badge_text">#A5F3FC</color>
     <color name="ocean_log_bg">#031015</color>
     <color name="ocean_log_text">#A7F3D0</color>
+    <color name="ocean_power_off_start">#E8735E</color>
+    <color name="ocean_power_off_end">#8E2A3F</color>
+    <color name="ocean_power_on_start">#22D3EE</color>
+    <color name="ocean_power_on_end">#0E7490</color>
+    <color name="ocean_power_busy_start">#F0B95B</color>
+    <color name="ocean_power_busy_end">#8A5A14</color>
+
+    <!-- Рубин / Ruby -->
+    <color name="ruby_surface">#12080C</color>
+    <color name="ruby_card">#1F0E14</color>
+    <color name="ruby_outline">#3E1E2A</color>
+    <color name="ruby_text_primary">#FDECEF</color>
+    <color name="ruby_text_secondary">#C4A0AA</color>
+    <color name="ruby_brand">#F43F5E</color>
+    <color name="ruby_on_brand">#FFFFFF</color>
+    <color name="ruby_brand_dark">#4C0519</color>
+    <color name="ruby_brand_container">#3B121E</color>
+    <color name="ruby_on_brand_container">#FFD7DE</color>
+    <color name="ruby_state_on">#4ADE80</color>
+    <color name="ruby_state_off">#FB7185</color>
+    <color name="ruby_state_busy">#FBBF24</color>
+    <color name="ruby_warning_bg">#2C1D0C</color>
+    <color name="ruby_warning_stroke">#5C3D1D</color>
+    <color name="ruby_warning_text">#FDE68A</color>
+    <color name="ruby_badge_bg">#34121C</color>
+    <color name="ruby_badge_text">#FFC2CE</color>
+    <color name="ruby_log_bg">#0B0407</color>
+    <color name="ruby_log_text">#FFD2DA</color>
+    <color name="ruby_power_off_start">#6B3A4A</color>
+    <color name="ruby_power_off_end">#2B121B</color>
+    <color name="ruby_power_on_start">#FB5A78</color>
+    <color name="ruby_power_on_end">#9F1239</color>
+    <color name="ruby_power_busy_start">#F0B95B</color>
+    <color name="ruby_power_busy_end">#8A5A14</color>
 
     <!-- Закат / Sunset -->
-    <color name="sunset_surface">#FFF6F0</color>
-    <color name="sunset_card">#FFFFFF</color>
-    <color name="sunset_outline">#F2D8CC</color>
+    <color name="sunset_surface">#FBEFE5</color>
+    <color name="sunset_card">#FFF7F0</color>
+    <color name="sunset_outline">#EFD2C2</color>
     <color name="sunset_text_primary">#2A1610</color>
     <color name="sunset_text_secondary">#8B6255</color>
     <color name="sunset_brand">#E76F51</color>
     <color name="sunset_on_brand">#FFFFFF</color>
     <color name="sunset_brand_dark">#7A2E1F</color>
-    <color name="sunset_brand_container">#FFE0D4</color>
+    <color name="sunset_brand_container">#FFDCCB</color>
     <color name="sunset_on_brand_container">#4A180D</color>
     <color name="sunset_state_on">#2A9D8F</color>
-    <color name="sunset_state_off">#D64545</color>
-    <color name="sunset_state_busy">#D98E04</color>
+    <color name="sunset_state_off">#C84343</color>
+    <color name="sunset_state_busy">#C98616</color>
     <color name="sunset_warning_bg">#FFF3D6</color>
     <color name="sunset_warning_stroke">#F0C97A</color>
     <color name="sunset_warning_text">#664500</color>
-    <color name="sunset_badge_bg">#FFE6DC</color>
+    <color name="sunset_badge_bg">#FFE0D4</color>
     <color name="sunset_badge_text">#9C3D27</color>
     <color name="sunset_log_bg">#24130E</color>
     <color name="sunset_log_text">#FFD6C9</color>
+    <color name="sunset_power_off_start">#EE7354</color>
+    <color name="sunset_power_off_end">#A33244</color>
+    <color name="sunset_power_on_start">#2A9D8F</color>
+    <color name="sunset_power_on_end">#145C55</color>
+    <color name="sunset_power_busy_start">#E3A23A</color>
+    <color name="sunset_power_busy_end">#8D5A0A</color>
 
     <!-- Лаванда / Lavender -->
-    <color name="lavender_surface">#F7F4FF</color>
-    <color name="lavender_card">#FFFFFF</color>
-    <color name="lavender_outline">#E4DBF8</color>
+    <color name="lavender_surface">#F1ECFF</color>
+    <color name="lavender_card">#FAF6FF</color>
+    <color name="lavender_outline">#DDD0F5</color>
     <color name="lavender_text_primary">#211832</color>
     <color name="lavender_text_secondary">#776890</color>
     <color name="lavender_brand">#7C5CFF</color>
@@ -79,7 +125,7 @@
     <color name="lavender_on_brand_container">#2A1B5A</color>
     <color name="lavender_state_on">#2E9D72</color>
     <color name="lavender_state_off">#D64B6A</color>
-    <color name="lavender_state_busy">#D08A1F</color>
+    <color name="lavender_state_busy">#C98616</color>
     <color name="lavender_warning_bg">#FFF5D9</color>
     <color name="lavender_warning_stroke">#EFD38D</color>
     <color name="lavender_warning_text">#644800</color>
@@ -87,4 +133,74 @@
     <color name="lavender_badge_text">#5936B8</color>
     <color name="lavender_log_bg">#19142D</color>
     <color name="lavender_log_text">#DDD3FF</color>
+    <color name="lavender_power_off_start">#D9648F</color>
+    <color name="lavender_power_off_end">#872653</color>
+    <color name="lavender_power_on_start">#9A7CFF</color>
+    <color name="lavender_power_on_end">#5636C9</color>
+    <color name="lavender_power_busy_start">#D08A1F</color>
+    <color name="lavender_power_busy_end">#8E5A0A</color>
+
+    <!-- Небо / Sky -->
+    <color name="sky_surface">#EAF3FF</color>
+    <color name="sky_card">#F6FAFF</color>
+    <color name="sky_outline">#C9DDF7</color>
+    <color name="sky_text_primary">#12233D</color>
+    <color name="sky_text_secondary">#56708E</color>
+    <color name="sky_brand">#2F7FE0</color>
+    <color name="sky_on_brand">#FFFFFF</color>
+    <color name="sky_brand_dark">#16407A</color>
+    <color name="sky_brand_container">#D9E9FF</color>
+    <color name="sky_on_brand_container">#123A6B</color>
+    <color name="sky_state_on">#1E8E5A</color>
+    <color name="sky_state_off">#D14B5A</color>
+    <color name="sky_state_busy">#C98616</color>
+    <color name="sky_warning_bg">#FFF3D6</color>
+    <color name="sky_warning_stroke">#EFD08A</color>
+    <color name="sky_warning_text">#664500</color>
+    <color name="sky_badge_bg">#E0EDFF</color>
+    <color name="sky_badge_text">#1F5EA8</color>
+    <color name="sky_log_bg">#0E1B2E</color>
+    <color name="sky_log_text">#C9DEFF</color>
+    <color name="sky_power_off_start">#E37373</color>
+    <color name="sky_power_off_end">#A32E44</color>
+    <color name="sky_power_on_start">#4DB8FF</color>
+    <color name="sky_power_on_end">#1668C9</color>
+    <color name="sky_power_busy_start">#E3A23A</color>
+    <color name="sky_power_busy_end">#8D5A0A</color>
+
+    <!-- Роза / Rose -->
+    <color name="rose_surface">#FDEAF0</color>
+    <color name="rose_card">#FFF5F8</color>
+    <color name="rose_outline">#F3CBD8</color>
+    <color name="rose_text_primary">#341822</color>
+    <color name="rose_text_secondary">#8D5D6E</color>
+    <color name="rose_brand">#D6457A</color>
+    <color name="rose_on_brand">#FFFFFF</color>
+    <color name="rose_brand_dark">#7A2045</color>
+    <color name="rose_brand_container">#FFDCE8</color>
+    <color name="rose_on_brand_container">#5A1534</color>
+    <color name="rose_state_on">#238B68</color>
+    <color name="rose_state_off">#C84B63</color>
+    <color name="rose_state_busy">#C98616</color>
+    <color name="rose_warning_bg">#FFF3D6</color>
+    <color name="rose_warning_stroke">#F0C97A</color>
+    <color name="rose_warning_text">#664500</color>
+    <color name="rose_badge_bg">#FFE0EA</color>
+    <color name="rose_badge_text">#A12F5D</color>
+    <color name="rose_log_bg">#2A111A</color>
+    <color name="rose_log_text">#FFD3E0</color>
+    <color name="rose_power_off_start">#E26A7F</color>
+    <color name="rose_power_off_end">#8F2848</color>
+    <color name="rose_power_on_start">#FF7FB0</color>
+    <color name="rose_power_on_end">#B62B6B</color>
+    <color name="rose_power_busy_start">#E3A23A</color>
+    <color name="rose_power_busy_end">#8D5A0A</color>
+
+    <!-- Стандартная тема: градиенты главной кнопки -->
+    <color name="power_off_start">#D34B46</color>
+    <color name="power_off_end">#7E1E24</color>
+    <color name="power_on_start">#22A06B</color>
+    <color name="power_on_end">#0B5E3A</color>
+    <color name="power_busy_start">#E0A030</color>
+    <color name="power_busy_end">#9A640B</color>
 </resources>

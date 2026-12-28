@@ -36,6 +36,12 @@
         <item name="zpBadgeText">@color/badge_text</item>
         <item name="zpLogBg">@color/log_bg</item>
         <item name="zpLogText">@color/log_text</item>
+        <item name="zpPowerOffStart">@color/power_off_start</item>
+        <item name="zpPowerOffEnd">@color/power_off_end</item>
+        <item name="zpPowerOnStart">@color/power_on_start</item>
+        <item name="zpPowerOnEnd">@color/power_on_end</item>
+        <item name="zpPowerBusyStart">@color/power_busy_start</item>
+        <item name="zpPowerBusyEnd">@color/power_busy_end</item>
     </style>
 
     <!-- Полночь -->
@@ -72,6 +78,12 @@
         <item name="zpBadgeText">@color/midnight_badge_text</item>
         <item name="zpLogBg">@color/midnight_log_bg</item>
         <item name="zpLogText">@color/midnight_log_text</item>
+        <item name="zpPowerOffStart">@color/midnight_power_off_start</item>
+        <item name="zpPowerOffEnd">@color/midnight_power_off_end</item>
+        <item name="zpPowerOnStart">@color/midnight_power_on_start</item>
+        <item name="zpPowerOnEnd">@color/midnight_power_on_end</item>
+        <item name="zpPowerBusyStart">@color/midnight_power_busy_start</item>
+        <item name="zpPowerBusyEnd">@color/midnight_power_busy_end</item>
     </style>
 
     <!-- Океан -->
@@ -108,6 +120,54 @@
         <item name="zpBadgeText">@color/ocean_badge_text</item>
         <item name="zpLogBg">@color/ocean_log_bg</item>
         <item name="zpLogText">@color/ocean_log_text</item>
+        <item name="zpPowerOffStart">@color/ocean_power_off_start</item>
+        <item name="zpPowerOffEnd">@color/ocean_power_off_end</item>
+        <item name="zpPowerOnStart">@color/ocean_power_on_start</item>
+        <item name="zpPowerOnEnd">@color/ocean_power_on_end</item>
+        <item name="zpPowerBusyStart">@color/ocean_power_busy_start</item>
+        <item name="zpPowerBusyEnd">@color/ocean_power_busy_end</item>
+    </style>
+
+    <!-- Рубин -->
+    <style name="Theme.ZapretDesyncDPI.Ruby" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/ruby_brand</item>
+        <item name="colorOnPrimary">@color/ruby_on_brand</item>
+        <item name="colorPrimaryContainer">@color/ruby_brand_container</item>
+        <item name="colorOnPrimaryContainer">@color/ruby_on_brand_container</item>
+        <item name="colorSurface">@color/ruby_surface</item>
+        <item name="colorOnSurface">@color/ruby_text_primary</item>
+        <item name="colorSurfaceVariant">@color/ruby_card</item>
+        <item name="colorOnSurfaceVariant">@color/ruby_text_secondary</item>
+        <item name="colorOutline">@color/ruby_outline</item>
+        <item name="android:colorBackground">@color/ruby_surface</item>
+        <item name="android:windowBackground">@color/ruby_surface</item>
+        <item name="android:statusBarColor">@color/ruby_brand_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="zpSurface">@color/ruby_surface</item>
+        <item name="zpCard">@color/ruby_card</item>
+        <item name="zpOutline">@color/ruby_outline</item>
+        <item name="zpTextPrimary">@color/ruby_text_primary</item>
+        <item name="zpTextSecondary">@color/ruby_text_secondary</item>
+        <item name="zpBrand">@color/ruby_brand</item>
+        <item name="zpBrandDark">@color/ruby_brand_dark</item>
+        <item name="zpBrandContainer">@color/ruby_brand_container</item>
+        <item name="zpOnBrandContainer">@color/ruby_on_brand_container</item>
+        <item name="zpStateOn">@color/ruby_state_on</item>
+        <item name="zpStateOff">@color/ruby_state_off</item>
+        <item name="zpStateBusy">@color/ruby_state_busy</item>
+        <item name="zpWarningBg">@color/ruby_warning_bg</item>
+        <item name="zpWarningStroke">@color/ruby_warning_stroke</item>
+        <item name="zpWarningText">@color/ruby_warning_text</item>
+        <item name="zpBadgeBg">@color/ruby_badge_bg</item>
+        <item name="zpBadgeText">@color/ruby_badge_text</item>
+        <item name="zpLogBg">@color/ruby_log_bg</item>
+        <item name="zpLogText">@color/ruby_log_text</item>
+        <item name="zpPowerOffStart">@color/ruby_power_off_start</item>
+        <item name="zpPowerOffEnd">@color/ruby_power_off_end</item>
+        <item name="zpPowerOnStart">@color/ruby_power_on_start</item>
+        <item name="zpPowerOnEnd">@color/ruby_power_on_end</item>
+        <item name="zpPowerBusyStart">@color/ruby_power_busy_start</item>
+        <item name="zpPowerBusyEnd">@color/ruby_power_busy_end</item>
     </style>
 
     <!-- Закат -->
@@ -144,6 +204,12 @@
         <item name="zpBadgeText">@color/sunset_badge_text</item>
         <item name="zpLogBg">@color/sunset_log_bg</item>
         <item name="zpLogText">@color/sunset_log_text</item>
+        <item name="zpPowerOffStart">@color/sunset_power_off_start</item>
+        <item name="zpPowerOffEnd">@color/sunset_power_off_end</item>
+        <item name="zpPowerOnStart">@color/sunset_power_on_start</item>
+        <item name="zpPowerOnEnd">@color/sunset_power_on_end</item>
+        <item name="zpPowerBusyStart">@color/sunset_power_busy_start</item>
+        <item name="zpPowerBusyEnd">@color/sunset_power_busy_end</item>
     </style>
 
     <!-- Лаванда -->
@@ -180,6 +246,96 @@
         <item name="zpBadgeText">@color/lavender_badge_text</item>
         <item name="zpLogBg">@color/lavender_log_bg</item>
         <item name="zpLogText">@color/lavender_log_text</item>
+        <item name="zpPowerOffStart">@color/lavender_power_off_start</item>
+        <item name="zpPowerOffEnd">@color/lavender_power_off_end</item>
+        <item name="zpPowerOnStart">@color/lavender_power_on_start</item>
+        <item name="zpPowerOnEnd">@color/lavender_power_on_end</item>
+        <item name="zpPowerBusyStart">@color/lavender_power_busy_start</item>
+        <item name="zpPowerBusyEnd">@color/lavender_power_busy_end</item>
+    </style>
+
+    <!-- Небо -->
+    <style name="Theme.ZapretDesyncDPI.Sky" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/sky_brand</item>
+        <item name="colorOnPrimary">@color/sky_on_brand</item>
+        <item name="colorPrimaryContainer">@color/sky_brand_container</item>
+        <item name="colorOnPrimaryContainer">@color/sky_on_brand_container</item>
+        <item name="colorSurface">@color/sky_surface</item>
+        <item name="colorOnSurface">@color/sky_text_primary</item>
+        <item name="colorSurfaceVariant">@color/sky_card</item>
+        <item name="colorOnSurfaceVariant">@color/sky_text_secondary</item>
+        <item name="colorOutline">@color/sky_outline</item>
+        <item name="android:colorBackground">@color/sky_surface</item>
+        <item name="android:windowBackground">@color/sky_surface</item>
+        <item name="android:statusBarColor">@color/sky_brand_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="zpSurface">@color/sky_surface</item>
+        <item name="zpCard">@color/sky_card</item>
+        <item name="zpOutline">@color/sky_outline</item>
+        <item name="zpTextPrimary">@color/sky_text_primary</item>
+        <item name="zpTextSecondary">@color/sky_text_secondary</item>
+        <item name="zpBrand">@color/sky_brand</item>
+        <item name="zpBrandDark">@color/sky_brand_dark</item>
+        <item name="zpBrandContainer">@color/sky_brand_container</item>
+        <item name="zpOnBrandContainer">@color/sky_on_brand_container</item>
+        <item name="zpStateOn">@color/sky_state_on</item>
+        <item name="zpStateOff">@color/sky_state_off</item>
+        <item name="zpStateBusy">@color/sky_state_busy</item>
+        <item name="zpWarningBg">@color/sky_warning_bg</item>
+        <item name="zpWarningStroke">@color/sky_warning_stroke</item>
+        <item name="zpWarningText">@color/sky_warning_text</item>
+        <item name="zpBadgeBg">@color/sky_badge_bg</item>
+        <item name="zpBadgeText">@color/sky_badge_text</item>
+        <item name="zpLogBg">@color/sky_log_bg</item>
+        <item name="zpLogText">@color/sky_log_text</item>
+        <item name="zpPowerOffStart">@color/sky_power_off_start</item>
+        <item name="zpPowerOffEnd">@color/sky_power_off_end</item>
+        <item name="zpPowerOnStart">@color/sky_power_on_start</item>
+        <item name="zpPowerOnEnd">@color/sky_power_on_end</item>
+        <item name="zpPowerBusyStart">@color/sky_power_busy_start</item>
+        <item name="zpPowerBusyEnd">@color/sky_power_busy_end</item>
+    </style>
+
+    <!-- Роза -->
+    <style name="Theme.ZapretDesyncDPI.Rose" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/rose_brand</item>
+        <item name="colorOnPrimary">@color/rose_on_brand</item>
+        <item name="colorPrimaryContainer">@color/rose_brand_container</item>
+        <item name="colorOnPrimaryContainer">@color/rose_on_brand_container</item>
+        <item name="colorSurface">@color/rose_surface</item>
+        <item name="colorOnSurface">@color/rose_text_primary</item>
+        <item name="colorSurfaceVariant">@color/rose_card</item>
+        <item name="colorOnSurfaceVariant">@color/rose_text_secondary</item>
+        <item name="colorOutline">@color/rose_outline</item>
+        <item name="android:colorBackground">@color/rose_surface</item>
+        <item name="android:windowBackground">@color/rose_surface</item>
+        <item name="android:statusBarColor">@color/rose_brand_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="zpSurface">@color/rose_surface</item>
+        <item name="zpCard">@color/rose_card</item>
+        <item name="zpOutline">@color/rose_outline</item>
+        <item name="zpTextPrimary">@color/rose_text_primary</item>
+        <item name="zpTextSecondary">@color/rose_text_secondary</item>
+        <item name="zpBrand">@color/rose_brand</item>
+        <item name="zpBrandDark">@color/rose_brand_dark</item>
+        <item name="zpBrandContainer">@color/rose_brand_container</item>
+        <item name="zpOnBrandContainer">@color/rose_on_brand_container</item>
+        <item name="zpStateOn">@color/rose_state_on</item>
+        <item name="zpStateOff">@color/rose_state_off</item>
+        <item name="zpStateBusy">@color/rose_state_busy</item>
+        <item name="zpWarningBg">@color/rose_warning_bg</item>
+        <item name="zpWarningStroke">@color/rose_warning_stroke</item>
+        <item name="zpWarningText">@color/rose_warning_text</item>
+        <item name="zpBadgeBg">@color/rose_badge_bg</item>
+        <item name="zpBadgeText">@color/rose_badge_text</item>
+        <item name="zpLogBg">@color/rose_log_bg</item>
+        <item name="zpLogText">@color/rose_log_text</item>
+        <item name="zpPowerOffStart">@color/rose_power_off_start</item>
+        <item name="zpPowerOffEnd">@color/rose_power_off_end</item>
+        <item name="zpPowerOnStart">@color/rose_power_on_start</item>
+        <item name="zpPowerOnEnd">@color/rose_power_on_end</item>
+        <item name="zpPowerBusyStart">@color/rose_power_busy_start</item>
+        <item name="zpPowerBusyEnd">@color/rose_power_busy_end</item>
     </style>
 
     <!--
