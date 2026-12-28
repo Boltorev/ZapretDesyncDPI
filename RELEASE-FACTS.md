@@ -3,37 +3,40 @@
 Файл фиксирует фактические данные опубликованных релизов и служит шаблоном
 для новых версий.
 
-## Текущий релиз: v2.3.1
+## Текущий релиз: v2.3.2
 
 **Статус:** собран и опубликован workflow `.github/workflows/release.yml`
-(тег `v2.3.1`, GitHub Actions run
-https://github.com/Boltorev/ZapretDesyncDPI/actions/runs/52163659430).
+(тег `v2.3.2`, GitHub Actions run
+https://github.com/Boltorev/ZapretDesyncDPI/actions/runs/52277963642).
 Для всех файлов созданы build provenance attestations.
 
-- Релиз: https://github.com/Boltorev/ZapretDesyncDPI/releases/tag/v2.3.1
-- Тег: `v2.3.1`
-- Коммит: `2f2bf7a50bd875fbdf51b9fc37b3d0b1919b3c6f`
-- `versionCode` / `versionName`: `231` / `2.3.1`
+- Релиз: https://github.com/Boltorev/ZapretDesyncDPI/releases/tag/v2.3.2
+- Тег: `v2.3.2`
+- Коммит: `cc82ed0141b97f3cc6949cc4ca0427c5e6585011`
+- `versionCode` / `versionName`: `232` / `2.3.2`
 - Подпись APK: тот же release-ключ, что и у предыдущих версий.
 - SHA-256 отпечаток сертификата APK:
   `2d4789a1a4ba04568a88e2bb7b673b01e181c8a9251a204bf11d95d69065541b`
 - Проверка attestation:
-  `gh attestation verify ZapretDesyncDPI-2.3.1-universal.apk --repo Boltorev/ZapretDesyncDPI`
+  `gh attestation verify ZapretDesyncDPI-2.3.2-universal.apk --repo Boltorev/ZapretDesyncDPI`
 
 | Asset | Bytes | SHA-256 |
 |---|---:|---|
-| `ZapretDesyncDPI-2.3.1-universal.apk` | 15 023 238 | `71064c216b630b06d11b233a549f9549a52df8745c6203ec74436d708c9861e1` |
-| `ZapretDesyncDPI-2.3.1-arm64-v8a.apk` | 8 941 009 | `53bf25eb5663b0ae0cac2642dcb6ddec35c6f9be108f9733f9954173e6de3ca8` |
-| `ZapretDesyncDPI-2.3.1-armeabi-v7a.apk` | 7 688 419 | `9c1670fdad9aeb5a785eca10fb2f92a265ff6837a1d8904e53f9fed3286d34b8` |
-| `ZapretDesyncDPI-2.3.1-x86_64.apk` | 6 797 410 | `a4010b1ec3414efc119ce67d4599a85ed7772789aaf494273d988efa20f0de87` |
-| `ZapretDesyncDPI-2.3.1-x86.apk` | 6 866 410 | `b802e5c5002d319a83491cfd0e743da00f8e8498d9293f59457367af1a771b5d` |
-| `ZapretDesyncDPI-2.3.1-windows-x64.zip` | 25 960 788 | `50b51a2f5d8efc0ceed96aea38ac5641fa43df910a2a36fb442922987eeffff1` |
-| `ZapretDesyncDPI-2.3.1-macOS-universal.zip` | 113 959 455 | `04c89767ee0d314877a7a09fdb216918d7be56f018d24144343569fa3accd695` |
-| `ZapretDesyncDPI-2.3.1-linux-x64.tar.gz` | 63 738 010 | `21e766d1c0d61394bb3bc201100cac9d6030a7a52110f86ed135a1201db068ce` |
-| `SHA256SUMS.txt` | 820 | `f3fbe68a6bf8c9f5881773f933d8a9cb1b36c26b41a2f987afaee4bf02115832` |
+| `ZapretDesyncDPI-2.3.2-universal.apk` | 15 023 854 | `01618b5bc7467c94e999c4ed9e0fe87c5c3594d87a37ec6fb0f4c07aee576761` |
+| `ZapretDesyncDPI-2.3.2-arm64-v8a.apk` | 8 941 625 | `9e0e2494bca22f02ce18a39026ee1552d1b845e2df45c55fcb47335222d06aed` |
+| `ZapretDesyncDPI-2.3.2-armeabi-v7a.apk` | 7 689 035 | `ad2dc22f33f4b233e3df7745c24226319c139ec34fec7debd262150a0bfb2ee4` |
+| `ZapretDesyncDPI-2.3.2-x86_64.apk` | 6 798 026 | `acdc14367e49764d633e64e3a6b810d635cd1f46c291956c254f580eb2a3d2b3` |
+| `ZapretDesyncDPI-2.3.2-x86.apk` | 6 867 026 | `a1782798b9c52aa50126359f2a4a3c70bcca2dcee88b21aaa63ca5f2e3c503e6` |
+| `ZapretDesyncDPI-2.3.2-windows-x64.zip` | 25 960 332 | `8156b92c91a9c97c5b658b5874a0ecf61f1aa0cec33292bc1feb3b9959cd681b` |
+| `ZapretDesyncDPI-2.3.2-macOS-universal.zip` | 113 959 676 | `baccf1317ccd82928351ad3bf4cc1ac97fc842038eda33c7bfa7d2d7ae9ba557` |
+| `ZapretDesyncDPI-2.3.2-linux-x64.tar.gz` | 63 737 763 | `748788b709eb87244f8ba13b08822da90921efa464af2ccf515e0e955892439c` |
+| `SHA256SUMS.txt` | 820 | `8d8358a3c804e3ce7bcf2a37c4386e71a2f2fcab8db60956d2657cbc7407e4db` |
 
 ## Предыдущие релизы
 
+- **v2.3.1** — 2026-12-27, первый релиз, собранный через release workflow;
+  9 ассетов, attestations для всех файлов, тот же сертификат APK.
+  Хеши и размеры — в истории git (`release-notes-2.3.1.md`).
 - **v2.3.0** — 2026-12-26, собран локально до внедрения release workflow;
   attestations отсутствуют. 9 ассетов, тот же сертификат APK.
   Хеши и состав зафиксированы в `release-notes-2.3.0.md` и истории git.
