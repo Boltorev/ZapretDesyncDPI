@@ -1,23 +1,26 @@
 use crate::app::{
-    App, LogEntry, LogLevel, Modal, Phase, Screen, Status, TelegramPhase, APP_VERSION,
+    effective_theme_id, App, LogEntry, LogLevel, Modal, Phase, Screen, Status, TelegramPhase,
+    APP_VERSION,
 };
 use crate::config;
+use crate::diagnostics;
 use crate::platform;
 use crate::theme;
 use crate::widgets::{self as w, ButtonKind, HAlign, NavIcon};
+use chrono::Local;
 use std::time::Instant;
 use eframe::egui::{
     self, Align2, Color32, CornerRadius, Id, Margin, Pos2, Rect, ScrollArea, Sense, Stroke,
-    TextEdit, Ui, Vec2,
+    StrokeKind, TextEdit, Ui, Vec2,
 };
 
 const PAD_SIDE: i8 = 20;
 
 fn phase_color(phase: Phase) -> Color32 {
     match phase {
-        Phase::Running => theme::STATE_ON,
-        Phase::Starting | Phase::Stopping => theme::STATE_BUSY,
-        Phase::Stopped | Phase::Error => theme::STATE_OFF,
+        Phase::Running => theme::state_on(),
+        Phase::Starting | Phase::Stopping => theme::state_busy(),
+        Phase::Stopped | Phase::Error => theme::state_off(),
     }
 }
 
@@ -80,13 +83,13 @@ fn kv_row(ui: &mut Ui, left: &str, right: &str, pad_v: f32) {
     let h = w::line_height(&font) + pad_v * 2.0;
     let width = ui.available_width();
     let (rect, _) = ui.allocate_exact_size(Vec2::new(width, h), Sense::hover());
-    w::text_in(ui, rect, left, font, theme::TEXT_SECONDARY, HAlign::Left);
+    w::text_in(ui, rect, left, font, theme::text_secondary(), HAlign::Left);
     w::text_in_clipped(
         ui,
         rect,
         right,
         theme::bold(14.0),
-        theme::TEXT_PRIMARY,
+        theme::text_primary(),
         HAlign::Right,
     );
 }
@@ -96,14 +99,14 @@ fn screen_title(ui: &mut Ui, title: &str, subtitle: Option<&str>, subtitle_size:
     let title_font = theme::bold(30.0);
     let title_h = w::line_height(&title_font);
     let (rect, _) = ui.allocate_exact_size(Vec2::new(width, title_h), Sense::hover());
-    w::text_in(ui, rect, title, title_font, theme::TEXT_PRIMARY, HAlign::Left);
+    w::text_in(ui, rect, title, title_font, theme::text_primary(), HAlign::Left);
     if let Some(sub) = subtitle {
         ui.add_space(gap);
         w::paragraph(
             ui,
             sub,
             theme::regular(subtitle_size),
-            theme::TEXT_SECONDARY,
+            theme::text_secondary(),
         );
     }
 }
@@ -117,7 +120,7 @@ fn footer(ui: &mut Ui) {
         rect,
         "RustRoute · hev 2.20.0 · TG WS Proxy",
         theme::regular(11.0),
-        theme::TEXT_SECONDARY,
+        theme::text_secondary(),
         HAlign::Center,
     );
 }
@@ -163,6 +166,91 @@ fn wrap_content_button(
 }
 
 
+fn diagnostics_text(app: &App, status: &Status) -> String {
+    let time = Local::now().format("%H:%M");
+    let net = if app.net.online {
+        if app.net.dns_ok { "интернет: есть · DNS: OK" } else { "интернет: есть · DNS: проблема" }
+    } else {
+        "интернет: нет"
+    };
+    let vpn_phase = phase_label(status.phase);
+    let tun = if status.tun_name.is_empty() { "—" } else { &status.tun_name };
+    let tg = match app.telegram.phase {
+        TelegramPhase::Running => "работает",
+        TelegramPhase::Starting => "запускается",
+        TelegramPhase::Error => "ошибка",
+        TelegramPhase::Stopped => "остановлен",
+    };
+    let mut text = String::new();
+    text.push_str("Проверка ZapretDesyncDPI\n");
+    text.push_str(&format!("Время: {}\n", Local::now().format("%d.%m.%Y %H:%M")));
+    text.push_str(&format!("Версия: {APP_VERSION}\n\n"));
+    text.push_str("СЕТЬ\n");
+    text.push_str(&format!("  {net}\n\n"));
+    text.push_str("VPN\n");
+    text.push_str(&format!("  Состояние: {vpn_phase}\n"));
+    text.push_str(&format!("  Пресет: {}\n", status.preset));
+    text.push_str(&format!("  Движок: {}\n", status.engine_label));
+    text.push_str(&format!("  TUN: {tun}\n\n"));
+    text.push_str("TELEGRAM WS-ПРОКСИ\n");
+    text.push_str(&format!("  Состояние: {tg}\n"));
+    text.push_str(&format!("  Порт: {}\n", app.telegram.port));
+    text.push_str(&format!("  Канал: {}\n", app.telegram.channel.clone().unwrap_or_else(|| "—".to_string())));
+    if let Some(err) = &app.telegram.error {
+        text.push_str(&format!("  Ошибка: {err}\n"));
+    }
+    text.push_str(&format!("\nОбновлено в {time}"));
+    text
+}
+
+fn highlighted_log_job(line: &str, query: &str) -> egui::text::LayoutJob {
+    let mut job = egui::text::LayoutJob::default();
+    let q = query.trim().to_lowercase();
+    if q.is_empty() {
+        job.append(line, 0.0, egui::TextFormat {
+            font_id: theme::mono(11.0),
+            color: theme::log_text(),
+            ..Default::default()
+        });
+        return job;
+    }
+    let lower = line.to_lowercase();
+    let mut pos = 0usize;
+    let mut found = false;
+    while let Some(rel) = lower[pos..].find(&q) {
+        let idx = pos + rel;
+        if idx > pos {
+            job.append(&line[pos..idx], 0.0, egui::TextFormat {
+                font_id: theme::mono(11.0),
+                color: theme::log_text(),
+                ..Default::default()
+            });
+        }
+        let end = (idx + q.len()).min(line.len());
+        let mut fmt = egui::TextFormat::default();
+        fmt.font_id = theme::mono(11.0);
+        fmt.color = theme::on_brand_container();
+        fmt.background = theme::brand_container();
+        job.append(&line[idx..end], 0.0, fmt);
+        found = true;
+        pos = end;
+    }
+    if !found {
+        job.append(line, 0.0, egui::TextFormat {
+            font_id: theme::mono(11.0),
+            color: theme::log_text(),
+            ..Default::default()
+        });
+    } else if pos < line.len() {
+        job.append(&line[pos..], 0.0, egui::TextFormat {
+            font_id: theme::mono(11.0),
+            color: theme::log_text(),
+            ..Default::default()
+        });
+    }
+    job
+}
+
 impl App {
     pub(crate) fn render_bottom_nav(&mut self, ui: &mut Ui) {
         let rect = ui.max_rect();
@@ -202,19 +290,19 @@ impl App {
             }
             let active = self.screen == *screen;
             let color = if active {
-                theme::BRAND_GREEN
+                theme::brand()
             } else {
-                theme::TEXT_SECONDARY
+                theme::text_secondary()
             };
             let icon_center = Pos2::new(item_rect.center().x, item_rect.top() + 27.0);
             if active {
                 painter.rect_filled(
                     Rect::from_center_size(icon_center, Vec2::new(64.0, 32.0)),
                     CornerRadius::same(16),
-                    theme::BRAND_GREEN_CONTAINER,
+                    theme::brand_container(),
                 );
             }
-            w::draw_nav_icon(&painter, *icon, icon_center, color, theme::CARD);
+            w::draw_nav_icon(&painter, *icon, icon_center, color, theme::card());
             let label_rect = Rect::from_min_size(
                 Pos2::new(item_rect.left(), item_rect.top() + 48.0),
                 Vec2::new(cell_w, 24.0),
@@ -261,7 +349,7 @@ impl App {
                             title_rect,
                             "ZapretDesyncDPI",
                             theme::bold(30.0),
-                            theme::TEXT_PRIMARY,
+                            theme::text_primary(),
                             HAlign::Left,
                         );
                         let subtitle_rect = Rect::from_min_size(
@@ -276,7 +364,7 @@ impl App {
                                 platform::platform_name()
                             ),
                             theme::regular(14.0),
-                            theme::TEXT_SECONDARY,
+                            theme::text_secondary(),
                             HAlign::Left,
                         );
                         let version_rect = Rect::from_min_size(
@@ -288,7 +376,7 @@ impl App {
                             version_rect,
                             &format!("Версия {APP_VERSION}"),
                             theme::regular(13.0),
-                            theme::TEXT_SECONDARY,
+                            theme::text_secondary(),
                             HAlign::Left,
                         );
                         let faq_w = inline_text_button_width(ui, "FAQ", 14.0);
@@ -303,7 +391,7 @@ impl App {
                         // Баннер конфликта с другим обходом/VPNirth
                         if let Some(conflict) = self.conflict.clone() {
                             ui.add_space(10.0);
-                            w::card_bordered(20, 16, theme::STATE_BUSY).show(ui, |ui| {
+                            w::card_bordered(20, 16, theme::state_busy()).show(ui, |ui| {
                                 w::section_label(ui, "СТОРОННИЙ VPN");
                                 ui.add_space(6.0);
                                 w::paragraph(
@@ -312,7 +400,7 @@ impl App {
                                         "Обнаружен другой обход DPI: {conflict}. Пока он работает, обход и Telegram-прокси могут не работать. Отключите его и попробуйте снова."
                                     ),
                                     theme::regular(13.0),
-                                    theme::TEXT_SECONDARY,
+                                    theme::text_secondary(),
                                 );
                                 ui.add_space(10.0);
                                 if wrap_content_button(
@@ -385,7 +473,7 @@ impl App {
                             ui,
                             &phase_hint(status.phase, status),
                             theme::regular(13.0),
-                            theme::TEXT_SECONDARY,
+                            theme::text_secondary(),
                         );
 
                         // Карточка «Состояние».
@@ -475,7 +563,7 @@ impl App {
                                 label_rect,
                                 "ЖУРНАЛ",
                                 theme::medium(11.0),
-                                theme::TEXT_SECONDARY,
+                                theme::text_secondary(),
                                 HAlign::Left,
                             );
                             let clear_w = inline_text_button_width(ui, "Очистить", 12.0);
@@ -528,7 +616,7 @@ impl App {
                             let mut job = egui::text::LayoutJob::simple(
                                 text,
                                 theme::mono(11.0),
-                                theme::LOG_TEXT,
+                                theme::log_text(),
                                 inner_width,
                             );
                             job.wrap.max_rows = 6;
@@ -542,19 +630,212 @@ impl App {
                             ui.painter().rect_filled(
                                 panel_rect,
                                 CornerRadius::same(12),
-                                theme::LOG_BG,
+                                theme::log_bg(),
                             );
                             let inner = panel_rect.shrink(10.0);
                             ui.painter().galley(
                                 inner.min,
                                 galley,
-                                theme::LOG_TEXT,
+                                theme::log_text(),
                             );
                         });
 
                         footer(ui);
                     });
             });
+    }
+
+    fn render_personalization_card(&mut self, ui: &mut Ui) {
+        let ctx = ui.ctx().clone();
+        w::card_frame(18, 16).show(ui, |ui| {
+            w::section_label(ui, "ПЕРСОНАЛИЗАЦИЯ");
+            ui.add_space(6.0);
+            w::paragraph(
+                ui,
+                "Выберите тему оформления. Она сразу применится ко всем экранам.",
+                theme::regular(13.0),
+                theme::text_secondary(),
+            );
+            ui.add_space(8.0);
+            let selected_id = match self.theme_pick_day {
+                Some(true) => self.settings.theme_day.clone(),
+                Some(false) => self.settings.theme_night.clone(),
+                None => effective_theme_id(&self.settings),
+            };
+            let mut clicked: Option<String> = None;
+            for th in theme::THEMES {
+                let selected = th.id == selected_id;
+                let w = ui.available_width();
+                let (rect, resp) = ui.allocate_exact_size(Vec2::new(w, 58.0), Sense::click());
+                ui.painter().rect_filled(
+                    rect,
+                    CornerRadius::same(12),
+                    if resp.hovered() {
+                        theme::mix(theme::card(), theme::brand(), 0.06)
+                    } else {
+                        theme::card()
+                    },
+                );
+                ui.painter().rect_stroke(
+                    rect,
+                    CornerRadius::same(12),
+                    Stroke::new(
+                        if selected { 2.0 } else { 1.0 },
+                        if selected { theme::brand() } else { theme::outline() },
+                    ),
+                    StrokeKind::Inside,
+                );
+                let pal = theme::palette_for(th.id);
+                let swatch = Rect::from_min_size(
+                    Pos2::new(rect.left() + 10.0, rect.center().y - 18.0),
+                    Vec2::splat(36.0),
+                );
+                ui.painter().rect_filled(swatch, CornerRadius::same(8), pal.surface);
+                ui.painter().rect_stroke(
+                    swatch,
+                    CornerRadius::same(8),
+                    Stroke::new(1.0, pal.outline),
+                    StrokeKind::Inside,
+                );
+                ui.painter().circle_filled(
+                    Pos2::new(swatch.right() - 9.0, swatch.bottom() - 9.0),
+                    6.0,
+                    pal.brand,
+                );
+                w::text_in(
+                    ui,
+                    Rect::from_min_size(
+                        Pos2::new(rect.left() + 56.0, rect.top() + 7.0),
+                        Vec2::new(rect.width() - 88.0, 18.0),
+                    ),
+                    th.title,
+                    theme::bold(14.0),
+                    theme::text_primary(),
+                    HAlign::Left,
+                );
+                w::text_in(
+                    ui,
+                    Rect::from_min_size(
+                        Pos2::new(rect.left() + 56.0, rect.top() + 27.0),
+                        Vec2::new(rect.width() - 88.0, 18.0),
+                    ),
+                    th.description,
+                    theme::regular(11.0),
+                    theme::text_secondary(),
+                    HAlign::Left,
+                );
+                let cc = Pos2::new(rect.right() - 20.0, rect.center().y);
+                ui.painter().circle_stroke(
+                    cc,
+                    9.0,
+                    Stroke::new(
+                        2.0,
+                        if selected { theme::brand() } else { theme::text_secondary() },
+                    ),
+                );
+                if selected {
+                    ui.painter().circle_filled(cc, 4.5, theme::brand());
+                }
+                if resp.hovered() {
+                    ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+                }
+                if resp.clicked() {
+                    clicked = Some(th.id.to_string());
+                }
+                ui.add_space(6.0);
+            }
+            if let Some(id) = clicked {
+                if let Some(day) = self.theme_pick_day {
+                    if day {
+                        self.settings.theme_day = id;
+                    } else {
+                        self.settings.theme_night = id;
+                    }
+                    self.theme_pick_day = None;
+                    self.save_settings_silent();
+                    self.apply_theme_now(&ctx);
+                    self.toast("Тема расписания сохранена");
+                } else {
+                    self.switch_theme_to(&id, &ctx);
+                    self.toast(format!("Тема: {}", theme::theme_title(&id)));
+                }
+            }
+            ui.add_space(8.0);
+            let mut sched = self.settings.theme_schedule;
+            if w::switch_row(ui, "sw_theme_schedule", "Авто день/ночь", &mut sched) {
+                self.settings.theme_schedule = sched;
+                self.theme_pick_day = None;
+                self.save_settings_silent();
+                self.apply_theme_now(&ctx);
+            }
+            let day_t = theme::theme_title(&self.settings.theme_day);
+            let night_t = theme::theme_title(&self.settings.theme_night);
+            let hint = match self.theme_pick_day {
+                Some(true) => "Нажмите на тему в списке выше — она станет дневной".to_string(),
+                Some(false) => "Нажмите на тему в списке выше — она станет ночной".to_string(),
+                None => format!("Днём: {day_t} · Ночью: {night_t}"),
+            };
+            w::paragraph(ui, &hint, theme::regular(12.0), theme::text_secondary());
+            ui.add_space(6.0);
+            let row_w = ui.available_width();
+            let (row_rect, _) =
+                ui.allocate_exact_size(Vec2::new(row_w, 40.0), Sense::hover());
+            let half = (row_w - 8.0) * 0.5;
+            let left_rect =
+                Rect::from_min_size(row_rect.min, Vec2::new(half, row_rect.height()));
+            let right_rect = Rect::from_min_size(
+                Pos2::new(row_rect.left() + half + 8.0, row_rect.top()),
+                Vec2::new(half, row_rect.height()),
+            );
+            let day_label = if self.theme_pick_day == Some(true) {
+                "День: выберите тему…".to_string()
+            } else {
+                format!("День: {day_t}")
+            };
+            let night_label = if self.theme_pick_day == Some(false) {
+                "Ночь: выберите тему…".to_string()
+            } else {
+                format!("Ночь: {night_t}")
+            };
+            if w::button_in_rect(
+                ui,
+                left_rect,
+                "btn_theme_day",
+                &day_label,
+                ButtonKind::Outlined,
+                12.0,
+                18,
+                true,
+                false,
+            )
+            .clicked()
+            {
+                self.theme_pick_day = if self.theme_pick_day == Some(true) {
+                    None
+                } else {
+                    Some(true)
+                };
+            }
+            if w::button_in_rect(
+                ui,
+                right_rect,
+                "btn_theme_night",
+                &night_label,
+                ButtonKind::Outlined,
+                12.0,
+                18,
+                true,
+                false,
+            )
+            .clicked()
+            {
+                self.theme_pick_day = if self.theme_pick_day == Some(false) {
+                    None
+                } else {
+                    Some(false)
+                };
+            }
+        });
     }
 
     pub(crate) fn render_settings(&mut self, ui: &mut Ui) {
@@ -571,9 +852,24 @@ impl App {
                     })
                     .show(ui, |ui| {
                         screen_title(ui, "Настройки", Some("Домены и сеть"), 13.0, 0.0);
+                        ui.add_space(12.0);
+                        let (search_rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 42.0), Sense::hover());
+                        ui.painter().rect_filled(search_rect, CornerRadius::same(4), theme::card());
+                        ui.put(search_rect.shrink2(Vec2::new(0.0, 2.0)), TextEdit::singleline(&mut self.settings_search)
+                            .frame(false).hint_text("Поиск по настройкам…").font(theme::regular(13.0))
+                            .text_color(theme::text_primary()).hint_text_font(theme::regular(13.0))
+                            .margin(Margin::symmetric(10, 8)).desired_width(search_rect.width()));
+                        let q = self.settings_search.trim().to_lowercase();
+                        let show = |keywords: &str, q: &str| q.is_empty() || keywords.to_lowercase().contains(q);
+                        let mut shown_any = false;
+
+                        // Персонализация
+                        ui.add_space(16.0);
+                        if show("персонализация тема темы день ночь amoled оформление", &q) { shown_any = true; self.render_personalization_card(ui); }
 
                         // Домены
-                        ui.add_space(16.0);
+                        ui.add_space(14.0);
+if show("домены список whitelist blacklist", &q) { shown_any = true;
                         w::card_frame(18, 16).show(ui, |ui| {
                             w::section_label(ui, "СПИСКИ ДОМЕНОВ");
                             if w::text_row_button(ui, "btn_domains", "Домены", 44.0, true).clicked() {
@@ -584,12 +880,14 @@ impl App {
                                 ui,
                                 "Фильтрация по приложениям на Windows, macOS и Linux не используется: обход применяется только к доменам из белого списка. Выбор приложений есть в Android-версии.",
                                 theme::regular(12.0),
-                                theme::TEXT_SECONDARY,
+                                theme::text_secondary(),
                             );
                         });
+                        }
 
                         // Язык
                         ui.add_space(14.0);
+if show("язык language русский english", &q) { shown_any = true;
                         w::card_frame(18, 16).show(ui, |ui| {
                             w::section_label(ui, "ЯЗЫК");
                             ui.add_space(6.0);
@@ -597,7 +895,7 @@ impl App {
                                 ui,
                                 "По умолчанию — язык системы. Можно выбрать принудительно.",
                                 theme::regular(13.0),
-                                theme::TEXT_SECONDARY,
+                                theme::text_secondary(),
                             );
                             ui.add_space(8.0);
                             let mut selected = Some(self.lang_draft.clone());
@@ -629,9 +927,11 @@ impl App {
                                 self.toast("Язык сохранён");
                             }
                         });
+                        }
 
                         // Сеть
                         ui.add_space(14.0);
+if show("сеть vpn tun прокси hev", &q) { shown_any = true;
                         w::card_frame(18, 16).show(ui, |ui| {
                             w::section_label(ui, "СЕТЬ");
                             ui.add_space(12.0);
@@ -663,12 +963,14 @@ impl App {
                                 ui,
                                 "Весь трафик системы через hev-socks5-tunnel. На Windows требуются права администратора, на macOS и Linux — запуск через sudo. Если выключено — поднимается только локальный SOCKS5-прокси на 127.0.0.1.",
                                 theme::regular(13.0),
-                                theme::TEXT_SECONDARY,
+                                theme::text_secondary(),
                             );
                         });
+                        }
 
                         // Автозапуск
                         ui.add_space(14.0);
+if show("автозапуск загрузка autostart", &q) { shown_any = true;
                         w::card_frame(18, 16).show(ui, |ui| {
                             w::section_label(ui, "АВТОЗАПУСК");
                             ui.add_space(6.0);
@@ -676,7 +978,7 @@ impl App {
                                 ui,
                                 "Что включать при входе в систему. По умолчанию ничего — включите только то, что нужно вам.",
                                 theme::regular(13.0),
-                                theme::TEXT_SECONDARY,
+                                theme::text_secondary(),
                             );
                             ui.add_space(12.0);
                             let mut vpn = self.settings.autostart_vpn;
@@ -717,9 +1019,61 @@ impl App {
                                 );
                             }
                         });
+                        }
+
+                        // Лимит журнала
+                        ui.add_space(14.0);
+if show("журнал лимит записи лог log", &q) { shown_any = true;
+                        w::card_frame(18, 16).show(ui, |ui| {
+                            w::section_label(ui, "ЖУРНАЛ");
+                            ui.add_space(6.0);
+                            w::paragraph(
+                                ui,
+                                "Сколько последних записей хранить.",
+                                theme::regular(13.0),
+                                theme::text_secondary(),
+                            );
+                            ui.add_space(10.0);
+                            let limits = [200usize, 500, 1000, 2000];
+                            let row_w = ui.available_width();
+                            let gap = 6.0;
+                            let bw = (row_w - gap * 3.0) / 4.0;
+                            let (row_rect, _) = ui.allocate_exact_size(
+                                Vec2::new(row_w, 36.0),
+                                Sense::hover(),
+                            );
+                            for (i, limit) in limits.iter().enumerate() {
+                                let rect = Rect::from_min_size(
+                                    Pos2::new(row_rect.left() + (bw + gap) * i as f32, row_rect.top()),
+                                    Vec2::new(bw, row_rect.height()),
+                                );
+                                let active = self.settings.log_limit == *limit;
+                                let kind = if active { ButtonKind::Filled } else { ButtonKind::Outlined };
+                                if w::button_in_rect(
+                                    ui,
+                                    rect,
+                                    ("log_limit", *limit),
+                                    &limit.to_string(),
+                                    kind,
+                                    12.0,
+                                    18,
+                                    true,
+                                    false,
+                                )
+                                .clicked()
+                                {
+                                    self.settings.log_limit = *limit;
+                                    self.worker.set_log_limit(*limit);
+                                    self.save_settings_silent();
+                                    self.log(LogLevel::Info, "Settings", format!("Лимит журнала: {limit}"));
+                                }
+                            }
+                        });
+                        }
 
                         // Резервная копия
                         ui.add_space(14.0);
+if show("резервная копия backup экспорт импорт", &q) { shown_any = true;
                         w::card_frame(18, 16).show(ui, |ui| {
                             w::section_label(ui, "РЕЗЕРВНАЯ КОПИЯ");
                             ui.add_space(6.0);
@@ -727,7 +1081,7 @@ impl App {
                                 ui,
                                 "Пресет, свои домены и настройки Telegram — в один файл. Пригодится при переходе на другое устройство.",
                                 theme::regular(13.0),
-                                theme::TEXT_SECONDARY,
+                                theme::text_secondary(),
                             );
                             ui.add_space(10.0);
                             let row_w = ui.available_width();
@@ -776,7 +1130,9 @@ impl App {
                                 self.pick_backup_import();
                             }
                         });
+                        }
 
+                        if !q.is_empty() && !shown_any { w::paragraph(ui, "Ничего не найдено", theme::regular(14.0), theme::text_secondary()); }
                         footer(ui);
                     });
             });
@@ -810,21 +1166,21 @@ impl App {
                             ui.add_space(6.0);
                             let (status_text, status_color) = match self.telegram.phase {
                                 TelegramPhase::Stopped => {
-                                    ("Остановлен".to_string(), theme::TEXT_SECONDARY)
+                                    ("Остановлен".to_string(), theme::text_secondary())
                                 }
                                 TelegramPhase::Starting => {
-                                    ("Запускается…".to_string(), theme::STATE_BUSY)
+                                    ("Запускается…".to_string(), theme::state_busy())
                                 }
                                 TelegramPhase::Running => (
                                     format!("Работает на 127.0.0.1:{}", self.telegram.port),
-                                    theme::STATE_ON,
+                                    theme::state_on(),
                                 ),
                                 TelegramPhase::Error => (
                                     format!(
                                         "Ошибка: {}",
                                         self.telegram.error.as_deref().unwrap_or("unknown")
                                     ),
-                                    theme::STATE_OFF,
+                                    theme::state_off(),
                                 ),
                             };
                             w::paragraph(
@@ -843,7 +1199,7 @@ impl App {
                                     ui,
                                     &format!("Секрет: {}", self.telegram.secret),
                                     theme::mono(11.0),
-                                    theme::TEXT_SECONDARY,
+                                    theme::text_secondary(),
                                 );
                             }
                             if let Some(event) = &self.telegram.last_event {
@@ -852,7 +1208,7 @@ impl App {
                                     ui,
                                     event,
                                     theme::regular(12.0),
-                                    theme::TEXT_SECONDARY,
+                                    theme::text_secondary(),
                                 );
                             }
                             ui.add_space(8.0);
@@ -880,7 +1236,7 @@ impl App {
                                 ui,
                                 "Если пинг высокий, выключите fallback и перезапустите прокси. Если Telegram перестанет подключаться — включите обратно.",
                                 theme::regular(11.0),
-                                theme::TEXT_SECONDARY,
+                                theme::text_secondary(),
                             );
                             ui.add_space(12.0);
                             let active = matches!(
@@ -965,7 +1321,7 @@ impl App {
                                 ui,
                                 "Нажмите «Применить в Telegram» и подтвердите прокси. Если Telegram не открылся — скопируйте ссылку и добавьте вручную: Настройки → Данные и память → Прокси.",
                                 theme::regular(12.0),
-                                theme::TEXT_SECONDARY,
+                                theme::text_secondary(),
                             );
                         });
 
@@ -982,14 +1338,14 @@ impl App {
                                 ui,
                                 &channel_text,
                                 theme::bold(14.0),
-                                theme::TEXT_PRIMARY,
+                                theme::text_primary(),
                             );
                             ui.add_space(8.0);
                             w::paragraph(
                                 ui,
                                 "Cloudflare fallback работает через HTTPS (TLS 443) с HTTP/2 для медиа. Если TLS недоступен, клиент сам пробует HTTP 80. Ручной выбор канала не нужен.",
                                 theme::regular(11.0),
-                                theme::TEXT_SECONDARY,
+                                theme::text_secondary(),
                             );
                         });
 
@@ -1009,12 +1365,95 @@ impl App {
             .show(ui, |ui| {
                 ui.set_width(ui.available_width());
                 let full_w = ui.available_width();
+
+                // Карточка диагностики (живая сводка)
+                let net_ok = self.net.online && self.net.dns_ok;
+                let status_color = if net_ok { theme::brand() } else { theme::state_busy() };
+                let diag_title = if net_ok { "Всё работает" } else { "Есть замечания" };
+                let now_time = Local::now().format("%H:%M").to_string();
+                let tg_label = match self.telegram.phase {
+                    TelegramPhase::Running => "работает",
+                    TelegramPhase::Starting => "запускается",
+                    TelegramPhase::Error => "ошибка",
+                    TelegramPhase::Stopped => "остановлен",
+                };
+                let mut want_strategy = false;
+                let mut want_copy = false;
+                let mut want_details = false;
+                w::card_frame(18, 12).show(ui, |ui| {
+                    ui.horizontal(|ui| {
+                        let (dot, _) = ui.allocate_exact_size(Vec2::splat(10.0), Sense::hover());
+                        ui.painter().circle_filled(dot.center(), 5.0, status_color);
+                        ui.label(
+                            egui::RichText::new("Проверка и диагностика")
+                                .font(theme::bold(14.0))
+                                .color(theme::text_primary()),
+                        );
+                    });
+                    ui.label(
+                        egui::RichText::new(format!("{diag_title} · обновлено в {now_time}"))
+                            .font(theme::regular(12.0))
+                            .color(status_color),
+                    );
+                    ui.label(
+                        egui::RichText::new(format!(
+                            "Сеть: {} · DNS: {} · VPN: {} · Telegram: {tg_label}",
+                            if self.net.online { "интернет есть" } else { "интернета нет" },
+                            if self.net.dns_ok { "OK" } else { "проблема" },
+                            phase_label(status.phase)
+                        ))
+                        .font(theme::regular(12.0))
+                        .color(theme::text_primary()),
+                    );
+                    ui.add_space(6.0);
+                    ui.horizontal(|ui| {
+                        let strat_text = if self.strategy_running {
+                            "Проверяю…"
+                        } else {
+                            "Проверить стратегию"
+                        };
+                        let enabled = status.phase == Phase::Running
+                            && !self.strategy_running
+                            && self.strategy_rx.is_none();
+                        if ui
+                            .add_enabled(enabled, egui::Button::new(strat_text))
+                            .clicked()
+                        {
+                            want_strategy = true;
+                        }
+                        if ui.button("Копировать").clicked() {
+                            want_copy = true;
+                        }
+                        if ui.button("Подробнее").clicked() {
+                            want_details = true;
+                        }
+                    });
+                });
+                if want_strategy {
+                    self.start_strategy_check(status);
+                } else if want_copy {
+                    let text = diagnostics_text(self, status);
+                    ui.ctx().copy_text(text);
+                    self.toast("Отчёт скопирован");
+                } else if want_details {
+                    let text = diagnostics_text(self, status);
+                    self.modal = Modal::TextReport {
+                        title: "Проверка и диагностика".to_string(),
+                        text,
+                    };
+                }
+                ui.add_space(8.0);
+
                 let query = self.log_search.trim().to_lowercase();
                 let filtered: Vec<&LogEntry> = status
                     .logs
                     .iter()
                     .filter(|entry| {
                         self.log_filter.is_none_or(|level| entry.level == level)
+                            && self
+                                .log_tag_filter
+                                .as_ref()
+                                .is_none_or(|tag| &entry.tag == tag)
                             && (query.is_empty()
                                 || entry.tag.to_lowercase().contains(&query)
                                 || entry.message.to_lowercase().contains(&query))
@@ -1042,7 +1481,7 @@ impl App {
                     ui.painter().rect_filled(
                         back_rect.shrink2(Vec2::new(2.0, 4.0)),
                         CornerRadius::same(18),
-                        Color32::from_rgba_unmultiplied(30, 142, 90, 18),
+                        theme::alpha(theme::brand(), 18),
                     );
                     ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
                 }
@@ -1052,7 +1491,7 @@ impl App {
                 w::draw_back_icon(
                     ui.painter(),
                     back_rect.center(),
-                    theme::BRAND_GREEN,
+                    theme::brand(),
                 );
                 let count_w = w::text_width(ui, &count_text, theme::regular(12.0)) + 4.0;
                 let count_rect = Rect::from_min_size(
@@ -1064,7 +1503,7 @@ impl App {
                     count_rect,
                     &count_text,
                     theme::regular(12.0),
-                    theme::TEXT_SECONDARY,
+                    theme::text_secondary(),
                     HAlign::Right,
                 );
                 let title_rect = Rect::from_min_size(
@@ -1076,7 +1515,7 @@ impl App {
                     title_rect,
                     "Журнал",
                     theme::bold(22.0),
-                    theme::TEXT_PRIMARY,
+                    theme::text_primary(),
                     HAlign::Left,
                 );
 
@@ -1100,7 +1539,7 @@ impl App {
                 ui.painter().rect_filled(
                     search_field_rect,
                     CornerRadius::same(4),
-                    theme::CARD,
+                    theme::card(),
                 );
                 ui.put(
                     search_field_rect.shrink2(Vec2::new(0.0, 2.0)),
@@ -1108,7 +1547,7 @@ impl App {
                         .frame(false)
                         .hint_text("Поиск по журналу…")
                         .font(theme::regular(13.0))
-                        .text_color(theme::TEXT_PRIMARY)
+                        .text_color(theme::text_primary())
                         .hint_text_font(theme::regular(13.0))
                         .margin(Margin::symmetric(8, 8))
                         .desired_width(search_w),
@@ -1116,7 +1555,7 @@ impl App {
                 ui.painter().rect_filled(
                     spinner_rect,
                     CornerRadius::same(4),
-                    theme::CARD,
+                    theme::card(),
                 );
                 let level_label = match self.log_filter {
                     None => "Все уровни",
@@ -1139,7 +1578,7 @@ impl App {
                     spinner_text_rect,
                     level_label,
                     theme::regular(13.0),
-                    theme::TEXT_PRIMARY,
+                    theme::text_primary(),
                     HAlign::Left,
                 );
                 let arrow_center = Pos2::new(
@@ -1152,7 +1591,7 @@ impl App {
                         Pos2::new(arrow_center.x + 4.5, arrow_center.y - 2.5),
                         Pos2::new(arrow_center.x, arrow_center.y + 2.8),
                     ],
-                    theme::TEXT_SECONDARY,
+                    theme::text_secondary(),
                     Stroke::NONE,
                 ));
                 if self.log_level_menu_open {
@@ -1163,9 +1602,9 @@ impl App {
                         .fixed_pos(popup_pos)
                         .show(&ctx, |ui| {
                             egui::Frame::new()
-                                .fill(theme::CARD)
+                                .fill(theme::card())
                                 .corner_radius(CornerRadius::same(6))
-                                .stroke(Stroke::new(1.0_f32, theme::OUTLINE))
+                                .stroke(Stroke::new(1.0_f32, theme::outline()))
                                 .inner_margin(Margin::same(4))
                                 .show(ui, |ui| {
                                     ui.set_width(spinner_w - 8.0);
@@ -1185,7 +1624,7 @@ impl App {
                                             ui.painter().rect_filled(
                                                 rect,
                                                 CornerRadius::same(4),
-                                                Color32::from_rgba_unmultiplied(30, 142, 90, 18),
+                                                theme::alpha(theme::brand(), 18),
                                             );
                                             ui.ctx()
                                                 .set_cursor_icon(egui::CursorIcon::PointingHand);
@@ -1201,9 +1640,9 @@ impl App {
                                                 theme::regular(13.0)
                                             },
                                             if selected {
-                                                theme::BRAND_GREEN
+                                                theme::brand()
                                             } else {
-                                                theme::TEXT_PRIMARY
+                                                theme::text_primary()
                                             },
                                             HAlign::Left,
                                         );
@@ -1216,7 +1655,41 @@ impl App {
                         });
                 }
 
-                ui.add_space(8.0);
+                // Фильтр по тегам
+                let mut tags: Vec<String> = status
+                    .logs
+                    .iter()
+                    .map(|e| e.tag.clone())
+                    .collect();
+                tags.sort();
+                tags.dedup();
+                if let Some(selected) = &self.log_tag_filter {
+                    if !tags.contains(selected) {
+                        self.log_tag_filter = None;
+                    }
+                }
+                ui.add_space(4.0);
+                ScrollArea::horizontal()
+                    .id_salt("log_tags_scroll")
+                    .max_height(30.0)
+                    .show(ui, |ui| {
+                        ui.horizontal(|ui| {
+                            if ui
+                                .selectable_label(self.log_tag_filter.is_none(), "Все теги")
+                                .clicked()
+                            {
+                                self.log_tag_filter = None;
+                            }
+                            for tag in &tags {
+                                let selected = self.log_tag_filter.as_deref() == Some(tag.as_str());
+                                if ui.selectable_label(selected, tag).clicked() {
+                                    self.log_tag_filter = Some(tag.clone());
+                                }
+                            }
+                        });
+                    });
+
+                ui.add_space(6.0);
                 let list_h = (ui.available_height() - 46.0).max(120.0);
                 let (outer_rect, _) = ui.allocate_exact_size(
                     Vec2::new(full_w, list_h),
@@ -1225,7 +1698,7 @@ impl App {
                 ui.painter().rect_filled(
                     outer_rect,
                     CornerRadius::same(0),
-                    theme::LOG_BG,
+                    theme::log_bg(),
                 );
                 let inner_rect = outer_rect.shrink(8.0);
                 ui.scope_builder(
@@ -1242,17 +1715,16 @@ impl App {
                                     ui.label(
                                         egui::RichText::new("Нет записей по фильтру")
                                             .font(theme::regular(12.0))
-                                            .color(theme::TEXT_SECONDARY),
+                                            .color(theme::text_secondary()),
                                     );
                                 }
                                 for entry in &filtered {
                                     ui.add_space(2.0);
                                     ui.add(
-                                        egui::Label::new(
-                                            egui::RichText::new(entry.to_display_line())
-                                                .font(theme::mono(11.0))
-                                                .color(theme::LOG_TEXT),
-                                        )
+                                        egui::Label::new(highlighted_log_job(
+                                            &entry.to_display_line(),
+                                            &self.log_search,
+                                        ))
                                         .wrap(),
                                     );
                                     ui.add_space(2.0);
@@ -1370,14 +1842,14 @@ impl App {
                     ui.painter().rect_filled(
                         back_rect.shrink2(Vec2::new(2.0, 4.0)),
                         CornerRadius::same(18),
-                        Color32::from_rgba_unmultiplied(30, 142, 90, 18),
+                        theme::alpha(theme::brand(), 18),
                     );
                     ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
                 }
                 if back_resp.clicked() {
                     self.screen = Screen::Settings;
                 }
-                w::draw_back_icon(ui.painter(), back_rect.center(), theme::BRAND_GREEN);
+                w::draw_back_icon(ui.painter(), back_rect.center(), theme::brand());
 
                 let title_x = back_rect.right();
                 let y_offset = ((header_rect.height() - (title_h + 2.0 + sub_h)) * 0.5).max(0.0);
@@ -1390,7 +1862,7 @@ impl App {
                     title_rect,
                     "Списки доменов",
                     theme::bold(22.0),
-                    theme::TEXT_PRIMARY,
+                    theme::text_primary(),
                     HAlign::Left,
                 );
                 let sub_rect = Rect::from_min_size(
@@ -1400,11 +1872,11 @@ impl App {
                 let job = egui::text::LayoutJob::simple(
                     sub_text.to_owned(),
                     sub_font,
-                    theme::TEXT_SECONDARY,
+                    theme::text_secondary(),
                     title_w,
                 );
                 let galley = ui.fonts(|f| f.layout_job(job));
-                ui.painter().galley(sub_rect.min, galley, theme::TEXT_SECONDARY);
+                ui.painter().galley(sub_rect.min, galley, theme::text_secondary());
                 ui.add_space(10.0);
 
                 let hint_wl = "Домены, для которых применяется обход. Поддомены включаются автоматически. # — комментарий.";
@@ -1432,8 +1904,8 @@ impl App {
                 let area_h = ((ui.available_height() - fixed_other) * 0.5).max(90.0);
 
                 // Белый список
-                w::label_n(ui, "Белый список (обход DPI включён)", font_title.clone(), theme::TEXT_PRIMARY, HAlign::Left);
-                w::paragraph(ui, hint_wl, font_hint.clone(), theme::TEXT_SECONDARY);
+                w::label_n(ui, "Белый список (обход DPI включён)", font_title.clone(), theme::text_primary(), HAlign::Left);
+                w::paragraph(ui, hint_wl, font_hint.clone(), theme::text_secondary());
                 ui.add_space(4.0);
                 text_area(
                     ui,
@@ -1447,14 +1919,14 @@ impl App {
                     ui,
                     &format!("В белом списке: {white_count}"),
                     theme::regular(11.0),
-                    theme::TEXT_SECONDARY,
+                    theme::text_secondary(),
                     HAlign::Left,
                 );
 
                 // Чёрный список
                 ui.add_space(8.0);
-                w::label_n(ui, "Чёрный список (без обхода)", font_title, theme::TEXT_PRIMARY, HAlign::Left);
-                w::paragraph(ui, hint_bl, font_hint, theme::TEXT_SECONDARY);
+                w::label_n(ui, "Чёрный список (без обхода)", font_title, theme::text_primary(), HAlign::Left);
+                w::paragraph(ui, hint_bl, font_hint, theme::text_secondary());
                 ui.add_space(4.0);
                 text_area(
                     ui,
@@ -1468,7 +1940,7 @@ impl App {
                     ui,
                     &format!("В чёрном списке: {black_count}"),
                     theme::regular(11.0),
-                    theme::TEXT_SECONDARY,
+                    theme::text_secondary(),
                     HAlign::Left,
                 );
 
@@ -1513,10 +1985,12 @@ impl App {
                 let dialog_width = match modal {
                     Modal::PresetPicker => 340.0,
                     Modal::Faq => 360.0,
+                    Modal::Onboarding => 340.0,
+                    Modal::TextReport { .. } => 350.0,
                     _ => 312.314,
                 };
                 egui::Frame::new()
-                    .fill(theme::CARD)
+                    .fill(theme::card())
                     .corner_radius(CornerRadius::same(24))
                     .inner_margin(Margin::same(22))
                     .show(ui, |ui| {
@@ -1529,10 +2003,123 @@ impl App {
                             Modal::BackupImportConfirm(path) => {
                                 self.modal_import_confirm(ui, &path)
                             }
+                            Modal::Onboarding => self.modal_onboarding(ui),
+                            Modal::TextReport { ref title, ref text } => {
+                                let title = title.clone();
+                                let text = text.clone();
+                                self.modal_text_report(ui, &title, &text);
+                            }
                             Modal::None => {}
                         }
                     });
             });
+    }
+
+    fn modal_onboarding(&mut self, ui: &mut Ui) {
+        w::label_n(
+            ui,
+            "Быстрый старт",
+            theme::medium(20.0),
+            theme::text_primary(),
+            HAlign::Left,
+        );
+        ui.add_space(10.0);
+        let admin = if self.is_admin {
+            "✓ Права администратора уже выданы"
+        } else {
+            "• Права администратора запросятся при запуске VPN (TUN)"
+        };
+        let autostart = if self.settings.autostart_vpn || self.settings.autostart_proxy {
+            "✓ Автозапуск настроен"
+        } else {
+            "• При желании включите автозапуск в Настройках"
+        };
+        let proxy = if self.telegram.phase == TelegramPhase::Running {
+            "✓ Telegram-прокси работает"
+        } else {
+            "• Telegram-прокси можно включить в разделе Telegram"
+        };
+        let text = format!("{admin}\n{autostart}\n{proxy}");
+        w::paragraph(ui, &text, theme::regular(13.0), theme::text_primary());
+        ui.add_space(12.0);
+        let (row_rect, _) =
+            ui.allocate_exact_size(Vec2::new(ui.available_width(), 40.0), Sense::hover());
+        let btn_w = 120.0;
+        let later_rect = Rect::from_min_size(
+            Pos2::new(row_rect.left(), row_rect.top()),
+            Vec2::new(96.0, row_rect.height()),
+        );
+        let start_rect = Rect::from_min_size(
+            Pos2::new(row_rect.right() - btn_w, row_rect.top()),
+            Vec2::new(btn_w, row_rect.height()),
+        );
+        if w::button_in_rect(
+            ui,
+            later_rect,
+            "onb_later",
+            "Позже",
+            ButtonKind::Text,
+            13.0,
+            18,
+            true,
+            false,
+        )
+        .clicked()
+        {
+            self.modal = Modal::None;
+        }
+        if w::button_in_rect(
+            ui,
+            start_rect,
+            "onb_start",
+            "Включить VPN",
+            ButtonKind::Tonal,
+            13.0,
+            18,
+            true,
+            false,
+        )
+        .clicked()
+        {
+            self.modal = Modal::None;
+            self.start_flow();
+        }
+    }
+
+    fn modal_text_report(&mut self, ui: &mut Ui, title: &str, text: &str) {
+        w::label_n(
+            ui,
+            title,
+            theme::medium(20.0),
+            theme::text_primary(),
+            HAlign::Left,
+        );
+        ui.add_space(10.0);
+        ScrollArea::vertical()
+            .id_salt("text_report_scroll")
+            .max_height(430.0)
+            .auto_shrink([false, true])
+            .show(ui, |ui| {
+                w::paragraph(ui, text, theme::regular(13.0), theme::text_primary());
+            });
+        ui.add_space(12.0);
+        let (row_rect, _) =
+            ui.allocate_exact_size(Vec2::new(ui.available_width(), 40.0), Sense::hover());
+        let copy_rect = Rect::from_min_size(
+            Pos2::new(row_rect.left(), row_rect.top()),
+            Vec2::new(110.0, row_rect.height()),
+        );
+        let ok_rect = Rect::from_min_size(
+            Pos2::new(row_rect.right() - 90.0, row_rect.top()),
+            Vec2::new(90.0, row_rect.height()),
+        );
+        if small_text_button(ui, copy_rect, "report_copy", "Копировать", 14.0, true) {
+            ui.ctx().copy_text(text.to_string());
+            self.toast("Отчёт скопирован");
+        }
+        if small_text_button(ui, ok_rect, "report_ok", "ОК", 14.0, true) {
+            self.modal = Modal::None;
+        }
     }
 
     fn modal_preset_picker(&mut self, ui: &mut Ui) {
@@ -1540,7 +2127,7 @@ impl App {
             ui,
             "Пресет обхода",
             theme::medium(20.0),
-            theme::TEXT_PRIMARY,
+            theme::text_primary(),
             HAlign::Left,
         );
         ui.add_space(8.0);
@@ -1568,7 +2155,7 @@ impl App {
                         ui.painter().rect_filled(
                             rect,
                             CornerRadius::same(8),
-                            Color32::from_rgba_unmultiplied(30, 142, 90, 16),
+                            theme::alpha(theme::brand(), 16),
                         );
                         ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
                     }
@@ -1588,9 +2175,9 @@ impl App {
                             theme::regular(15.0)
                         },
                         if is_current {
-                            theme::BRAND_GREEN
+                            theme::brand()
                         } else {
-                            theme::TEXT_PRIMARY
+                            theme::text_primary()
                         },
                         HAlign::Left,
                     );
@@ -1610,7 +2197,7 @@ impl App {
             ui,
             "Что это за приложение",
             theme::medium(20.0),
-            theme::TEXT_PRIMARY,
+            theme::text_primary(),
             HAlign::Left,
         );
         ui.add_space(10.0);
@@ -1620,7 +2207,7 @@ impl App {
             .max_height(430.0)
             .auto_shrink([false, true])
             .show(ui, |ui| {
-                w::paragraph(ui, text, theme::regular(14.0), theme::TEXT_PRIMARY);
+                w::paragraph(ui, text, theme::regular(14.0), theme::text_primary());
             });
         ui.add_space(12.0);
         let (row_rect, _) =
@@ -1640,7 +2227,7 @@ impl App {
             ui,
             "Очистить журнал?",
             theme::medium(20.0),
-            theme::TEXT_PRIMARY,
+            theme::text_primary(),
             HAlign::Left,
         );
         ui.add_space(14.0);
@@ -1669,7 +2256,7 @@ impl App {
             ui,
             "Нужны права администратора",
             theme::medium(20.0),
-            theme::TEXT_PRIMARY,
+            theme::text_primary(),
             HAlign::Left,
         );
         ui.add_space(8.0);
@@ -1681,7 +2268,7 @@ impl App {
             ui,
             admin_text,
             theme::regular(13.0),
-            theme::TEXT_SECONDARY,
+            theme::text_secondary(),
         );
         ui.add_space(12.0);
         #[cfg(any(windows, target_os = "macos"))]
@@ -1730,7 +2317,7 @@ impl App {
             ui,
             "Загрузить из файла",
             theme::medium(20.0),
-            theme::TEXT_PRIMARY,
+            theme::text_primary(),
             HAlign::Left,
         );
         ui.add_space(10.0);
@@ -1738,7 +2325,7 @@ impl App {
             ui,
             "Заменить текущие настройки содержимым файла? Свои домены тоже будут заменены.",
             theme::regular(14.0),
-            theme::TEXT_PRIMARY,
+            theme::text_primary(),
         );
         ui.add_space(14.0);
         let (row_rect, _) =
@@ -1765,7 +2352,7 @@ impl App {
 fn text_area(ui: &mut Ui, id_salt: &str, text: &mut String, height: f32) {
     let width = ui.available_width();
     let (outer_rect, _) = ui.allocate_exact_size(Vec2::new(width, height), Sense::hover());
-    ui.painter().rect_filled(outer_rect, CornerRadius::same(4), theme::CARD);
+    ui.painter().rect_filled(outer_rect, CornerRadius::same(4), theme::card());
     let inner = outer_rect.shrink(0.0);
     ui.scope_builder(egui::UiBuilder::new().max_rect(inner), |ui| {
         ScrollArea::vertical()
@@ -1778,7 +2365,7 @@ fn text_area(ui: &mut Ui, id_salt: &str, text: &mut String, height: f32) {
                         .frame(false)
                         .desired_width(f32::INFINITY)
                         .font(theme::mono(13.0))
-                        .text_color(theme::TEXT_PRIMARY)
+                        .text_color(theme::text_primary())
                         .margin(Margin::same(10))
                         .lock_focus(true),
                 );

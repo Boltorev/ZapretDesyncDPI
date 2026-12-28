@@ -506,6 +506,12 @@ pub struct Settings {
     pub tg_port: u16,
     pub tg_secret: String,
     pub tg_cf_enabled: bool,
+    pub theme: String,
+    pub theme_schedule: bool,
+    pub theme_day: String,
+    pub theme_night: String,
+    pub onboarding_done: bool,
+    pub log_limit: usize,
 }
 
 impl Default for Settings {
@@ -525,6 +531,12 @@ impl Default for Settings {
             tg_port: 1443,
             tg_secret: String::new(),
             tg_cf_enabled: true,
+            theme: "default".to_string(),
+            theme_schedule: false,
+            theme_day: "default".to_string(),
+            theme_night: "midnight".to_string(),
+            onboarding_done: false,
+            log_limit: 500,
         }
     }
 }

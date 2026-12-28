@@ -1,13 +1,15 @@
 use crate::config::{self, Settings};
+use crate::diagnostics;
 use crate::engine::{self, EngineHandle};
 use crate::platform;
 use crate::theme;
 use crate::tgws;
 use crate::tunnel::{self, TunnelHandle};
 use crate::widgets;
-use chrono::Local;
+use chrono::{Local, Timelike};
 use eframe::egui;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::thread::JoinHandle;
@@ -113,6 +115,15 @@ impl Status {
 }
 
 static APP_LOG_FILE: OnceLock<Mutex<Option<std::fs::File>>> = OnceLock::new();
+static LOG_LIMIT: AtomicUsize = AtomicUsize::new(500);
+
+pub fn set_log_limit(limit: usize) {
+    LOG_LIMIT.store(limit.clamp(100, 5000), Ordering::Relaxed);
+}
+
+pub fn log_limit() -> usize {
+    LOG_LIMIT.load(Ordering::Relaxed)
+}
 
 pub fn init_app_log(data_dir: &Path) {
     let path = data_dir.join("app.log");
@@ -157,8 +168,9 @@ pub fn push_log(
     append_app_log(&entry);
     if let Ok(mut st) = status.lock() {
         st.logs.push(entry);
-        if st.logs.len() > 500 {
-            let drop = st.logs.len() - 500;
+        let limit = log_limit();
+        if st.logs.len() > limit {
+            let drop = st.logs.len() - limit;
             st.logs.drain(0..drop);
         }
         st.log_serial = st.log_serial.wrapping_add(1);
@@ -229,6 +241,16 @@ impl Worker {
             tag: tag.into(),
             message: message.into(),
         });
+    }
+
+    pub fn set_log_limit(&self, limit: usize) {
+        set_log_limit(limit);
+        if let Ok(mut st) = self.status.lock() {
+            if st.logs.len() > limit {
+                let drop = st.logs.len() - limit;
+                st.logs.drain(0..drop);
+            }
+        }
     }
 }
 
@@ -484,6 +506,8 @@ pub enum Modal {
     ClearLogConfirm,
     AdminNeeded,
     BackupImportConfirm(PathBuf),
+    Onboarding,
+    TextReport { title: String, text: String },
 }
 
 pub struct Notice {
@@ -501,6 +525,7 @@ pub struct App {
     pub notice: Option<Notice>,
     pub modal: Modal,
     pub log_search: String,
+    pub settings_search: String,
     pub log_filter: Option<LogLevel>,
     pub log_level_menu_open: bool,
     pub lang_draft: String,
@@ -514,26 +539,55 @@ pub struct App {
     pub telegram_child: Option<std::process::Child>,
     pub telegram_start_rx: Option<Receiver<Result<tgws::StartedTelegram, String>>>,
     pub launch_tg_autostart: bool,
+    pub applied_theme: String,
+    pub theme_pick_day: Option<bool>,
+    pub log_tag_filter: Option<String>,
+    pub net_rx: Option<Receiver<diagnostics::NetSummary>>,
+    pub net: diagnostics::NetSummary,
+    pub strategy_rx: Option<Receiver<String>>,
+    pub strategy_running: bool,
+    pub strategy_report: Option<String>,
 }
 
 impl App {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
-        theme::install(&cc.egui_ctx);
         let args: Vec<String> = std::env::args().skip(1).collect();
         let data_dir = config::data_dir();
         let _ = std::fs::create_dir_all(&data_dir);
         init_app_log(&data_dir);
         let mut settings = config::load_settings(&data_dir);
+        if !theme::valid_theme(&settings.theme) {
+            settings.theme = "default".to_string();
+        }
+        if !theme::valid_theme(&settings.theme_day) {
+            settings.theme_day = "default".to_string();
+        }
+        if !theme::valid_theme(&settings.theme_night) {
+            settings.theme_night = "midnight".to_string();
+        }
+        settings.log_limit = settings.log_limit.clamp(100, 5000);
+        set_log_limit(settings.log_limit);
+        let effective = effective_theme_id(&settings);
+        theme::set_theme(&effective);
+        theme::install(&cc.egui_ctx);
         if settings.tg_secret.is_empty() {
             settings.tg_secret = generate_secret();
             let _ = config::save_settings(&data_dir, &settings);
         }
         let worker = Worker::new(data_dir.clone());
+        if settings.log_limit != 500 {
+            worker.set_log_limit(settings.log_limit);
+        }
         let conflict = platform::detect_conflict();
         let pending_start = args
             .iter()
             .any(|a| a == "--start" || a == "--elevated-start")
             || (args.iter().any(|a| a == "--autostart") && settings.autostart_vpn);
+        let onboarding = !settings.onboarding_done && !args.iter().any(|a| a == "--headless");
+        if onboarding {
+            settings.onboarding_done = true;
+            let _ = config::save_settings(&data_dir, &settings);
+        }
         let app = Self {
             settings: settings.clone(),
             data_dir,
@@ -542,8 +596,9 @@ impl App {
             is_admin: platform::is_elevated(),
             conflict,
             notice: None,
-            modal: Modal::None,
+            modal: if onboarding { Modal::Onboarding } else { Modal::None },
             log_search: String::new(),
+            settings_search: String::new(),
             log_filter: None,
             log_level_menu_open: false,
             lang_draft: settings.language.clone(),
@@ -557,6 +612,14 @@ impl App {
             telegram_child: None,
             telegram_start_rx: None,
             launch_tg_autostart: args.iter().any(|a| a == "--autostart") && settings.autostart_proxy,
+            applied_theme: effective,
+            theme_pick_day: None,
+            log_tag_filter: None,
+            net_rx: Some(diagnostics::spawn_net_monitor()),
+            net: diagnostics::NetSummary::default(),
+            strategy_rx: None,
+            strategy_running: false,
+            strategy_report: None,
         };
         app.worker.log(
             LogLevel::Info,
@@ -578,6 +641,73 @@ impl App {
             text: text.into(),
             until: Instant::now() + Duration::from_millis(2800),
         });
+    }
+
+    pub fn poll_background(&mut self) {
+        if let Some(rx) = &self.net_rx {
+            while let Ok(info) = rx.try_recv() {
+                self.net = info;
+            }
+        }
+        if let Some(rx) = &self.strategy_rx {
+            match rx.try_recv() {
+                Ok(text) => {
+                    self.strategy_running = false;
+                    self.strategy_rx = None;
+                    self.strategy_report = Some(text.clone());
+                    self.modal = Modal::TextReport {
+                        title: "Проверка стратегии".to_string(),
+                        text,
+                    };
+                }
+                Err(mpsc::TryRecvError::Empty) => {}
+                Err(mpsc::TryRecvError::Disconnected) => {
+                    self.strategy_running = false;
+                    self.strategy_rx = None;
+                }
+            }
+        }
+    }
+
+    pub fn start_strategy_check(&mut self, status: &Status) {
+        if self.strategy_running {
+            return;
+        }
+        if status.phase != Phase::Running {
+            self.toast("Сначала включите обход (VPN), затем повторите проверку");
+            return;
+        }
+        let (tx, rx) = mpsc::channel();
+        let port = status.port;
+        let preset = status.preset.clone();
+        let engine_label = if status.engine_label.is_empty() {
+            "RustRoute".to_string()
+        } else {
+            status.engine_label.clone()
+        };
+        std::thread::spawn(move || {
+            let report = diagnostics::run_strategy_check(port, &preset, &engine_label);
+            let _ = tx.send(report);
+        });
+        self.strategy_rx = Some(rx);
+        self.strategy_running = true;
+    }
+
+    pub fn apply_theme_now(&mut self, ctx: &egui::Context) {
+        let effective = effective_theme_id(&self.settings);
+        if effective != self.applied_theme {
+            theme::set_theme(&effective);
+            theme::apply_visuals(ctx);
+            self.applied_theme = effective;
+        }
+    }
+
+    pub fn switch_theme_to(&mut self, id: &str, ctx: &egui::Context) {
+        self.settings.theme = id.to_string();
+        self.settings.theme_schedule = false;
+        self.theme_pick_day = None;
+        self.save_settings_silent();
+        self.apply_theme_now(ctx);
     }
 
     pub fn log(&self, level: LogLevel, tag: &str, message: impl Into<String>) {
@@ -1057,8 +1187,29 @@ pub fn generate_secret() -> String {
     out
 }
 
+pub fn effective_theme_id(settings: &Settings) -> String {
+    if settings.theme_schedule {
+        let hour = Local::now().hour();
+        let scheduled = if (7..=18).contains(&hour) {
+            &settings.theme_day
+        } else {
+            &settings.theme_night
+        };
+        if theme::valid_theme(scheduled) {
+            return scheduled.clone();
+        }
+    }
+    if theme::valid_theme(&settings.theme) {
+        settings.theme.clone()
+    } else {
+        "default".to_string()
+    }
+}
+
 impl eframe::App for App {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        self.poll_background();
+        self.apply_theme_now(ctx);
         if !self.positioned {
             if let Some(mon) = ctx.input(|i| i.viewport().monitor_size) {
                 // Оставляем запас на строку меню macOS, Dock и заголовок окна,
@@ -1107,7 +1258,7 @@ impl eframe::App for App {
                 .show_separator_line(false)
                 .frame(
                     egui::Frame::new()
-                        .fill(theme::CARD)
+                        .fill(theme::card())
                         .inner_margin(egui::Margin::same(0)),
                 )
                 .show(ctx, |ui| {
@@ -1118,7 +1269,7 @@ impl eframe::App for App {
         egui::CentralPanel::default()
             .frame(
                 egui::Frame::new()
-                    .fill(theme::SURFACE)
+                    .fill(theme::surface())
                     .inner_margin(egui::Margin::same(0)),
             )
             .show(ctx, |ui| match self.screen {

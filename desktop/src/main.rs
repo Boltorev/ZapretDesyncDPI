@@ -5,6 +5,7 @@
 
 mod app;
 mod config;
+mod diagnostics;
 mod engine;
 mod platform;
 mod screens;

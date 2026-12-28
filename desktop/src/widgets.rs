@@ -1,4 +1,4 @@
-use crate::theme::{self, *};
+use crate::theme;
 use eframe::egui::{
     self, Color32, CornerRadius, FontId, Id, Margin, Pos2, Rect, Response, Sense, Stroke,
     StrokeKind, Ui, Vec2,
@@ -79,22 +79,22 @@ pub fn paragraph(ui: &mut Ui, text: &str, font: FontId, color: Color32) -> f32 {
 
 pub fn card_frame(radius: u8, padding: i8) -> egui::Frame {
     egui::Frame::new()
-        .fill(CARD)
+        .fill(theme::card())
         .corner_radius(CornerRadius::same(radius))
-        .stroke(Stroke::new(1.0_f32, OUTLINE))
+        .stroke(Stroke::new(1.0_f32, theme::outline()))
         .inner_margin(Margin::same(padding))
 }
 
 pub fn card_bordered(radius: u8, padding: i8, stroke: Color32) -> egui::Frame {
     egui::Frame::new()
-        .fill(CARD)
+        .fill(theme::card())
         .corner_radius(CornerRadius::same(radius))
         .stroke(Stroke::new(1.0_f32, stroke))
         .inner_margin(Margin::same(padding))
 }
 
 pub fn section_label(ui: &mut Ui, text: &str) {
-    label_n(ui, text, theme::medium(11.0), TEXT_SECONDARY, HAlign::Left);
+    label_n(ui, text, theme::medium(11.0), theme::text_secondary(), HAlign::Left);
 }
 
 pub fn toast_area(ctx: &egui::Context, text: &str) {
@@ -156,10 +156,10 @@ pub fn button_in_rect(
     let alpha = if enabled { 1.0 } else { 0.38 };
 
     let text_color = match kind {
-        ButtonKind::Text => BRAND_GREEN,
-        ButtonKind::Filled => WHITE,
-        ButtonKind::Tonal => BRAND_ON_CONTAINER,
-        ButtonKind::Outlined => BRAND_GREEN,
+        ButtonKind::Text => theme::brand(),
+        ButtonKind::Filled => theme::WHITE,
+        ButtonKind::Tonal => theme::on_brand_container(),
+        ButtonKind::Outlined => theme::brand(),
     };
     match kind {
         ButtonKind::Text => {
@@ -168,43 +168,43 @@ pub fn button_in_rect(
                 painter.rect_filled(
                     r,
                     CornerRadius::same(radius.max(16)),
-                    Color32::from_rgba_unmultiplied(30, 142, 90, if pressed { 34 } else { 20 }),
+                    theme::alpha(theme::brand(), if pressed { 34 } else { 20 }),
                 );
             }
         }
         ButtonKind::Filled => {
             let fill = if pressed {
-                Color32::from_rgb(22, 113, 71)
+                theme::mix(theme::brand(), Color32::BLACK, 0.22)
             } else if hovered {
-                Color32::from_rgb(27, 132, 84)
+                theme::mix(theme::brand(), Color32::WHITE, 0.10)
             } else {
-                BRAND_GREEN
+                theme::brand()
             };
             painter.rect_filled(rect, CornerRadius::same(radius), fill);
         }
         ButtonKind::Tonal => {
             let fill = if pressed {
-                Color32::from_rgb(190, 230, 208)
+                theme::mix(theme::brand_container(), Color32::BLACK, 0.12)
             } else if hovered {
-                Color32::from_rgb(202, 238, 218)
+                theme::mix(theme::brand_container(), Color32::WHITE, 0.10)
             } else {
-                BRAND_GREEN_CONTAINER
+                theme::brand_container()
             };
             painter.rect_filled(rect, CornerRadius::same(radius), fill);
         }
         ButtonKind::Outlined => {
             let fill = if pressed {
-                Color32::from_rgba_unmultiplied(30, 142, 90, 30)
+                theme::alpha(theme::brand(), 30)
             } else if hovered {
-                Color32::from_rgba_unmultiplied(30, 142, 90, 14)
+                theme::alpha(theme::brand(), 14)
             } else {
-                CARD
+                theme::card()
             };
             painter.rect_filled(rect, CornerRadius::same(radius), fill);
             painter.rect_stroke(
                 rect,
                 CornerRadius::same(radius),
-                Stroke::new(1.0_f32, OUTLINE),
+                Stroke::new(1.0_f32, theme::outline()),
                 StrokeKind::Inside,
             );
         }
@@ -319,8 +319,8 @@ pub fn switch_in_rect(ui: &mut Ui, rect: Rect, id_source: impl Hash, checked: &m
         Pos2::new(rect.right() - track_w * 0.5, rect.center().y),
         Vec2::new(track_w, track_h),
     );
-    let track_color = lerp_color(SWITCH_OFF_TRACK, BRAND_GREEN, t);
-    let border = lerp_color(Color32::from_rgb(190, 201, 193), BRAND_GREEN, t);
+    let track_color = lerp_color(theme::switch_off_track(), theme::brand(), t);
+    let border = lerp_color(theme::outline(), theme::brand(), t);
     ui.painter().rect_filled(track_rect, CornerRadius::same(16), track_color);
     if t < 0.5 {
         let a = (1.0 - t * 2.0).clamp(0.0, 1.0);
@@ -335,7 +335,7 @@ pub fn switch_in_rect(ui: &mut Ui, rect: Rect, id_source: impl Hash, checked: &m
     let left_center = track_rect.left() + 16.0;
     let right_center = track_rect.right() - 16.0;
     let cx = left_center + (right_center - left_center) * t;
-    let thumb_color = lerp_color(Color32::from_rgb(112, 126, 117), WHITE, t);
+    let thumb_color = lerp_color(theme::text_secondary(), theme::WHITE, t);
     ui.painter().circle_filled(
         Pos2::new(cx, track_rect.center().y),
         thumb_size * 0.5,
@@ -348,7 +348,7 @@ pub fn switch_row(ui: &mut Ui, id_source: impl Hash, label: &str, checked: &mut 
     let h = 36.0;
     let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), h), Sense::hover());
     let label_rect = Rect::from_min_max(rect.min, Pos2::new(rect.right() - 60.0, rect.bottom()));
-    text_in(ui, label_rect, label, theme::regular(14.0), TEXT_PRIMARY, HAlign::Left);
+    text_in(ui, label_rect, label, theme::regular(14.0), theme::text_primary(), HAlign::Left);
     switch_in_rect(ui, rect, id_source, checked)
 }
 
@@ -369,16 +369,16 @@ pub fn radio_row(ui: &mut Ui, id_source: impl Hash, label: &str, selected: &mut 
     let _ = id_source;
     let is_selected = selected.as_deref() == Some(value);
     let center = Pos2::new(rect.left() + 12.0, rect.center().y);
-    let outer = if is_selected { BRAND_GREEN } else { TEXT_SECONDARY };
+    let outer = if is_selected { theme::brand() } else { theme::text_secondary() };
     ui.painter().circle_stroke(center, 9.0, Stroke::new(2.0_f32, outer));
     if is_selected {
-        ui.painter().circle_filled(center, 4.5, BRAND_GREEN);
+        ui.painter().circle_filled(center, 4.5, theme::brand());
     }
     let text_rect = Rect::from_min_max(
         Pos2::new(rect.left() + 34.0, rect.top()),
         Pos2::new(rect.right(), rect.bottom()),
     );
-    text_in(ui, text_rect, label, theme::regular(14.0), TEXT_PRIMARY, HAlign::Left);
+    text_in(ui, text_rect, label, theme::regular(14.0), theme::text_primary(), HAlign::Left);
     changed
 }
 
