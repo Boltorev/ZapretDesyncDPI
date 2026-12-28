@@ -80,6 +80,10 @@
             android:exported="false"
             android:launchMode="singleTop" />
 
+        <activity
+            android:name=".ui.DiagnosticsActivity"
+            android:exported="false" />
+
         <service
             android:name=".telegram.TelegramProxyService"
             android:exported="false"

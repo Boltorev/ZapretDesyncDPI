@@ -1,7 +1,7 @@
 # Release pipeline
 
-Релиз **2.3.2** собран и опубликован через этот workflow; первым через него
-был выпущен **2.3.1**. Релиз 2.3.0 был собран до его внедрения.
+Релиз **2.4.0** собирается через этот workflow; первым через него был
+выпущен **2.3.1**. Релиз 2.3.0 был собран до его внедрения.
 Workflow `.github/workflows/release.yml` описывает сборку, подпись,
 аттестацию и публикацию.
 
@@ -41,6 +41,26 @@ Workflow `.github/workflows/release.yml` описывает сборку, под
 | `ANDROID_KEY_ALIAS` | Alias ключа |
 | `ANDROID_KEY_PASSWORD` | Пароль ключа |
 
+### Необязательная подпись desktop-сборок
+
+Если секреты не заданы, desktop-сборки остаются без подписи (macOS — ad-hoc).
+Для нормальной подписи можно добавить:
+
+| Secret | Назначение |
+|---|---|
+| `WINDOWS_CERT_PFX_BASE64` | Base64 от PFX-сертификата подписи кода Windows |
+| `WINDOWS_CERT_PASSWORD` | Пароль PFX |
+| `MACOS_CERT_P12_BASE64` | Base64 от P12-сертификата Developer ID Application |
+| `MACOS_CERT_PASSWORD` | Пароль P12 |
+| `MACOS_KEYCHAIN_PASSWORD` | Пароль временной связки ключей (необязательно) |
+| `MACOS_NOTARY_APPLE_ID` | Apple ID для notarytool |
+| `MACOS_NOTARY_TEAM_ID` | Team ID для notarytool |
+| `MACOS_NOTARY_PASSWORD` | App-specific password для notarytool |
+
+Workflow сам подписывает `ZapretDesyncDPI.exe` через `signtool` и подписывает
+`TgWsProxy.app`/`ZapretDesyncDPI.app` через `codesign`; при наличии
+notary-секретов macOS-приложение отправляется в `notarytool` и stapler.
+
 Загрузить секреты можно скрытым вводом через GitHub CLI (значения не
 попадают в историю команд и чат):
 
@@ -74,7 +94,7 @@ Remove-Item "$env:TEMP\release.keystore.b64"
 ## Проверка перед релизом
 
 1. Обновите версию во всех местах (для текущего релиза используется
-   **2.3.2**; первый релиз через этот workflow — **2.3.1**):
+   **2.4.0**; первый релиз через этот workflow — **2.3.1**):
    - `app/build.gradle`: `versionName` и `versionCode`;
    - `desktop/Cargo.toml`: `version` (и `desktop/Cargo.lock` после `cargo check`);
    - `desktop/src/app.rs`: `APP_VERSION`;

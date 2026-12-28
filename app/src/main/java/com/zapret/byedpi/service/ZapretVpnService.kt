@@ -151,6 +151,14 @@ class ZapretVpnService : VpnService() {
     @Volatile
     private var networkRestartScheduled = false
 
+    @Volatile
+    private var awaitingNetwork = false
+
+    private val networkCheckHandler =
+        android.os.Handler(android.os.Looper.getMainLooper())
+
+    private val networkCheckRunnable = Runnable { checkNetworkState() }
+
     private val engineExecutor = Executors.newSingleThreadExecutor { runnable ->
         Thread(runnable, "vpn-engine").apply { isDaemon = true }
     }
@@ -172,18 +180,28 @@ class ZapretVpnService : VpnService() {
                     val previous = lastNetworkId
                     lastNetworkId = id
                     if (previous == null) {
-                        AppLog.i(TAG, "Р В Р’В Р В Р вЂ№Р В Р’В Р вЂ™Р’ВµР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р В Р вЂ° Р В Р’В Р СћРІР‚ВР В Р’В Р РЋРІР‚СћР В Р Р‹Р В РЎвЂњР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р РЋРІР‚СљР В Р’В Р РЋРІР‚вЂќР В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’В°: $id")
+                        AppLog.i(TAG, "???? ????????: $id")
+                        scheduleNetworkCheck(0L)
                         return
                     }
                     if (previous == id) return
-                    AppLog.w(TAG, "Р В Р’В Р В Р вЂ№Р В Р’В Р РЋР’ВР В Р’В Р вЂ™Р’ВµР В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’В° Р В Р Р‹Р В РЎвЂњР В Р’В Р вЂ™Р’ВµР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚В: $previous -> $id")
-                    DnsResolver.clear()
-                    NativeAutopilot.requestRescan("network changed")
-                    scheduleEngineRestartForNetwork()
+                    AppLog.w(TAG, "????? ????: $previous -> $id")
+                    onNetworkChanged(id)
                 }
 
                 override fun onLost(network: Network) {
-                    AppLog.w(TAG, "Р В Р’В Р В Р вЂ№Р В Р’В Р вЂ™Р’ВµР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р В Р вЂ° Р В Р’В Р РЋРІР‚вЂќР В Р’В Р РЋРІР‚СћР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р вЂ™Р’ВµР В Р Р‹Р В РІР‚С™Р В Р Р‹Р В Р РЏР В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’В°: $network")
+                    AppLog.w(TAG, "???? ????????: $network")
+                    if (lastNetworkId == network.toString()) {
+                        lastNetworkId = null
+                    }
+                    scheduleNetworkCheck(1500L)
+                }
+
+                override fun onCapabilitiesChanged(
+                    network: Network,
+                    networkCapabilities: NetworkCapabilities
+                ) {
+                    scheduleNetworkCheck(500L)
                 }
             }
             networkCallback = callback
@@ -193,14 +211,101 @@ class ZapretVpnService : VpnService() {
                 .build()
             manager.registerNetworkCallback(request, callback)
         } catch (t: Throwable) {
-            AppLog.w(TAG, "NetworkCallback Р В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’Вµ Р В Р’В Р вЂ™Р’В·Р В Р’В Р вЂ™Р’В°Р В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’ВµР В Р’В Р РЋРІР‚вЂњР В Р’В Р РЋРІР‚ВР В Р Р‹Р В РЎвЂњР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р В РІР‚С™Р В Р’В Р РЋРІР‚ВР В Р Р‹Р В РІР‚С™Р В Р’В Р РЋРІР‚СћР В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’В°Р В Р’В Р В РІР‚В¦: ${t.message}")
+            AppLog.w(TAG, "NetworkCallback ?? ???????????????: ${t.message}")
         }
     }
 
-    private fun scheduleEngineRestartForNetwork() {
-        // Native+hev path is restarted by the platform/VpnService lifecycle.
-        // Strategy hot-swap is handled through nativeUpdateConfig.
+    private fun scheduleNetworkCheck(delayMs: Long) {
+        networkCheckHandler.removeCallbacks(networkCheckRunnable)
+        networkCheckHandler.postDelayed(networkCheckRunnable, delayMs)
+    }
+
+    private fun onNetworkChanged(networkId: String) {
+        DnsResolver.clear()
+        NativeAutopilot.requestRescan("network changed")
+        refreshSupercellDnsAsync()
+        if (awaitingNetwork) {
+            scheduleNetworkCheck(0L)
+        }
         AppLog.i(TAG, "network changed; native path left to VpnService")
+    }
+
+    private fun refreshSupercellDnsAsync() {
+        if (!SupercellDns.enabled()) return
+        Thread {
+            try {
+                val old = supercellMapDns
+                SupercellDns.invalidate()
+                val fresh = SupercellDns.prepareBlocking()
+                if (fresh.isNotEmpty() && fresh != old) {
+                    AppLog.i(
+                        TAG,
+                        "DNS Supercell ???????? ????? ????? ????: ${fresh.size} ?????? " +
+                            "(?????????? ??? ????????? ??????? VPN)"
+                    )
+                }
+            } catch (t: Throwable) {
+                AppLog.w(TAG, "DNS Supercell refresh failed: ${t.message}")
+            }
+        }.apply { isDaemon = true }.start()
+    }
+
+    private fun checkNetworkState() {
+        if (stopping) return
+        val online = NetworkDiagnostics.hasInternet(this)
+        if (!online) {
+            if ((tunnel != null || tun2Socks != null) && !awaitingNetwork) {
+                suspendForNoNetwork()
+            }
+            return
+        }
+        if (awaitingNetwork) {
+            awaitingNetwork = false
+            if (tunnel == null && tun2Socks == null && !starting) {
+                AppLog.i(TAG, "???? ????????? ? ????????????? ???????? VPN")
+                startTunnel()
+            }
+        }
+    }
+
+    @Synchronized
+    private fun suspendForNoNetwork() {
+        if (stopping || awaitingNetwork) return
+        if (starting) {
+            scheduleNetworkCheck(1000L)
+            return
+        }
+        awaitingNetwork = true
+        val message = getString(R.string.vpn_no_internet_suspended)
+        AppLog.w(TAG, "???? ??????? ? VPN ????????????? ?? ????????? ?????????")
+        NativeAutopilot.cancel()
+        try {
+            tun2Socks?.stop()
+        } catch (_: Throwable) {
+        }
+        tun2Socks = null
+        val fd = tunnel
+        tunnel = null
+        try {
+            fd?.close()
+        } catch (_: Throwable) {
+        }
+        try {
+            NativeEngine.nativeStop()
+        } catch (_: Throwable) {
+        }
+        VpnRuntime.update {
+            it.copy(
+                phase = VpnPhase.ERROR,
+                errorMessage = message,
+                lastEvent = message,
+                engineLabel = null,
+                tunName = null,
+                startedAt = null
+            )
+        }
+        updateNotification()
+        VpnTileService.refresh(this)
     }
 
     private fun unregisterNetworkMonitor() {
@@ -426,17 +531,29 @@ default = [{ type = "split", pos = 1 }]"""
                 )
             }
             VpnTileService.refresh(this)
-            stopSelf()
+            if (!awaitingNetwork) stopSelf()
             return
         }
         starting = true
         stopping = false
+        awaitingNetwork = false
         stopEnqueued.set(false)
         DnsResolver.clear()
+        VpnRuntime.update {
+            it.copy(
+                phase = VpnPhase.STARTING,
+                errorMessage = null,
+                lastEvent = null,
+                engineLabel = null,
+                tunName = null,
+                startedAt = null
+            )
+        }
         if (!startForegroundOrFail()) {
             starting = false
             return
         }
+        updateNotification()
         startNativeTunnel()
     }
 
@@ -767,6 +884,8 @@ default = [{ type = "split", pos = 1 }]"""
 
     private fun requestStop(reason: String, keepError: Boolean) {
         stopping = true
+        awaitingNetwork = false
+        networkCheckHandler.removeCallbacks(networkCheckRunnable)
         if (!keepError) {
             VpnRuntime.update {
                 if (it.phase == VpnPhase.ERROR) it else it.copy(phase = VpnPhase.STOPPING)
@@ -806,6 +925,8 @@ default = [{ type = "split", pos = 1 }]"""
 
     @Synchronized
     private fun stopEngineBlocking(keepError: Boolean) {
+        awaitingNetwork = false
+        networkCheckHandler.removeCallbacks(networkCheckRunnable)
         NativeAutopilot.cancel()
         AppLog.i(TAG, "Р В Р’В Р РЋРІР‚С”Р В Р Р‹Р В РЎвЂњР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р вЂ™Р’В°Р В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’В°Р В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’В»Р В Р’В Р РЋРІР‚ВР В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’ВµР В Р’В Р РЋР’В Р В Р’В Р СћРІР‚ВР В Р’В Р В РІР‚В Р В Р’В Р РЋРІР‚ВР В Р’В Р вЂ™Р’В¶Р В Р’В Р РЋРІР‚СћР В Р’В Р РЋРІР‚СњР В Р вЂ Р В РІР‚С™Р вЂ™Р’В¦")
 
@@ -884,6 +1005,8 @@ default = [{ type = "split", pos = 1 }]"""
 
     override fun onDestroy() {
         stopping = true
+        awaitingNetwork = false
+        networkCheckHandler.removeCallbacks(networkCheckRunnable)
         unregisterNetworkMonitor()
         engineExecutor.shutdownNow()
 

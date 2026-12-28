@@ -22,6 +22,9 @@ import com.zapret.byedpi.telegram.TelegramPrefs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /**
  * Настройки: приложения и домены, автозапуск, резервная копия.
@@ -68,6 +71,9 @@ class SettingsActivity : AppCompatActivity() {
         binding.btnDomains.setOnClickListener {
             startActivity(Intent(this, DomainListActivity::class.java))
         }
+        binding.btnDiagnostics.setOnClickListener {
+            startActivity(Intent(this, DiagnosticsActivity::class.java))
+        }
 
         setupLanguageSection()
 
@@ -106,6 +112,7 @@ class SettingsActivity : AppCompatActivity() {
         binding.swAutostartProxy.isChecked = Autostart.proxyEnabled()
         binding.swSupercellDns.isChecked = SupercellDns.enabled()
         binding.swProxyBypass.isChecked = TelegramPrefs.viaBypass()
+        updateSupercellStatus()
     }
 
     private fun confirmImport(uri: Uri) {
@@ -156,7 +163,29 @@ class SettingsActivity : AppCompatActivity() {
             SupercellDns.setEnabled(checked)
             AppLog.i(TAG, "DNS для игр Supercell: ${if (checked) "включён" else "выключен"}")
             Toast.makeText(this, R.string.supercell_dns_saved, Toast.LENGTH_LONG).show()
+            updateSupercellStatus()
             restartVpnIfRunning()
+        }
+        binding.btnSupercellRefresh.setOnClickListener {
+            binding.btnSupercellRefresh.isEnabled = false
+            lifecycleScope.launch {
+                val records = withContext(Dispatchers.IO) { SupercellDns.refreshNow() }
+                val status = SupercellDns.status()
+                binding.btnSupercellRefresh.isEnabled = true
+                updateSupercellStatus()
+                val message = when {
+                    records.isEmpty() -> getString(R.string.supercell_refresh_failed)
+                    records.size < SupercellDns.hostCount() ->
+                        getString(R.string.supercell_refresh_partial, records.size, SupercellDns.hostCount())
+                    else -> getString(R.string.supercell_refresh_ok, records.size, SupercellDns.hostCount())
+                }
+                Toast.makeText(this@SettingsActivity, message, Toast.LENGTH_LONG).show()
+                AppLog.i(
+                    TAG,
+                    "DNS Supercell обновлён вручную: записей ${status.records}/${status.total}"
+                )
+                restartVpnIfRunning()
+            }
         }
 
         binding.swProxyBypass.isChecked = TelegramPrefs.viaBypass()
@@ -167,6 +196,30 @@ class SettingsActivity : AppCompatActivity() {
             Toast.makeText(this, R.string.proxy_bypass_saved, Toast.LENGTH_LONG).show()
             restartVpnIfRunning()
         }
+    }
+
+    private fun updateSupercellStatus() {
+        val status = SupercellDns.status()
+        val updated = if (status.updatedAt > 0L) {
+            SimpleDateFormat("dd.MM HH:mm", Locale.getDefault()).format(Date(status.updatedAt))
+        } else {
+            null
+        }
+        val text = when {
+            !status.enabled && SupercellDns.hasInstalledGame(this) ->
+                getString(R.string.supercell_status_game_off)
+            !status.enabled && status.records > 0 ->
+                getString(R.string.supercell_status_off_with_cache, status.records, status.total)
+            !status.enabled ->
+                getString(R.string.supercell_status_off)
+            !status.complete ->
+                getString(R.string.supercell_status_partial, status.records, status.total)
+            updated != null ->
+                getString(R.string.supercell_status_ready, status.records, status.total, updated)
+            else ->
+                getString(R.string.supercell_status_loaded, status.records, status.total)
+        }
+        binding.tvSupercellStatus.text = text
     }
 
     /** Перезапускает обход, если он запущен: новые настройки читаются при старте. */

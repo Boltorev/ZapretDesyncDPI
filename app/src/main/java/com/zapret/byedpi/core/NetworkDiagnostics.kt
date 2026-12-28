@@ -71,21 +71,48 @@ object NetworkDiagnostics {
      * при выключенной сети. Проверяем все физические сети, а не только
      * activeNetwork: при включённом VPN activeNetwork — это уже наш TUN.
      */
+    data class PhysicalNetwork(
+        val kind: String,
+        val validated: Boolean,
+        val metered: Boolean
+    )
+
+    fun physicalNetworks(context: Context): List<PhysicalNetwork> {
+        return try {
+            val manager = context.getSystemService(Context.CONNECTIVITY_SERVICE)
+                as? ConnectivityManager ?: return emptyList()
+            @Suppress("DEPRECATION")
+            manager.allNetworks.mapNotNull { network ->
+                val caps = manager.getNetworkCapabilities(network) ?: return@mapNotNull null
+                if (caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) return@mapNotNull null
+                val kind = when {
+                    caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "Wi-Fi"
+                    caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "мобильный интернет"
+                    caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "Ethernet"
+                    else -> "другая сеть"
+                }
+                PhysicalNetwork(
+                    kind = kind,
+                    validated = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED),
+                    metered = !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+                )
+            }
+        } catch (_: Throwable) {
+            emptyList()
+        }
+    }
+
     fun hasInternet(context: Context): Boolean {
         return try {
             val manager = context.getSystemService(Context.CONNECTIVITY_SERVICE)
                 as? ConnectivityManager ?: return false
-            var hasPhysicalInternet = false
-            for (network in manager.allNetworks) {
-                val caps = manager.getNetworkCapabilities(network) ?: continue
-                if (caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) continue
-                if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) continue
-                if (caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) return true
-                // Валидация Google может быть недоступна у оператора, но
-                // сеть с INTERNET всё равно даёт шанс туннелю заработать.
-                hasPhysicalInternet = true
-            }
-            hasPhysicalInternet
+            val networks = physicalNetworks(context)
+            networks.any { it.validated } || networks.isNotEmpty() &&
+                manager.allNetworks.any { network ->
+                    val caps = manager.getNetworkCapabilities(network) ?: return@any false
+                    !caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN) &&
+                        caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                }
         } catch (t: Throwable) {
             false
         }
@@ -94,6 +121,17 @@ object NetworkDiagnostics {
     private fun activeNetwork(context: Context): String {
         return try {
             val manager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+            // При включённом VPN activeNetwork — это наш TUN; для диагностики
+            // показываем реальную физическую сеть, если она есть.
+            val physical = physicalNetworks(context).firstOrNull()
+            if (physical != null) {
+                return when (physical.kind) {
+                    "Wi-Fi" -> "wifi"
+                    "мобильный интернет" -> "cellular"
+                    "Ethernet" -> "ethernet"
+                    else -> "other"
+                }
+            }
             val network = manager.activeNetwork ?: return "none"
             val capabilities = manager.getNetworkCapabilities(network) ?: return "unknown"
             when {

@@ -150,9 +150,14 @@ ZapretDesyncDPI для macOS — универсальная сборка (Apple 
    он работает без root.
 EOF
 
-# Ad-hoc sign the bundle.
+# Подпись bundle: Developer ID, если задан MACOS_SIGN_IDENTITY, иначе ad-hoc.
 if command -v codesign >/dev/null 2>&1; then
-  codesign --force --deep --sign - "$APP" >/dev/null 2>&1 || true
+  if [ -n "${MACOS_SIGN_IDENTITY:-}" ]; then
+    echo "Code signing with identity: $MACOS_SIGN_IDENTITY"
+    codesign --force --deep --options runtime --timestamp --sign "$MACOS_SIGN_IDENTITY" "$APP"
+  else
+    codesign --force --deep --sign - "$APP" >/dev/null 2>&1 || true
+  fi
 fi
 
 echo "Built: $APP"

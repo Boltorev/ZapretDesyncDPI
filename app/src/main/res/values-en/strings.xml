@@ -80,6 +80,22 @@
     <!-- Errors and permissions -->
     <string name="vpn_permission_denied">The tunnel cannot be created without VPN permission.</string>
     <string name="vpn_no_internet">No internet connection — VPN was not started.</string>
+    <string name="vpn_no_internet_suspended">No internet connection — VPN is paused until the network returns.</string>
+    <string name="diagnostics_title">Check &amp; diagnostics</string>
+    <string name="diagnostics_check">Check now</string>
+    <string name="diagnostics_share">Share log</string>
+    <string name="diagnostics_share_failed">Could not prepare the log for sharing</string>
+    <string name="diagnostics_running">Checking network and DNS…</string>
+    <string name="supercell_refresh">Refresh DNS</string>
+    <string name="supercell_status_off">Record cache: empty (DNS override is off)</string>
+    <string name="supercell_status_off_with_cache">DNS override is off · %1$d of %2$d hosts cached</string>
+    <string name="supercell_status_game_off">A Supercell game is installed, but DNS override is off</string>
+    <string name="supercell_status_partial">Loaded %1$d of %2$d hosts — tap “Refresh DNS”</string>
+    <string name="supercell_status_loaded">Loaded %1$d of %2$d hosts</string>
+    <string name="supercell_status_ready">Loaded %1$d of %2$d hosts · updated %3$s</string>
+    <string name="supercell_refresh_ok">Supercell DNS updated: %1$d of %2$d</string>
+    <string name="supercell_refresh_partial">Partially updated: %1$d of %2$d</string>
+    <string name="supercell_refresh_failed">Could not fetch Supercell DNS records</string>
     <string name="vpn_prepare_error">Could not request VPN permission: %1$s</string>
 
     <!-- Settings -->

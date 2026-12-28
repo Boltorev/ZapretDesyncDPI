@@ -80,6 +80,22 @@
     <!-- 错误与权限 -->
     <string name="vpn_permission_denied">没有 VPN 权限无法创建隧道。</string>
     <string name="vpn_no_internet">无网络连接 — VPN 未启动。</string>
+    <string name="vpn_no_internet_suspended">无网络连接 — VPN 已暂停，等待网络恢复。</string>
+    <string name="diagnostics_title">检查与诊断</string>
+    <string name="diagnostics_check">立即检查</string>
+    <string name="diagnostics_share">分享日志</string>
+    <string name="diagnostics_share_failed">无法准备用于分享的日志</string>
+    <string name="diagnostics_running">正在检查网络和 DNS…</string>
+    <string name="supercell_refresh">刷新 DNS</string>
+    <string name="supercell_status_off">记录缓存：空（DNS 替换已关闭）</string>
+    <string name="supercell_status_off_with_cache">DNS 替换已关闭 · 已缓存 %1$d/%2$d 个主机</string>
+    <string name="supercell_status_game_off">检测到 Supercell 游戏，但 DNS 替换已关闭</string>
+    <string name="supercell_status_partial">已加载 %1$d/%2$d 个主机 — 请点击“刷新 DNS”</string>
+    <string name="supercell_status_loaded">已加载 %1$d/%2$d 个主机</string>
+    <string name="supercell_status_ready">已加载 %1$d/%2$d 个主机 · 更新于 %3$s</string>
+    <string name="supercell_refresh_ok">Supercell DNS 已更新：%1$d/%2$d</string>
+    <string name="supercell_refresh_partial">部分更新：%1$d/%2$d</string>
+    <string name="supercell_refresh_failed">无法获取 Supercell DNS 记录</string>
     <string name="vpn_prepare_error">无法请求 VPN 权限：%1$s</string>
 
     <!-- 设置 -->

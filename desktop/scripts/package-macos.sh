@@ -21,6 +21,21 @@ for p in \
   [ -f "$p" ] || { echo "Required packaging input is missing: $p" >&2; exit 1; }
 done
 
+# Нотаризация macOS: включается только при наличии учётных данных Apple.
+if [ -n "${MACOS_NOTARY_APPLE_ID:-}" ] && [ -n "${MACOS_NOTARY_TEAM_ID:-}" ] && \
+   [ -n "${MACOS_NOTARY_PASSWORD:-}" ] && [ -n "${MACOS_SIGN_IDENTITY:-}" ]; then
+  echo "Notarizing ZapretDesyncDPI.app..."
+  notarize_dir="$(mktemp -d)"
+  ditto -c -k --keepParent "$APP_SRC" "$notarize_dir/notarize.zip"
+  xcrun notarytool submit "$notarize_dir/notarize.zip" \
+    --apple-id "$MACOS_NOTARY_APPLE_ID" \
+    --team-id "$MACOS_NOTARY_TEAM_ID" \
+    --password "$MACOS_NOTARY_PASSWORD" \
+    --wait
+  xcrun stapler staple "$APP_SRC"
+  rm -rf "$notarize_dir"
+fi
+
 rm -rf "$stage"
 mkdir -p "$stage"
 cp -R "$APP_SRC" "$stage/ZapretDesyncDPI.app"
@@ -66,6 +81,6 @@ EOF
 
 chmod +x "$stage/Запустить ZapretDesyncDPI.command"
 rm -f "$zip"
-ditto -c -k --sequesterRsrc --keepParent "$stage" "$zip"
+ditto -c -k --keepParent "$stage" "$zip"
 rm -rf "$stage"
 echo "Packaged: $zip"

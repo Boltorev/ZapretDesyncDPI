@@ -129,6 +129,37 @@ object SupercellDns {
         AppLog.i(TAG, "DNS для игр Supercell: ${if (value) "включён" else "выключен"}")
     }
 
+    data class Status(
+        val enabled: Boolean,
+        val records: Int,
+        val total: Int,
+        val updatedAt: Long,
+        val complete: Boolean
+    )
+
+    fun hostCount(): Int = HOSTS.size
+
+    /** Текущее состояние кэша для настроек и экрана диагностики. */
+    fun status(): Status {
+        loadCacheIfNeeded()
+        val records = HOSTS.count { !cache[it].isNullOrEmpty() }
+        val updatedAt = Prefs.getString(KEY_CACHE_AT, "0").toLongOrNull() ?: 0L
+        return Status(
+            enabled = enabled(),
+            records = records,
+            total = HOSTS.size,
+            updatedAt = updatedAt,
+            complete = records == HOSTS.size
+        )
+    }
+
+    /** Принудительное обновление записей из настроек (кнопка «Обновить DNS»). */
+    fun refreshNow(): Map<String, List<String>> {
+        loadCacheIfNeeded()
+        refreshBlocking()
+        return snapshot()
+    }
+
     /**
      * Готовит записи к запуску обхода.
      *

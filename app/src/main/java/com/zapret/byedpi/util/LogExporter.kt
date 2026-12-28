@@ -201,6 +201,20 @@ object LogExporter {
         }
     }
 
+    /**
+     * Версия отчёта для отправки через «Поделиться»: ограничиваем размер,
+     * чтобы не упереться в лимит Binder при передаче большого текста.
+     */
+    fun buildShareReport(context: Context): String {
+        val full = buildReport(context)
+        val limit = 180_000
+        return if (full.length <= limit) {
+            full
+        } else {
+            full.take(limit) + "\n\n… отчёт сокращён; полный лог можно сохранить на экране логов."
+        }
+    }
+
     private fun secureLabel(kind: String): String = when (TelegramPrefs.secureFor(kind)) {
         true -> "443"
         false -> "80"

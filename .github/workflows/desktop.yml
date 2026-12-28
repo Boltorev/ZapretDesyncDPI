@@ -45,12 +45,13 @@ jobs:
             arch: win-x64
             artifact: tgws-win-x64
             proxy_path: desktop/runtime/windows-x64/TgWsProxy.exe
-          - runner: macos-15
+          - runner: macos-15-intel
             os: macos
             arch: arm64
             artifact: tgws-macos-universal
-            # Upload the parent directory so the artifact keeps the TgWsProxy.app bundle folder.
-            proxy_path: desktop/runtime
+            # Архив tar сохраняет симлинки внутри TgWsProxy.app; напрямую
+            # upload-artifact разворачивал бы их в копии и раздувал ZIP.
+            proxy_path: desktop/runtime/tgws-macos-universal.tar.gz
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     defaults:
@@ -68,6 +69,10 @@ jobs:
       - name: Fetch official Flowseal TgWsProxy (macOS)
         if: matrix.os == 'macos'
         run: sh ./scripts/build-tgws.sh "${{ matrix.arch }}"
+      - name: Archive TgWsProxy.app preserving symlinks
+        if: matrix.os == 'macos'
+        shell: bash
+        run: tar -czf runtime/tgws-macos-universal.tar.gz -C runtime TgWsProxy.app
       - name: Upload proxy build
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
         with:
@@ -101,6 +106,36 @@ jobs:
         run: cargo test --manifest-path Cargo.toml
       - name: Build release
         run: cargo build --release --manifest-path Cargo.toml --target x86_64-pc-windows-msvc
+      - name: Sign Windows executable (optional)
+        shell: pwsh
+        env:
+          WINDOWS_CERT_PFX_BASE64: ${{ secrets.WINDOWS_CERT_PFX_BASE64 }}
+          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:WINDOWS_CERT_PFX_BASE64)) {
+            Write-Host "Windows code signing secrets are not configured; keeping unsigned build."
+            exit 0
+          }
+          $pfx = Join-Path $env:RUNNER_TEMP "codesign.pfx"
+          try {
+            [IO.File]::WriteAllBytes(
+              $pfx,
+              [Convert]::FromBase64String(($env:WINDOWS_CERT_PFX_BASE64 -replace "\s", ""))
+            )
+            $signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter signtool.exe -ErrorAction SilentlyContinue |
+              Where-Object { $_.FullName -match "\\x64\\signtool\.exe$" } |
+              Sort-Object FullName -Descending |
+              Select-Object -First 1
+            if (-not $signtool) { throw "signtool.exe not found in Windows SDK" }
+            $exe = "target\x86_64-pc-windows-msvc\release\ZapretDesyncDPI.exe"
+            & $signtool.FullName sign /fd SHA256 /f $pfx /p $env:WINDOWS_CERT_PASSWORD `
+              /tr "http://timestamp.digicert.com" /td SHA256 $exe
+            if ($LASTEXITCODE -ne 0) { throw "signtool sign failed ($LASTEXITCODE)" }
+            & $signtool.FullName verify /pa /v $exe
+            if ($LASTEXITCODE -ne 0) { throw "signtool verify failed ($LASTEXITCODE)" }
+          } finally {
+            Remove-Item -Force -ErrorAction SilentlyContinue $pfx
+          }
       - name: Package
         shell: pwsh
         run: ./scripts/package-windows.ps1 -Version "${{ needs.version.outputs.version }}"
@@ -146,11 +181,38 @@ jobs:
 
   package-macos:
     needs: [version, build-tgws, build-rust-macos]
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-      - name: Download TgWsProxy.app
+      - name: Prepare macOS signing (optional)
+        shell: bash
+        env:
+          MACOS_CERT_P12_BASE64: ${{ secrets.MACOS_CERT_P12_BASE64 }}
+          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+          MACOS_KEYCHAIN_PASSWORD: ${{ secrets.MACOS_KEYCHAIN_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${MACOS_CERT_P12_BASE64:-}" ]; then
+            echo "macOS signing secrets are not configured; building ad-hoc signed app."
+            exit 0
+          fi
+          KEYCHAIN="$RUNNER_TEMP/zapret-signing.keychain-db"
+          KEYCHAIN_PASSWORD="${MACOS_KEYCHAIN_PASSWORD:-$RANDOM$RANDOM}"
+          printf '%s' "$MACOS_CERT_P12_BASE64" | tr -d '\r\n' | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/cert.p12" -P "$MACOS_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" >/dev/null
+          IDENTITY="$(security find-identity -v -p codesigning "$KEYCHAIN" | sed -n 's/.*"\(Developer ID Application:.*\)"/\1/p' | head -n1)"
+          if [ -z "$IDENTITY" ]; then
+            echo "::error::No Developer ID Application identity found in MACOS_CERT_P12_BASE64"
+            exit 1
+          fi
+          echo "MACOS_SIGN_IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
+          echo "MACOS_KEYCHAIN=$KEYCHAIN" >> "$GITHUB_ENV"
+      - name: Download TgWsProxy.app archive
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
         with:
           name: tgws-macos-universal
@@ -172,11 +234,21 @@ jobs:
           sh ./scripts/fetch-runtime.sh x86_64
       - name: Assemble universal ZapretDesyncDPI.app and package zip
         working-directory: desktop
+        env:
+          MACOS_NOTARY_APPLE_ID: ${{ secrets.MACOS_NOTARY_APPLE_ID }}
+          MACOS_NOTARY_TEAM_ID: ${{ secrets.MACOS_NOTARY_TEAM_ID }}
+          MACOS_NOTARY_PASSWORD: ${{ secrets.MACOS_NOTARY_PASSWORD }}
         run: |
           set -eu
           mkdir -p runtime/macos-arm64 runtime/macos-x64 dist
           rm -rf runtime/TgWsProxy.app
-          cp -R ../staging/tgws-macos-universal/TgWsProxy.app runtime/TgWsProxy.app
+          tar -xzf ../staging/tgws-macos-universal/tgws-macos-universal.tar.gz -C runtime
+          links="$(find runtime/TgWsProxy.app -type l | wc -l | tr -d ' ')"
+          echo "TgWsProxy.app symlinks preserved: $links"
+          if [ "$links" -eq 0 ]; then
+            echo "::error::TgWsProxy.app has no symlinks; artifact packaging broke the bundle"
+            exit 1
+          fi
           chmod +x runtime/TgWsProxy.app/Contents/MacOS/TgWsProxy
           chmod +x ../staging/app-arm64/ZapretDesyncDPI ../staging/app-x86_64/ZapretDesyncDPI
           lipo -create ../staging/app-arm64/ZapretDesyncDPI ../staging/app-x86_64/ZapretDesyncDPI -output dist/ZapretDesyncDPI-universal-bin
@@ -189,6 +261,13 @@ jobs:
           path: desktop/dist/ZapretDesyncDPI-${{ needs.version.outputs.version }}-macOS-universal.zip
           if-no-files-found: error
           retention-days: 7
+      - name: Remove temporary signing keychain
+        if: always()
+        shell: bash
+        run: |
+          if [ -n "${MACOS_KEYCHAIN:-}" ]; then
+            security delete-keychain "$MACOS_KEYCHAIN" >/dev/null 2>&1 || true
+          fi
 
   build-linux:
     needs: version

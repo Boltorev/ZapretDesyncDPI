@@ -84,6 +84,22 @@
     <!-- Ошибки и разрешения -->
     <string name="vpn_permission_denied">Без разрешения VPN туннель создать нельзя.</string>
     <string name="vpn_no_internet">Нет подключения к интернету — VPN не запущен.</string>
+    <string name="vpn_no_internet_suspended">Нет подключения к интернету — VPN приостановлен до появления сети.</string>
+    <string name="diagnostics_title">Проверка и диагностика</string>
+    <string name="diagnostics_check">Проверить сейчас</string>
+    <string name="diagnostics_share">Поделиться логом</string>
+    <string name="diagnostics_share_failed">Не удалось подготовить лог для отправки</string>
+    <string name="diagnostics_running">Проверяю сеть и DNS…</string>
+    <string name="supercell_refresh">Обновить DNS</string>
+    <string name="supercell_status_off">Кэш записей: пусто (подмена выключена)</string>
+    <string name="supercell_status_off_with_cache">Подмена выключена · в кэше %1$d из %2$d хостов</string>
+    <string name="supercell_status_game_off">Найдена игра Supercell, но подмена DNS выключена</string>
+    <string name="supercell_status_partial">Загружено %1$d из %2$d хостов — нажмите «Обновить DNS»</string>
+    <string name="supercell_status_loaded">Загружено %1$d из %2$d хостов</string>
+    <string name="supercell_status_ready">Загружено %1$d из %2$d хостов · обновлено %3$s</string>
+    <string name="supercell_refresh_ok">DNS Supercell обновлён: %1$d из %2$d</string>
+    <string name="supercell_refresh_partial">Обновлено частично: %1$d из %2$d</string>
+    <string name="supercell_refresh_failed">Не удалось получить записи DNS Supercell</string>
     <string name="vpn_prepare_error">Не удалось запросить разрешение VPN: %1$s</string>
 
     <!-- Этап 4: настройки -->
