@@ -168,7 +168,7 @@ class LogActivity : ZapretActivity() {
         val colorAttr = when {
             !snapshot.ok && snapshot.statusTitle == "Есть проблема" -> R.attr.zpStateOff
             snapshot.warnings.isNotEmpty() || !snapshot.ok -> R.attr.zpStateBusy
-            else -> R.attr.zpStateOn
+            else -> R.attr.zpActiveText
         }
         val statusColor = ThemeManager.resolveColor(this, colorAttr)
         binding.viewDiagnosticsDot.backgroundTintList = ColorStateList.valueOf(statusColor)
