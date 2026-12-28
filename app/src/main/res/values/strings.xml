@@ -418,6 +418,10 @@
     <string name="theme_night_button">Ночь: %1$s</string>
     <string name="theme_choose_day">Дневная тема</string>
     <string name="theme_choose_night">Ночная тема</string>
+    <string name="theme_day_pick">День: выберите тему…</string>
+    <string name="theme_night_pick">Ночь: выберите тему…</string>
+    <string name="theme_pick_hint_day">Нажмите на тему в списке выше — она станет дневной</string>
+    <string name="theme_pick_hint_night">Нажмите на тему в списке выше — она станет ночной</string>
 
     <!-- Проверка стратегии -->
     <string name="strategy_check_button">Проверить стратегию</string>

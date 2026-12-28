@@ -414,6 +414,10 @@
     <string name="theme_night_button">夜间：%1$s</string>
     <string name="theme_choose_day">白天主题</string>
     <string name="theme_choose_night">夜间主题</string>
+    <string name="theme_day_pick">白天：请选择主题…</string>
+    <string name="theme_night_pick">夜间：请选择主题…</string>
+    <string name="theme_pick_hint_day">点击上方列表中的主题，将其设为白天主题</string>
+    <string name="theme_pick_hint_night">点击上方列表中的主题，将其设为夜间主题</string>
 
     <!-- 策略检测 -->
     <string name="strategy_check_button">检测策略</string>

@@ -413,6 +413,10 @@
     <string name="theme_night_button">Night: %1$s</string>
     <string name="theme_choose_day">Day theme</string>
     <string name="theme_choose_night">Night theme</string>
+    <string name="theme_day_pick">Day: choose a theme…</string>
+    <string name="theme_night_pick">Night: choose a theme…</string>
+    <string name="theme_pick_hint_day">Tap a theme in the list above — it becomes the day theme</string>
+    <string name="theme_pick_hint_night">Tap a theme in the list above — it becomes the night theme</string>
 
     <!-- Strategy check -->
     <string name="strategy_check_button">Test strategy</string>

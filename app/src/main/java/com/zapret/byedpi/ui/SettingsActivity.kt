@@ -47,6 +47,9 @@ class SettingsActivity : ZapretActivity() {
 
     private lateinit var binding: ActivitySettingsBinding
 
+    /** "day" / "night" — выбор темы прямо в общем списке тем. */
+    private var schedulePickMode: String? = null
+
     private val exportLauncher = registerForActivityResult(
         ActivityResultContracts.CreateDocument("application/json")
     ) { uri: Uri? ->
@@ -268,11 +271,30 @@ class SettingsActivity : ZapretActivity() {
     private fun setupPersonalizationSection() {
         val container = binding.themeList
         container.removeAllViews()
-        val selectedId = ThemeManager.currentId()
+        val pickMode = schedulePickMode
+        val selectedId = when (pickMode) {
+            "day" -> ThemeManager.dayThemeId()
+            "night" -> ThemeManager.nightThemeId()
+            else -> ThemeManager.currentId()
+        }
         for (theme in ThemeManager.themes) {
             val selected = theme.id == selectedId
             container.addView(
                 buildThemeRow(container, theme, selected) {
+                    val mode = schedulePickMode
+                    if (mode != null) {
+                        ThemeManager.setScheduleTheme(this, mode == "day", theme.id)
+                        schedulePickMode = null
+                        updateScheduleUi()
+                        setupPersonalizationSection()
+                        if (ThemeManager.scheduleEnabled()) {
+                            pendingScrollY = settingsScrollYFor(binding.swThemeSchedule)
+                            recreate()
+                        } else {
+                            scrollToView(binding.swThemeSchedule)
+                        }
+                        return@buildThemeRow
+                    }
                     if (theme.id == ThemeManager.currentId() && !ThemeManager.scheduleEnabled()) {
                         return@buildThemeRow
                     }
@@ -282,6 +304,22 @@ class SettingsActivity : ZapretActivity() {
                 }
             )
         }
+    }
+
+    private fun scrollToView(view: View) {
+        binding.settingsScroll.post {
+            binding.settingsScroll.smoothScrollTo(0, settingsScrollYFor(view))
+        }
+    }
+
+    private fun settingsScrollYFor(view: View): Int {
+        val viewLoc = IntArray(2)
+        val scrollLoc = IntArray(2)
+        view.getLocationInWindow(viewLoc)
+        binding.settingsScroll.getLocationInWindow(scrollLoc)
+        val padding = (16f * resources.displayMetrics.density).toInt()
+        return (binding.settingsScroll.scrollY + viewLoc[1] - scrollLoc[1] - padding)
+            .coerceAtLeast(0)
     }
 
     private fun buildThemeRow(
@@ -327,54 +365,49 @@ class SettingsActivity : ZapretActivity() {
         updateScheduleUi()
         binding.swThemeSchedule.setOnCheckedChangeListener { _, checked ->
             if (checked == ThemeManager.scheduleEnabled()) return@setOnCheckedChangeListener
+            schedulePickMode = null
             pendingScrollY = binding.settingsScroll.scrollY
             ThemeManager.setSchedule(this, checked)
             recreate()
         }
-        binding.btnThemeDay.setOnClickListener { chooseScheduleTheme(true) }
-        binding.btnThemeNight.setOnClickListener { chooseScheduleTheme(false) }
+        binding.btnThemeDay.setOnClickListener { toggleSchedulePick("day") }
+        binding.btnThemeNight.setOnClickListener { toggleSchedulePick("night") }
+    }
+
+    private fun toggleSchedulePick(mode: String) {
+        schedulePickMode = if (schedulePickMode == mode) null else mode
+        updateScheduleUi()
+        setupPersonalizationSection()
+        if (schedulePickMode != null) {
+            scrollToView(binding.themeList)
+        } else {
+            scrollToView(binding.swThemeSchedule)
+        }
     }
 
     private fun updateScheduleUi() {
         val day = themeTitle(ThemeManager.dayThemeId())
         val night = themeTitle(ThemeManager.nightThemeId())
         binding.swThemeSchedule.isChecked = ThemeManager.scheduleEnabled()
-        binding.tvThemeScheduleHint.text = getString(R.string.theme_schedule_hint, day, night)
-        binding.btnThemeDay.text = getString(R.string.theme_day_button, day)
-        binding.btnThemeNight.text = getString(R.string.theme_night_button, night)
+        val hint = when (schedulePickMode) {
+            "day" -> getString(R.string.theme_pick_hint_day)
+            "night" -> getString(R.string.theme_pick_hint_night)
+            else -> getString(R.string.theme_schedule_hint, day, night)
+        }
+        binding.tvThemeScheduleHint.text = hint
+        binding.btnThemeDay.text = when (schedulePickMode) {
+            "day" -> getString(R.string.theme_day_pick)
+            else -> getString(R.string.theme_day_button, day)
+        }
+        binding.btnThemeNight.text = when (schedulePickMode) {
+            "night" -> getString(R.string.theme_night_pick)
+            else -> getString(R.string.theme_night_button, night)
+        }
     }
 
     private fun themeTitle(id: String): String {
         val option = ThemeManager.themes.firstOrNull { it.id == id }
         return if (option != null) getString(option.titleRes) else id
-    }
-
-    private fun chooseScheduleTheme(day: Boolean) {
-        val current = if (day) ThemeManager.dayThemeId() else ThemeManager.nightThemeId()
-        val view = layoutInflater.inflate(R.layout.dialog_theme_picker, null)
-        val list = view.findViewById<android.widget.LinearLayout>(R.id.themePickerList)
-        var dialog: AlertDialog? = null
-        for (theme in ThemeManager.themes) {
-            val selected = theme.id == current
-            list.addView(
-                buildThemeRow(list, theme, selected) {
-                    dialog?.dismiss()
-                    if (theme.id == current) return@buildThemeRow
-                    ThemeManager.setScheduleTheme(this, day, theme.id)
-                    updateScheduleUi()
-                    if (ThemeManager.scheduleEnabled()) {
-                        pendingScrollY = binding.settingsScroll.scrollY
-                        recreate()
-                    }
-                }
-            )
-        }
-        dialog = AlertDialog.Builder(this)
-            .setTitle(if (day) R.string.theme_choose_day else R.string.theme_choose_night)
-            .setView(view)
-            .setNegativeButton(android.R.string.cancel, null)
-            .create()
-        dialog.show()
     }
 
     private fun setupLogLimitSection() {
