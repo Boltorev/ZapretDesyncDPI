@@ -23,10 +23,12 @@ object DiagnosticsReporter {
         val statusTitle: String,
         val summary: List<String>,
         val warnings: List<String>,
-        val details: String
+        val details: String,
+        val checkedAt: Long
     )
 
     fun collect(context: Context, check: NetworkDiagnostics.Report): Snapshot {
+        val checkedAt = System.currentTimeMillis()
         val state = VpnRuntime.state.value
         val telegram = TelegramRuntime.state.value
         val supercell = SupercellDns.status()
@@ -91,7 +93,7 @@ object DiagnosticsReporter {
         val details = buildString {
             appendLine("Проверка ZapretDesyncDPI")
             appendLine("Версия: ${appVersion()}")
-            appendLine("Время: ${formatTime(System.currentTimeMillis())}")
+            appendLine("Время: ${formatTime(checkedAt)}")
             appendLine("Устройство: ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}")
             appendLine()
 
@@ -198,7 +200,8 @@ object DiagnosticsReporter {
             statusTitle = statusTitle,
             summary = summary,
             warnings = warnings,
-            details = details
+            details = details,
+            checkedAt = checkedAt
         )
     }
 

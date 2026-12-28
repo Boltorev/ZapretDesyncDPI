@@ -6,8 +6,12 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Typeface
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.ScrollView
 import android.widget.TextView
@@ -19,6 +23,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.zapret.byedpi.R
 import com.zapret.byedpi.core.AppLog
 import com.zapret.byedpi.core.DiagnosticsReporter
@@ -26,12 +31,19 @@ import com.zapret.byedpi.core.LogEntry
 import com.zapret.byedpi.core.LogLevel
 import com.zapret.byedpi.core.NetworkDiagnostics
 import com.zapret.byedpi.core.ThemeManager
+import com.zapret.byedpi.core.VpnRuntime
 import com.zapret.byedpi.databinding.ActivityLogBinding
+import com.zapret.byedpi.telegram.TelegramRuntime
 import com.zapret.byedpi.util.LogExporter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class LogActivity : ZapretActivity() {
     override fun attachBaseContext(newBase: android.content.Context) {
@@ -45,6 +57,20 @@ class LogActivity : ZapretActivity() {
     private var levelFilter: LogLevel? = null
     private var diagnostics: DiagnosticsReporter.Snapshot? = null
     private var diagnosticsRunning = false
+    private var diagnosticsRefreshPending = false
+
+    private var unseenNewEntries = false
+    private var pendingNewEntries = false
+    private var networkCallbackRegistered = false
+
+    private val connectivityCallback = object : ConnectivityManager.NetworkCallback() {
+        override fun onAvailable(network: Network) = requestDiagnosticsRefresh()
+        override fun onLost(network: Network) = requestDiagnosticsRefresh()
+        override fun onCapabilitiesChanged(
+            network: Network,
+            networkCapabilities: NetworkCapabilities
+        ) = requestDiagnosticsRefresh()
+    }
 
     private val createLogFileLauncher = registerForActivityResult(
         ActivityResultContracts.CreateDocument("text/plain")
@@ -75,8 +101,15 @@ class LogActivity : ZapretActivity() {
         binding.btnCopy.setOnClickListener { copyVisible() }
         binding.btnClear.setOnClickListener { confirmClear() }
         binding.btnDiagnosticsCheck.setOnClickListener { runDiagnostics() }
+        binding.btnCopyDiagnostics.setOnClickListener { copyDiagnostics() }
         binding.btnDiagnosticsDetails.setOnClickListener { showDiagnosticsDetails() }
         binding.btnShareLog.setOnClickListener { shareLog() }
+        binding.btnNewLogs.setOnClickListener {
+            unseenNewEntries = false
+            updateNewLogsButton()
+            val count = adapter.itemCount
+            if (count > 0) binding.rvLog.smoothScrollToPosition(count - 1)
+        }
 
         binding.bottomNav.setOnItemSelectedListener { item ->
             BottomNavNavigator.navigate(this, R.id.nav_logs, item.itemId)
@@ -127,12 +160,40 @@ class LogActivity : ZapretActivity() {
 
         binding.rvLog.layoutManager = LinearLayoutManager(this)
         binding.rvLog.adapter = adapter
+        binding.rvLog.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                if (unseenNewEntries && !recyclerView.canScrollVertically(1)) {
+                    unseenNewEntries = false
+                    updateNewLogsButton()
+                }
+            }
+        })
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                AppLog.entries.collect { entries ->
-                    allEntries = entries
-                    render()
+                launch {
+                    AppLog.entries.collect { entries ->
+                        val previous = allEntries
+                        allEntries = entries
+                        pendingNewEntries = entries.isNotEmpty() &&
+                            previous.isNotEmpty() &&
+                            (entries.size > previous.size ||
+                                entries.lastOrNull() != previous.lastOrNull())
+                        render()
+                        pendingNewEntries = false
+                    }
+                }
+                launch {
+                    VpnRuntime.state
+                        .map { it.phase }
+                        .distinctUntilChanged()
+                        .collect { runDiagnostics() }
+                }
+                launch {
+                    TelegramRuntime.state
+                        .map { Triple(it.phase, it.channel, it.probing) }
+                        .distinctUntilChanged()
+                        .collect { runDiagnostics() }
                 }
             }
         }
@@ -140,13 +201,53 @@ class LogActivity : ZapretActivity() {
         runDiagnostics()
     }
 
+    override fun onStart() {
+        super.onStart()
+        registerConnectivityCallback()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        unregisterConnectivityCallback()
+    }
+
     override fun onResume() {
         super.onResume()
         binding.bottomNav.selectedItemId = R.id.nav_logs
+        if (diagnostics != null) runDiagnostics()
+    }
+
+    private fun registerConnectivityCallback() {
+        if (networkCallbackRegistered) return
+        try {
+            val manager = getSystemService(ConnectivityManager::class.java) ?: return
+            manager.registerDefaultNetworkCallback(connectivityCallback)
+            networkCallbackRegistered = true
+        } catch (_: Throwable) {
+        }
+    }
+
+    private fun unregisterConnectivityCallback() {
+        if (!networkCallbackRegistered) return
+        networkCallbackRegistered = false
+        try {
+            getSystemService(ConnectivityManager::class.java)
+                ?.unregisterNetworkCallback(connectivityCallback)
+        } catch (_: Throwable) {
+        }
+    }
+
+    private fun requestDiagnosticsRefresh() {
+        runOnUiThread {
+            if (!isFinishing && !isDestroyed) runDiagnostics()
+        }
     }
 
     private fun runDiagnostics() {
-        if (diagnosticsRunning) return
+        if (diagnosticsRunning) {
+            diagnosticsRefreshPending = true
+            return
+        }
         diagnosticsRunning = true
         binding.btnDiagnosticsCheck.isEnabled = false
         binding.tvDiagnosticsStatus.text = getString(R.string.diagnostics_running)
@@ -159,7 +260,14 @@ class LogActivity : ZapretActivity() {
             diagnostics = snapshot
             if (!isFinishing && !isDestroyed) {
                 binding.btnDiagnosticsCheck.isEnabled = true
+                binding.btnCopyDiagnostics.isEnabled = true
                 renderDiagnostics(snapshot)
+                if (diagnosticsRefreshPending) {
+                    diagnosticsRefreshPending = false
+                    runDiagnostics()
+                }
+            } else {
+                diagnosticsRefreshPending = false
             }
         }
     }
@@ -171,16 +279,36 @@ class LogActivity : ZapretActivity() {
             else -> R.attr.zpActiveText
         }
         val statusColor = ThemeManager.resolveColor(this, colorAttr)
+        val time = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(snapshot.checkedAt))
         binding.viewDiagnosticsDot.backgroundTintList = ColorStateList.valueOf(statusColor)
-        binding.tvDiagnosticsStatus.text = snapshot.statusTitle
+        binding.tvDiagnosticsStatus.text = getString(
+            R.string.diagnostics_status_updated,
+            snapshot.statusTitle,
+            time
+        )
         binding.tvDiagnosticsStatus.setTextColor(statusColor)
         binding.tvDiagnosticsSummary.text = snapshot.summary.joinToString("\n")
         if (snapshot.warnings.isEmpty()) {
-            binding.tvDiagnosticsWarnings.visibility = android.view.View.GONE
+            binding.tvDiagnosticsWarnings.visibility = View.GONE
         } else {
-            binding.tvDiagnosticsWarnings.visibility = android.view.View.VISIBLE
+            binding.tvDiagnosticsWarnings.visibility = View.VISIBLE
             binding.tvDiagnosticsWarnings.text = snapshot.warnings.joinToString("\n") { "⚠ $it" }
         }
+    }
+
+    private fun copyDiagnostics() {
+        val snapshot = diagnostics
+        if (snapshot == null) {
+            runDiagnostics()
+            return
+        }
+        copyToClipboard(snapshot.details)
+        Toast.makeText(this, R.string.diagnostics_copied, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun copyToClipboard(text: String) {
+        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        clipboard.setPrimaryClip(ClipData.newPlainText("ZapretDesyncDPI diagnostics", text))
     }
 
     private fun showDiagnosticsDetails() {
@@ -202,6 +330,10 @@ class LogActivity : ZapretActivity() {
         AlertDialog.Builder(this)
             .setTitle(R.string.diagnostics_title)
             .setView(scroll)
+            .setNegativeButton(R.string.diagnostics_copy) { _, _ ->
+                copyToClipboard(snapshot.details)
+                Toast.makeText(this, R.string.diagnostics_copied, Toast.LENGTH_SHORT).show()
+            }
             .setPositiveButton(android.R.string.ok, null)
             .show()
     }
@@ -271,6 +403,22 @@ class LogActivity : ZapretActivity() {
         if (wasAtBottom && filtered.isNotEmpty()) {
             binding.rvLog.scrollToPosition(filtered.size - 1)
         }
+        if (wasAtBottom) {
+            unseenNewEntries = false
+        } else if (pendingNewEntries) {
+            unseenNewEntries = true
+        }
+        updateNewLogsButton()
+        binding.rvLog.post {
+            if (unseenNewEntries && !binding.rvLog.canScrollVertically(1)) {
+                unseenNewEntries = false
+                updateNewLogsButton()
+            }
+        }
+    }
+
+    private fun updateNewLogsButton() {
+        binding.btnNewLogs.visibility = if (unseenNewEntries) View.VISIBLE else View.GONE
     }
 
     private fun copyVisible() {
@@ -289,6 +437,8 @@ class LogActivity : ZapretActivity() {
             .setMessage(R.string.log_clear_confirm)
             .setPositiveButton(R.string.log_clear) { _, _ ->
                 AppLog.clear()
+                unseenNewEntries = false
+                updateNewLogsButton()
                 AppLog.i("LogActivity", "Журнал очищен")
             }
             .setNegativeButton(android.R.string.cancel, null)

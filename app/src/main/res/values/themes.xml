@@ -41,6 +41,7 @@
         <item name="zpPowerOnStart">@color/power_on_start</item>
         <item name="zpPowerOnEnd">@color/power_on_end</item>
         <item name="zpActiveText">@color/state_on</item>
+        <item name="zpPowerIcon">@color/white</item>
         <item name="zpPowerBusyStart">@color/power_busy_start</item>
         <item name="zpPowerBusyEnd">@color/power_busy_end</item>
     </style>
@@ -84,6 +85,7 @@
         <item name="zpPowerOnStart">@color/midnight_power_on_start</item>
         <item name="zpPowerOnEnd">@color/midnight_power_on_end</item>
         <item name="zpActiveText">@color/midnight_power_on_text</item>
+        <item name="zpPowerIcon">@color/white</item>
         <item name="zpPowerBusyStart">@color/midnight_power_busy_start</item>
         <item name="zpPowerBusyEnd">@color/midnight_power_busy_end</item>
     </style>
@@ -127,6 +129,7 @@
         <item name="zpPowerOnStart">@color/ocean_power_on_start</item>
         <item name="zpPowerOnEnd">@color/ocean_power_on_end</item>
         <item name="zpActiveText">@color/ocean_power_on_text</item>
+        <item name="zpPowerIcon">@color/white</item>
         <item name="zpPowerBusyStart">@color/ocean_power_busy_start</item>
         <item name="zpPowerBusyEnd">@color/ocean_power_busy_end</item>
     </style>
@@ -170,6 +173,7 @@
         <item name="zpPowerOnStart">@color/ruby_power_on_start</item>
         <item name="zpPowerOnEnd">@color/ruby_power_on_end</item>
         <item name="zpActiveText">@color/ruby_power_on_text</item>
+        <item name="zpPowerIcon">@color/white</item>
         <item name="zpPowerBusyStart">@color/ruby_power_busy_start</item>
         <item name="zpPowerBusyEnd">@color/ruby_power_busy_end</item>
     </style>
@@ -213,6 +217,7 @@
         <item name="zpPowerOnStart">@color/sunset_power_on_start</item>
         <item name="zpPowerOnEnd">@color/sunset_power_on_end</item>
         <item name="zpActiveText">@color/sunset_power_on_text</item>
+        <item name="zpPowerIcon">@color/white</item>
         <item name="zpPowerBusyStart">@color/sunset_power_busy_start</item>
         <item name="zpPowerBusyEnd">@color/sunset_power_busy_end</item>
     </style>
@@ -256,6 +261,7 @@
         <item name="zpPowerOnStart">@color/lavender_power_on_start</item>
         <item name="zpPowerOnEnd">@color/lavender_power_on_end</item>
         <item name="zpActiveText">@color/lavender_power_on_text</item>
+        <item name="zpPowerIcon">@color/white</item>
         <item name="zpPowerBusyStart">@color/lavender_power_busy_start</item>
         <item name="zpPowerBusyEnd">@color/lavender_power_busy_end</item>
     </style>
@@ -299,6 +305,7 @@
         <item name="zpPowerOnStart">@color/sky_power_on_start</item>
         <item name="zpPowerOnEnd">@color/sky_power_on_end</item>
         <item name="zpActiveText">@color/sky_power_on_text</item>
+        <item name="zpPowerIcon">@color/white</item>
         <item name="zpPowerBusyStart">@color/sky_power_busy_start</item>
         <item name="zpPowerBusyEnd">@color/sky_power_busy_end</item>
     </style>
@@ -342,9 +349,14 @@
         <item name="zpPowerOnStart">@color/rose_power_on_start</item>
         <item name="zpPowerOnEnd">@color/rose_power_on_end</item>
         <item name="zpActiveText">@color/rose_power_on_text</item>
+        <item name="zpPowerIcon">@color/white</item>
         <item name="zpPowerBusyStart">@color/rose_power_busy_start</item>
         <item name="zpPowerBusyEnd">@color/rose_power_busy_end</item>
     </style>
+
+    <!-- ???????????? ???? (Material You, Android 12+). ?? ?????? ???????
+         ???????????? ??????? ???????; ??? ????? ??? ?????. -->
+    <style name="Theme.ZapretDesyncDPI.Dynamic" parent="Theme.ZapretDesyncDPI" />
 
     <!--
       Мелкий заголовок карточки: «СОСТОЯНИЕ», «ЖУРНАЛ» и т.п.

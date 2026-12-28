@@ -29,4 +29,6 @@
     <attr name="zpPowerBusyEnd" format="color" />
     <!-- Цвет активной надписи: «Работает» на главном экране и статус прокси. -->
     <attr name="zpActiveText" format="color" />
+    <!-- Цвет иконки питания на главной кнопке (для динамической темы — контрастный). -->
+    <attr name="zpPowerIcon" format="color" />
 </resources>

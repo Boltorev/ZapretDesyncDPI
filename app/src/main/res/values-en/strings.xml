@@ -88,6 +88,10 @@
     <string name="diagnostics_details">Details</string>
     <string name="diagnostics_share">Share log</string>
     <string name="diagnostics_share_short">Share</string>
+    <string name="diagnostics_copy">Copy</string>
+    <string name="diagnostics_copied">Report copied</string>
+    <string name="diagnostics_status_updated">%1$s · updated at %2$s</string>
+    <string name="log_jump_new">↓ New entries</string>
     <string name="diagnostics_share_failed">Could not prepare the log for sharing</string>
     <string name="diagnostics_running">Checking network and DNS…</string>
     <string name="supercell_refresh">Refresh DNS</string>
@@ -110,6 +114,8 @@
     <string name="theme_sky_desc">Light sky-blue theme with an airy tinted background</string>
     <string name="theme_rose">Rose</string>
     <string name="theme_rose_desc">Light blush-rose theme with a berry accent</string>
+    <string name="theme_dynamic">Wallpaper colors</string>
+    <string name="theme_dynamic_desc">Material You dynamic palette from your wallpaper (Android 12+)</string>
     <string name="supercell_status_off">Record cache: empty (DNS override is off)</string>
     <string name="supercell_status_off_with_cache">DNS override is off · %1$d of %2$d hosts cached</string>
     <string name="supercell_status_game_off">A Supercell game is installed, but DNS override is off</string>

@@ -531,7 +531,19 @@ class MainActivity : ZapretActivity() {
             VpnPhase.STOPPED, VpnPhase.ERROR -> R.attr.zpPowerOffStart to R.attr.zpPowerOffEnd
         }
         val start = ThemeManager.resolveColor(this, startAttr)
-        val end = ThemeManager.resolveColor(this, endAttr)
+        val rawEnd = ThemeManager.resolveColor(this, endAttr)
+        // Для динамической темы оба конца градиента — один системный цвет:
+        // делаем нижний край темнее, чтобы кнопка оставалась объёмной.
+        val end = if (rawEnd == start) {
+            val k = 0.62f
+            Color.rgb(
+                (Color.red(start) * k).toInt(),
+                (Color.green(start) * k).toInt(),
+                (Color.blue(start) * k).toInt()
+            )
+        } else {
+            rawEnd
+        }
         val density = resources.displayMetrics.density
         val inset = (8f * density).toInt()
 
@@ -554,7 +566,7 @@ class MainActivity : ZapretActivity() {
         }
         binding.powerCircle.background = layers
         binding.powerCircle.backgroundTintList = null
-        binding.powerIcon.setColorFilter(Color.WHITE)
+        binding.powerIcon.setColorFilter(ThemeManager.resolveColor(this, R.attr.zpPowerIcon))
     }
 
     private fun updateUptime() {

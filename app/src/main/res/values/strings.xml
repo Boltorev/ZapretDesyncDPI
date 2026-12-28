@@ -92,6 +92,10 @@
     <string name="diagnostics_details">Подробнее</string>
     <string name="diagnostics_share">Поделиться логом</string>
     <string name="diagnostics_share_short">Поделиться</string>
+    <string name="diagnostics_copy">Копировать</string>
+    <string name="diagnostics_copied">Отчёт скопирован</string>
+    <string name="diagnostics_status_updated">%1$s · обновлено в %2$s</string>
+    <string name="log_jump_new">↓ Новые записи</string>
     <string name="diagnostics_share_failed">Не удалось подготовить лог для отправки</string>
     <string name="diagnostics_running">Проверяю сеть и DNS…</string>
     <string name="supercell_refresh">Обновить DNS</string>
@@ -114,6 +118,8 @@
     <string name="theme_sky_desc">Светлая голубая тема с воздушным оттенком</string>
     <string name="theme_rose">Роза</string>
     <string name="theme_rose_desc">Светлая пудрово-розовая тема с ягодным акцентом</string>
+    <string name="theme_dynamic">Под цвет обоев</string>
+    <string name="theme_dynamic_desc">Динамическая палитра Material You из обоев (Android 12+)</string>
     <string name="supercell_status_off">Кэш записей: пусто (подмена выключена)</string>
     <string name="supercell_status_off_with_cache">Подмена выключена · в кэше %1$d из %2$d хостов</string>
     <string name="supercell_status_game_off">Найдена игра Supercell, но подмена DNS выключена</string>

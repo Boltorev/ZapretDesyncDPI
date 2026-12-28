@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Динамическая тема Material You (Android 12+): цвета берутся из обоев
+      системной палитрой. Дневной/ночной вариант переключает родитель
+      Theme.Material3.DynamicColors.DayNight.
+    -->
+    <style name="Theme.ZapretDesyncDPI.Dynamic" parent="Theme.Material3.DynamicColors.DayNight.NoActionBar">
+        <item name="android:windowBackground">?attr/colorSurface</item>
+        <item name="android:colorBackground">?attr/colorSurface</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">@bool/dynamic_light_status_bar</item>
+
+        <item name="zpSurface">?attr/colorSurface</item>
+        <item name="zpCard">?attr/colorSurfaceContainerLow</item>
+        <item name="zpOutline">?attr/colorOutline</item>
+        <item name="zpTextPrimary">?attr/colorOnSurface</item>
+        <item name="zpTextSecondary">?attr/colorOnSurfaceVariant</item>
+        <item name="zpBrand">?attr/colorPrimary</item>
+        <item name="zpBrandDark">?attr/colorPrimary</item>
+        <item name="zpBrandContainer">?attr/colorPrimaryContainer</item>
+        <item name="zpOnBrandContainer">?attr/colorOnPrimaryContainer</item>
+        <item name="zpStateOn">?attr/colorPrimary</item>
+        <item name="zpStateOff">?attr/colorError</item>
+        <item name="zpStateBusy">?attr/colorTertiary</item>
+        <item name="zpWarningBg">?attr/colorTertiaryContainer</item>
+        <item name="zpWarningStroke">?attr/colorOutline</item>
+        <item name="zpWarningText">?attr/colorOnTertiaryContainer</item>
+        <item name="zpBadgeBg">?attr/colorSecondaryContainer</item>
+        <item name="zpBadgeText">?attr/colorOnSecondaryContainer</item>
+        <item name="zpLogBg">?attr/colorSurfaceContainerLowest</item>
+        <item name="zpLogText">?attr/colorOnSurface</item>
+        <item name="zpPowerOffStart">?attr/colorError</item>
+        <item name="zpPowerOffEnd">?attr/colorError</item>
+        <item name="zpPowerOnStart">?attr/colorPrimary</item>
+        <item name="zpPowerOnEnd">?attr/colorPrimary</item>
+        <item name="zpPowerBusyStart">?attr/colorTertiary</item>
+        <item name="zpPowerBusyEnd">?attr/colorTertiary</item>
+        <item name="zpActiveText">?attr/colorPrimary</item>
+        <item name="zpPowerIcon">?attr/colorOnPrimary</item>
+    </style>
+</resources>
