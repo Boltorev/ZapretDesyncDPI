@@ -288,10 +288,10 @@ class SettingsActivity : ZapretActivity() {
                         updateScheduleUi()
                         setupPersonalizationSection()
                         if (ThemeManager.scheduleEnabled()) {
-                            pendingScrollY = settingsScrollYFor(binding.swThemeSchedule)
+                            pendingScrollY = settingsScrollYForBottom(binding.btnThemeNight)
                             recreate()
                         } else {
-                            scrollToView(binding.swThemeSchedule)
+                            scrollToScheduleControlsAtBottom()
                         }
                         return@buildThemeRow
                     }
@@ -312,6 +312,15 @@ class SettingsActivity : ZapretActivity() {
         }
     }
 
+    private fun scrollToScheduleControlsAtBottom() {
+        binding.settingsScroll.post {
+            binding.settingsScroll.smoothScrollTo(
+                0,
+                settingsScrollYForBottom(binding.btnThemeNight)
+            )
+        }
+    }
+
     private fun settingsScrollYFor(view: View): Int {
         val viewLoc = IntArray(2)
         val scrollLoc = IntArray(2)
@@ -320,6 +329,18 @@ class SettingsActivity : ZapretActivity() {
         val padding = (16f * resources.displayMetrics.density).toInt()
         return (binding.settingsScroll.scrollY + viewLoc[1] - scrollLoc[1] - padding)
             .coerceAtLeast(0)
+    }
+
+    /** Прокручивает так, чтобы кнопки день/ночь остались у нижнего края экрана. */
+    private fun settingsScrollYForBottom(view: View): Int {
+        val viewLoc = IntArray(2)
+        val scrollLoc = IntArray(2)
+        view.getLocationInWindow(viewLoc)
+        binding.settingsScroll.getLocationInWindow(scrollLoc)
+        val bottomInContent = binding.settingsScroll.scrollY +
+            (viewLoc[1] + view.height - scrollLoc[1])
+        val margin = (24f * resources.displayMetrics.density).toInt()
+        return (bottomInContent - binding.settingsScroll.height + margin).coerceAtLeast(0)
     }
 
     private fun buildThemeRow(
@@ -381,7 +402,7 @@ class SettingsActivity : ZapretActivity() {
         if (schedulePickMode != null) {
             scrollToView(binding.themeList)
         } else {
-            scrollToView(binding.swThemeSchedule)
+            scrollToScheduleControlsAtBottom()
         }
     }
 
