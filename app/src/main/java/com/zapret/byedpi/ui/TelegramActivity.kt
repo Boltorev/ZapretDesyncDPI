@@ -89,7 +89,7 @@ class TelegramActivity : ZapretActivity() {
 
     private fun renderTelegram(state: TelegramState) {
         val color = when (state.phase) {
-            TelegramPhase.RUNNING -> R.attr.zpStateOn
+            TelegramPhase.RUNNING -> R.attr.zpActiveText
             TelegramPhase.STARTING -> R.attr.zpStateBusy
             TelegramPhase.ERROR -> R.attr.zpStateOff
             TelegramPhase.STOPPED -> R.attr.zpTextSecondary

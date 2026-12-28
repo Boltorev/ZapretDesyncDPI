@@ -25,6 +25,7 @@
     <color name="midnight_power_off_end">#4A1F3C</color>
     <color name="midnight_power_on_start">#A78BFA</color>
     <color name="midnight_power_on_end">#5B21B6</color>
+    <color name="midnight_power_on_text">#B9A7FF</color>
     <color name="midnight_power_busy_start">#F0B95B</color>
     <color name="midnight_power_busy_end">#8A5A14</color>
 
@@ -53,6 +54,7 @@
     <color name="ocean_power_off_end">#8E2A3F</color>
     <color name="ocean_power_on_start">#22D3EE</color>
     <color name="ocean_power_on_end">#0E7490</color>
+    <color name="ocean_power_on_text">#67E8F9</color>
     <color name="ocean_power_busy_start">#F0B95B</color>
     <color name="ocean_power_busy_end">#8A5A14</color>
 
@@ -81,6 +83,7 @@
     <color name="ruby_power_off_end">#2B121B</color>
     <color name="ruby_power_on_start">#FB5A78</color>
     <color name="ruby_power_on_end">#9F1239</color>
+    <color name="ruby_power_on_text">#FF8FA3</color>
     <color name="ruby_power_busy_start">#F0B95B</color>
     <color name="ruby_power_busy_end">#8A5A14</color>
 
@@ -109,6 +112,7 @@
     <color name="sunset_power_off_end">#A33244</color>
     <color name="sunset_power_on_start">#2A9D8F</color>
     <color name="sunset_power_on_end">#145C55</color>
+    <color name="sunset_power_on_text">#1F7A70</color>
     <color name="sunset_power_busy_start">#E3A23A</color>
     <color name="sunset_power_busy_end">#8D5A0A</color>
 
@@ -137,6 +141,7 @@
     <color name="lavender_power_off_end">#872653</color>
     <color name="lavender_power_on_start">#9A7CFF</color>
     <color name="lavender_power_on_end">#5636C9</color>
+    <color name="lavender_power_on_text">#6A4CE0</color>
     <color name="lavender_power_busy_start">#D08A1F</color>
     <color name="lavender_power_busy_end">#8E5A0A</color>
 
@@ -165,6 +170,7 @@
     <color name="sky_power_off_end">#A32E44</color>
     <color name="sky_power_on_start">#4DB8FF</color>
     <color name="sky_power_on_end">#1668C9</color>
+    <color name="sky_power_on_text">#1D6FD6</color>
     <color name="sky_power_busy_start">#E3A23A</color>
     <color name="sky_power_busy_end">#8D5A0A</color>
 
@@ -193,6 +199,7 @@
     <color name="rose_power_off_end">#8F2848</color>
     <color name="rose_power_on_start">#FF7FB0</color>
     <color name="rose_power_on_end">#B62B6B</color>
+    <color name="rose_power_on_text">#C23A70</color>
     <color name="rose_power_busy_start">#E3A23A</color>
     <color name="rose_power_busy_end">#8D5A0A</color>
 

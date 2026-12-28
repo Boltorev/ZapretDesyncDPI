@@ -470,12 +470,19 @@ class MainActivity : ZapretActivity() {
         currentState = state
         val ui = statusFor(state.phase)
         val stateColor = ThemeManager.resolveColor(this, ui.colorAttr)
+        val labelColor = if (state.phase == VpnPhase.RUNNING) {
+            // В активном состоянии подпись окрашивается в цвет темы,
+            // чтобы совпадать с градиентом главной кнопки.
+            ThemeManager.resolveColor(this, R.attr.zpActiveText)
+        } else {
+            stateColor
+        }
 
         // Большой круг: объёмный градиент, свой для каждой темы и состояния.
         applyPowerButton(state.phase)
 
         binding.tvPowerLabel.setText(ui.labelRes)
-        binding.tvPowerLabel.setTextColor(stateColor)
+        binding.tvPowerLabel.setTextColor(labelColor)
 
         binding.tvPowerHint.text = if (state.phase == VpnPhase.ERROR) {
             state.errorMessage ?: getString(R.string.power_hint_error)

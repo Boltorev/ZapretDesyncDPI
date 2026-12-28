@@ -27,4 +27,6 @@
     <attr name="zpPowerOnEnd" format="color" />
     <attr name="zpPowerBusyStart" format="color" />
     <attr name="zpPowerBusyEnd" format="color" />
+    <!-- Цвет активной надписи: «Работает» на главном экране и статус прокси. -->
+    <attr name="zpActiveText" format="color" />
 </resources>
