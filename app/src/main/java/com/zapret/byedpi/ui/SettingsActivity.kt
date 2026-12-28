@@ -268,48 +268,59 @@ class SettingsActivity : ZapretActivity() {
     private fun setupPersonalizationSection() {
         val container = binding.themeList
         container.removeAllViews()
-        val density = resources.displayMetrics.density
         val selectedId = ThemeManager.currentId()
         for (theme in ThemeManager.themes) {
-            val row = layoutInflater.inflate(R.layout.item_theme_option, container, false)
-            val card = row as MaterialCardView
-            val swatchBg = row.findViewById<View>(R.id.swatchBg)
-            val swatchAccent = row.findViewById<View>(R.id.swatchAccent)
-            val name = row.findViewById<TextView>(R.id.tvThemeName)
-            val description = row.findViewById<TextView>(R.id.tvThemeDescription)
-            val radio = row.findViewById<RadioButton>(R.id.rbThemeChoice)
-
-            val surface = ThemeManager.resolveColorForTheme(this, theme.themeRes, R.attr.zpSurface)
-            val outline = ThemeManager.resolveColorForTheme(this, theme.themeRes, R.attr.zpOutline)
-            val brand = ThemeManager.resolveColorForTheme(this, theme.themeRes, R.attr.zpBrand)
-            swatchBg.background = GradientDrawable().apply {
-                shape = GradientDrawable.RECTANGLE
-                cornerRadius = 12f * density
-                setColor(surface)
-                setStroke((1f * density).toInt().coerceAtLeast(1), outline)
-            }
-            swatchAccent.background = GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                setColor(brand)
-            }
-            name.text = getString(theme.titleRes)
-            description.text = getString(theme.descriptionRes)
             val selected = theme.id == selectedId
-            radio.isChecked = selected
-            if (selected) {
-                card.setStrokeColor(ThemeManager.resolveColor(this, R.attr.zpBrand))
-                card.strokeWidth = (2f * density).toInt().coerceAtLeast(2)
-            }
-            card.setOnClickListener {
-                if (theme.id == ThemeManager.currentId() && !ThemeManager.scheduleEnabled()) {
-                    return@setOnClickListener
+            container.addView(
+                buildThemeRow(container, theme, selected) {
+                    if (theme.id == ThemeManager.currentId() && !ThemeManager.scheduleEnabled()) {
+                        return@buildThemeRow
+                    }
+                    pendingScrollY = binding.settingsScroll.scrollY
+                    ThemeManager.setTheme(this, theme.id)
+                    recreate()
                 }
-                pendingScrollY = binding.settingsScroll.scrollY
-                ThemeManager.setTheme(this, theme.id)
-                recreate()
-            }
-            container.addView(row)
+            )
         }
+    }
+
+    private fun buildThemeRow(
+        parent: android.view.ViewGroup,
+        theme: ThemeManager.ThemeOption,
+        selected: Boolean,
+        onClick: () -> Unit
+    ): View {
+        val row = layoutInflater.inflate(R.layout.item_theme_option, parent, false)
+        val card = row as MaterialCardView
+        val swatchBg = row.findViewById<View>(R.id.swatchBg)
+        val swatchAccent = row.findViewById<View>(R.id.swatchAccent)
+        val name = row.findViewById<TextView>(R.id.tvThemeName)
+        val description = row.findViewById<TextView>(R.id.tvThemeDescription)
+        val radio = row.findViewById<RadioButton>(R.id.rbThemeChoice)
+        val density = resources.displayMetrics.density
+
+        val surface = ThemeManager.resolveColorForTheme(this, theme.themeRes, R.attr.zpSurface)
+        val outline = ThemeManager.resolveColorForTheme(this, theme.themeRes, R.attr.zpOutline)
+        val brand = ThemeManager.resolveColorForTheme(this, theme.themeRes, R.attr.zpBrand)
+        swatchBg.background = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = 12f * density
+            setColor(surface)
+            setStroke((1f * density).toInt().coerceAtLeast(1), outline)
+        }
+        swatchAccent.background = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(brand)
+        }
+        name.text = getString(theme.titleRes)
+        description.text = getString(theme.descriptionRes)
+        radio.isChecked = selected
+        if (selected) {
+            card.setStrokeColor(ThemeManager.resolveColor(this, R.attr.zpBrand))
+            card.strokeWidth = (2f * density).toInt().coerceAtLeast(2)
+        }
+        card.setOnClickListener { onClick() }
+        return row
     }
 
     private fun setupScheduleSection() {
@@ -340,24 +351,30 @@ class SettingsActivity : ZapretActivity() {
 
     private fun chooseScheduleTheme(day: Boolean) {
         val current = if (day) ThemeManager.dayThemeId() else ThemeManager.nightThemeId()
-        val options = ThemeManager.themes
-        val labels = options.map { getString(it.titleRes) }.toTypedArray()
-        val checked = options.indexOfFirst { it.id == current }.coerceAtLeast(0)
-        AlertDialog.Builder(this)
-            .setTitle(if (day) R.string.theme_choose_day else R.string.theme_choose_night)
-            .setSingleChoiceItems(labels, checked) { dialog, which ->
-                dialog.dismiss()
-                val id = options[which].id
-                if (id == current) return@setSingleChoiceItems
-                ThemeManager.setScheduleTheme(this, day, id)
-                updateScheduleUi()
-                if (ThemeManager.scheduleEnabled()) {
-                    pendingScrollY = binding.settingsScroll.scrollY
-                    recreate()
+        val view = layoutInflater.inflate(R.layout.dialog_theme_picker, null)
+        val list = view.findViewById<android.widget.LinearLayout>(R.id.themePickerList)
+        var dialog: AlertDialog? = null
+        for (theme in ThemeManager.themes) {
+            val selected = theme.id == current
+            list.addView(
+                buildThemeRow(list, theme, selected) {
+                    dialog?.dismiss()
+                    if (theme.id == current) return@buildThemeRow
+                    ThemeManager.setScheduleTheme(this, day, theme.id)
+                    updateScheduleUi()
+                    if (ThemeManager.scheduleEnabled()) {
+                        pendingScrollY = binding.settingsScroll.scrollY
+                        recreate()
+                    }
                 }
-            }
+            )
+        }
+        dialog = AlertDialog.Builder(this)
+            .setTitle(if (day) R.string.theme_choose_day else R.string.theme_choose_night)
+            .setView(view)
             .setNegativeButton(android.R.string.cancel, null)
-            .show()
+            .create()
+        dialog.show()
     }
 
     private fun setupLogLimitSection() {
