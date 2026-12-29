@@ -44,7 +44,7 @@ class ZapretWidgetProvider : AppWidgetProvider() {
 
         private fun buildViews(context: Context): RemoteViews {
             val localized = LocaleManager.wrap(context)
-            val views = RemoteViews(context.packageName, R.layout.widget_zapret)
+            val views = RemoteViews(context.packageName, R.layout.widget_zapret_v2)
 
             val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             val vpnIntent = PendingIntent.getBroadcast(
@@ -63,8 +63,17 @@ class ZapretWidgetProvider : AppWidgetProvider() {
                 },
                 flags
             )
+            val applyIntent = PendingIntent.getBroadcast(
+                context,
+                203,
+                Intent(context, ZapretWidgetActionReceiver::class.java).apply {
+                    action = ZapretWidgetActionReceiver.ACTION_APPLY_PROXY
+                },
+                flags
+            )
             views.setOnClickPendingIntent(R.id.widgetVpnButton, vpnIntent)
             views.setOnClickPendingIntent(R.id.widgetProxyButton, proxyIntent)
+            views.setOnClickPendingIntent(R.id.widgetProxyApply, applyIntent)
 
             val vpnPhase = VpnRuntime.state.value.phase
             val vpnActive = vpnPhase == VpnPhase.RUNNING || vpnPhase == VpnPhase.STARTING

@@ -10,6 +10,7 @@ import com.zapret.byedpi.core.VpnPhase
 import com.zapret.byedpi.core.VpnRuntime
 import com.zapret.byedpi.service.VpnController
 import com.zapret.byedpi.telegram.TelegramPhase
+import com.zapret.byedpi.telegram.TelegramProxyController
 import com.zapret.byedpi.telegram.TelegramProxyService
 import com.zapret.byedpi.telegram.TelegramRuntime
 
@@ -19,6 +20,7 @@ class ZapretWidgetActionReceiver : BroadcastReceiver() {
         when (intent.action) {
             ACTION_TOGGLE_VPN -> toggleVpn(context)
             ACTION_TOGGLE_PROXY -> toggleProxy(context)
+            ACTION_APPLY_PROXY -> applyProxy(context)
             else -> return
         }
         ZapretWidgetProvider.refresh(context)
@@ -70,9 +72,15 @@ class ZapretWidgetActionReceiver : BroadcastReceiver() {
         }
     }
 
+    private fun applyProxy(context: Context) {
+        AppLog.i(TAG, "Виджет: применяем прокси в Telegram")
+        TelegramProxyController.apply(context)
+    }
+
     companion object {
         private const val TAG = "Widget"
         const val ACTION_TOGGLE_VPN = "com.zapret.byedpi.action.WIDGET_TOGGLE_VPN"
         const val ACTION_TOGGLE_PROXY = "com.zapret.byedpi.action.WIDGET_TOGGLE_PROXY"
+        const val ACTION_APPLY_PROXY = "com.zapret.byedpi.action.WIDGET_APPLY_PROXY"
     }
 }

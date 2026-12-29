@@ -461,6 +461,7 @@
     <string name="widget_add_prompt">Choose a spot for the widget on your home screen</string>
     <string name="widget_vpn_title">VPN</string>
     <string name="widget_proxy_title">Telegram</string>
+    <string name="widget_apply">Apply</string>
     <string name="widget_status_on">On</string>
     <string name="widget_status_off">Off</string>
     <string name="widget_status_starting">Starting</string>

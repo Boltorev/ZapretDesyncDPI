@@ -462,6 +462,7 @@
     <string name="widget_add_prompt">请选择小部件在主屏幕上的位置</string>
     <string name="widget_vpn_title">VPN</string>
     <string name="widget_proxy_title">Telegram</string>
+    <string name="widget_apply">应用</string>
     <string name="widget_status_on">运行中</string>
     <string name="widget_status_off">已关闭</string>
     <string name="widget_status_starting">启动中</string>
