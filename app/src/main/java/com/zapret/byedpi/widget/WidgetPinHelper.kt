@@ -26,7 +26,7 @@ internal object WidgetPinHelper {
     private const val MIUI_INSTALL_WIDGET_RECEIVER =
         "com.miui.home.launcher.InstallWidgetReceiver"
     private const val MIUI_FIRST_SCREEN_ID = 1L
-    private const val MIUI_FIRST_SCREEN_CELL_X = 1
+    private const val MIUI_FIRST_SCREEN_CELL_X = 2
     private const val MIUI_FIRST_SCREEN_CELL_Y = 2
     private const val POLL_TIMEOUT_MS = 1200L
     private const val RETRY_DEBOUNCE_MS = 500L
