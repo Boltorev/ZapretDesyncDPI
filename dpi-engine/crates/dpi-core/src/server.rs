@@ -1225,18 +1225,27 @@ async fn serve_udp_associate(
                             }
                         }
                     }
-                    if ip_whitelisted && is_discord_voice_port(port) {
-                        if discord_fake_target != Some(addr) {
-                            discord_fake_target = Some(addr);
-                            discord_fake_left = 3;
-                        }
+                    if is_discord_voice_port(port) {
+                        // On desktop the voice server IP may be resolved outside
+                        // our SOCKS5/DNS path (Windows DNS cache, DoH), so the IP
+                        // is not always in the whitelisted-IP set. Recognise the
+                        // Discord voice handshake itself (STUN / IP discovery)
+                        // and still send the active-media fake so DPI lets the
+                        // voice route establish.
                         let explicit_probe = is_discord_voice_probe(&payload);
-                        if explicit_probe || discord_fake_left > 0 {
-                            for _ in 0..DISCORD_VOICE_FAKE_REPEATS {
-                                let _ = target_socket.send_to(DISCORD_VOICE_FAKE, addr).await;
+                        let looks_like_discord = ip_whitelisted || explicit_probe;
+                        if looks_like_discord {
+                            if discord_fake_target != Some(addr) {
+                                discord_fake_target = Some(addr);
+                                discord_fake_left = 3;
                             }
-                            if !explicit_probe {
-                                discord_fake_left = discord_fake_left.saturating_sub(1);
+                            if explicit_probe || discord_fake_left > 0 {
+                                for _ in 0..DISCORD_VOICE_FAKE_REPEATS {
+                                    let _ = target_socket.send_to(DISCORD_VOICE_FAKE, addr).await;
+                                }
+                                if !explicit_probe {
+                                    discord_fake_left = discord_fake_left.saturating_sub(1);
+                                }
                             }
                         }
                     }
@@ -1439,7 +1448,9 @@ const DISCORD_VOICE_FAKE: &[u8] = include_bytes!("../assets/discord_voice.bin");
 const DISCORD_VOICE_FAKE_REPEATS: usize = 6;
 
 fn is_discord_voice_port(port: u16) -> bool {
-    (19294..=19344).contains(&port) || (50000..=50100).contains(&port)
+    // Discord voice allocates UDP ports from 50000-65535 (plus the legacy
+    // 19294-19344 range), not just the first hundred.
+    (19294..=19344).contains(&port) || (50000..=65535).contains(&port)
 }
 
 fn is_stun_packet(payload: &[u8]) -> bool {
