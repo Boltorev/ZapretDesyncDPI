@@ -437,18 +437,33 @@ class SettingsActivity : ZapretActivity() {
 
     private fun setupWidgetSection() {
         binding.btnAddWidget.setOnClickListener {
-            val requested = try {
-                val manager = AppWidgetManager.getInstance(this)
-                val provider = ComponentName(this, ZapretWidgetProvider::class.java)
-                manager.requestPinAppWidget(provider, null, null)
+            val appContext = applicationContext
+            val provider = ComponentName(appContext, ZapretWidgetProvider::class.java)
+            // Сначала показываем рабочий стол, чтобы виджет сразу появился перед глазами.
+            try {
+                startActivity(
+                    Intent(Intent.ACTION_MAIN).apply {
+                        addCategory(Intent.CATEGORY_HOME)
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
+                )
             } catch (_: Throwable) {
-                false
             }
-            Toast.makeText(
-                this,
-                if (requested) R.string.widget_add_prompt else R.string.widget_add_unavailable,
-                if (requested) Toast.LENGTH_SHORT else Toast.LENGTH_LONG
-            ).show()
+            binding.root.postDelayed({
+                val requested = try {
+                    AppWidgetManager.getInstance(appContext)
+                        .requestPinAppWidget(provider, null, null)
+                } catch (_: Throwable) {
+                    false
+                }
+                if (!requested) {
+                    Toast.makeText(
+                        appContext,
+                        R.string.widget_add_unavailable,
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }, 450L)
         }
     }
 
