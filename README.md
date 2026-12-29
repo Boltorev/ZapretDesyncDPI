@@ -183,7 +183,7 @@ apksigner verify --print-certs "ZapretDesyncDPI-${VERSION}-universal.apk"
 - `desktop/` — desktop-приложение (Rust, egui/eframe);
 - `dpi-engine/` — движок RustRoute (также доступен как отдельный репозиторий);
 - `docs/` — документация и скриншоты;
-- `release-notes-*.md` — заметки к релизам.
+- `docs/releases/` — заметки к релизам.
 
 ## Лицензия и благодарности
 

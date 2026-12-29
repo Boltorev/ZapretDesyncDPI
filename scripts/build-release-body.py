@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the GitHub Release body from release-notes-<version>.md plus verification steps."""
+"""Build the GitHub Release body from docs/releases/release-notes-<version>.md plus verification steps."""
 
 from __future__ import annotations
 
@@ -18,9 +18,12 @@ def main() -> None:
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
 
-    notes_path = ROOT / f"release-notes-{args.version}.md"
+    notes_path = ROOT / "docs" / "releases" / f"release-notes-{args.version}.md"
     if not notes_path.is_file():
-        print(f"ERROR: missing {notes_path}", file=sys.stderr)
+        # Fallback for older tags where notes still lived in the repo root.
+        notes_path = ROOT / f"release-notes-{args.version}.md"
+    if not notes_path.is_file():
+        print(f"ERROR: missing release notes for {args.version}", file=sys.stderr)
         sys.exit(1)
 
     notes = notes_path.read_text(encoding="utf-8").replace("\r\n", "\n")

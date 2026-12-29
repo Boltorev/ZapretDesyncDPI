@@ -182,7 +182,7 @@ reach Rust developers.
 - `desktop/` — desktop application (Rust, egui/eframe);
 - `dpi-engine/` — RustRoute engine (also available as a standalone repository);
 - `docs/` — documentation and screenshots;
-- `release-notes-*.md` — release notes.
+- `docs/releases/` — release notes.
 
 ## License and credits
 

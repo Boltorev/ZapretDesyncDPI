@@ -36,16 +36,16 @@ https://github.com/Boltorev/ZapretDesyncDPI/actions/runs/52494969153).
 
 - **v2.4.0** — 2026-12-29, собран через release workflow (run 52467704651),
   9 ассетов, attestations для всех файлов, тот же сертификат APK.
-  Хеши и размеры — в истории git (`release-notes-2.4.0.md`).
+  Хеши и размеры — в истории git (`docs/releases/release-notes-2.4.0.md`).
 - **v2.3.2** — 2026-12-29, собран через release workflow (run 52277963642),
   9 ассетов, attestations для всех файлов, тот же сертификат APK.
-  Хеши и размеры — в истории git (`release-notes-2.3.2.md`).
+  Хеши и размеры — в истории git (`docs/releases/release-notes-2.3.2.md`).
 - **v2.3.1** — 2026-12-27, первый релиз, собранный через release workflow;
   9 ассетов, attestations для всех файлов, тот же сертификат APK.
-  Хеши и размеры — в истории git (`release-notes-2.3.1.md`).
+  Хеши и размеры — в истории git (`docs/releases/release-notes-2.3.1.md`).
 - **v2.3.0** — 2026-12-26, собран локально до внедрения release workflow;
   attestations отсутствуют. 9 ассетов, тот же сертификат APK.
-  Хеши и состав зафиксированы в `release-notes-2.3.0.md` и истории git.
+  Хеши и состав зафиксированы в `docs/releases/release-notes-2.3.0.md` и истории git.
 - **v2.2.0** — 2026-12-22, 9 ассетов, подпись тем же сертификатом.
 - **v2.1.0**, **v2.0.4**, **v2.0.1**, **v2.0.0** — предыдущие версии
   successor-ветки.
