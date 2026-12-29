@@ -450,7 +450,7 @@
     <string name="widget_label">ZapretDesyncDPI</string>
     <string name="widget_description">快速控制 VPN 和 Telegram 代理</string>
     <string name="widget_section_title">桌面小部件</string>
-    <string name="widget_add_hint">紧凑的 3×2 小部件，显示 VPN 和 Telegram 代理状态。点击按钮后，它将出现在主屏幕上应用旁边。</string>
+    <string name="widget_add_hint">紧凑的 2×2 小部件，显示 VPN 和 Telegram 代理状态。点击按钮后，它将出现在主屏幕上应用旁边。</string>
     <string name="widget_permission_title">需要权限</string>
     <string name="widget_permission_message">MIUI 阻止添加小部件。请打开应用设置 →“其他权限”→“桌面快捷方式”→“始终允许”。返回应用后，小部件将自动添加。</string>
     <string name="widget_permission_open">打开设置</string>

@@ -454,7 +454,7 @@
     <string name="widget_label">ZapretDesyncDPI</string>
     <string name="widget_description">Быстрое управление VPN и Telegram-прокси</string>
     <string name="widget_section_title">ВИДЖЕТ</string>
-    <string name="widget_add_hint">Компактный виджет 3×2 со статусом VPN и Telegram-прокси. Нажмите кнопку — он появится на главном экране рядом с приложением.</string>
+    <string name="widget_add_hint">Компактный виджет 2×2 со статусом VPN и Telegram-прокси. Нажмите кнопку — он появится на главном экране рядом с приложением.</string>
     <string name="widget_permission_title">Нужно разрешение</string>
     <string name="widget_permission_message">MIUI блокирует добавление виджета. Откройте настройки приложения → «Другие разрешения» → «Ярлыки рабочего стола» → «Всегда разрешать». После возврата в приложение виджет добавится автоматически.</string>
     <string name="widget_permission_open">Открыть настройки</string>

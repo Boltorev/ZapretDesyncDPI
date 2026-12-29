@@ -449,7 +449,7 @@
     <string name="widget_label">ZapretDesyncDPI</string>
     <string name="widget_description">Quick control of VPN and Telegram proxy</string>
     <string name="widget_section_title">WIDGET</string>
-    <string name="widget_add_hint">Compact 3×2 widget with VPN and Telegram proxy status. Tap the button and it will appear on your home screen next to the app.</string>
+    <string name="widget_add_hint">Compact 2×2 widget with VPN and Telegram proxy status. Tap the button and it will appear on your home screen next to the app.</string>
     <string name="widget_permission_title">Permission needed</string>
     <string name="widget_permission_message">MIUI blocks adding the widget. Open app settings → “Other permissions” → “Home screen shortcuts” → “Always allow”. When you return to the app, the widget will be added automatically.</string>
     <string name="widget_permission_open">Open settings</string>

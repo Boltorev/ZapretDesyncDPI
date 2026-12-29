@@ -44,7 +44,7 @@ class ZapretWidgetProvider : AppWidgetProvider() {
 
         private fun buildViews(context: Context): RemoteViews {
             val localized = LocaleManager.wrap(context)
-            val views = RemoteViews(context.packageName, R.layout.widget_zapret_v2)
+            val views = RemoteViews(context.packageName, R.layout.widget_zapret_v4)
 
             val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             val vpnIntent = PendingIntent.getBroadcast(
