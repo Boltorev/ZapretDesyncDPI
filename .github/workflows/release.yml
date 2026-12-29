@@ -247,13 +247,13 @@ jobs:
           if [ "${{ github.event_name }}" = "push" ]; then
             gh release create "$TAG" release-assets/* \
               --repo "$GH_REPO" \
-              --title "ZapretDesyncDPI $VERSION" \
+              --title "ZapretDesyncDPI v$VERSION" \
               --notes-file release-body.md \
               --verify-tag
           else
             gh release create "$TAG" release-assets/* \
               --repo "$GH_REPO" \
-              --title "ZapretDesyncDPI $VERSION" \
+              --title "ZapretDesyncDPI v$VERSION" \
               --notes-file release-body.md \
               --target "$GITHUB_SHA"
           fi
