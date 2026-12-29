@@ -1,5 +1,7 @@
 package com.zapret.byedpi.ui
 
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.content.Intent
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
@@ -27,6 +29,7 @@ import com.zapret.byedpi.databinding.ActivitySettingsBinding
 import com.zapret.byedpi.service.VpnController
 import com.zapret.byedpi.telegram.TelegramPrefs
 import com.zapret.byedpi.util.NotificationHelper
+import com.zapret.byedpi.widget.ZapretWidgetProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -91,6 +94,7 @@ class SettingsActivity : ZapretActivity() {
         setupLanguageSection()
         setupPersonalizationSection()
         setupScheduleSection()
+        setupWidgetSection()
 
         // Автозапуск: сохраняем сразу, отдельной кнопки не нужно.
         binding.swAutostartVpn.isChecked = Autostart.vpnEnabled()
@@ -429,6 +433,23 @@ class SettingsActivity : ZapretActivity() {
     private fun themeTitle(id: String): String {
         val option = ThemeManager.themes.firstOrNull { it.id == id }
         return if (option != null) getString(option.titleRes) else id
+    }
+
+    private fun setupWidgetSection() {
+        binding.btnAddWidget.setOnClickListener {
+            val requested = try {
+                val manager = AppWidgetManager.getInstance(this)
+                val provider = ComponentName(this, ZapretWidgetProvider::class.java)
+                manager.requestPinAppWidget(provider, null, null)
+            } catch (_: Throwable) {
+                false
+            }
+            Toast.makeText(
+                this,
+                if (requested) R.string.widget_add_prompt else R.string.widget_add_unavailable,
+                if (requested) Toast.LENGTH_SHORT else Toast.LENGTH_LONG
+            ).show()
+        }
     }
 
     private fun setupLogLimitSection() {
