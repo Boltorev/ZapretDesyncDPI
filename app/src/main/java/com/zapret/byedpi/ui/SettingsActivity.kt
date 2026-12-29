@@ -5,6 +5,7 @@ import android.content.Intent
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.RadioButton
@@ -134,6 +135,12 @@ class SettingsActivity : ZapretActivity() {
         binding.swSupercellDns.isChecked = SupercellDns.enabled()
         binding.swProxyBypass.isChecked = TelegramPrefs.viaBypass()
         updateSupercellStatus()
+        WidgetPinHelper.onResume(this)
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        WidgetPinHelper.onWindowFocusChanged(hasFocus)
     }
 
     private fun confirmImport(uri: Uri) {
@@ -436,16 +443,65 @@ class SettingsActivity : ZapretActivity() {
     }
 
     private fun setupWidgetSection() {
+        if (WidgetPinHelper.isMiuiHome(this)) {
+            binding.tvWidgetPermissionHint.visibility = View.VISIBLE
+            binding.btnWidgetPermissionSettings.visibility = View.VISIBLE
+            binding.btnWidgetPermissionSettings.setOnClickListener {
+                openAppDetailsSettings()
+            }
+        } else {
+            binding.tvWidgetPermissionHint.visibility = View.GONE
+            binding.btnWidgetPermissionSettings.visibility = View.GONE
+        }
         binding.btnAddWidget.setOnClickListener {
             val provider = ComponentName(applicationContext, ZapretWidgetProvider::class.java)
-            WidgetPinHelper.requestPinAndOpenWidget(this, provider) {
-                Toast.makeText(
-                    this,
-                    R.string.widget_add_unavailable,
-                    Toast.LENGTH_LONG
-                ).show()
-            }
+            WidgetPinHelper.requestPinAndOpenWidget(
+                this,
+                provider,
+                onUnsupported = {
+                    Toast.makeText(
+                        this,
+                        R.string.widget_add_unavailable,
+                        Toast.LENGTH_LONG
+                    ).show()
+                },
+                onPermissionNeeded = { showWidgetPermissionDialog() }
+            )
         }
+    }
+
+    private fun openAppDetailsSettings(): Boolean {
+        return try {
+            startActivity(
+                Intent(
+                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.parse("package:$packageName")
+                )
+            )
+            true
+        } catch (_: Throwable) {
+            false
+        }
+    }
+
+    private fun showWidgetPermissionDialog() {
+        if (isFinishing || isDestroyed) return
+        AlertDialog.Builder(this)
+            .setTitle(R.string.widget_permission_title)
+            .setMessage(R.string.widget_permission_message)
+            .setPositiveButton(R.string.widget_permission_open) { _, _ ->
+                WidgetPinHelper.onPermissionDialogOpenSettings()
+                if (!openAppDetailsSettings()) {
+                    WidgetPinHelper.onPermissionDialogCancel()
+                }
+            }
+            .setNegativeButton(R.string.widget_permission_cancel) { _, _ ->
+                WidgetPinHelper.onPermissionDialogCancel()
+            }
+            .setOnCancelListener {
+                WidgetPinHelper.onPermissionDialogCancel()
+            }
+            .show()
     }
 
     private fun setupLogLimitSection() {

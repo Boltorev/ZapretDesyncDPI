@@ -313,6 +313,23 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
                         android:text="@string/widget_add_button" />
+
+                    <TextView
+                        android:id="@+id/tvWidgetPermissionHint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/widget_permission_hint"
+                        android:textColor="?attr/zpTextSecondary"
+                        android:textSize="12sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnWidgetPermissionSettings"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/widget_permission_settings_button" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
