@@ -157,7 +157,7 @@ pub fn button_in_rect(
 
     let text_color = match kind {
         ButtonKind::Text => theme::brand(),
-        ButtonKind::Filled => theme::WHITE,
+        ButtonKind::Filled => theme::on_brand(),
         ButtonKind::Tonal => theme::on_brand_container(),
         ButtonKind::Outlined => theme::brand(),
     };
