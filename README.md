@@ -65,13 +65,13 @@
 
 | Платформа | Файл | Комментарий |
 |---|---|---|
-| Android | `ZapretDesyncDPI-2.4.0-universal.apk` | Подходит почти для любого устройства |
-| Android | `ZapretDesyncDPI-2.4.0-arm64-v8a.apk` | Для современных ARM64-смартфонов |
-| Android | `ZapretDesyncDPI-2.4.0-armeabi-v7a.apk` | Для старых 32-битных ARM |
-| Android | `ZapretDesyncDPI-2.4.0-x86_64.apk`, `...-x86.apk` | Для x86/x86_64-устройств и эмуляторов |
-| Windows x64 | `ZapretDesyncDPI-2.4.0-windows-x64.zip` | Распаковать и запустить `ZapretDesyncDPI.exe` |
-| macOS universal | `ZapretDesyncDPI-2.4.0-macOS-universal.zip` | Apple Silicon + Intel, `.app` внутри |
-| Linux x64 | `ZapretDesyncDPI-2.4.0-linux-x64.tar.gz` | Внутри `start-tun.sh` и SOCKS5-режим |
+| Android | `ZapretDesyncDPI-2.4.1-universal.apk` | Подходит почти для любого устройства |
+| Android | `ZapretDesyncDPI-2.4.1-arm64-v8a.apk` | Для современных ARM64-смартфонов |
+| Android | `ZapretDesyncDPI-2.4.1-armeabi-v7a.apk` | Для старых 32-битных ARM |
+| Android | `ZapretDesyncDPI-2.4.1-x86_64.apk`, `...-x86.apk` | Для x86/x86_64-устройств и эмуляторов |
+| Windows x64 | `ZapretDesyncDPI-2.4.1-windows-x64.zip` | Распаковать и запустить `ZapretDesyncDPI.exe` |
+| macOS universal | `ZapretDesyncDPI-2.4.1-macOS-universal.zip` | Apple Silicon + Intel, `.app` внутри |
+| Linux x64 | `ZapretDesyncDPI-2.4.1-linux-x64.tar.gz` | Внутри `start-tun.sh` и SOCKS5-режим |
 | Проверка | `SHA256SUMS.txt` | Контрольные суммы всех файлов релиза |
 
 ## Быстрый старт
@@ -99,8 +99,8 @@
 ### Linux
 
 ```sh
-tar -xzf ZapretDesyncDPI-2.4.0-linux-x64.tar.gz
-cd ZapretDesyncDPI-2.4.0-linux-x64
+tar -xzf ZapretDesyncDPI-2.4.1-linux-x64.tar.gz
+cd ZapretDesyncDPI-2.4.1-linux-x64
 ./start-tun.sh          # VPN-режим (TUN), запросит sudo
 ./ZapretDesyncDPI       # только SOCKS5-прокси 127.0.0.1:1080
 ```
@@ -154,7 +154,7 @@ cargo build --release
 файлов. Проверить скачанный релиз можно так:
 
 ```sh
-VERSION=2.4.0   # подставьте версию релиза
+VERSION=2.4.1   # подставьте версию релиза
 sha256sum -c SHA256SUMS.txt
 gh attestation verify "ZapretDesyncDPI-${VERSION}-universal.apk" --repo Boltorev/ZapretDesyncDPI
 apksigner verify --print-certs "ZapretDesyncDPI-${VERSION}-universal.apk"
