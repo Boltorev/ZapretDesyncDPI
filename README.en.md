@@ -39,6 +39,25 @@ with no root required on Android and one-button startup.
   network/DNS/proxy diagnostics and a strategy check, log filters, settings
   search, settings and preset backup.
 
+## Personalization
+
+<p align="center">
+  <img src="docs/screenshots/android-personalization.png" width="205" alt="Personalization">
+  <img src="docs/screenshots/theme-midnight.png" width="205" alt="Midnight theme">
+  <img src="docs/screenshots/theme-ocean.png" width="205" alt="Ocean theme">
+  <img src="docs/screenshots/theme-sunset.png" width="205" alt="Sunset theme">
+</p>
+
+- **10 color themes** — Emerald, Midnight, Ocean, Ruby, AMOLED (pure black),
+  Sunset, Lavender, Sky, Rose and Wallpaper colors (Material You on Android 12+).
+- **Auto day/night** — choose a day theme and a night theme and let the app
+  switch automatically by time of day.
+- **Living power button** — every theme has its own gradient and glow for
+  off / on / busy states.
+- **Theme-aware accents** — active labels, status indicators, notifications and
+  the home-screen widget recolor immediately without restarting services.
+- Windows, macOS and Linux include 9 themes and the auto day/night schedule.
+
 ## Download
 
 Get the latest builds from the **[Releases](https://github.com/Boltorev/ZapretDesyncDPI/releases/latest)** page.
