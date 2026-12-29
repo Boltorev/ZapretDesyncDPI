@@ -19,6 +19,9 @@
     <!-- РџСЂРѕСЃСЊР±Р° РЅРµ РґСѓС€РёС‚СЊ С„РѕРЅ РѕРїС‚РёРјРёР·Р°С†РёРµР№ Р±Р°С‚Р°СЂРµРё. -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
+    <!-- MIUI: установка виджета сразу на первый экран. -->
+    <uses-permission android:name="com.miui.home.launcher.permission.INSTALL_WIDGET" />
+
     <!-- Р­С‚Р°Рї 4: РІРёРґРёРјРѕСЃС‚СЊ СѓСЃС‚Р°РЅРѕРІР»РµРЅРЅС‹С… РїСЂРёР»РѕР¶РµРЅРёР№ РґР»СЏ Per-App VPN. -->
     <queries>
         <intent>

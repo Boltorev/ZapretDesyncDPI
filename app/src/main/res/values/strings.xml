@@ -454,7 +454,7 @@
     <string name="widget_label">ZapretDesyncDPI</string>
     <string name="widget_description">Быстрое управление VPN и Telegram-прокси</string>
     <string name="widget_section_title">ВИДЖЕТ</string>
-    <string name="widget_add_hint">Компактный виджет 3×2 со статусом VPN и Telegram-прокси. Нажмите кнопку — система предложит поставить его на рабочий стол.</string>
+    <string name="widget_add_hint">Компактный виджет 3×2 со статусом VPN и Telegram-прокси. Нажмите кнопку — он появится на главном экране рядом с приложением.</string>
     <string name="widget_add_button">Добавить виджет на рабочий стол</string>
     <string name="widget_add_unavailable">Не удалось открыть добавление виджета. Добавьте вручную: долгое нажатие на рабочий стол → «Виджеты» → ZapretDesyncDPI.</string>
     <string name="widget_add_prompt">Выберите место для виджета на рабочем столе</string>

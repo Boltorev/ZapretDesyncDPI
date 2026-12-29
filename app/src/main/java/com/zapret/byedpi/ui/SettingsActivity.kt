@@ -1,6 +1,5 @@
 package com.zapret.byedpi.ui
 
-import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Intent
 import android.graphics.drawable.GradientDrawable
@@ -29,6 +28,7 @@ import com.zapret.byedpi.databinding.ActivitySettingsBinding
 import com.zapret.byedpi.service.VpnController
 import com.zapret.byedpi.telegram.TelegramPrefs
 import com.zapret.byedpi.util.NotificationHelper
+import com.zapret.byedpi.widget.WidgetPinHelper
 import com.zapret.byedpi.widget.ZapretWidgetProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -437,33 +437,14 @@ class SettingsActivity : ZapretActivity() {
 
     private fun setupWidgetSection() {
         binding.btnAddWidget.setOnClickListener {
-            val appContext = applicationContext
-            val provider = ComponentName(appContext, ZapretWidgetProvider::class.java)
-            // Сначала показываем рабочий стол, чтобы виджет сразу появился перед глазами.
-            try {
-                startActivity(
-                    Intent(Intent.ACTION_MAIN).apply {
-                        addCategory(Intent.CATEGORY_HOME)
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    }
-                )
-            } catch (_: Throwable) {
+            val provider = ComponentName(applicationContext, ZapretWidgetProvider::class.java)
+            WidgetPinHelper.requestPinAndOpenWidget(this, provider) {
+                Toast.makeText(
+                    this,
+                    R.string.widget_add_unavailable,
+                    Toast.LENGTH_LONG
+                ).show()
             }
-            binding.root.postDelayed({
-                val requested = try {
-                    AppWidgetManager.getInstance(appContext)
-                        .requestPinAppWidget(provider, null, null)
-                } catch (_: Throwable) {
-                    false
-                }
-                if (!requested) {
-                    Toast.makeText(
-                        appContext,
-                        R.string.widget_add_unavailable,
-                        Toast.LENGTH_LONG
-                    ).show()
-                }
-            }, 450L)
         }
     }
 
