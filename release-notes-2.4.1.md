@@ -22,11 +22,11 @@ Android: `universal` или `arm64-v8a`. Windows: `windows-x64.zip`. macOS: `mac
 
 | Платформа | Файл | Комментарий |
 |---|---|---|
-| Android | [`ZapretDesyncDPI-2.4.1-universal.apk`](https://github.com/Boltorev/ZapretDesyncDPI/releases/download/v2.4.1/ZapretDesyncDPI-2.4.1-universal.apk) | Если не знаете архитектуру |
-| Android | [`ZapretDesyncDPI-2.4.1-arm64-v8a.apk`](https://github.com/Boltorev/ZapretDesyncDPI/releases/download/v2.4.1/ZapretDesyncDPI-2.4.1-arm64-v8a.apk) | Современные смартфоны |
-| Android | [`ZapretDesyncDPI-2.4.1-armeabi-v7a.apk`](https://github.com/Boltorev/ZapretDesyncDPI/releases/download/v2.4.1/ZapretDesyncDPI-2.4.1-armeabi-v7a.apk) | Старые 32-битные устройства |
-| Android | [`x86_64`](https://github.com/Boltorev/ZapretDesyncDPI/releases/download/v2.4.1/ZapretDesyncDPI-2.4.1-x86_64.apk), [`x86`](https://github.com/Boltorev/ZapretDesyncDPI/releases/download/v2.4.1/ZapretDesyncDPI-2.4.1-x86.apk) | Эмуляторы |
-| Windows x64 | [`ZapretDesyncDPI-2.4.1-windows-x64.zip`](https://github.com/Boltorev/ZapretDesyncDPI/releases/download/v2.4.1/ZapretDesyncDPI-2.4.1-windows-x64.zip) | Распаковать и запустить `ZapretDesyncDPI.exe` |
-| macOS | [`ZapretDesyncDPI-2.4.1-macOS-universal.zip`](https://github.com/Boltorev/ZapretDesyncDPI/releases/download/v2.4.1/ZapretDesyncDPI-2.4.1-macOS-universal.zip) | Apple Silicon и Intel |
-| Linux x64 | [`ZapretDesyncDPI-2.4.1-linux-x64.tar.gz`](https://github.com/Boltorev/ZapretDesyncDPI/releases/download/v2.4.1/ZapretDesyncDPI-2.4.1-linux-x64.tar.gz) | Внутри `start-tun.sh` и SOCKS5 |
-| Проверка | [`SHA256SUMS.txt`](https://github.com/Boltorev/ZapretDesyncDPI/releases/download/v2.4.1/SHA256SUMS.txt) | Контрольные суммы |
+| Android | `ZapretDesyncDPI-2.4.1-universal.apk` | Если не знаете архитектуру |
+| Android | `ZapretDesyncDPI-2.4.1-arm64-v8a.apk` | Современные смартфоны |
+| Android | `ZapretDesyncDPI-2.4.1-armeabi-v7a.apk` | Старые 32-битные устройства |
+| Android | `ZapretDesyncDPI-2.4.1-x86_64.apk`, `ZapretDesyncDPI-2.4.1-x86.apk` | Эмуляторы |
+| Windows x64 | `ZapretDesyncDPI-2.4.1-windows-x64.zip` | Распаковать и запустить `ZapretDesyncDPI.exe` |
+| macOS | `ZapretDesyncDPI-2.4.1-macOS-universal.zip` | Apple Silicon и Intel |
+| Linux x64 | `ZapretDesyncDPI-2.4.1-linux-x64.tar.gz` | Внутри `start-tun.sh` и SOCKS5 |
+| Проверка | `SHA256SUMS.txt` | Контрольные суммы |
