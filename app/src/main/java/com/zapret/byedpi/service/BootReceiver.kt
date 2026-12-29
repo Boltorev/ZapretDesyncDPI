@@ -48,6 +48,20 @@ class BootReceiver : BroadcastReceiver() {
             AppLog.i(TAG, "VPN уже работает — пропускаем автозапуск")
             return
         }
+        val needsConsent = try {
+            android.net.VpnService.prepare(context) != null
+        } catch (_: Throwable) {
+            true
+        }
+        if (needsConsent) {
+            AppLog.w(TAG, "Автозапуск VPN пропущен: разрешение VPN не выдано — откройте приложение и включите VPN один раз")
+            NotificationHelper.notifyProblem(
+                context,
+                NotificationHelper.Target.VPN,
+                context.getString(com.zapret.byedpi.R.string.autostart_vpn_failed)
+            )
+            return
+        }
         try {
             VpnController.start(context)
         } catch (t: Throwable) {

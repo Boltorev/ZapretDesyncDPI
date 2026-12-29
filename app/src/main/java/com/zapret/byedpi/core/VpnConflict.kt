@@ -175,15 +175,25 @@ object VpnConflict {
         }
     }
 
-    private fun alwaysOnVpnPackage(context: Context): String? = try {
-        val value = Settings.Secure.getString(
-            context.contentResolver,
-            ALWAYS_ON_VPN_APP
-        )
-        value?.takeIf { it.isNotBlank() && it != context.packageName }
-    } catch (t: Throwable) {
-        AppLog.w(TAG, "Не удалось прочитать Always-on VPN: ${t.message}")
-        null
+    @Volatile
+    private var alwaysOnUnavailable = false
+
+    private fun alwaysOnVpnPackage(context: Context): String? {
+        // На Android 15+ этот ключ скрыт от обычных приложений. Один раз
+        // записываем предупреждение и больше не спамим им журнал при каждом
+        // обновлении состояния VPN.
+        if (alwaysOnUnavailable) return null
+        return try {
+            val value = Settings.Secure.getString(
+                context.contentResolver,
+                ALWAYS_ON_VPN_APP
+            )
+            value?.takeIf { it.isNotBlank() && it != context.packageName }
+        } catch (t: Throwable) {
+            alwaysOnUnavailable = true
+            AppLog.d(TAG, "Always-on VPN недоступен для чтения на этой версии Android: ${t.message}")
+            null
+        }
     }
 
     /**
