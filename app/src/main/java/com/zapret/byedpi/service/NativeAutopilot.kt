@@ -28,6 +28,8 @@ object NativeAutopilot {
     private const val GROUP_BUDGET_MS = 18_000L
     private const val TOTAL_BUDGET_MS = 75_000L
     private const val PROBE_TIMEOUT_MS = 2_200
+    /** Не запускаем повторный скан по событию сразу после предыдущего. */
+    private const val EVENT_RESCAN_COOLDOWN_MS = 90_000L
 
     data class Params(
         val presetName: String,
@@ -49,6 +51,8 @@ object NativeAutopilot {
     private var lastParams: Params? = null
     @Volatile
     private var appContext: Context? = null
+    @Volatile
+    private var lastScanFinishedAt = 0L
 
     fun requestScan(
         context: Context,
@@ -79,6 +83,18 @@ object NativeAutopilot {
         val params = lastParams ?: return
         val ctx = appContext ?: return
         if (!AutoStateStore.enabled()) return
+        // Частые переключения Wi-Fi/соты не должны запускать сканы подряд:
+        // во время скана движок перебирает варианты, и активные видео/сайты
+        // на секунды получают нерабочую стратегию.
+        if (running) {
+            AppLog.i(TAG, "скан по событию ($reason) пропущен: скан уже идёт")
+            return
+        }
+        val finished = lastScanFinishedAt
+        if (finished > 0 && System.currentTimeMillis() - finished < EVENT_RESCAN_COOLDOWN_MS) {
+            AppLog.i(TAG, "скан по событию ($reason) пропущен: пауза после предыдущего")
+            return
+        }
         AppLog.i(TAG, "скан вариантов по событию: $reason")
         requestScan(ctx, params, reason)
     }
@@ -103,6 +119,7 @@ object NativeAutopilot {
                 // К повторному скану берём уже сохранённые индексы, а не
                 // снимок с момента прошлого запуска VPN.
                 scanOnce(params.copy(indices = AutoStateStore.indices()))
+                lastScanFinishedAt = System.currentTimeMillis()
                 val hasNext = synchronized(lock) {
                     if (pending == null || cancelRequested) {
                         running = false
