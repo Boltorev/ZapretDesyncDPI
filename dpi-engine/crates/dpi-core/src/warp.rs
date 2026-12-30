@@ -129,6 +129,23 @@ fn normalize_host_rule(raw: &str) -> Option<String> {
     if value.is_empty() || value.starts_with('#') {
         return None;
     }
+    if let Some((_, rest)) = value.split_once("://") {
+        value = rest.to_string();
+    }
+    if let Some(rest) = value.strip_prefix("//") {
+        value = rest.to_string();
+    }
+    if let Some(pos) = value.find(|c| c == '/' || c == '?' || c == '#') {
+        value.truncate(pos);
+    }
+    if let Some((_, host)) = value.rsplit_once('@') {
+        value = host.to_string();
+    }
+    if let Some((host, port)) = value.rsplit_once(':') {
+        if !host.contains(':') && !port.is_empty() && port.chars().all(|c| c.is_ascii_digit()) {
+            value = host.to_string();
+        }
+    }
     if let Some(rest) = value.strip_prefix('^') {
         value = rest.to_string();
     }
@@ -1129,6 +1146,10 @@ mod tests {
     #[test]
     fn manual_force_hosts_match_subdomains_and_force_all() {
         assert_eq!(normalize_host_rule(" ^*.Example.COM. "), Some("example.com".into()));
+        assert_eq!(
+            normalize_host_rule("https://Example.com:443/video?x=1"),
+            Some("example.com".into())
+        );
         assert!(host_matches_rule("www.example.com", "example.com"));
         assert!(!host_matches_rule("notexample.com", "example.com"));
         let identity = generate_masque_identity().unwrap();

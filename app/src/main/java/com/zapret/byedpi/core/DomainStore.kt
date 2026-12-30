@@ -90,7 +90,24 @@ object DomainStore {
     private fun sanitize(raw: String): String? {
         val line = raw.trim().lowercase(Locale.ROOT)
         if (line.isEmpty() || line.startsWith("#")) return null
-        var domain = line.removePrefix("^")
+        // Принимаем и скопированную ссылку, и голый домен: убираем схему,
+        // путь, query/fragment, логин и порт.
+        var domain = line
+        val schemePos = domain.indexOf("://")
+        if (schemePos >= 0) domain = domain.substring(schemePos + 3)
+        if (domain.startsWith("//")) domain = domain.substring(2)
+        val pathPos = domain.indexOfAny(charArrayOf('/', '?', '#'))
+        if (pathPos >= 0) domain = domain.substring(0, pathPos)
+        val atPos = domain.lastIndexOf('@')
+        if (atPos >= 0) domain = domain.substring(atPos + 1)
+        val colonPos = domain.lastIndexOf(':')
+        if (colonPos > 0) {
+            val port = domain.substring(colonPos + 1)
+            if (port.isNotEmpty() && port.all { it.isDigit() }) {
+                domain = domain.substring(0, colonPos)
+            }
+        }
+        if (domain.startsWith("^")) domain = domain.substring(1)
         if (domain.startsWith("*.")) domain = domain.substring(2)
         domain = domain.trim('.')
         if (domain.isEmpty() || domain.length > 253) return null

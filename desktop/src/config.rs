@@ -340,6 +340,25 @@ pub fn normalize_domain(raw: &str) -> Option<String> {
     if d.is_empty() || d.starts_with('#') {
         return None;
     }
+    // Accept a copied URL as well as a bare domain: strip scheme, path,
+    // query/fragment, credentials and port.
+    if let Some((_, rest)) = d.split_once("://") {
+        d = rest.to_string();
+    }
+    if let Some(rest) = d.strip_prefix("//") {
+        d = rest.to_string();
+    }
+    if let Some(pos) = d.find(|c| c == '/' || c == '?' || c == '#') {
+        d.truncate(pos);
+    }
+    if let Some((_, host)) = d.rsplit_once('@') {
+        d = host.to_string();
+    }
+    if let Some((host, port)) = d.rsplit_once(':') {
+        if !host.contains(':') && !port.is_empty() && port.chars().all(|c| c.is_ascii_digit()) {
+            d = host.to_string();
+        }
+    }
     if let Some(rest) = d.strip_prefix('^') {
         d = rest.to_string();
     }
@@ -660,6 +679,10 @@ mod tests {
         let settings = Settings::default();
         assert_eq!(resolve_preset_name("missing"), DEFAULT_PRESET);
         assert_eq!(normalize_domain(" *.Example.COM "), Some("example.com".into()));
+        assert_eq!(
+            normalize_domain(" https://Example.COM:443/some/path?q=1#frag "),
+            Some("example.com".into())
+        );
         assert!(normalize_domains("a.com\n#x\na.com\n^b.com").len() == 2);
         let cfg = build_native_config(&settings);
         assert!(cfg.contains("schema = 1"));
