@@ -1748,6 +1748,27 @@ async fn relay_warp_stream(
     Ok(0)
 }
 
+async fn reconnect_target_via_doh(target: &mut TcpStream, route_host: &str, port: u16) {
+    let Ok(ips) = crate::warp::resolve_doh_cached(route_host).await else {
+        return;
+    };
+    let Some(ip) = ips.first().copied() else {
+        return;
+    };
+    let wanted = std::net::SocketAddr::new(std::net::IpAddr::V4(ip), port);
+    if target.peer_addr().ok() == Some(wanted) {
+        return;
+    }
+    match connect_protected_picking(route_host, port, Some(std::net::IpAddr::V4(ip)), None).await {
+        Ok(stream) => {
+            *target = stream;
+        }
+        Err(e) => diag_line(format!(
+            "DoH reconnect failed host={route_host} ip={ip}: {e}"
+        )),
+    }
+}
+
 async fn apply_first_flight_and_relay(
     mut client: TcpStream,
     mut target: TcpStream,
@@ -1763,9 +1784,9 @@ async fn apply_first_flight_and_relay(
         .ok()
         .and_then(|hello| hello.sni)
         .unwrap_or_else(|| host.clone());
+    let forced_warp_host = crate::warp::is_forced_fallback_host(&route_hint);
     if crate::warp::is_enabled()
-        && (crate::warp::is_preferred(&route_hint)
-            || crate::warp::is_forced_fallback_host(&route_hint))
+        && (crate::warp::is_preferred(&route_hint) || forced_warp_host)
     {
         match crate::warp::connect_host(&route_hint, port).await {
             Ok(stream) => {
@@ -1779,44 +1800,19 @@ async fn apply_first_flight_and_relay(
                 .await;
             }
             Err(error) => {
-                let forced = crate::warp::is_forced_fallback_host(&route_hint);
                 crate::warp::forget_preferred(&route_hint);
                 diag_line(format!(
                     "warp preferred connect failed host={route_hint}: {error}; retrying bypass"
                 ));
-                // Where the local resolver is poisoned (for example api.x.com
-                // on some carriers), the already open target points at the
-                // wrong edge. Reconnect to a trusted DoH address before the
-                // normal bypass when WARP transport is unavailable.
-                if forced && pending_to_client.is_empty() {
-                    if let Some(ips) = crate::warp::resolve_public_ipv4(&route_hint).await {
-                        if let Some(ip) = ips.first().copied() {
-                            let wanted = std::net::SocketAddr::new(
-                                std::net::IpAddr::V4(ip),
-                                port,
-                            );
-                            if target.peer_addr().ok() != Some(wanted) {
-                                match connect_protected_picking(
-                                    &route_hint,
-                                    port,
-                                    Some(std::net::IpAddr::V4(ip)),
-                                    None,
-                                )
-                                .await
-                                {
-                                    Ok(stream) => {
-                                        target = stream;
-                                    }
-                                    Err(reconnect_error) => diag_line(format!(
-                                        "warp-unavailable DoH reconnect failed host={route_hint} ip={ip}: {reconnect_error}"
-                                    )),
-                                }
-                            }
-                        }
-                    }
+                if forced_warp_host && pending_to_client.is_empty() {
+                    reconnect_target_via_doh(&mut target, &route_hint, port).await;
                 }
             }
         }
+    } else if forced_warp_host && pending_to_client.is_empty() {
+        // WARP fallback is disabled, but X/Twitter still needs a trusted
+        // address because some carriers poison local DNS for api.x.com.
+        reconnect_target_via_doh(&mut target, &route_hint, port).await;
     }
     let preferred_ip = target.peer_addr().ok().map(|a| a.ip());
     if let Some(strategy) = strategy {

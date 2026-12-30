@@ -157,6 +157,9 @@ static SERVICE: OnceLock<ServiceSlot> = OnceLock::new();
 static PREFERRED: OnceLock<Mutex<HashMap<String, StdInstant>>> = OnceLock::new();
 static LAST_STATUS: OnceLock<Mutex<String>> = OnceLock::new();
 static COOLDOWN_UNTIL: OnceLock<Mutex<Option<StdInstant>>> = OnceLock::new();
+type DohCache = Mutex<HashMap<String, (Vec<Ipv4Addr>, StdInstant)>>;
+static DOH_CACHE: OnceLock<DohCache> = OnceLock::new();
+const DOH_TTL: Duration = Duration::from_secs(600);
 static STATS: WarpStats = WarpStats::new();
 
 use std::collections::HashMap;
@@ -846,10 +849,30 @@ async fn resolve_doh_ipv4(host: &str) -> io::Result<Vec<Ipv4Addr>> {
     Ok(ips)
 }
 
+/// Trusted DoH resolution with a short-lived in-memory cache.
+pub async fn resolve_doh_cached(host: &str) -> io::Result<Vec<Ipv4Addr>> {
+    let key = host.trim().trim_end_matches('.').to_ascii_lowercase();
+    if let Ok(guard) = DOH_CACHE.get_or_init(|| Mutex::new(HashMap::new())).lock() {
+        if let Some((ips, seen)) = guard.get(&key) {
+            if seen.elapsed() < DOH_TTL {
+                return Ok(ips.clone());
+            }
+        }
+    }
+    let ips = resolve_doh_ipv4(&key).await?;
+    if let Ok(mut guard) = DOH_CACHE.get_or_init(|| Mutex::new(HashMap::new())).lock() {
+        if guard.len() > 128 {
+            guard.retain(|_, (_, seen)| seen.elapsed() < DOH_TTL);
+        }
+        guard.insert(key, (ips.clone(), StdInstant::now()));
+    }
+    Ok(ips)
+}
+
 /// Public helper: trusted DoH resolution for hosts that need the WARP
 /// fallback or a corrected address for the normal bypass.
 pub async fn resolve_public_ipv4(host: &str) -> Option<Vec<Ipv4Addr>> {
-    resolve_doh_ipv4(host).await.ok()
+    resolve_doh_cached(host).await.ok()
 }
 
 async fn resolve_ipv4(host: &str, port: u16) -> io::Result<Vec<Ipv4Addr>> {
@@ -942,7 +965,7 @@ async fn connect_host_inner(host: &str, port: u16) -> io::Result<tokio::io::Dupl
     let mut last_error = None;
     // Prefer trusted DoH answers over the local resolver: some carriers
     // hijack DNS for specific hosts (for example api.x.com).
-    let mut addrs = match resolve_doh_ipv4(host).await {
+    let mut addrs = match resolve_doh_cached(host).await {
         Ok(ips) => ips,
         Err(error) => {
             wlog(&format!("DoH resolve {host} failed: {error}"));
