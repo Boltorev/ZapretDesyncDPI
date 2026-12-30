@@ -394,6 +394,12 @@ pub fn protect_raw_fd(fd: i32) -> bool {
     }
 }
 
+/// Protects an already-open socket using the platform callback.  On Unix the
+/// value is a file descriptor, on Windows a raw `SOCKET` handle.
+pub fn protect_socket_raw(raw: usize) -> bool {
+    protect_fd(raw)
+}
+
 /// Minimal protected UDP probe outside the relay: bind, protect, DNS query.
 #[cfg(unix)]
 pub fn protected_udp_probe() -> String {
@@ -970,6 +976,18 @@ pub async fn serve_connection_hedged(
     }
     if gated {
         mark_hedge_failure(&host);
+    }
+    if crate::warp::is_enabled() {
+        match crate::warp::connect_host(&route_host, port).await {
+            Ok(stream) => {
+                return relay_warp_stream(client, stream, &route_host, &first, &[])
+                    .await
+                    .map(|_| ());
+            }
+            Err(error) => diag_line(format!(
+                "warp fallback connect failed host={route_host}: {error}"
+            )),
+        }
     }
     Err(io::Error::new(
         io::ErrorKind::ConnectionAborted,
@@ -1705,6 +1723,31 @@ fn auto_variants_for(
     variants
 }
 
+async fn relay_warp_stream(
+    mut client: TcpStream,
+    mut stream: tokio::io::DuplexStream,
+    route_host: &str,
+    first: &[u8],
+    pending_to_client: &[u8],
+) -> io::Result<usize> {
+    if !pending_to_client.is_empty() {
+        client.write_all(pending_to_client).await?;
+        client.flush().await?;
+    }
+    if !first.is_empty() {
+        stream.write_all(first).await?;
+        stream.flush().await?;
+    }
+    crate::warp::mark_preferred(route_host);
+    diag_line(format!(
+        "warp fallback host={route_host} first={} status=connected",
+        first.len()
+    ));
+    let stats = relay::relay(client, stream).await?;
+    tracing::debug!(?stats, "WARP relay done");
+    Ok(0)
+}
+
 async fn apply_first_flight_and_relay(
     mut client: TcpStream,
     mut target: TcpStream,
@@ -1716,6 +1759,30 @@ async fn apply_first_flight_and_relay(
 ) -> io::Result<usize> {
     let mut segments_written = 0usize;
     let mut diag_host = host.clone();
+    let route_hint = crate::tls::parse_client_hello(&first)
+        .ok()
+        .and_then(|hello| hello.sni)
+        .unwrap_or_else(|| host.clone());
+    if crate::warp::is_enabled() && crate::warp::is_preferred(&route_hint) {
+        match crate::warp::connect_host(&route_hint, port).await {
+            Ok(stream) => {
+                return relay_warp_stream(
+                    client,
+                    stream,
+                    &route_hint,
+                    &first,
+                    &pending_to_client,
+                )
+                .await;
+            }
+            Err(error) => {
+                crate::warp::forget_preferred(&route_hint);
+                diag_line(format!(
+                    "warp preferred connect failed host={route_hint}: {error}; retrying bypass"
+                ));
+            }
+        }
+    }
     let preferred_ip = target.peer_addr().ok().map(|a| a.ip());
     if let Some(strategy) = strategy {
         clear_send_trace();
@@ -1909,18 +1976,88 @@ async fn apply_first_flight_and_relay(
                                             attempt = attempt.saturating_add(1);
                                             continue;
                                         }
-                                        Err(e) => return Err(e),
+                                        Err(e) => {
+                                            if crate::warp::is_enabled() {
+                                                match crate::warp::connect_host(
+                                                    &route_host, port,
+                                                )
+                                                .await
+                                                {
+                                                    Ok(stream) => {
+                                                        return relay_warp_stream(
+                                                            client,
+                                                            stream,
+                                                            &route_host,
+                                                            &first,
+                                                            &[],
+                                                        )
+                                                        .await;
+                                                    }
+                                                    Err(error) => diag_line(format!(
+                                                        "warp fallback after reconnect failure host={route_host}: {error}"
+                                                    )),
+                                                }
+                                            }
+                                            return Err(e);
+                                        }
                                     }
                                 }
                                 clear_auto_pref(&route_host);
+                                if crate::warp::is_enabled() {
+                                    match crate::warp::connect_host(&route_host, port).await {
+                                        Ok(stream) => {
+                                            return relay_warp_stream(
+                                                client,
+                                                stream,
+                                                &route_host,
+                                                &first,
+                                                &[],
+                                            )
+                                            .await;
+                                        }
+                                        Err(error) => diag_line(format!(
+                                            "warp fallback connect failed host={route_host}: {error}"
+                                        )),
+                                    }
+                                }
                                 break;
                             }
                         }
                     }
                 } else {
-                    // Not in the whitelist: resume exact bytes, no desync.
+                    // Not in the whitelist: resume exact bytes, no desync. If the
+                    // target stays silent or resets, retry the same flow via WARP.
                     target.write_all(&first).await?;
                     target.flush().await?;
+                    if crate::warp::is_enabled() && pending_to_client.is_empty() {
+                        let mut probe = [0u8; 4096];
+                        match tokio::time::timeout(
+                            std::time::Duration::from_millis(700),
+                            target.read(&mut probe),
+                        )
+                        .await
+                        {
+                            Ok(Ok(n)) if n > 0 => {
+                                client.write_all(&probe[..n]).await?;
+                                client.flush().await?;
+                            }
+                            _ => match crate::warp::connect_host(&route_host, port).await {
+                                Ok(stream) => {
+                                    return relay_warp_stream(
+                                        client,
+                                        stream,
+                                        &route_host,
+                                        &first,
+                                        &[],
+                                    )
+                                    .await;
+                                }
+                                Err(error) => diag_line(format!(
+                                    "warp fallback connect failed host={route_host}: {error}"
+                                )),
+                            },
+                        }
+                    }
                 }
             } else {
                 // Non-TLS or incomplete hello after timeout: resume unchanged.
@@ -2034,6 +2171,18 @@ pub async fn serve_connection_with_strategy_count(
         let target = match target_result {
             Ok(stream) => stream,
             Err(e) => {
+                if crate::warp::is_enabled() {
+                    let route_host = sni.clone().unwrap_or_else(|| host.clone());
+                    match crate::warp::connect_host(&route_host, port).await {
+                        Ok(stream) => {
+                            return relay_warp_stream(client, stream, &route_host, &first, &[])
+                                .await;
+                        }
+                        Err(error) => diag_line(format!(
+                            "warp fallback connect failed host={route_host}: {error}"
+                        )),
+                    }
+                }
                 diag_line(format!("connect {host}:{port} failed: {e}"));
                 if let Some(strategy) = &strategy {
                     let rule = strategy.matched_pattern(&host).unwrap_or("<default>");
@@ -2060,6 +2209,23 @@ pub async fn serve_connection_with_strategy_count(
     let mut target = match connect_protected(&host, port).await {
         Ok(stream) => stream,
         Err(e) => {
+            if crate::warp::is_enabled() {
+                match crate::warp::connect_host(&host, port).await {
+                    Ok(stream) => {
+                        send_reply(&mut writer, 0, None)
+                            .await
+                            .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
+                        let mut client = reader
+                            .reunite(writer)
+                            .map_err(|_| io::Error::other("reunite failed"))?;
+                        let first = read_first_flight_from_client(&mut client).await?;
+                        return relay_warp_stream(client, stream, &host, &first, &[]).await;
+                    }
+                    Err(error) => diag_line(format!(
+                        "warp fallback connect failed host={host}: {error}"
+                    )),
+                }
+            }
             diag_line(format!("connect {host}:{port} failed: {e}"));
             if let Some(strategy) = &strategy {
                 let rule = strategy.matched_pattern(&host).unwrap_or("<default>");

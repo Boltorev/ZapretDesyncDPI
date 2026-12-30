@@ -392,6 +392,7 @@ default = [{ type = "split", pos = 1 }]"""
                 AppLog.i(TAG, "NativeEngine hedge=${NativeEngine.nativeHedgeStats()}")
                 AppLog.i(TAG, "NativeEngine udpProtect=${NativeEngine.nativeUdpProtect()}")
                 AppLog.i(TAG, "NativeEngine autoTrace=${NativeEngine.nativeAutoTrace()}")
+                AppLog.i(TAG, "NativeEngine warp=${NativeEngine.nativeWarpStats()}")
             }.start()
             val activePreset = NativeConfig.resolvePresetName(storedPresetLabel())
             val whitelist = DomainStore.loadWhitelist(this)
@@ -424,8 +425,13 @@ default = [{ type = "split", pos = 1 }]"""
                 blockDot = blockDot,
                 indices = autoIndices,
                 autoFallbacks = autoTuning
-            )
-            AppLog.i(TAG, "Native config preset=$activePreset whitelist=${whitelist.size} blacklist=${blacklist.size} supercell=${supercellRecords.size} privateDns=$privateDnsMode blockDot=$blockDot auto=$autoTuning")
+            ) + com.zapret.byedpi.core.WarpManager.tomlSection()
+            val warpStatus = if (com.zapret.byedpi.core.WarpManager.isEnabled()) {
+                "on(registered=${com.zapret.byedpi.core.WarpManager.hasConfig()})"
+            } else {
+                "off"
+            }
+            AppLog.i(TAG, "Native config preset=$activePreset whitelist=${whitelist.size} blacklist=${blacklist.size} supercell=${supercellRecords.size} privateDns=$privateDnsMode blockDot=$blockDot auto=$autoTuning warp=$warpStatus")
             if (autoTuning) {
                 AppLog.i(TAG, "AutoPilot config: ${autoIndices.describe()} cfg=${config.length}b")
             }

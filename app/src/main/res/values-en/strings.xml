@@ -475,4 +475,14 @@
     <string name="log_limit_title">LOG</string>
     <string name="log_limit_hint">How many recent entries to keep</string>
     <string name="log_limit_format">%1$d entries</string>
+    <!-- Experimental WARP fallback -->
+    <string name="warp_title">Experimental WARP fallback (Cloudflare)</string>
+    <string name="warp_hint">Experimental, disabled by default. When a site does not open directly and the normal DPI bypass fails, its connections go through Cloudflare WARP (MASQUE/HTTP/3). Keys are generated on this device and registration goes directly to Cloudflare — no third-party generators or relays. TCP connections only; may not work if QUIC/UDP is blocked on the network. The private key is excluded from backups.</string>
+    <string name="warp_status_off">Off</string>
+    <string name="warp_status_on">On • keys generated on this device</string>
+    <string name="warp_status_no_key">On, but registration is incomplete — turn it off and on again</string>
+    <string name="warp_status_registering">Registering device with Cloudflare…</string>
+    <string name="warp_register_ok">WARP enabled. Restarting the bypass…</string>
+    <string name="warp_register_failed">Failed to register WARP: %1$s</string>
+    <string name="warp_disabled">WARP fallback disabled</string>
 </resources>

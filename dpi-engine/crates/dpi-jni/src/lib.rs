@@ -117,6 +117,33 @@ fn hedge_settings(cfg: &str) -> server::HedgeSettings {
     }
 }
 
+fn warp_config(cfg: &str) -> Option<dpi_core::warp::WarpConfig> {
+    let value = toml::from_str::<toml::Value>(cfg).ok()?;
+    let table = value.get("warp")?.as_table()?;
+    if !table
+        .get("enabled")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false)
+    {
+        return None;
+    }
+    let get = |key: &str| table.get(key).and_then(|v| v.as_str()).unwrap_or("");
+    match dpi_core::warp::WarpConfig::from_strings(
+        get("endpoint"),
+        get("ports"),
+        get("sni"),
+        get("client_cert"),
+        get("client_key"),
+        get("peer_public_key"),
+    ) {
+        Ok(config) => Some(config),
+        Err(error) => {
+            eprintln!("dpi-jni warp config rejected: {error}");
+            None
+        }
+    }
+}
+
 fn router() -> Arc<HotSwapRouter> {
     ROUTER
         .get_or_init(|| Arc::new(HotSwapRouter::new(default_strategy())))
@@ -197,6 +224,9 @@ pub extern "system" fn Java_com_zapret_byedpi_core_NativeEngine_nativeStart(
         supercell.len(),
         block_dot
     );
+    let warp = warp_config(&cfg);
+    println!("dpi-jni warp enabled={}", warp.is_some());
+    dpi_core::warp::set_config(warp);
     server::set_supercell_dns(supercell);
     server::set_block_dot(block_dot);
     server::reset_auto_selector();
@@ -408,6 +438,37 @@ pub extern "system" fn Java_com_zapret_byedpi_core_NativeEngine_nativeLastRule(
     _class: JClass,
 ) -> jstring {
     let text = dpi_core::server::last_rule();
+    env.new_string(text)
+        .map(|s| s.into_raw())
+        .unwrap_or(std::ptr::null_mut())
+}
+
+#[no_mangle]
+pub extern "system" fn Java_com_zapret_byedpi_core_NativeEngine_nativeWarpGenerateIdentity(
+    env: JNIEnv,
+    _class: JClass,
+) -> jstring {
+    let text = match dpi_core::warp::generate_masque_identity() {
+        Ok(identity) => format!(
+            "{{\"public_key_b64\":\"{}\",\"cert_der_b64\":\"{}\",\"key_der_b64\":\"{}\"}}",
+            identity.public_key_b64, identity.cert_der_b64, identity.key_der_b64
+        ),
+        Err(error) => {
+            eprintln!("dpi-jni warp identity failed: {error}");
+            String::new()
+        }
+    };
+    env.new_string(text)
+        .map(|s| s.into_raw())
+        .unwrap_or(std::ptr::null_mut())
+}
+
+#[no_mangle]
+pub extern "system" fn Java_com_zapret_byedpi_core_NativeEngine_nativeWarpStats(
+    env: JNIEnv,
+    _class: JClass,
+) -> jstring {
+    let text = dpi_core::warp::stats();
     env.new_string(text)
         .map(|s| s.into_raw())
         .unwrap_or(std::ptr::null_mut())

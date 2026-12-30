@@ -480,4 +480,14 @@
     <string name="log_limit_title">ЖУРНАЛ</string>
     <string name="log_limit_hint">Сколько последних записей хранить</string>
     <string name="log_limit_format">%1$d записей</string>
+    <!-- Экспериментальный WARP-фолбэк -->
+    <string name="warp_title">Экспериментальный WARP-фолбэк (Cloudflare)</string>
+    <string name="warp_hint">Экспериментальная функция, по умолчанию выключена. Если сайт не открывается напрямую и обычный обход DPI не помог, подключение к нему пойдёт через Cloudflare WARP (MASQUE/HTTP/3). Ключи создаются на устройстве, регистрация выполняется напрямую в Cloudflare — без сторонних генераторов и посредников. Работает только для TCP-подключений; при блокировке QUIC/UDP в сети функция может не работать. Приватный ключ не попадает в резервную копию.</string>
+    <string name="warp_status_off">Выключено</string>
+    <string name="warp_status_on">Включено • ключи созданы на устройстве</string>
+    <string name="warp_status_no_key">Включено, но регистрация не завершена — выключите и включите снова</string>
+    <string name="warp_status_registering">Регистрируем устройство в Cloudflare…</string>
+    <string name="warp_register_ok">WARP включён. Перезапускаем обход…</string>
+    <string name="warp_register_failed">Не удалось зарегистрировать WARP: %1$s</string>
+    <string name="warp_disabled">WARP-фолбэк выключен</string>
 </resources>

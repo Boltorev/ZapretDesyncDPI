@@ -46,6 +46,9 @@ pub fn start(config_toml: &str, port: u16, data_dir: &Path) -> Result<EngineHand
     server::set_internal_dns_enabled(false);
     server::clear_whitelisted_ips();
     server::set_mss_clamp(0);
+    // The experimental WARP fallback is Android-only for now; make sure a
+    // previous in-process configuration cannot leak into a desktop start.
+    dpi_core::warp::set_config(None);
     server::set_protect_fd_callback(Some(crate::platform::protect_socket_callback));
 
     let (ready_tx, ready_rx) = mpsc::channel::<Result<(), String>>();

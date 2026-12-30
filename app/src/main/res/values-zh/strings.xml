@@ -476,4 +476,14 @@
     <string name="log_limit_title">日志</string>
     <string name="log_limit_hint">保留最近日志条数</string>
     <string name="log_limit_format">%1$d 条</string>
+    <!-- 实验性 WARP 回退 -->
+    <string name="warp_title">实验性 WARP 回退（Cloudflare）</string>
+    <string name="warp_hint">实验性功能，默认关闭。当网站无法直连且常规 DPI 绕过无效时，将通过 Cloudflare WARP（MASQUE/HTTP/3）连接。密钥在本机生成并直接向 Cloudflare 注册，不使用第三方生成器或中转。仅支持 TCP 连接；若网络封锁 QUIC/UDP 则可能无效。私钥不会写入备份。</string>
+    <string name="warp_status_off">已关闭</string>
+    <string name="warp_status_on">已开启 • 密钥已在本机生成</string>
+    <string name="warp_status_no_key">已开启但注册未完成——请关闭后重新开启</string>
+    <string name="warp_status_registering">正在向 Cloudflare 注册设备…</string>
+    <string name="warp_register_ok">WARP 已开启，正在重启绕过…</string>
+    <string name="warp_register_failed">WARP 注册失败：%1$s</string>
+    <string name="warp_disabled">WARP 回退已关闭</string>
 </resources>

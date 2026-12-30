@@ -30,6 +30,8 @@ object NativeEngine {
     external fun nativeUdpProtect(): String
     external fun nativeUdpProbe(): String
     external fun nativeAutoTrace(): String
+    external fun nativeWarpGenerateIdentity(): String
+    external fun nativeWarpStats(): String
 }
 
 

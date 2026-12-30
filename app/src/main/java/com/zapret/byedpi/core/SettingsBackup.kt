@@ -41,6 +41,8 @@ object SettingsBackup {
 
         val prefsJson = JSONObject()
         for ((key, value) in Prefs.all()) {
+            // Ключи и регистрация WARP (включая приватный ключ) не покидают устройство.
+            if (key.startsWith(WarpManager.PREF_PREFIX)) continue
             when (value) {
                 is String, is Boolean, is Int, is Long, is Float -> prefsJson.put(key, value)
             }
@@ -74,6 +76,7 @@ object SettingsBackup {
             val names = prefsJson.keys()
             while (names.hasNext()) {
                 val key = names.next()
+                if (key.startsWith(WarpManager.PREF_PREFIX)) continue
                 values[key] = prefsJson.get(key)
             }
             Prefs.replaceAll(values)

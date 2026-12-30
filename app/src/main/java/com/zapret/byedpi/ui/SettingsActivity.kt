@@ -25,6 +25,7 @@ import com.zapret.byedpi.core.SupercellDns
 import com.zapret.byedpi.core.ThemeManager
 import com.zapret.byedpi.core.VpnPhase
 import com.zapret.byedpi.core.VpnRuntime
+import com.zapret.byedpi.core.WarpManager
 import com.zapret.byedpi.databinding.ActivitySettingsBinding
 import com.zapret.byedpi.service.VpnController
 import com.zapret.byedpi.telegram.TelegramPrefs
@@ -134,7 +135,9 @@ class SettingsActivity : ZapretActivity() {
         binding.swAutostartProxy.isChecked = Autostart.proxyEnabled()
         binding.swSupercellDns.isChecked = SupercellDns.enabled()
         binding.swProxyBypass.isChecked = TelegramPrefs.viaBypass()
+        binding.swWarp.isChecked = WarpManager.isEnabled()
         updateSupercellStatus()
+        updateWarpStatus()
         WidgetPinHelper.onResume(this)
     }
 
@@ -164,6 +167,8 @@ class SettingsActivity : ZapretActivity() {
             if (themeChanged) NotificationHelper.refreshActive(this@SettingsActivity)
             binding.swAutostartVpn.isChecked = Autostart.vpnEnabled()
             binding.swAutostartProxy.isChecked = Autostart.proxyEnabled()
+            binding.swWarp.isChecked = WarpManager.isEnabled()
+            updateWarpStatus()
             Toast.makeText(this@SettingsActivity, R.string.backup_import_ok, Toast.LENGTH_LONG).show()
             AppLog.i(TAG, "Настройки восстановлены из копии ($count ключей)")
 
@@ -252,6 +257,62 @@ class SettingsActivity : ZapretActivity() {
             AppLog.i(TAG, "Прокси через обход: ${if (checked) "включён" else "выключен"}")
             Toast.makeText(this, R.string.proxy_bypass_saved, Toast.LENGTH_LONG).show()
             restartVpnIfRunning()
+        }
+        setupWarpSection()
+    }
+
+    /** Экспериментальный WARP-фолбэк: выключен по умолчанию, ключи создаются локально. */
+    private fun setupWarpSection() {
+        binding.swWarp.isChecked = WarpManager.isEnabled()
+        updateWarpStatus()
+        binding.swWarp.setOnCheckedChangeListener { _, checked ->
+            if (checked == WarpManager.isEnabled()) return@setOnCheckedChangeListener
+            if (!checked) {
+                WarpManager.setEnabled(false)
+                AppLog.i(TAG, "WARP-фолбэк: выключен")
+                updateWarpStatus()
+                Toast.makeText(this, R.string.warp_disabled, Toast.LENGTH_SHORT).show()
+                restartVpnIfRunning()
+                return@setOnCheckedChangeListener
+            }
+            binding.swWarp.isEnabled = false
+            binding.tvWarpStatus.setText(R.string.warp_status_registering)
+            lifecycleScope.launch {
+                val failure = withContext(Dispatchers.IO) {
+                    try {
+                        WarpManager.ensureRegistered()
+                        null
+                    } catch (t: Throwable) {
+                        t
+                    }
+                }
+                binding.swWarp.isEnabled = true
+                if (failure == null) {
+                    WarpManager.setEnabled(true)
+                    binding.swWarp.isChecked = true
+                    AppLog.i(TAG, "WARP-фолбэк: включён endpoint=${WarpManager.endpoint()}")
+                    updateWarpStatus()
+                    Toast.makeText(this@SettingsActivity, R.string.warp_register_ok, Toast.LENGTH_LONG).show()
+                    restartVpnIfRunning()
+                } else {
+                    binding.swWarp.isChecked = false
+                    updateWarpStatus()
+                    AppLog.w(TAG, "WARP регистрация не удалась: ${failure.message}")
+                    Toast.makeText(
+                        this@SettingsActivity,
+                        getString(R.string.warp_register_failed, failure.message ?: "?"),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
+    }
+
+    private fun updateWarpStatus() {
+        binding.tvWarpStatus.text = when {
+            !WarpManager.isEnabled() -> getString(R.string.warp_status_off)
+            !WarpManager.hasConfig() -> getString(R.string.warp_status_no_key)
+            else -> getString(R.string.warp_status_on)
         }
     }
 
