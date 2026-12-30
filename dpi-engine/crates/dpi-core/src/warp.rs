@@ -23,6 +23,16 @@ const DEFAULT_SNI: &str = "consumer-masque-proxy.cloudflareclient.com";
 const PREFERRED_TTL: Duration = Duration::from_secs(600);
 const PREFERRED_MAX: usize = 512;
 
+/// Alternative Cloudflare WARP edge IPs tried in parallel when the primary
+/// registration endpoint does not answer on the current network.
+const ALT_ENDPOINT_IPS: [Ipv4Addr; 5] = [
+    Ipv4Addr::new(162, 159, 192, 1),
+    Ipv4Addr::new(162, 159, 195, 1),
+    Ipv4Addr::new(188, 114, 96, 1),
+    Ipv4Addr::new(188, 114, 97, 1),
+    Ipv4Addr::new(162, 159, 204, 1),
+];
+
 fn wlog(message: &str) {
     #[cfg(target_os = "android")]
     unsafe {
@@ -215,6 +225,16 @@ fn cooldown_remaining() -> Option<Duration> {
     }
 }
 
+/// Drops the QUIC connection, cached port and failure cooldown (used when the
+/// phone switches between Wi-Fi and mobile data).
+pub fn reset_transport_state() {
+    EPOCH.fetch_add(1, Ordering::AcqRel);
+    if let Ok(mut guard) = service_slot().lock() {
+        *guard = None;
+    }
+    clear_cooldown();
+}
+
 fn set_cooldown(seconds: u64) {
     if let Ok(mut guard) = COOLDOWN_UNTIL.get_or_init(|| Mutex::new(None)).lock() {
         *guard = Some(StdInstant::now() + Duration::from_secs(seconds));
@@ -278,6 +298,17 @@ pub fn forget_preferred(host: &str) {
     if let Ok(mut guard) = preferred_slot().lock() {
         guard.remove(&host);
     }
+}
+
+/// Hosts whose regular bypass establishes transport but still fails at the
+/// application level (for example X/Twitter API requests); try WARP first
+/// when the WARP fallback is enabled and available.
+pub fn is_forced_fallback_host(host: &str) -> bool {
+    let host = host.trim().trim_end_matches('.').to_ascii_lowercase();
+    const SUFFIXES: [&str; 5] = ["x.com", "twitter.com", "twimg.com", "t.co", "twttr.com"];
+    SUFFIXES
+        .iter()
+        .any(|suffix| host == *suffix || host.ends_with(&format!(".{suffix}")))
 }
 
 pub fn is_preferred(host: &str) -> bool {
@@ -434,18 +465,12 @@ impl MasqueService {
             .map_err(|e| {
                 io::Error::new(io::ErrorKind::InvalidInput, format!("QUIC connect: {e}"))
             })?;
-        wlog(&format!("QUIC connect {endpoint} sni={}", self.cfg.sni));
         let connection = tokio::time::timeout(timeout, connecting)
             .await
-            .map_err(|_| {
-                wlog(&format!("QUIC connect timeout {endpoint}"));
-                io::Error::new(io::ErrorKind::TimedOut, "WARP QUIC connect timed out")
-            })?
+            .map_err(|_| io::Error::new(io::ErrorKind::TimedOut, "WARP QUIC connect timed out"))?
             .map_err(|e| {
-                wlog(&format!("QUIC connect error {endpoint}: {e}"));
                 io::Error::new(io::ErrorKind::ConnectionRefused, format!("WARP QUIC: {e}"))
             })?;
-        wlog(&format!("QUIC connected {endpoint}"));
         Ok((ep, connection))
     }
 
@@ -457,39 +482,63 @@ impl MasqueService {
             }
         }
         *guard = None;
-        let active = self.active_port.lock().ok().and_then(|g| *g);
-        let mut ports = self.cfg.ports.clone();
-        if let Some(port) = active {
-            ports.retain(|p| *p != port);
-            ports.insert(0, port);
+        if let Some(remaining) = cooldown_remaining() {
+            return Err(io::Error::new(
+                io::ErrorKind::TimedOut,
+                format!("WARP cooldown ({}ms)", remaining.as_millis()),
+            ));
         }
-        let mut last_error = None;
-        let mut connected = None;
-        let trials = if active.is_some() { 2 } else { ports.len() };
-        for port in ports.into_iter().take(trials.max(1)) {
-            let endpoint = SocketAddr::new(IpAddr::V4(self.cfg.endpoint_ip), port);
-            let timeout = if port == active.unwrap_or(0) {
-                CONNECT_TIMEOUT
-            } else {
-                Duration::from_millis(2000)
-            };
-            match self.connect_direct(endpoint, timeout).await {
-                Ok(pair) => {
-                    if let Ok(mut slot) = self.active_port.lock() {
-                        *slot = Some(port);
-                    }
-                    connected = Some((pair.0, pair.1, endpoint));
-                    break;
-                }
-                Err(error) => last_error = Some(error),
+        let active = self.active_port.lock().ok().and_then(|g| *g);
+        let mut candidates: Vec<(Ipv4Addr, u16)> = Vec::new();
+        let mut push = |ip: Ipv4Addr, port: u16| {
+            if !candidates.contains(&(ip, port)) {
+                candidates.push((ip, port));
+            }
+        };
+        if let Some(port) = active {
+            push(self.cfg.endpoint_ip, port);
+        }
+        for &port in &self.cfg.ports {
+            push(self.cfg.endpoint_ip, port);
+        }
+        for &ip in &ALT_ENDPOINT_IPS {
+            for &port in self.cfg.ports.iter().take(4) {
+                push(ip, port);
             }
         }
-        let Some((endpoint, connection, endpoint_addr)) = connected else {
-            return Err(last_error.unwrap_or_else(|| {
-                io::Error::new(io::ErrorKind::ConnectionRefused, "WARP QUIC connect failed")
+        type RaceFuture<'a> = std::pin::Pin<
+            Box<
+                dyn std::future::Future<
+                        Output = io::Result<(quinn::Endpoint, quinn::Connection, SocketAddr)>,
+                    > + Send
+                    + 'a,
+            >,
+        >;
+        let mut futures: Vec<RaceFuture<'_>> = Vec::with_capacity(candidates.len());
+        for (ip, port) in candidates {
+            let endpoint = SocketAddr::new(IpAddr::V4(ip), port);
+            futures.push(Box::pin(async move {
+                let (ep, conn) = self
+                    .connect_direct(endpoint, Duration::from_millis(1200))
+                    .await?;
+                Ok((ep, conn, endpoint))
             }));
+        }
+        let total = futures.len();
+        let (endpoint, connection, endpoint_addr) = match futures::future::select_ok(futures).await
+        {
+            Ok((first, _rest)) => first,
+            Err(error) => {
+                wlog(&format!(
+                    "QUIC connect failed on all {total} endpoints: {error}"
+                ));
+                return Err(error);
+            }
         };
-        let _ = endpoint_addr;
+        if let Ok(mut slot) = self.active_port.lock() {
+            *slot = Some(endpoint_addr.port());
+        }
+        wlog(&format!("QUIC connected {endpoint_addr}"));
         let h3_conn = h3_quinn::Connection::new(connection.clone());
         let mut builder = h3::client::builder();
         builder.enable_extended_connect(true);
@@ -514,13 +563,13 @@ impl MasqueService {
     async fn open_stream_with(
         &self,
         client: &H3Client,
-        target: SocketAddr,
+        target: &str,
     ) -> io::Result<tokio::io::DuplexStream> {
         let uri = format!("https://{target}");
         let request = http::Request::builder()
             .method(http::Method::CONNECT)
             .uri(&uri)
-            .header(http::header::HOST, target.to_string())
+            .header(http::header::HOST, target)
             .body(())
             .map_err(|e| {
                 io::Error::new(io::ErrorKind::InvalidInput, format!("CONNECT request: {e}"))
@@ -547,7 +596,6 @@ impl MasqueService {
                 )
             })?;
         let status = response.status();
-        wlog(&format!("CONNECT {target} -> {status}"));
         if !status.is_success() {
             return Err(io::Error::new(
                 io::ErrorKind::ConnectionRefused,
@@ -684,18 +732,17 @@ pub async fn connect_host(host: &str, port: u16) -> io::Result<tokio::io::Duplex
         ));
     }
     STATS.attempts.fetch_add(1, Ordering::Relaxed);
-    wlog(&format!("connect_host {host}:{port}"));
     let result = connect_host_inner(host, port).await;
     match &result {
         Ok(_) => {
             STATS.connected.fetch_add(1, Ordering::Relaxed);
             clear_cooldown();
-            wlog(&format!("connected {host}:{port}"));
             set_status(format!("connected {host}:{port}"));
         }
         Err(error) => {
             STATS.failed.fetch_add(1, Ordering::Relaxed);
-            if error.to_string().starts_with("WARP transport:") {
+            let error_text = error.to_string();
+            if error_text.starts_with("WARP transport:") && !error_text.contains("cooldown") {
                 set_cooldown(20);
                 wlog("WARP transport unavailable, cooling down for 20s");
             }
@@ -704,6 +751,105 @@ pub async fn connect_host(host: &str, port: u16) -> io::Result<tokio::io::Duplex
         }
     }
     result
+}
+
+fn protect_tcp_socket(socket: &tokio::net::TcpSocket) {
+    #[cfg(unix)]
+    {
+        use std::os::fd::AsRawFd;
+        let _ = crate::server::protect_raw_fd(socket.as_raw_fd());
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::io::AsRawSocket;
+        let _ = crate::server::protect_socket_raw(socket.as_raw_socket() as usize);
+    }
+}
+
+/// Resolves A records over DNS-over-HTTPS (Cloudflare 1.1.1.1) to avoid
+/// poisoned or hijacked local DNS answers (for example api.x.com on some
+/// carriers points at a Cloudflare edge that replies with error 1034).
+async fn resolve_doh_ipv4(host: &str) -> io::Result<Vec<Ipv4Addr>> {
+    use std::sync::Arc;
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+
+    let socket = tokio::net::TcpSocket::new_v4()?;
+    protect_tcp_socket(&socket);
+    let connect = socket.connect(SocketAddr::new(IpAddr::V4(Ipv4Addr::new(1, 1, 1, 1)), 443));
+    let tcp = tokio::time::timeout(Duration::from_secs(5), connect)
+        .await
+        .map_err(|_| io::Error::new(io::ErrorKind::TimedOut, "DoH TCP connect timed out"))??;
+
+    let mut roots = rustls::RootCertStore::empty();
+    roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
+    let cfg = rustls::ClientConfig::builder_with_provider(provider())
+        .with_safe_default_protocol_versions()
+        .map_err(|e| io::Error::new(io::ErrorKind::InvalidInput, format!("DoH TLS: {e}")))?
+        .with_root_certificates(roots)
+        .with_no_client_auth();
+    let connector = tokio_rustls::TlsConnector::from(Arc::new(cfg));
+    let server_name = rustls::pki_types::ServerName::try_from("cloudflare-dns.com")
+        .map_err(|e| io::Error::new(io::ErrorKind::InvalidInput, format!("DoH SNI: {e}")))?;
+    let mut stream =
+        tokio::time::timeout(Duration::from_secs(6), connector.connect(server_name, tcp))
+            .await
+            .map_err(|_| io::Error::new(io::ErrorKind::TimedOut, "DoH TLS handshake timed out"))?
+            .map_err(|e| {
+                io::Error::new(io::ErrorKind::ConnectionAborted, format!("DoH TLS: {e}"))
+            })?;
+
+    let request = format!(
+        "GET /dns-query?name={host}&type=A HTTP/1.1\r\nHost: cloudflare-dns.com\r\naccept: application/dns-json\r\nconnection: close\r\n\r\n"
+    );
+    stream
+        .write_all(request.as_bytes())
+        .await
+        .map_err(|e| io::Error::new(e.kind(), format!("DoH write: {e}")))?;
+    stream
+        .flush()
+        .await
+        .map_err(|e| io::Error::new(e.kind(), format!("DoH flush: {e}")))?;
+    let mut response = Vec::new();
+    tokio::time::timeout(Duration::from_secs(6), stream.read_to_end(&mut response))
+        .await
+        .map_err(|_| io::Error::new(io::ErrorKind::TimedOut, "DoH read timed out"))?
+        .map_err(|e| io::Error::new(e.kind(), format!("DoH read: {e}")))?;
+    let split = response
+        .windows(4)
+        .position(|w| w == b"\r\n\r\n")
+        .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, "DoH response has no body"))?;
+    let body = &response[split + 4..];
+    let json: serde_json::Value = serde_json::from_slice(body)
+        .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, format!("DoH JSON: {e}")))?;
+    let mut ips = Vec::new();
+    if let Some(answers) = json.get("Answer").and_then(|v| v.as_array()) {
+        for answer in answers {
+            if answer.get("type").and_then(|v| v.as_u64()) == Some(1) {
+                if let Some(ip) = answer
+                    .get("data")
+                    .and_then(|v| v.as_str())
+                    .and_then(|s| s.parse::<Ipv4Addr>().ok())
+                {
+                    if is_public_ipv4(ip) && !ips.contains(&ip) {
+                        ips.push(ip);
+                    }
+                }
+            }
+        }
+    }
+    if ips.is_empty() {
+        return Err(io::Error::new(
+            io::ErrorKind::AddrNotAvailable,
+            "DoH returned no A records",
+        ));
+    }
+    Ok(ips)
+}
+
+/// Public helper: trusted DoH resolution for hosts that need the WARP
+/// fallback or a corrected address for the normal bypass.
+pub async fn resolve_public_ipv4(host: &str) -> Option<Vec<Ipv4Addr>> {
+    resolve_doh_ipv4(host).await.ok()
 }
 
 async fn resolve_ipv4(host: &str, port: u16) -> io::Result<Vec<Ipv4Addr>> {
@@ -741,61 +887,97 @@ fn is_public_ipv4(ip: Ipv4Addr) -> bool {
         || (octets[0] == 100 && (64..128).contains(&octets[1])))
 }
 
+async fn attempt_warp_connect(
+    service: &MasqueService,
+    client: &mut Arc<H3Client>,
+    target: &str,
+) -> io::Result<tokio::io::DuplexStream> {
+    match service.open_stream_with(client, target).await {
+        Ok(stream) => Ok(stream),
+        Err(error) => {
+            let text = error.to_string();
+            let stale = text.starts_with("WARP CONNECT:")
+                || text.starts_with("WARP CONNECT response:")
+                || text.starts_with("WARP CONNECT timed out")
+                || text.starts_with("WARP CONNECT response timed out");
+            if !stale {
+                return Err(error);
+            }
+            // The cached QUIC connection may be stale: reconnect once and
+            // retry the same target with the fresh connection.
+            {
+                let mut guard = service.client.lock().await;
+                *guard = None;
+            }
+            let fresh = service
+                .h3_client()
+                .await
+                .map_err(|e| io::Error::new(e.kind(), format!("WARP transport: {e}")))?;
+            *client = fresh;
+            service.open_stream_with(client, target).await
+        }
+    }
+}
+
+fn is_transport_error(error: &io::Error) -> bool {
+    error.to_string().starts_with("WARP transport:")
+}
+
 async fn connect_host_inner(host: &str, port: u16) -> io::Result<tokio::io::DuplexStream> {
-    let addrs = resolve_ipv4(host, port).await?;
+    let service = current_service().await?;
+    let mut client = service
+        .h3_client()
+        .await
+        .map_err(|e| io::Error::new(e.kind(), format!("WARP transport: {e}")))?;
+    if let Ok(ip) = host.parse::<Ipv4Addr>() {
+        if !is_public_ipv4(ip) {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "WARP target is not a public IPv4 address",
+            ));
+        }
+        return attempt_warp_connect(&service, &mut client, &format!("{ip}:{port}")).await;
+    }
+    let host = host.trim().trim_matches(|c| c == '[' || c == ']');
+    let mut last_error = None;
+    // Prefer trusted DoH answers over the local resolver: some carriers
+    // hijack DNS for specific hosts (for example api.x.com).
+    let mut addrs = match resolve_doh_ipv4(host).await {
+        Ok(ips) => ips,
+        Err(error) => {
+            wlog(&format!("DoH resolve {host} failed: {error}"));
+            Vec::new()
+        }
+    };
+    match resolve_ipv4(host, port).await {
+        Ok(local) => {
+            for ip in local {
+                if !addrs.contains(&ip) {
+                    addrs.push(ip);
+                }
+            }
+        }
+        Err(error) => {
+            if addrs.is_empty() {
+                return Err(error);
+            }
+        }
+    }
     if addrs.is_empty() {
         return Err(io::Error::new(
             io::ErrorKind::AddrNotAvailable,
             "no IPv4 address for WARP target",
         ));
     }
-    let service = current_service().await?;
-    let mut client = match service.h3_client().await {
-        Ok(client) => client,
-        Err(error) => {
-            return Err(io::Error::new(
-                error.kind(),
-                format!("WARP transport: {error}"),
-            ));
-        }
-    };
-    let mut last_error = None;
     for ip in addrs.into_iter().take(4) {
-        let target = SocketAddr::new(IpAddr::V4(ip), port);
-        match service.open_stream_with(&client, target).await {
+        let target = format!("{ip}:{port}");
+        match attempt_warp_connect(&service, &mut client, &target).await {
             Ok(stream) => return Ok(stream),
             Err(error) => {
-                tracing::debug!(%error, ?target, "WARP CONNECT attempt failed");
-                let text = error.to_string();
-                let stale = text.starts_with("WARP CONNECT:")
-                    || text.starts_with("WARP CONNECT response:")
-                    || text.starts_with("WARP CONNECT timed out")
-                    || text.starts_with("WARP CONNECT response timed out");
-                if stale {
-                    // The cached QUIC connection may be stale: reconnect once
-                    // and retry this target with the fresh connection.
-                    {
-                        let mut guard = service.client.lock().await;
-                        *guard = None;
-                    }
-                    match service.h3_client().await {
-                        Ok(fresh) => {
-                            client = fresh;
-                            match service.open_stream_with(&client, target).await {
-                                Ok(stream) => return Ok(stream),
-                                Err(retry_error) => last_error = Some(retry_error),
-                            }
-                        }
-                        Err(transport_error) => {
-                            return Err(io::Error::new(
-                                transport_error.kind(),
-                                format!("WARP transport: {transport_error}"),
-                            ));
-                        }
-                    }
-                } else {
-                    last_error = Some(error);
+                if is_transport_error(&error) {
+                    return Err(error);
                 }
+                last_error = Some(error);
             }
         }
     }

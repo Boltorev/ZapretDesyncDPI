@@ -32,6 +32,7 @@ object NativeEngine {
     external fun nativeAutoTrace(): String
     external fun nativeWarpGenerateIdentity(): String
     external fun nativeWarpStats(): String
+    external fun nativeWarpResetTransport()
 }
 
 

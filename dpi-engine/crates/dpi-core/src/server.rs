@@ -1763,7 +1763,10 @@ async fn apply_first_flight_and_relay(
         .ok()
         .and_then(|hello| hello.sni)
         .unwrap_or_else(|| host.clone());
-    if crate::warp::is_enabled() && crate::warp::is_preferred(&route_hint) {
+    if crate::warp::is_enabled()
+        && (crate::warp::is_preferred(&route_hint)
+            || crate::warp::is_forced_fallback_host(&route_hint))
+    {
         match crate::warp::connect_host(&route_hint, port).await {
             Ok(stream) => {
                 return relay_warp_stream(
@@ -1776,10 +1779,42 @@ async fn apply_first_flight_and_relay(
                 .await;
             }
             Err(error) => {
+                let forced = crate::warp::is_forced_fallback_host(&route_hint);
                 crate::warp::forget_preferred(&route_hint);
                 diag_line(format!(
                     "warp preferred connect failed host={route_hint}: {error}; retrying bypass"
                 ));
+                // Where the local resolver is poisoned (for example api.x.com
+                // on some carriers), the already open target points at the
+                // wrong edge. Reconnect to a trusted DoH address before the
+                // normal bypass when WARP transport is unavailable.
+                if forced && pending_to_client.is_empty() {
+                    if let Some(ips) = crate::warp::resolve_public_ipv4(&route_hint).await {
+                        if let Some(ip) = ips.first().copied() {
+                            let wanted = std::net::SocketAddr::new(
+                                std::net::IpAddr::V4(ip),
+                                port,
+                            );
+                            if target.peer_addr().ok() != Some(wanted) {
+                                match connect_protected_picking(
+                                    &route_hint,
+                                    port,
+                                    Some(std::net::IpAddr::V4(ip)),
+                                    None,
+                                )
+                                .await
+                                {
+                                    Ok(stream) => {
+                                        target = stream;
+                                    }
+                                    Err(reconnect_error) => diag_line(format!(
+                                        "warp-unavailable DoH reconnect failed host={route_hint} ip={ip}: {reconnect_error}"
+                                    )),
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

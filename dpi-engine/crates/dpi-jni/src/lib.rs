@@ -475,6 +475,15 @@ pub extern "system" fn Java_com_zapret_byedpi_core_NativeEngine_nativeWarpStats(
 }
 
 #[no_mangle]
+pub extern "system" fn Java_com_zapret_byedpi_core_NativeEngine_nativeWarpResetTransport(
+    _env: JNIEnv,
+    _class: JClass,
+) -> jint {
+    dpi_core::warp::reset_transport_state();
+    0
+}
+
+#[no_mangle]
 pub extern "system" fn Java_com_zapret_byedpi_core_NativeEngine_nativeIsRunning(
     _env: JNIEnv,
     _class: JClass,

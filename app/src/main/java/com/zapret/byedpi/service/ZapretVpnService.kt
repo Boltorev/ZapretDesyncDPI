@@ -222,6 +222,10 @@ class ZapretVpnService : VpnService() {
 
     private fun onNetworkChanged(networkId: String) {
         DnsResolver.clear()
+        try {
+            NativeEngine.nativeWarpResetTransport()
+        } catch (_: Throwable) {
+        }
         NativeAutopilot.requestRescan("network changed")
         refreshSupercellDnsAsync()
         if (awaitingNetwork) {
