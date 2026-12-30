@@ -1960,7 +1960,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                     ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
                 }
                 if back_resp.clicked() {
-                    self.screen = Screen::Settings;
+                    self.save_domains();
                 }
                 w::draw_back_icon(ui.painter(), back_rect.center(), theme::brand());
 
@@ -2099,7 +2099,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                     ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
                 }
                 if back_resp.clicked() {
-                    self.screen = Screen::Settings;
+                    self.save_warp_domains();
                 }
                 w::draw_back_icon(ui.painter(), back_rect.center(), theme::brand());
 

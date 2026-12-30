@@ -410,6 +410,9 @@ $ErrorActionPreference = 'Stop'
 Set-NetIPInterface -InterfaceIndex {if_index} -InterfaceMetric 1 -AddressFamily IPv4 -ErrorAction SilentlyContinue | Out-Null
 New-NetRoute -DestinationPrefix '0.0.0.0/1' -InterfaceIndex {if_index} -NextHop '0.0.0.0' -RouteMetric 1 -PolicyStore ActiveStore -ErrorAction Stop | Out-Null
 New-NetRoute -DestinationPrefix '128.0.0.0/1' -InterfaceIndex {if_index} -NextHop '0.0.0.0' -RouteMetric 1 -PolicyStore ActiveStore -ErrorAction Stop | Out-Null
+# Send DNS through the tunnel to the engine's internal resolver (Yandex/Quad9).
+Set-DnsClientServerAddress -InterfaceIndex {if_index} -ServerAddresses ('10.10.10.1') -ErrorAction SilentlyContinue | Out-Null
+Clear-DnsClientCache -ErrorAction SilentlyContinue
 "#
         );
         if let Err(e) = platform::run_powershell(&script) {

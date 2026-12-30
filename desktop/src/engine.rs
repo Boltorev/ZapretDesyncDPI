@@ -94,7 +94,10 @@ pub fn start(config_toml: &str, port: u16, data_dir: &Path) -> Result<EngineHand
     server::set_supercell_dns(Vec::new());
     server::set_block_dot(false);
     server::set_x_dns_override(false);
-    server::set_internal_dns_enabled(false);
+    // Desktop TUN points Windows DNS at 10.10.10.1:53 (see tunnel.rs), so
+    // the engine's internal DNS relay forwards those queries to Yandex/Quad9
+    // instead of the ISP/router resolver that often returns NXDOMAIN.
+    server::set_internal_dns_enabled(true);
     server::clear_whitelisted_ips();
     server::set_mss_clamp(0);
     // WARP fallback: parse the optional `[warp]` section emitted by the
