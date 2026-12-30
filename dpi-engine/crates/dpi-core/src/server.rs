@@ -123,13 +123,14 @@ fn x_dns_override() -> bool {
 /// opportunistic Private DNS falls back to plain DNS on port 53.
 pub const INTERNAL_DNS_HOST: &str = "10.10.10.1";
 const INTERNAL_DNS_PORT: u16 = 53;
+// Quad9 and Yandex DNS: on some carriers 1.1.1.1 / 8.8.8.8 are intercepted
+// and answer NXDOMAIN for YouTube domains, which broke host resolution.
 const UPSTREAM_DNS: [std::net::Ipv4Addr; 4] = [
-    std::net::Ipv4Addr::new(1, 1, 1, 1),
-    std::net::Ipv4Addr::new(8, 8, 8, 8),
     std::net::Ipv4Addr::new(9, 9, 9, 9),
+    std::net::Ipv4Addr::new(149, 112, 112, 112),
     std::net::Ipv4Addr::new(77, 88, 8, 8),
+    std::net::Ipv4Addr::new(77, 88, 8, 1),
 ];
-static DNS_ROUND_ROBIN: AtomicUsize = AtomicUsize::new(0);
 
 pub fn set_block_dot(enabled: bool) {
     BLOCK_DOT.store(enabled, Ordering::Release);
@@ -1196,15 +1197,21 @@ async fn serve_udp_associate(
                     }
                     if internal_dns {
                         if let Some(sock) = dns_socket.as_ref() {
-                            // Not a Supercell game name: forward to a regular
-                            // upstream resolver; the reply is re-branded below as
-                            // coming from 10.10.10.1:53.
-                            let idx = DNS_ROUND_ROBIN.fetch_add(1, Ordering::Relaxed) % UPSTREAM_DNS.len();
-                            let upstream = std::net::SocketAddr::new(
-                                std::net::IpAddr::V4(UPSTREAM_DNS[idx]),
-                                INTERNAL_DNS_PORT,
-                            );
-                            let _ = sock.send_to(&payload, upstream).await;
+                            // Not a Supercell game name: forward to regular
+                            // upstream resolvers; the reply is re-branded below
+                            // as coming from 10.10.10.1:53. Send to every
+                            // resolver at once: public DNS servers are often
+                            // partly throttled by carriers, and a single
+                            // round-robin server sometimes never answers.
+                            // Duplicate replies are harmless (DNS clients match
+                            // by transaction id).
+                            for &dns_ip in &UPSTREAM_DNS {
+                                let upstream = std::net::SocketAddr::new(
+                                    std::net::IpAddr::V4(dns_ip),
+                                    INTERNAL_DNS_PORT,
+                                );
+                                let _ = sock.send_to(&payload, upstream).await;
+                            }
                         }
                         continue;
                     }

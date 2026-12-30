@@ -37,12 +37,12 @@ object VpnConfig {
     // проверки IPv6 на конкретном операторе.
     const val ENABLE_IPV6 = false
 
-    // DNS. 77.88.8.8 (Яндекс) обычно доступен из РФ и не блокируется
-    // провайдером; 8.8.8.8 и 1.1.1.1 — резервные.
-    const val DNS_PRIMARY = "1.1.1.1"
-    const val DNS_SECONDARY = "8.8.8.8"
-    const val DNS_TERTIARY = "9.9.9.9"
-    const val DNS_QUATERNARY = "77.88.8.8"
+    // DNS. На части сетей 1.1.1.1 и 8.8.8.8 перехватываются и отвечают
+    // NXDOMAIN на домены YouTube, поэтому используем Quad9 и Яндекс DNS.
+    const val DNS_PRIMARY = "9.9.9.9"
+    const val DNS_SECONDARY = "149.112.112.112"
+    const val DNS_TERTIARY = "77.88.8.8"
+    const val DNS_QUATERNARY = "77.88.8.1"
 
     /**
      * Адрес «внутреннего» DNS для режима mapdns.
