@@ -8,6 +8,33 @@ use std::thread::JoinHandle;
 use std::time::Duration;
 use tokio::net::TcpListener;
 
+fn warp_config_from_toml(config_toml: &str) -> Option<dpi_core::warp::WarpConfig> {
+    let value = toml::from_str::<toml::Value>(config_toml).ok()?;
+    let table = value.get("warp")?.as_table()?;
+    if !table
+        .get("enabled")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false)
+    {
+        return None;
+    }
+    let get = |key: &str| table.get(key).and_then(|v| v.as_str()).unwrap_or("");
+    match dpi_core::warp::WarpConfig::from_strings(
+        get("endpoint"),
+        get("ports"),
+        get("sni"),
+        get("client_cert"),
+        get("client_key"),
+        get("peer_public_key"),
+    ) {
+        Ok(config) => Some(config),
+        Err(error) => {
+            eprintln!("desktop warp config rejected: {error}");
+            None
+        }
+    }
+}
+
 pub struct EngineHandle {
     shutdown: Option<tokio::sync::oneshot::Sender<()>>,
     join: Option<JoinHandle<()>>,
@@ -46,9 +73,10 @@ pub fn start(config_toml: &str, port: u16, data_dir: &Path) -> Result<EngineHand
     server::set_internal_dns_enabled(false);
     server::clear_whitelisted_ips();
     server::set_mss_clamp(0);
-    // The experimental WARP fallback is Android-only for now; make sure a
-    // previous in-process configuration cannot leak into a desktop start.
-    dpi_core::warp::set_config(None);
+    // WARP fallback: parse the optional `[warp]` section emitted by the
+    // desktop settings. Without it the previous in-process configuration is
+    // cleared so it cannot leak into a new start.
+    dpi_core::warp::set_config(warp_config_from_toml(config_toml));
     server::set_protect_fd_callback(Some(crate::platform::protect_socket_callback));
 
     let (ready_tx, ready_rx) = mpsc::channel::<Result<(), String>>();

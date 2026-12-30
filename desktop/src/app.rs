@@ -4,7 +4,9 @@ use crate::engine::{self, EngineHandle};
 use crate::platform;
 use crate::theme;
 use crate::tgws;
+use crate::tray::{TrayCommand, TrayHandle};
 use crate::tunnel::{self, TunnelHandle};
+use crate::warp;
 use crate::widgets;
 use chrono::{Local, Timelike};
 use eframe::egui;
@@ -15,7 +17,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
-pub const APP_VERSION: &str = "2.4.1";
+pub const APP_VERSION: &str = "2.5.0";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum LogLevel {
@@ -547,11 +549,17 @@ pub struct App {
     pub strategy_rx: Option<Receiver<String>>,
     pub strategy_running: bool,
     pub strategy_report: Option<String>,
+    pub warp_registering: bool,
+    pub warp_register_rx: Option<Receiver<Result<warp::WarpCredentials, String>>>,
+    pub tray: Option<TrayHandle>,
+    pub window_hwnd: isize,
+    pub exiting: bool,
 }
 
 impl App {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         let args: Vec<String> = std::env::args().skip(1).collect();
+        let window_hwnd = main_window_hwnd(cc);
         let data_dir = config::data_dir();
         let _ = std::fs::create_dir_all(&data_dir);
         init_app_log(&data_dir);
@@ -570,6 +578,14 @@ impl App {
         let effective = effective_theme_id(&settings);
         theme::set_theme(&effective);
         theme::install(&cc.egui_ctx);
+        let palette = theme::current();
+        platform::apply_window_chrome(
+            window_hwnd,
+            palette.surface,
+            palette.text_primary,
+            palette.outline,
+            palette.is_dark,
+        );
         if settings.tg_secret.is_empty() {
             settings.tg_secret = generate_secret();
             let _ = config::save_settings(&data_dir, &settings);
@@ -620,6 +636,11 @@ impl App {
             strategy_rx: None,
             strategy_running: false,
             strategy_report: None,
+            warp_registering: false,
+            warp_register_rx: None,
+            tray: TrayHandle::install(cc.egui_ctx.clone(), window_hwnd),
+            window_hwnd,
+            exiting: false,
         };
         app.worker.log(
             LogLevel::Info,
@@ -667,6 +688,99 @@ impl App {
                 }
             }
         }
+        self.poll_warp_registration();
+    }
+
+    fn poll_warp_registration(&mut self) {
+        let mut outcome: Option<Result<warp::WarpCredentials, String>> = None;
+        if let Some(rx) = &self.warp_register_rx {
+            match rx.try_recv() {
+                Ok(result) => outcome = Some(result),
+                Err(mpsc::TryRecvError::Empty) => {}
+                Err(mpsc::TryRecvError::Disconnected) => {
+                    outcome = Some(Err(
+                        "поток регистрации WARP завершился".to_string()
+                    ));
+                }
+            }
+        }
+        let Some(result) = outcome else { return };
+        self.warp_register_rx = None;
+        self.warp_registering = false;
+        match result {
+            Ok(creds) => {
+                self.settings.warp_endpoint = creds.endpoint;
+                self.settings.warp_ports = creds.ports;
+                self.settings.warp_sni = creds.sni;
+                self.settings.warp_client_cert = creds.client_cert;
+                self.settings.warp_client_key = creds.client_key;
+                self.settings.warp_peer_public_key = creds.peer_public_key;
+                self.settings.warp_device_id = creds.device_id;
+                self.settings.warp_addr_v4 = creds.addr_v4;
+                self.settings.warp_registered_at = creds.registered_at;
+                self.settings.warp_enabled = true;
+                self.save_settings_silent();
+                self.log(
+                    LogLevel::Info,
+                    "Warp",
+                    format!(
+                        "WARP device registered: {} endpoint={}",
+                        self.settings.warp_device_id, self.settings.warp_endpoint
+                    ),
+                );
+                self.log(LogLevel::Info, "Warp", "WARP-фолбэк: включён");
+                self.toast("WARP включён. Перезапускаем обход…");
+                self.restart_if_running();
+            }
+            Err(error) => {
+                self.settings.warp_enabled = false;
+                self.save_settings_silent();
+                self.log(
+                    LogLevel::Error,
+                    "Warp",
+                    format!("Регистрация WARP не удалась: {error}"),
+                );
+                let short: String = error.chars().take(110).collect();
+                self.toast(format!("Не удалось зарегистрировать WARP: {short}"));
+            }
+        }
+    }
+
+    pub fn toggle_warp(&mut self) {
+        if self.warp_registering {
+            return;
+        }
+        if self.settings.warp_enabled {
+            self.settings.warp_enabled = false;
+            self.save_settings_silent();
+            self.log(LogLevel::Info, "Warp", "WARP-фолбэк: выключен");
+            self.toast("WARP-фолбэк выключен");
+            self.restart_if_running();
+            return;
+        }
+        if !warp::has_config(&self.settings) {
+            self.warp_registering = true;
+            self.log(LogLevel::Info, "Warp", "Регистрация устройства в Cloudflare…");
+            let (tx, rx) = mpsc::channel();
+            self.warp_register_rx = Some(rx);
+            std::thread::spawn(move || {
+                let _ = tx.send(warp::register());
+            });
+            self.toast("Регистрируем устройство в Cloudflare…");
+            return;
+        }
+        self.settings.warp_enabled = true;
+        self.save_settings_silent();
+        self.log(
+            LogLevel::Info,
+            "Warp",
+            format!(
+                "WARP-фолбэк: включён endpoint={}",
+                self.settings.warp_endpoint
+            ),
+        );
+        self.toast("WARP включён. Перезапускаем обход…");
+        self.restart_if_running();
     }
 
     pub fn start_strategy_check(&mut self, status: &Status) {
@@ -698,6 +812,14 @@ impl App {
         if effective != self.applied_theme {
             theme::set_theme(&effective);
             theme::apply_visuals(ctx);
+            let palette = theme::current();
+            platform::apply_window_chrome(
+                self.window_hwnd,
+                palette.surface,
+                palette.text_primary,
+                palette.outline,
+                palette.is_dark,
+            );
             self.applied_theme = effective;
         }
     }
@@ -754,6 +876,16 @@ impl App {
             return;
         }
         let config_toml = config::build_native_config(&self.settings);
+        if self.settings.warp_enabled && warp::has_config(&self.settings) {
+            self.log(
+                LogLevel::Info,
+                "Warp",
+                format!(
+                    "WARP-фолбэк активен: {}",
+                    self.settings.warp_endpoint.trim()
+                ),
+            );
+        }
         self.worker.start(self.settings.clone(), config_toml);
     }
 
@@ -906,7 +1038,18 @@ impl App {
             .add_filter("JSON", &["json"])
             .save_file();
         if let Some(path) = path {
-            match serde_json::to_string_pretty(&self.settings)
+            // The WARP private key and registration stay on this device and
+            // are never written into a user-facing backup file.
+            let mut backup = self.settings.clone();
+            backup.warp_enabled = false;
+            backup.warp_endpoint.clear();
+            backup.warp_client_cert.clear();
+            backup.warp_client_key.clear();
+            backup.warp_peer_public_key.clear();
+            backup.warp_device_id.clear();
+            backup.warp_addr_v4.clear();
+            backup.warp_registered_at = 0;
+            match serde_json::to_string_pretty(&backup)
                 .map_err(|e| e.to_string())
                 .and_then(|text| std::fs::write(&path, text).map_err(|e| e.to_string()))
             {
@@ -946,6 +1089,17 @@ impl App {
                 self.lang_draft = self.settings.language.clone();
                 self.telegram.port = self.settings.tg_port;
                 self.telegram.secret = self.settings.tg_secret.clone();
+                self.warp_registering = false;
+                self.warp_register_rx = None;
+                if self.settings.warp_ports.trim().is_empty() {
+                    self.settings.warp_ports = warp::DEFAULT_PORTS.to_string();
+                }
+                if self.settings.warp_sni.trim().is_empty() {
+                    self.settings.warp_sni = warp::DEFAULT_SNI.to_string();
+                }
+                if self.settings.warp_enabled && !warp::has_config(&self.settings) {
+                    self.settings.warp_enabled = false;
+                }
                 self.save_settings_silent();
                 self.log(LogLevel::Info, "Settings", "Настройки восстановлены из копии");
                 self.toast("Настройки загружены");
@@ -1160,6 +1314,7 @@ impl App {
 
 impl Drop for App {
     fn drop(&mut self) {
+        let _ = self.tray.take();
         if let Some(mut child) = self.telegram_child.take() {
             tgws::kill_process_tree(&mut child);
         }
@@ -1210,6 +1365,33 @@ impl eframe::App for App {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.poll_background();
         self.apply_theme_now(ctx);
+        let close_requested = ctx.input(|i| i.viewport().close_requested());
+        if close_requested && !self.exiting && self.tray.is_some() {
+            // Closing with the window X hides the window to the notification
+            // area; the VPN and Telegram proxy keep running in background.
+            ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+            ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
+            self.log(
+                LogLevel::Info,
+                "MainActivity",
+                "Окно свёрнуто в трей — обход продолжает работать",
+            );
+        }
+        if let Some(tray) = &self.tray {
+            while let Some(command) = tray.poll_command() {
+                match command {
+                    TrayCommand::Show => {
+                        ctx.send_viewport_cmd(egui::ViewportCommand::Visible(true));
+                        ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
+                        ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
+                    }
+                    TrayCommand::Quit => {
+                        self.exiting = true;
+                        ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+                    }
+                }
+            }
+        }
         if !self.positioned {
             if let Some(mon) = ctx.input(|i| i.viewport().monitor_size) {
                 // Оставляем запас на строку меню macOS, Dock и заголовок окна,
@@ -1286,6 +1468,20 @@ impl eframe::App for App {
             widgets::toast_area(ctx, &notice.text);
         }
     }
+}
+
+fn main_window_hwnd(cc: &eframe::CreationContext<'_>) -> isize {
+    #[cfg(windows)]
+    {
+        use raw_window_handle::{HasWindowHandle, RawWindowHandle};
+        if let Ok(handle) = cc.window_handle() {
+            if let RawWindowHandle::Win32(win32) = handle.as_raw() {
+                return win32.hwnd.get() as isize;
+            }
+        }
+    }
+    let _ = cc;
+    0
 }
 
 pub fn run_gui() -> eframe::Result<()> {

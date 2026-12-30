@@ -345,10 +345,25 @@ pub fn switch_in_rect(ui: &mut Ui, rect: Rect, id_source: impl Hash, checked: &m
 }
 
 pub fn switch_row(ui: &mut Ui, id_source: impl Hash, label: &str, checked: &mut bool) -> bool {
-    let h = 36.0;
-    let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), h), Sense::hover());
-    let label_rect = Rect::from_min_max(rect.min, Pos2::new(rect.right() - 60.0, rect.bottom()));
-    text_in(ui, label_rect, label, theme::regular(14.0), theme::text_primary(), HAlign::Left);
+    let width = ui.available_width();
+    let text_width = (width - 72.0).max(80.0);
+    let font = theme::regular(14.0);
+    let job = egui::text::LayoutJob::simple(
+        label.to_owned(),
+        font,
+        theme::text_primary(),
+        text_width,
+    );
+    let galley = ui.fonts(|f| f.layout_job(job));
+    let text_h = galley.size().y;
+    let h = (text_h + 12.0).max(36.0);
+    let (rect, _) = ui.allocate_exact_size(Vec2::new(width, h), Sense::hover());
+    let y = rect.center().y - text_h * 0.5;
+    ui.painter().galley(
+        Pos2::new(rect.left(), y),
+        galley,
+        theme::text_primary(),
+    );
     switch_in_rect(ui, rect, id_source, checked)
 }
 
@@ -389,6 +404,38 @@ pub fn lerp_color(a: Color32, b: Color32, t: f32) -> Color32 {
         (a.g() as f32 + (b.g() as f32 - a.g() as f32) * t).round() as u8,
         (a.b() as f32 + (b.b() as f32 - a.b() as f32) * t).round() as u8,
     )
+}
+
+pub fn draw_gradient_circle(
+    painter: &egui::Painter,
+    center: Pos2,
+    radius: f32,
+    start: Color32,
+    end: Color32,
+) {
+    let mut mesh = egui::Mesh::default();
+    mesh.colored_vertex(center, theme::mix(start, end, 0.5));
+    let steps = 96usize;
+    for i in 0..=steps {
+        let angle = i as f32 * std::f32::consts::TAU / steps as f32;
+        let pos = Pos2::new(
+            center.x + radius * angle.cos(),
+            center.y + radius * angle.sin(),
+        );
+        let t = (((pos.x - (center.x - radius)) + (pos.y - (center.y - radius)))
+            / (4.0 * radius))
+            .clamp(0.0, 1.0);
+        mesh.colored_vertex(pos, theme::mix(start, end, t));
+    }
+    for i in 0..steps {
+        mesh.add_triangle(0, (i + 1) as u32, (i + 2) as u32);
+    }
+    painter.add(egui::Shape::mesh(mesh));
+    painter.circle_stroke(
+        center,
+        radius - 0.75,
+        Stroke::new(1.5_f32, Color32::from_white_alpha(70)),
+    );
 }
 
 pub fn draw_power_icon(painter: &egui::Painter, center: Pos2, size: f32, color: Color32) {

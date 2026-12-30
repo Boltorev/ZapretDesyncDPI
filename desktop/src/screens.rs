@@ -18,9 +18,21 @@ const PAD_SIDE: i8 = 20;
 
 fn phase_color(phase: Phase) -> Color32 {
     match phase {
-        Phase::Running => theme::state_on(),
+        Phase::Running => theme::active_text(),
         Phase::Starting | Phase::Stopping => theme::state_busy(),
         Phase::Stopped | Phase::Error => theme::state_off(),
+    }
+}
+
+fn phase_gradient(phase: Phase) -> (Color32, Color32) {
+    match phase {
+        Phase::Running => (theme::power_on_start(), theme::power_on_end()),
+        Phase::Starting | Phase::Stopping => {
+            (theme::power_busy_start(), theme::power_busy_end())
+        }
+        Phase::Stopped | Phase::Error => {
+            (theme::power_off_start(), theme::power_off_end())
+        }
     }
 }
 
@@ -192,6 +204,18 @@ fn diagnostics_text(app: &App, status: &Status) -> String {
     text.push_str(&format!("  Пресет: {}\n", status.preset));
     text.push_str(&format!("  Движок: {}\n", status.engine_label));
     text.push_str(&format!("  TUN: {tun}\n\n"));
+    text.push_str("WARP\n");
+    if app.settings.warp_enabled && crate::warp::has_config(&app.settings) {
+        text.push_str(&format!(
+            "  Состояние: включён ({})\n",
+            app.settings.warp_endpoint.trim()
+        ));
+        text.push_str(&format!("  Статистика: {}\n\n", dpi_core::warp::stats()));
+    } else if app.settings.warp_enabled {
+        text.push_str("  Состояние: включён, но регистрация не завершена\n\n");
+    } else {
+        text.push_str("  Состояние: выключен\n\n");
+    }
     text.push_str("TELEGRAM WS-ПРОКСИ\n");
     text.push_str(&format!("  Состояние: {tg}\n"));
     text.push_str(&format!("  Порт: {}\n", app.telegram.port));
@@ -443,6 +467,7 @@ impl App {
                             self.toggle_power();
                         }
                         let color = phase_color(status.phase);
+                        let (grad_start, grad_end) = phase_gradient(status.phase);
                         for i in 0..5 {
                             let r = 104.0 + i as f32 * 1.5;
                             ui.painter().circle_filled(
@@ -451,8 +476,19 @@ impl App {
                                 Color32::from_black_alpha(6),
                             );
                         }
-                        ui.painter().circle_filled(center, 104.0, color);
-                        w::draw_power_icon(ui.painter(), center, 84.0, theme::WHITE);
+                        ui.painter().circle_filled(
+                            center,
+                            104.0,
+                            theme::alpha(grad_start, 46),
+                        );
+                        w::draw_gradient_circle(
+                            ui.painter(),
+                            center,
+                            96.0,
+                            grad_start,
+                            grad_end,
+                        );
+                        w::draw_power_icon(ui.painter(), center, 78.0, theme::WHITE);
 
                         ui.add_space(18.0);
                         let label_font = theme::bold(20.0);
@@ -666,7 +702,25 @@ impl App {
             for th in theme::THEMES {
                 let selected = th.id == selected_id;
                 let w = ui.available_width();
-                let (rect, resp) = ui.allocate_exact_size(Vec2::new(w, 58.0), Sense::click());
+                let text_w = (w - 94.0).max(72.0);
+                let title_job = egui::text::LayoutJob::simple(
+                    th.title.to_owned(),
+                    theme::bold(14.0),
+                    theme::text_primary(),
+                    text_w,
+                );
+                let title_galley = ui.fonts(|f| f.layout_job(title_job));
+                let desc_job = egui::text::LayoutJob::simple(
+                    th.description.to_owned(),
+                    theme::regular(11.0),
+                    theme::text_secondary(),
+                    text_w,
+                );
+                let desc_galley = ui.fonts(|f| f.layout_job(desc_job));
+                let content_h = 8.0 + title_galley.size().y + 2.0 + desc_galley.size().y + 8.0;
+                let row_h = content_h.max(58.0);
+                let (rect, resp) =
+                    ui.allocate_exact_size(Vec2::new(w, row_h), Sense::click());
                 ui.painter().rect_filled(
                     rect,
                     CornerRadius::same(12),
@@ -680,7 +734,7 @@ impl App {
                     rect,
                     CornerRadius::same(12),
                     Stroke::new(
-                        if selected { 2.0 } else { 1.0 },
+                        if selected { 2.0_f32 } else { 1.0_f32 },
                         if selected { theme::brand() } else { theme::outline() },
                     ),
                     StrokeKind::Inside,
@@ -694,7 +748,7 @@ impl App {
                 ui.painter().rect_stroke(
                     swatch,
                     CornerRadius::same(8),
-                    Stroke::new(1.0, pal.outline),
+                    Stroke::new(1.0_f32, pal.outline),
                     StrokeKind::Inside,
                 );
                 ui.painter().circle_filled(
@@ -702,34 +756,25 @@ impl App {
                     6.0,
                     pal.brand,
                 );
-                w::text_in(
-                    ui,
-                    Rect::from_min_size(
-                        Pos2::new(rect.left() + 56.0, rect.top() + 7.0),
-                        Vec2::new(rect.width() - 88.0, 18.0),
-                    ),
-                    th.title,
-                    theme::bold(14.0),
+                let text_x = rect.left() + 56.0;
+                let title_y = rect.top() + 8.0;
+                let title_h = title_galley.size().y;
+                ui.painter().galley(
+                    Pos2::new(text_x, title_y),
+                    title_galley,
                     theme::text_primary(),
-                    HAlign::Left,
                 );
-                w::text_in(
-                    ui,
-                    Rect::from_min_size(
-                        Pos2::new(rect.left() + 56.0, rect.top() + 27.0),
-                        Vec2::new(rect.width() - 88.0, 18.0),
-                    ),
-                    th.description,
-                    theme::regular(11.0),
+                ui.painter().galley(
+                    Pos2::new(text_x, title_y + title_h + 2.0),
+                    desc_galley,
                     theme::text_secondary(),
-                    HAlign::Left,
                 );
                 let cc = Pos2::new(rect.right() - 20.0, rect.center().y);
                 ui.painter().circle_stroke(
                     cc,
                     9.0,
                     Stroke::new(
-                        2.0,
+                        2.0_f32,
                         if selected { theme::brand() } else { theme::text_secondary() },
                     ),
                 );
@@ -931,7 +976,7 @@ if show("язык language русский english", &q) { shown_any = true;
 
                         // Сеть
                         ui.add_space(14.0);
-if show("сеть vpn tun прокси hev", &q) { shown_any = true;
+if show("сеть vpn tun прокси hev warp cloudflare фолбэк экспериментальный", &q) { shown_any = true;
                         w::card_frame(18, 16).show(ui, |ui| {
                             w::section_label(ui, "СЕТЬ");
                             ui.add_space(12.0);
@@ -964,6 +1009,49 @@ if show("сеть vpn tun прокси hev", &q) { shown_any = true;
                                 "Весь трафик системы через hev-socks5-tunnel. На Windows требуются права администратора, на macOS и Linux — запуск через sudo. Если выключено — поднимается только локальный SOCKS5-прокси на 127.0.0.1.",
                                 theme::regular(13.0),
                                 theme::text_secondary(),
+                            );
+                            ui.add_space(14.0);
+                            w::section_label(ui, "WARP-ФОЛБЭК");
+                            ui.add_space(8.0);
+                            let mut warp_on = self.settings.warp_enabled;
+                            if w::switch_row(
+                                ui,
+                                "sw_warp",
+                                "Экспериментальный WARP-фолбэк (Cloudflare)",
+                                &mut warp_on,
+                            ) && !self.warp_registering
+                            {
+                                self.toggle_warp();
+                            }
+                            ui.add_space(4.0);
+                            w::paragraph(
+                                ui,
+                                "Экспериментальная функция, по умолчанию выключена. Если сайт не открывается напрямую и обычный обход DPI не помог, подключение к нему пойдёт через Cloudflare WARP (MASQUE/HTTP/3). Ключи создаются на устройстве, регистрация выполняется напрямую в Cloudflare — без сторонних генераторов и посредников. Работает только для TCP-подключений; при блокировке QUIC/UDP в сети функция может не работать. Приватный ключ не попадает в резервную копию.",
+                                theme::regular(12.0),
+                                theme::text_secondary(),
+                            );
+                            ui.add_space(6.0);
+                            let warp_status = if self.warp_registering {
+                                "Регистрируем устройство в Cloudflare…".to_string()
+                            } else if !self.settings.warp_enabled {
+                                "Выключено".to_string()
+                            } else if !crate::warp::has_config(&self.settings) {
+                                "Включено, но регистрация не завершена — выключите и включите снова".to_string()
+                            } else {
+                                format!(
+                                    "Включено • ключи созданы на устройстве ({})",
+                                    self.settings.warp_endpoint.trim()
+                                )
+                            };
+                            w::paragraph(
+                                ui,
+                                &warp_status,
+                                theme::regular(12.0),
+                                if self.settings.warp_enabled {
+                                    theme::active_text()
+                                } else {
+                                    theme::text_secondary()
+                                },
                             );
                         });
                         }
@@ -1368,7 +1456,7 @@ if show("резервная копия backup экспорт импорт", &q) 
 
                 // Карточка диагностики (живая сводка)
                 let net_ok = self.net.online && self.net.dns_ok;
-                let status_color = if net_ok { theme::brand() } else { theme::state_busy() };
+                let status_color = if net_ok { theme::active_text() } else { theme::state_busy() };
                 let diag_title = if net_ok { "Всё работает" } else { "Есть замечания" };
                 let now_time = Local::now().format("%H:%M").to_string();
                 let tg_label = match self.telegram.phase {

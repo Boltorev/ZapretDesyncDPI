@@ -329,6 +329,65 @@ pub fn default_interface() -> Option<DefaultInterface> {
     None
 }
 
+/// Paints the native Windows title bar with the active app theme so the top
+/// frame visually merges with the app background.
+pub fn apply_window_chrome(
+    hwnd: isize,
+    surface: eframe::egui::Color32,
+    text: eframe::egui::Color32,
+    border: eframe::egui::Color32,
+    dark: bool,
+) {
+    #[cfg(windows)]
+    {
+        use windows_sys::Win32::Graphics::Dwm::DwmSetWindowAttribute;
+        if hwnd == 0 {
+            return;
+        }
+        let handle = hwnd as *mut core::ffi::c_void;
+        let color_ref = |c: eframe::egui::Color32| -> u32 {
+            (c.r() as u32) | ((c.g() as u32) << 8) | ((c.b() as u32) << 16)
+        };
+        let dark_value: u32 = u32::from(dark);
+        let caption = color_ref(surface);
+        let text_color = color_ref(text);
+        let border_color = color_ref(border);
+        unsafe {
+            // DWMWA_USE_IMMERSIVE_DARK_MODE = 20 (Windows 10 2004+ / 11)
+            let _ = DwmSetWindowAttribute(
+                handle,
+                20,
+                &dark_value as *const u32 as *const core::ffi::c_void,
+                4,
+            );
+            // DWMWA_BORDER_COLOR = 34, DWMWA_CAPTION_COLOR = 35,
+            // DWMWA_TEXT_COLOR = 36 (Windows 11 22000+).
+            let _ = DwmSetWindowAttribute(
+                handle,
+                34,
+                &border_color as *const u32 as *const core::ffi::c_void,
+                4,
+            );
+            let _ = DwmSetWindowAttribute(
+                handle,
+                35,
+                &caption as *const u32 as *const core::ffi::c_void,
+                4,
+            );
+            let _ = DwmSetWindowAttribute(
+                handle,
+                36,
+                &text_color as *const u32 as *const core::ffi::c_void,
+                4,
+            );
+        }
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = (hwnd, surface, text, border, dark);
+    }
+}
+
 pub fn detect_conflict() -> Option<String> {
     #[cfg(windows)]
     {

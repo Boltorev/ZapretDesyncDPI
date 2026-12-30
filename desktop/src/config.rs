@@ -465,7 +465,12 @@ pub fn build_native_config(settings: &Settings) -> String {
             out.push_str(&format!("fallbacks = [{fallback_toml}]\n"));
         }
     }
-    out.trim_end().to_string() + "\n"
+    let mut out = out.trim_end().to_string() + "\n";
+    let warp = crate::warp::toml_section(settings);
+    if !warp.is_empty() {
+        out.push_str(&warp);
+    }
+    out
 }
 
 fn is_covered(domain: &str, existing: &[String]) -> bool {
@@ -512,6 +517,26 @@ pub struct Settings {
     pub theme_night: String,
     pub onboarding_done: bool,
     pub log_limit: usize,
+    #[serde(default)]
+    pub warp_enabled: bool,
+    #[serde(default)]
+    pub warp_endpoint: String,
+    #[serde(default)]
+    pub warp_ports: String,
+    #[serde(default)]
+    pub warp_sni: String,
+    #[serde(default)]
+    pub warp_client_cert: String,
+    #[serde(default)]
+    pub warp_client_key: String,
+    #[serde(default)]
+    pub warp_peer_public_key: String,
+    #[serde(default)]
+    pub warp_device_id: String,
+    #[serde(default)]
+    pub warp_addr_v4: String,
+    #[serde(default)]
+    pub warp_registered_at: u64,
 }
 
 impl Default for Settings {
@@ -537,6 +562,16 @@ impl Default for Settings {
             theme_night: "midnight".to_string(),
             onboarding_done: false,
             log_limit: 500,
+            warp_enabled: false,
+            warp_endpoint: String::new(),
+            warp_ports: crate::warp::DEFAULT_PORTS.to_string(),
+            warp_sni: crate::warp::DEFAULT_SNI.to_string(),
+            warp_client_cert: String::new(),
+            warp_client_key: String::new(),
+            warp_peer_public_key: String::new(),
+            warp_device_id: String::new(),
+            warp_addr_v4: String::new(),
+            warp_registered_at: 0,
         }
     }
 }
@@ -680,6 +715,33 @@ mod tests {
         assert!(domains.contains(&"youtube.com".to_string()));
         assert!(domains.contains(&"jnn-pa.googleapis.com".to_string()));
         assert!(domains.contains(&"youtube-nocookie.com".to_string()));
+    }
+
+    #[test]
+    fn warp_section_is_emitted_only_when_enabled_and_registered() {
+        let mut settings = Settings::default();
+        assert!(!build_native_config(&settings).contains("[warp]"));
+        settings.warp_enabled = true;
+        assert!(!build_native_config(&settings).contains("[warp]"));
+        settings.warp_endpoint = "162.159.198.2:443".into();
+        settings.warp_client_cert = "Y2VydA==".into();
+        settings.warp_client_key = "a2V5".into();
+        settings.warp_peer_public_key = "cGVlcg==".into();
+        let cfg = build_native_config(&settings);
+        assert!(cfg.contains("[warp]"));
+        let parsed: toml::Value = toml::from_str(&cfg).unwrap();
+        let warp = parsed.get("warp").and_then(|v| v.as_table()).unwrap();
+        assert_eq!(warp.get("enabled").and_then(|v| v.as_bool()), Some(true));
+        assert_eq!(
+            warp.get("endpoint").and_then(|v| v.as_str()),
+            Some("162.159.198.2:443")
+        );
+        assert_eq!(
+            warp.get("sni").and_then(|v| v.as_str()),
+            Some(crate::warp::DEFAULT_SNI)
+        );
+        settings.warp_enabled = false;
+        assert!(!build_native_config(&settings).contains("[warp]"));
     }
 
     #[test]

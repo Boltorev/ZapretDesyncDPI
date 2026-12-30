@@ -908,8 +908,10 @@ dependencies = [
  "sha2",
  "thiserror 2.0.21",
  "tokio",
+ "tokio-rustls",
  "toml",
  "tracing",
+ "webpki-roots",
  "x509-parser",
 ]
 
@@ -3640,6 +3642,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "tokio-rustls"
+version = "0.26.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c9cc2678c2cdd569ef8215e2afd7954ada2ae20b4fdd2c5fe6139a3b02d105db"
+dependencies = [
+ "rustls",
+ "tokio",
+]
+
+[[package]]
 name = "tokio-util"
 version = "0.7.20"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4114,6 +4126,15 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "url",
  "web-sys",
+]
+
+[[package]]
+name = "webpki-roots"
+version = "1.0.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297"
+dependencies = [
+ "rustls-pki-types",
 ]
 
 [[package]]
@@ -4688,17 +4709,22 @@ dependencies = [
 
 [[package]]
 name = "zapret-desktop"
-version = "2.4.1"
+version = "2.5.0"
 dependencies = [
+ "base64 0.22.1",
  "chrono",
  "dpi-core",
  "eframe",
  "libc",
+ "raw-window-handle",
  "rfd",
+ "rustls",
  "serde",
  "serde_json",
  "tokio",
  "toml",
+ "webpki-roots",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]

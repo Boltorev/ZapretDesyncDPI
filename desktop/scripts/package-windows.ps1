@@ -11,6 +11,10 @@ $dist = Join-Path $root "dist"
 $name = "ZapretDesyncDPI-$Version-windows-x64"
 $stage = Join-Path $dist $name
 $zip = Join-Path $dist "$name.zip"
+$notes = Join-Path $repo "docs\releases\release-notes-$Version.md"
+if (-not (Test-Path -LiteralPath $notes -PathType Leaf)) {
+    $notes = Join-Path $repo "release-notes-$Version.md"
+}
 
 if (-not $Binary) {
     $candidates = @(
@@ -29,7 +33,7 @@ $required = @(
     (Join-Path $root "runtime\windows-x64\wintun.dll"),
     (Join-Path $root "runtime\windows-x64\TgWsProxy.exe"),
     (Join-Path $root "README.md"),
-    (Join-Path $repo "release-notes-$Version.md"),
+    $notes,
     (Join-Path $repo "THIRD_PARTY_NOTICES.md"),
     (Join-Path $repo "LICENSE"),
     (Join-Path $root "assets\Flowseal-LICENSE.txt")
@@ -47,7 +51,7 @@ Copy-Item -LiteralPath (Join-Path $root "runtime\windows-x64\hev-socks5-tunnel.e
 Copy-Item -LiteralPath (Join-Path $root "runtime\windows-x64\wintun.dll") -Destination $stage
 Copy-Item -LiteralPath (Join-Path $root "runtime\windows-x64\TgWsProxy.exe") -Destination $stage
 Copy-Item -LiteralPath (Join-Path $root "README.md") -Destination $stage
-Copy-Item -LiteralPath (Join-Path $repo "release-notes-$Version.md") -Destination $stage
+Copy-Item -LiteralPath $notes -Destination (Join-Path $stage "release-notes-$Version.md")
 Copy-Item -LiteralPath (Join-Path $repo "THIRD_PARTY_NOTICES.md") -Destination $stage
 Copy-Item -LiteralPath (Join-Path $repo "LICENSE") -Destination $stage
 Copy-Item -LiteralPath (Join-Path $root "assets\Flowseal-LICENSE.txt") -Destination (Join-Path $stage "licenses\Flowseal-LICENSE.txt")

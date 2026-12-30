@@ -10,13 +10,15 @@ BIN="${2:-$ROOT/target/release/ZapretDesyncDPI}"
 name="ZapretDesyncDPI-$VERSION-linux-x64"
 stage="$ROOT/dist/$name"
 archive="$ROOT/dist/$name.tar.gz"
+NOTES="$REPO/docs/releases/release-notes-$VERSION.md"
+[ -f "$NOTES" ] || NOTES="$REPO/release-notes-$VERSION.md"
 
 [ -f "$BIN" ] || { echo "Desktop binary not found: $BIN" >&2; exit 1; }
 for p in \
   "$ROOT/runtime/linux-x64/hev-socks5-tunnel" \
   "$ROOT/runtime/linux-x64/TgWsProxy" \
   "$ROOT/README.md" \
-  "$REPO/release-notes-$VERSION.md" \
+  "$NOTES" \
   "$REPO/THIRD_PARTY_NOTICES.md" \
   "$REPO/LICENSE" \
   "$ROOT/assets/Flowseal-LICENSE.txt"; do
@@ -29,7 +31,7 @@ cp "$BIN" "$stage/ZapretDesyncDPI"
 cp "$ROOT/runtime/linux-x64/hev-socks5-tunnel" "$stage/runtime/linux-x64/hev-socks5-tunnel"
 cp "$ROOT/runtime/linux-x64/TgWsProxy" "$stage/runtime/linux-x64/TgWsProxy"
 cp "$ROOT/README.md" "$stage/README.md"
-cp "$REPO/release-notes-$VERSION.md" "$stage/release-notes-$VERSION.md"
+cp "$NOTES" "$stage/release-notes-$VERSION.md"
 cp "$REPO/THIRD_PARTY_NOTICES.md" "$stage/THIRD_PARTY_NOTICES.md"
 cp "$REPO/LICENSE" "$stage/LICENSE"
 cp "$ROOT/assets/Flowseal-LICENSE.txt" "$stage/licenses/Flowseal-LICENSE.txt"

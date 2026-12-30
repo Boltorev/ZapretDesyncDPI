@@ -11,7 +11,9 @@ mod platform;
 mod screens;
 mod theme;
 mod tgws;
+mod tray;
 mod tunnel;
+mod warp;
 mod widgets;
 
 fn main() {

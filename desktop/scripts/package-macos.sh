@@ -11,11 +11,13 @@ APP_SRC="$ROOT/dist/ZapretDesyncDPI-universal/ZapretDesyncDPI.app"
 name="ZapretDesyncDPI-$VERSION-macOS-universal"
 stage="$ROOT/dist/$name"
 zip="$ROOT/dist/$name.zip"
+NOTES="$REPO/docs/releases/release-notes-$VERSION.md"
+[ -f "$NOTES" ] || NOTES="$REPO/release-notes-$VERSION.md"
 
 [ -d "$APP_SRC" ] || { echo "macOS app bundle not found: $APP_SRC" >&2; exit 1; }
 for p in \
   "$ROOT/README.md" \
-  "$REPO/release-notes-$VERSION.md" \
+  "$NOTES" \
   "$REPO/THIRD_PARTY_NOTICES.md" \
   "$REPO/LICENSE"; do
   [ -f "$p" ] || { echo "Required packaging input is missing: $p" >&2; exit 1; }
@@ -40,7 +42,7 @@ rm -rf "$stage"
 mkdir -p "$stage"
 cp -R "$APP_SRC" "$stage/ZapretDesyncDPI.app"
 cp "$ROOT/README.md" "$stage/README.md"
-cp "$REPO/release-notes-$VERSION.md" "$stage/release-notes-$VERSION.md"
+cp "$NOTES" "$stage/release-notes-$VERSION.md"
 cp "$REPO/THIRD_PARTY_NOTICES.md" "$stage/THIRD_PARTY_NOTICES.md"
 cp "$REPO/LICENSE" "$stage/LICENSE"
 
