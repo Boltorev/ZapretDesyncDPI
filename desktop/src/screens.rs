@@ -1286,7 +1286,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                                 }
                                 TelegramPhase::Running => (
                                     format!("Работает на 127.0.0.1:{}", self.telegram.port),
-                                    theme::state_on(),
+                                    theme::active_text(),
                                 ),
                                 TelegramPhase::Error => (
                                     format!(
