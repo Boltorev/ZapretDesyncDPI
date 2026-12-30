@@ -2311,7 +2311,15 @@ pub async fn serve_connection_with_strategy_count(
             .await;
     }
 
-    let strict_warp_host = crate::warp::is_strict_forced_host(&host);
+    let mut strict_warp_host = crate::warp::is_strict_forced_host(&host);
+    if !strict_warp_host && crate::warp::is_enabled() {
+        if let Ok(ip) = host.parse::<std::net::Ipv4Addr>() {
+            if crate::warp::force_domain_for_ip(ip).await.is_some() {
+                strict_warp_host = true;
+                diag_line(format!("warp force by resolved ip host={host}:{port}"));
+            }
+        }
+    }
     if crate::warp::is_enabled()
         && (strict_warp_host || crate::warp::is_forced_fallback_host(&host))
     {

@@ -208,6 +208,10 @@ static COOLDOWN_UNTIL: OnceLock<Mutex<Option<StdInstant>>> = OnceLock::new();
 type DohCache = Mutex<HashMap<String, (Vec<Ipv4Addr>, StdInstant)>>;
 static DOH_CACHE: OnceLock<DohCache> = OnceLock::new();
 const DOH_TTL: Duration = Duration::from_secs(600);
+type ForceDomainIpCache = Mutex<HashMap<String, (Vec<Ipv4Addr>, StdInstant)>>;
+type ForceIpIndex = Mutex<HashMap<Ipv4Addr, (String, StdInstant)>>;
+static FORCE_DOMAIN_IPS: OnceLock<ForceDomainIpCache> = OnceLock::new();
+static FORCE_IP_INDEX: OnceLock<ForceIpIndex> = OnceLock::new();
 static STATS: WarpStats = WarpStats::new();
 
 use std::collections::HashMap;
@@ -261,6 +265,16 @@ pub fn set_config(mut config: Option<WarpConfig>) {
     if config_none() {
         if let Ok(mut pref) = preferred_slot().lock() {
             pref.clear();
+        }
+    }
+    if let Some(cache) = FORCE_DOMAIN_IPS.get() {
+        if let Ok(mut guard) = cache.lock() {
+            guard.clear();
+        }
+    }
+    if let Some(index) = FORCE_IP_INDEX.get() {
+        if let Ok(mut guard) = index.lock() {
+            guard.clear();
         }
     }
     clear_cooldown();
@@ -410,6 +424,70 @@ pub fn is_force_all() -> bool {
 /// WARP must be attempted first and must not silently fall back to bypass.
 pub fn is_strict_forced_host(host: &str) -> bool {
     is_force_all() || is_manual_forced_host(host)
+}
+
+async fn resolve_force_domain_ips(domain: &str) -> Vec<Ipv4Addr> {
+    let now = StdInstant::now();
+    if let Some(cache) = FORCE_DOMAIN_IPS.get() {
+        if let Ok(guard) = cache.lock() {
+            if let Some((ips, seen)) = guard.get(domain) {
+                if now.duration_since(*seen) < DOH_TTL {
+                    return ips.clone();
+                }
+            }
+        }
+    }
+    let mut ips = resolve_public_ipv4(domain).await.unwrap_or_default();
+    if let Ok(local) = resolve_ipv4(domain, 443).await {
+        for ip in local {
+            if !ips.contains(&ip) {
+                ips.push(ip);
+            }
+        }
+    }
+    let cache = FORCE_DOMAIN_IPS.get_or_init(|| Mutex::new(HashMap::new()));
+    if let Ok(mut guard) = cache.lock() {
+        guard.insert(domain.to_string(), (ips.clone(), now));
+    }
+    let index = FORCE_IP_INDEX.get_or_init(|| Mutex::new(HashMap::new()));
+    if let Ok(mut guard) = index.lock() {
+        guard.retain(|_, (_, seen)| now.duration_since(*seen) < DOH_TTL);
+        for &ip in &ips {
+            guard.insert(ip, (domain.to_string(), now));
+        }
+    }
+    ips
+}
+
+/// Resolves a plain-IP TUN target back to a domain from the manual WARP
+/// list. Without this HTTP (port 80, no SNI) requests to a forced domain
+/// would silently fall back to the ordinary bypass.
+pub async fn force_domain_for_ip(ip: Ipv4Addr) -> Option<String> {
+    let domains = {
+        let guard = config_slot().lock().ok()?;
+        let cfg = guard.as_ref()?;
+        cfg.force_hosts.clone()
+    };
+    if domains.is_empty() {
+        return None;
+    }
+    let now = StdInstant::now();
+    if let Some(index) = FORCE_IP_INDEX.get() {
+        if let Ok(guard) = index.lock() {
+            if let Some((domain, seen)) = guard.get(&ip) {
+                if now.duration_since(*seen) < DOH_TTL {
+                    return Some(domain.clone());
+                }
+            }
+        }
+    }
+    for domain in domains {
+        let ips = resolve_force_domain_ips(&domain).await;
+        if ips.contains(&ip) {
+            return Some(domain);
+        }
+    }
+    None
 }
 
 pub fn is_preferred(host: &str) -> bool {
