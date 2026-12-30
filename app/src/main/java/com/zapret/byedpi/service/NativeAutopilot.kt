@@ -144,6 +144,26 @@ object NativeAutopilot {
         val total: Int
     )
 
+    /**
+     * Сеть сейчас активно используется (видео, загрузки и т.п.)?
+     * Во время скана Автопилот подменяет стратегию движка для проверки
+     * вариантов, поэтому на занятой сети новые соединения могут на секунды
+     * получить нерабочий вариант. В таком случае скан лучше отложить.
+     */
+    private fun networkBusy(): Boolean {
+        return try {
+            val rx1 = android.net.TrafficStats.getTotalRxBytes()
+            val tx1 = android.net.TrafficStats.getTotalTxBytes()
+            if (rx1 < 0 || tx1 < 0) return false
+            Thread.sleep(1200)
+            val rx2 = android.net.TrafficStats.getTotalRxBytes()
+            val tx2 = android.net.TrafficStats.getTotalTxBytes()
+            (rx2 - rx1) + (tx2 - tx1) > 100_000L
+        } catch (_: Throwable) {
+            false
+        }
+    }
+
     private fun scanOnce(params: Params) {
         val ctx = appContext ?: return
         if (VpnRuntime.state.value.phase != VpnPhase.RUNNING) {
@@ -155,11 +175,16 @@ object NativeAutopilot {
             AppLog.w(TAG, "сеть/DNS недоступны (${network.dns}), автоподбор пропущен")
             return
         }
+        if (networkBusy()) {
+            AppLog.i(TAG, "сеть занята — автоподбор отложен")
+            return
+        }
         AppLog.i(TAG, "старт: ${params.indices.describe()} сеть=${network.network}")
         var indices = params.indices
         val checks = mutableListOf<String>()
         val startedAt = System.currentTimeMillis()
         val totalDeadline = startedAt + TOTAL_BUDGET_MS
+        var stoppedForTraffic = false
         try {
             for (group in NativeConfig.Group.entries) {
                 if (cancelRequested || System.currentTimeMillis() > totalDeadline) break
@@ -179,8 +204,19 @@ object NativeAutopilot {
                         AppLog.w(TAG, "${group.title}: бюджет группы исчерпан")
                         break
                     }
+                    if (position > 0 && networkBusy()) {
+                        AppLog.i(TAG, "${group.title}: сеть занята — скан остановлен")
+                        stoppedForTraffic = true
+                        break
+                    }
                     val testIndices = indices.with(group, candidate)
-                    val cfg = buildConfig(params, testIndices, autoFallbacks = false)
+                    // Проверка текущего варианта не должна менять поведение
+                    // движка: оставляем fallbacks как в рабочем конфиге.
+                    val cfg = buildConfig(
+                        params,
+                        testIndices,
+                        autoFallbacks = candidate == current
+                    )
                     if (NativeEngine.nativeUpdateConfig(cfg) != 0) {
                         AppLog.w(TAG, "${group.title} #${candidate + 1}: nativeUpdateConfig rc!=0")
                         continue
@@ -212,6 +248,7 @@ object NativeAutopilot {
                     }
                     if (passed == group.probes.size) break
                 }
+                if (stoppedForTraffic) break
                 if (bestPassed > 0) {
                     val finalIndex = if (bestPassed >= currentPassed) bestIndex else current
                     if (finalIndex != current) {
