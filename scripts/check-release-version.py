@@ -17,8 +17,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
-TAG_RE = re.compile(r"^v(\d+\.\d+\.\d+)$")
+SEMVER_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*))?$")
+TAG_RE = re.compile(r"^v(\d+\.\d+\.\d+(?:-[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*)?)$")
 
 
 def fail(message: str) -> None:
@@ -55,8 +55,8 @@ def main() -> None:
 
     semver = SEMVER_RE.fullmatch(app_version)
     if not semver:
-        fail(f"app/build.gradle versionName is not X.Y.Z: {app_version!r}")
-    major, minor, patch = (int(x) for x in semver.groups())
+        fail(f"app/build.gradle versionName is not X.Y.Z[-prerelease]: {app_version!r}")
+    major, minor, patch = (int(x) for x in semver.groups()[:3])
     expected_code = major * 100 + minor * 10 + patch
     if app_code != expected_code:
         fail(
