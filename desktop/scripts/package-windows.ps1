@@ -17,15 +17,22 @@ if (-not (Test-Path -LiteralPath $notes -PathType Leaf)) {
 }
 
 if (-not $Binary) {
+    # Both host-target and explicit --target builds can exist in target/.
+    # Never pick a stale one: select the newest release binary by timestamp.
     $candidates = @(
         (Join-Path $root "target\x86_64-pc-windows-msvc\release\ZapretDesyncDPI.exe"),
         (Join-Path $root "target\release\ZapretDesyncDPI.exe")
-    )
-    $Binary = $candidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+    ) | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } |
+        ForEach-Object { Get-Item -LiteralPath $_ } |
+        Sort-Object LastWriteTime -Descending
+    $Binary = ($candidates | Select-Object -First 1).FullName
 }
-if (-not $Binary -or -not (Test-Path -LiteralPath $Binary)) {
+if (-not $Binary -or -not (Test-Path -LiteralPath $Binary -PathType Leaf)) {
     throw "ZapretDesyncDPI.exe not found; build the desktop release first"
 }
+$binaryInfo = Get-Item -LiteralPath $Binary
+Write-Host ("Using binary: {0} ({1} bytes, built {2:yyyy-MM-dd HH:mm:ss})" -f `
+    $binaryInfo.FullName, $binaryInfo.Length, $binaryInfo.LastWriteTime)
 
 $required = @(
     $Binary,
