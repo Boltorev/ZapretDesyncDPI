@@ -1053,6 +1053,28 @@ if show("сеть vpn tun прокси hev warp cloudflare фолбэк эксп
                                     theme::text_secondary()
                                 },
                             );
+                            ui.add_space(8.0);
+                            w::paragraph(
+                                ui,
+                                "Домены для ручной проверки WARP (по одному на строку). Трафик к ним идёт строго через WARP: если WARP недоступен, соединение не открывается.",
+                                theme::regular(11.0),
+                                theme::text_secondary(),
+                            );
+                            ui.add_space(4.0);
+                            let mut domains = self.settings.warp_force_domains.clone();
+                            let domains_resp = ui.add(
+                                egui::TextEdit::multiline(&mut domains)
+                                    .hint_text("example.com\n*.example.org")
+                                    .desired_rows(3)
+                                    .desired_width(f32::INFINITY)
+                                    .font(theme::mono(12.0))
+                                    .text_color(theme::text_primary())
+                                    .margin(Margin::same(8)),
+                            );
+                            if domains_resp.changed() {
+                                self.settings.warp_force_domains = domains;
+                                self.save_settings_silent();
+                            }
                         });
                         }
 

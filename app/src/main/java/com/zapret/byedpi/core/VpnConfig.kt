@@ -38,11 +38,14 @@ object VpnConfig {
     const val ENABLE_IPV6 = false
 
     // DNS. На части сетей 1.1.1.1 и 8.8.8.8 перехватываются и отвечают
-    // NXDOMAIN на домены YouTube, поэтому используем Quad9 и Яндекс DNS.
-    const val DNS_PRIMARY = "9.9.9.9"
-    const val DNS_SECONDARY = "149.112.112.112"
-    const val DNS_TERTIARY = "77.88.8.8"
-    const val DNS_QUATERNARY = "77.88.8.1"
+    // NXDOMAIN на домены YouTube. Яндекс DNS отвечает быстрее всего и не
+    // режется провайдером, Quad9 оставляем резервным. Раньше первыми шли
+    // Quad9-серверы, часть запросов к googlevideo/ytimg у них зависала —
+    // из-за этого YouTube грузился заметно дольше.
+    const val DNS_PRIMARY = "77.88.8.8"
+    const val DNS_SECONDARY = "77.88.8.1"
+    const val DNS_TERTIARY = "9.9.9.9"
+    const val DNS_QUATERNARY = "149.112.112.112"
 
     /**
      * Адрес «внутреннего» DNS для режима mapdns.

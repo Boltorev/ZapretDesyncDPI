@@ -123,13 +123,14 @@ fn x_dns_override() -> bool {
 /// opportunistic Private DNS falls back to plain DNS on port 53.
 pub const INTERNAL_DNS_HOST: &str = "10.10.10.1";
 const INTERNAL_DNS_PORT: u16 = 53;
-// Quad9 and Yandex DNS: on some carriers 1.1.1.1 / 8.8.8.8 are intercepted
-// and answer NXDOMAIN for YouTube domains, which broke host resolution.
+// Yandex DNS first (fast and reliable for YouTube in RU), Quad9 as backup.
+// 1.1.1.1 / 8.8.8.8 are intercepted on some carriers and answer NXDOMAIN for
+// YouTube domains, which broke host resolution.
 const UPSTREAM_DNS: [std::net::Ipv4Addr; 4] = [
-    std::net::Ipv4Addr::new(9, 9, 9, 9),
-    std::net::Ipv4Addr::new(149, 112, 112, 112),
     std::net::Ipv4Addr::new(77, 88, 8, 8),
     std::net::Ipv4Addr::new(77, 88, 8, 1),
+    std::net::Ipv4Addr::new(9, 9, 9, 9),
+    std::net::Ipv4Addr::new(149, 112, 112, 112),
 ];
 
 pub fn set_block_dot(enabled: bool) {
@@ -904,6 +905,26 @@ pub async fn serve_connection_hedged(
         .ok()
         .and_then(|h| h.sni)
         .unwrap_or_else(|| host.clone());
+    let strict_warp = crate::warp::is_strict_forced_host(&route_host);
+    if crate::warp::is_enabled()
+        && (strict_warp || crate::warp::is_forced_fallback_host(&route_host))
+    {
+        match crate::warp::connect_host(&route_host, port).await {
+            Ok(stream) => {
+                return relay_warp_stream(client, stream, &route_host, &first, &[])
+                    .await
+                    .map(|_| ());
+            }
+            Err(error) => {
+                diag_line(format!(
+                    "warp forced connect failed host={route_host}: {error}"
+                ));
+                if strict_warp {
+                    return Err(error);
+                }
+            }
+        }
+    }
     let mut strategies = strategies;
     let gated = strategies.len() > 1 && should_hedge_host(&route_host);
     if gated {
@@ -1152,6 +1173,16 @@ async fn serve_udp_associate(
                 let port = target.port();
                 let internal_dns = port == INTERNAL_DNS_PORT && host == INTERNAL_DNS_HOST;
                 if port == 853 && block_dot() && host == INTERNAL_DNS_HOST {
+                    continue;
+                }
+                // WARP only carries TCP. In forced per-app test mode drop
+                // other UDP (QUIC, voice) so apps fall back to TCP instead of
+                // silently bypassing WARP over UDP. DNS still works.
+                if crate::warp::is_enabled()
+                    && crate::warp::is_force_all()
+                    && !internal_dns
+                    && port != INTERNAL_DNS_PORT
+                {
                     continue;
                 }
                 // hev-socks5-tunnel sends raw IPv4 targets. Avoid spawning a
@@ -1791,9 +1822,13 @@ async fn apply_first_flight_and_relay(
         .ok()
         .and_then(|hello| hello.sni)
         .unwrap_or_else(|| host.clone());
-    let forced_warp_host = crate::warp::is_forced_fallback_host(&route_hint);
+    let strict_warp_host = crate::warp::is_strict_forced_host(&route_hint);
+    let forced_warp_host =
+        crate::warp::is_forced_fallback_host(&route_hint) || strict_warp_host;
     if crate::warp::is_enabled()
-        && (crate::warp::is_preferred(&route_hint) || forced_warp_host)
+        && (crate::warp::is_preferred(&route_hint)
+            || forced_warp_host
+            || strict_warp_host)
     {
         match crate::warp::connect_host(&route_hint, port).await {
             Ok(stream) => {
@@ -1811,6 +1846,12 @@ async fn apply_first_flight_and_relay(
                 diag_line(format!(
                     "warp preferred connect failed host={route_hint}: {error}; retrying bypass"
                 ));
+                if strict_warp_host {
+                    return Err(io::Error::new(
+                        error.kind(),
+                        format!("manual WARP failed host={route_hint}: {error}"),
+                    ));
+                }
                 if forced_warp_host && pending_to_client.is_empty() {
                     reconnect_target_via_doh(&mut target, &route_hint, port).await;
                 }
@@ -2190,6 +2231,32 @@ pub async fn serve_connection_with_strategy_count(
                 .as_ref()
                 .is_some_and(|st| !st.for_host(name).is_empty())
         });
+        let warp_route_host = sni.clone().unwrap_or_else(|| host.clone());
+        let strict_warp = crate::warp::is_strict_forced_host(&warp_route_host);
+        if crate::warp::is_enabled()
+            && (strict_warp || crate::warp::is_forced_fallback_host(&warp_route_host))
+        {
+            match crate::warp::connect_host(&warp_route_host, port).await {
+                Ok(stream) => {
+                    return relay_warp_stream(
+                        client,
+                        stream,
+                        &warp_route_host,
+                        &first,
+                        &[],
+                    )
+                    .await;
+                }
+                Err(error) => {
+                    diag_line(format!(
+                        "warp forced connect failed host={warp_route_host}: {error}"
+                    ));
+                    if strict_warp {
+                        return Err(error);
+                    }
+                }
+            }
+        }
         let preferred_ip = requested_addr.map(|a| a.ip());
         let target_result = if sni_whitelisted {
             let sni_name = sni.as_deref().unwrap_or_default();
@@ -2242,6 +2309,30 @@ pub async fn serve_connection_with_strategy_count(
         };
         return apply_first_flight_and_relay(client, target, strategy, host, port, first, Vec::new())
             .await;
+    }
+
+    let strict_warp_host = crate::warp::is_strict_forced_host(&host);
+    if crate::warp::is_enabled()
+        && (strict_warp_host || crate::warp::is_forced_fallback_host(&host))
+    {
+        match crate::warp::connect_host(&host, port).await {
+            Ok(stream) => {
+                send_reply(&mut writer, 0, None)
+                    .await
+                    .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
+                let mut client = reader
+                    .reunite(writer)
+                    .map_err(|_| io::Error::other("reunite failed"))?;
+                let first = read_first_flight_from_client(&mut client).await?;
+                return relay_warp_stream(client, stream, &host, &first, &[]).await;
+            }
+            Err(error) => {
+                diag_line(format!("warp forced connect failed host={host}: {error}"));
+                if strict_warp_host {
+                    return Err(error);
+                }
+            }
+        }
     }
 
     let mut target = match connect_protected(&host, port).await {

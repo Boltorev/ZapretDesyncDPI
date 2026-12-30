@@ -128,7 +128,7 @@ fn warp_config(cfg: &str) -> Option<dpi_core::warp::WarpConfig> {
         return None;
     }
     let get = |key: &str| table.get(key).and_then(|v| v.as_str()).unwrap_or("");
-    match dpi_core::warp::WarpConfig::from_strings(
+    let mut config = match dpi_core::warp::WarpConfig::from_strings(
         get("endpoint"),
         get("ports"),
         get("sni"),
@@ -136,12 +136,36 @@ fn warp_config(cfg: &str) -> Option<dpi_core::warp::WarpConfig> {
         get("client_key"),
         get("peer_public_key"),
     ) {
-        Ok(config) => Some(config),
+        Ok(config) => config,
         Err(error) => {
             eprintln!("dpi-jni warp config rejected: {error}");
-            None
+            return None;
         }
+    };
+    let mut force_hosts = Vec::new();
+    match table.get("force_hosts") {
+        Some(toml::Value::Array(items)) => {
+            for item in items {
+                if let Some(host) = item.as_str() {
+                    force_hosts.push(host.to_string());
+                }
+            }
+        }
+        Some(toml::Value::String(text)) => {
+            for part in text.split(|c: char| c == ',' || c == '\n' || c == '\r') {
+                if !part.trim().is_empty() {
+                    force_hosts.push(part.trim().to_string());
+                }
+            }
+        }
+        _ => {}
     }
+    config.force_hosts = force_hosts;
+    config.force_all = table
+        .get("force_all")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false);
+    Some(config)
 }
 
 fn router() -> Arc<HotSwapRouter> {

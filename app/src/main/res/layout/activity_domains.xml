@@ -49,6 +49,20 @@
         </LinearLayout>
     </LinearLayout>
 
+    <EditText
+        android:id="@+id/etDomainSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="?attr/zpCard"
+        android:hint="@string/domains_search_hint"
+        android:inputType="text"
+        android:maxLines="1"
+        android:padding="10dp"
+        android:textColor="?attr/zpTextPrimary"
+        android:textColorHint="?attr/zpTextSecondary"
+        android:textSize="14sp" />
+
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

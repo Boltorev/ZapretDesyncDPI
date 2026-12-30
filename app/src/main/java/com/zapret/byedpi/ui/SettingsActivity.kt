@@ -264,6 +264,12 @@ class SettingsActivity : ZapretActivity() {
     /** Экспериментальный WARP-фолбэк: выключен по умолчанию, ключи создаются локально. */
     private fun setupWarpSection() {
         binding.swWarp.isChecked = WarpManager.isEnabled()
+        binding.btnWarpDomains.setOnClickListener {
+            startActivity(Intent(this, WarpDomainsActivity::class.java))
+        }
+        binding.btnWarpApps.setOnClickListener {
+            startActivity(Intent(this, WarpAppListActivity::class.java))
+        }
         updateWarpStatus()
         binding.swWarp.setOnCheckedChangeListener { _, checked ->
             if (checked == WarpManager.isEnabled()) return@setOnCheckedChangeListener
@@ -314,6 +320,11 @@ class SettingsActivity : ZapretActivity() {
             !WarpManager.hasConfig() -> getString(R.string.warp_status_no_key)
             else -> getString(R.string.warp_status_on)
         }
+        binding.tvWarpListsStatus.text = getString(
+            R.string.warp_lists_status,
+            WarpManager.forceDomains().size,
+            WarpManager.forceApps().size
+        )
     }
 
     private fun updateSupercellStatus() {

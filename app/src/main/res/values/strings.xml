@@ -490,4 +490,23 @@
     <string name="warp_register_ok">WARP включён. Перезапускаем обход…</string>
     <string name="warp_register_failed">Не удалось зарегистрировать WARP: %1$s</string>
     <string name="warp_disabled">WARP-фолбэк выключен</string>
+
+    <!-- WARP: ручные списки для проверки -->
+    <string name="warp_lists_title">РУЧНАЯ ПРОВЕРКА WARP</string>
+    <string name="warp_lists_hint">Отдельные списки доменов и приложений для точной проверки WARP. Домены из списка и трафик выбранных приложений идут строго через WARP: если WARP недоступен, соединение не открывается — так сразу видно, работает ли WARP, а не обычный обход.</string>
+    <string name="warp_lists_status">Домены: %1$d · Приложения: %2$d</string>
+    <string name="warp_btn_domains">Домены для WARP</string>
+    <string name="warp_btn_apps">Приложения для WARP</string>
+    <string name="warp_domains_title">WARP: домены</string>
+    <string name="warp_domains_subtitle">Домены, которые всегда идут через WARP</string>
+    <string name="warp_domains_hint">По одному домену на строку, например:\nexample.com\n*.example.org</string>
+    <string name="warp_domains_save">Сохранить домены</string>
+    <string name="warp_domains_saved">Сохранено доменов для WARP: %1$d</string>
+    <string name="warp_apps_title">WARP: приложения</string>
+    <string name="warp_apps_subtitle">Тестовый режим: выбранные приложения идут только через WARP</string>
+    <string name="warp_apps_hint">Пока список не пуст и WARP включён, VPN захватывает только отмеченные приложения, а весь их TCP-трафик идёт через WARP. Остальные приложения работают напрямую. UDP (QUIC, звонки) в этом режиме блокируется, чтобы приложения переходили на TCP.</string>
+    <string name="warp_apps_saved">Сохранено приложений для WARP: %1$d</string>
+    <string name="warp_apps_empty_hint">Если не выбрано ни одного приложения, работает обычный режим WARP-фолбэка.</string>
+    <string name="domains_search_hint">Поиск по доменам…</string>
+    <string name="domains_search_found">Найдено: %1$d из %2$d</string>
 </resources>

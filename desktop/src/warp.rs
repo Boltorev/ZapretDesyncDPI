@@ -85,7 +85,7 @@ pub fn toml_section(settings: &Settings) -> String {
     } else {
         settings.warp_sni.trim()
     };
-    format!(
+    let mut section = format!(
         "\n[warp]\nenabled = true\nendpoint = \"{}\"\nports = \"{}\"\nsni = \"{}\"\nclient_cert = \"{}\"\nclient_key = \"{}\"\npeer_public_key = \"{}\"\n",
         escape(settings.warp_endpoint.trim()),
         escape(ports),
@@ -93,7 +93,17 @@ pub fn toml_section(settings: &Settings) -> String {
         escape(settings.warp_client_cert.trim()),
         escape(settings.warp_client_key.trim()),
         escape(settings.warp_peer_public_key.trim()),
-    )
+    );
+    let domains = crate::config::normalize_domains(&settings.warp_force_domains);
+    if !domains.is_empty() {
+        let list = domains
+            .iter()
+            .map(|domain| format!("\"{}\"", escape(domain)))
+            .collect::<Vec<_>>()
+            .join(", ");
+        section.push_str(&format!("force_hosts = [{list}]\n"));
+    }
+    section
 }
 
 /// Registers a fresh local P-256 identity directly at Cloudflare.

@@ -485,4 +485,23 @@
     <string name="warp_register_ok">WARP enabled. Restarting the bypass…</string>
     <string name="warp_register_failed">Failed to register WARP: %1$s</string>
     <string name="warp_disabled">WARP fallback disabled</string>
+
+    <!-- WARP manual test lists -->
+    <string name="warp_lists_title">WARP MANUAL TEST</string>
+    <string name="warp_lists_hint">Separate domain and app lists for checking WARP. Listed domains and traffic of selected apps go strictly through WARP: if WARP is unavailable, the connection does not open, so you can tell WARP actually works instead of the regular bypass.</string>
+    <string name="warp_lists_status">Domains: %1$d · Apps: %2$d</string>
+    <string name="warp_btn_domains">WARP domains</string>
+    <string name="warp_btn_apps">WARP apps</string>
+    <string name="warp_domains_title">WARP: domains</string>
+    <string name="warp_domains_subtitle">Domains that always go through WARP</string>
+    <string name="warp_domains_hint">One domain per line, for example:\nexample.com\n*.example.org</string>
+    <string name="warp_domains_save">Save domains</string>
+    <string name="warp_domains_saved">WARP domains saved: %1$d</string>
+    <string name="warp_apps_title">WARP: apps</string>
+    <string name="warp_apps_subtitle">Test mode: selected apps go only through WARP</string>
+    <string name="warp_apps_hint">While the list is not empty and WARP is enabled, the VPN captures only selected apps and all their TCP traffic goes through WARP. Other apps work directly. UDP (QUIC, calls) is blocked in this mode so apps fall back to TCP.</string>
+    <string name="warp_apps_saved">WARP apps saved: %1$d</string>
+    <string name="warp_apps_empty_hint">With no apps selected, the regular WARP fallback mode is used.</string>
+    <string name="domains_search_hint">Search domains…</string>
+    <string name="domains_search_found">Found: %1$d of %2$d</string>
 </resources>

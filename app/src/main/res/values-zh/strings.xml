@@ -486,4 +486,23 @@
     <string name="warp_register_ok">WARP 已开启，正在重启绕过…</string>
     <string name="warp_register_failed">WARP 注册失败：%1$s</string>
     <string name="warp_disabled">WARP 回退已关闭</string>
+
+    <!-- WARP 手动测试列表 -->
+    <string name="warp_lists_title">WARP 手动测试</string>
+    <string name="warp_lists_hint">用于精确检查 WARP 的独立域名和应用列表。列表中的域名及所选应用的流量严格走 WARP：如果 WARP 不可用则无法连接，从而可确认实际生效的是 WARP 而非普通绕过。</string>
+    <string name="warp_lists_status">域名：%1$d · 应用：%2$d</string>
+    <string name="warp_btn_domains">WARP 域名</string>
+    <string name="warp_btn_apps">WARP 应用</string>
+    <string name="warp_domains_title">WARP：域名</string>
+    <string name="warp_domains_subtitle">始终通过 WARP 的域名</string>
+    <string name="warp_domains_hint">每行一个域名，例如：\nexample.com\n*.example.org</string>
+    <string name="warp_domains_save">保存域名</string>
+    <string name="warp_domains_saved">已保存 WARP 域名：%1$d</string>
+    <string name="warp_apps_title">WARP：应用</string>
+    <string name="warp_apps_subtitle">测试模式：所选应用仅通过 WARP</string>
+    <string name="warp_apps_hint">当列表非空且 WARP 已开启时，VPN 只捕获所选应用，其全部 TCP 流量经 WARP。其他应用直接联网。此模式下会阻止 UDP（QUIC、通话），使应用回退到 TCP。</string>
+    <string name="warp_apps_saved">已保存 WARP 应用：%1$d</string>
+    <string name="warp_apps_empty_hint">未选择应用时使用普通 WARP 回退模式。</string>
+    <string name="domains_search_hint">搜索域名…</string>
+    <string name="domains_search_found">找到：%1$d / %2$d</string>
 </resources>

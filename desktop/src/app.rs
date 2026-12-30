@@ -1049,6 +1049,7 @@ impl App {
             backup.warp_device_id.clear();
             backup.warp_addr_v4.clear();
             backup.warp_registered_at = 0;
+            backup.warp_force_domains.clear();
             match serde_json::to_string_pretty(&backup)
                 .map_err(|e| e.to_string())
                 .and_then(|text| std::fs::write(&path, text).map_err(|e| e.to_string()))

@@ -67,6 +67,10 @@ pub struct WarpConfig {
     pub client_key_der: Vec<u8>,
     /// Pinned SPKI DER of the Cloudflare MASQUE endpoint key.
     pub peer_public_key_der: Vec<u8>,
+    /// Hosts that must always go through WARP (manual testing list).
+    pub force_hosts: Vec<String>,
+    /// Route every TCP connection through WARP (per-app test mode).
+    pub force_all: bool,
 }
 
 impl WarpConfig {
@@ -114,8 +118,35 @@ impl WarpConfig {
             client_cert_der: decode("client certificate", client_cert_b64)?,
             client_key_der: decode("client key", client_key_b64)?,
             peer_public_key_der: decode("peer public key", peer_public_key_b64)?,
+            force_hosts: Vec::new(),
+            force_all: false,
         })
     }
+}
+
+fn normalize_host_rule(raw: &str) -> Option<String> {
+    let mut value = raw.trim().to_ascii_lowercase();
+    if value.is_empty() || value.starts_with('#') {
+        return None;
+    }
+    if let Some(rest) = value.strip_prefix('^') {
+        value = rest.to_string();
+    }
+    if let Some(rest) = value.strip_prefix("*.") {
+        value = rest.to_string();
+    }
+    let value = value.trim_matches('.').to_string();
+    if value.is_empty() || value.len() > 253 {
+        return None;
+    }
+    let valid = value
+        .chars()
+        .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '.' || c == '-' || c == '_');
+    valid.then_some(value)
+}
+
+fn host_matches_rule(host: &str, rule: &str) -> bool {
+    host == rule || host.ends_with(&format!(".{rule}"))
 }
 
 /// Generated P-256 client identity for MASQUE enrollment.
@@ -192,7 +223,17 @@ impl WarpStats {
     }
 }
 
-pub fn set_config(config: Option<WarpConfig>) {
+pub fn set_config(mut config: Option<WarpConfig>) {
+    if let Some(cfg) = config.as_mut() {
+        let mut rules: Vec<String> = cfg
+            .force_hosts
+            .iter()
+            .filter_map(|rule| normalize_host_rule(rule))
+            .collect();
+        rules.sort();
+        rules.dedup();
+        cfg.force_hosts = rules;
+    }
     if let Ok(mut guard) = config_slot().lock() {
         *guard = config;
     }
@@ -257,13 +298,22 @@ pub fn stats() -> String {
     let connected = STATS.connected.load(Ordering::Relaxed);
     let failed = STATS.failed.load(Ordering::Relaxed);
     let preferred = preferred_slot().lock().map(|g| g.len()).unwrap_or(0);
+    let (force_hosts, force_all) = config_slot()
+        .lock()
+        .ok()
+        .and_then(|guard| {
+            guard
+                .as_ref()
+                .map(|cfg| (cfg.force_hosts.len(), cfg.force_all))
+        })
+        .unwrap_or((0, false));
     let last = LAST_STATUS
         .get_or_init(|| Mutex::new(String::new()))
         .lock()
         .map(|s| s.clone())
         .unwrap_or_default();
     format!(
-        "enabled={} attempts={attempts} connected={connected} failed={failed} preferred={preferred} last={last}",
+        "enabled={} attempts={attempts} connected={connected} failed={failed} preferred={preferred} force_hosts={force_hosts} force_all={force_all} last={last}",
         is_enabled()
     )
 }
@@ -312,6 +362,37 @@ pub fn is_forced_fallback_host(host: &str) -> bool {
     SUFFIXES
         .iter()
         .any(|suffix| host == *suffix || host.ends_with(&format!(".{suffix}")))
+}
+
+/// Host is in the manual WARP domain list (strictly through WARP).
+pub fn is_manual_forced_host(host: &str) -> bool {
+    let host = host.trim().trim_end_matches('.').to_ascii_lowercase();
+    if host.is_empty() {
+        return false;
+    }
+    let Ok(guard) = config_slot().lock() else {
+        return false;
+    };
+    let Some(cfg) = guard.as_ref() else {
+        return false;
+    };
+    cfg.force_hosts
+        .iter()
+        .any(|rule| host_matches_rule(&host, rule))
+}
+
+/// Every TCP connection goes through WARP (per-app test mode).
+pub fn is_force_all() -> bool {
+    config_slot()
+        .lock()
+        .ok()
+        .and_then(|guard| guard.as_ref().map(|cfg| cfg.force_all))
+        .unwrap_or(false)
+}
+
+/// WARP must be attempted first and must not silently fall back to bypass.
+pub fn is_strict_forced_host(host: &str) -> bool {
+    is_force_all() || is_manual_forced_host(host)
 }
 
 pub fn is_preferred(host: &str) -> bool {
@@ -1043,6 +1124,34 @@ mod tests {
         assert_eq!(cfg.endpoint_ip, Ipv4Addr::new(162, 159, 198, 2));
         assert_eq!(cfg.ports, vec![443, 8443]);
         assert_eq!(cfg.sni, DEFAULT_SNI);
+    }
+
+    #[test]
+    fn manual_force_hosts_match_subdomains_and_force_all() {
+        assert_eq!(normalize_host_rule(" ^*.Example.COM. "), Some("example.com".into()));
+        assert!(host_matches_rule("www.example.com", "example.com"));
+        assert!(!host_matches_rule("notexample.com", "example.com"));
+        let identity = generate_masque_identity().unwrap();
+        let mut cfg = WarpConfig::from_strings(
+            "162.159.198.2:443",
+            "443",
+            "",
+            &identity.cert_der_b64,
+            &identity.key_der_b64,
+            &identity.public_key_b64,
+        )
+        .unwrap();
+        cfg.force_hosts = vec!["*.Example.com".into(), "site.org".into()];
+        cfg.force_all = true;
+        set_config(Some(cfg));
+        assert!(is_enabled());
+        assert!(is_force_all());
+        assert!(is_manual_forced_host("api.example.com"));
+        assert!(is_strict_forced_host("site.org"));
+        assert!(!is_manual_forced_host("other.net"));
+        set_config(None);
+        assert!(!is_force_all());
+        assert!(!is_manual_forced_host("api.example.com"));
     }
 
     #[test]

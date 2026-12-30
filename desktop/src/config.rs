@@ -537,6 +537,8 @@ pub struct Settings {
     pub warp_addr_v4: String,
     #[serde(default)]
     pub warp_registered_at: u64,
+    #[serde(default)]
+    pub warp_force_domains: String,
 }
 
 impl Default for Settings {
@@ -572,6 +574,7 @@ impl Default for Settings {
             warp_device_id: String::new(),
             warp_addr_v4: String::new(),
             warp_registered_at: 0,
+            warp_force_domains: String::new(),
         }
     }
 }
@@ -727,8 +730,10 @@ mod tests {
         settings.warp_client_cert = "Y2VydA==".into();
         settings.warp_client_key = "a2V5".into();
         settings.warp_peer_public_key = "cGVlcg==".into();
+        settings.warp_force_domains = "example.com\n*.example.org\n".into();
         let cfg = build_native_config(&settings);
         assert!(cfg.contains("[warp]"));
+        assert!(cfg.contains("force_hosts = [\"example.com\", \"example.org\"]"));
         let parsed: toml::Value = toml::from_str(&cfg).unwrap();
         let warp = parsed.get("warp").and_then(|v| v.as_table()).unwrap();
         assert_eq!(warp.get("enabled").and_then(|v| v.as_bool()), Some(true));

@@ -34,6 +34,8 @@ object WarpManager {
     private const val KEY_ADDR_V4 = "warp.addr_v4"
     private const val KEY_REGISTERED_AT = "warp.registered_at"
     private const val KEY_PORTS = "warp.ports"
+    private const val KEY_FORCE_DOMAINS = "warp.force_domains"
+    private const val KEY_FORCE_APPS = "warp.force_apps"
     private const val DEFAULT_PORTS = "443,500,1701,4500,4443,8443,8095"
 
     private const val API_BASE = "https://api.cloudflareclient.com/v0a4471"
@@ -59,6 +61,45 @@ object WarpManager {
 
     fun endpoint(): String = Prefs.getString(KEY_ENDPOINT)
 
+    /**
+     * Отдельный список доменов для ручной проверки WARP. Такие хосты идут
+     * строго через WARP, без обычного обхода DPI и без fallback на bypass.
+     */
+    fun forceDomainsText(): String = Prefs.getString(KEY_FORCE_DOMAINS, "")
+
+    fun forceDomains(): List<String> = DomainStore.normalize(forceDomainsText())
+
+    fun setForceDomainsText(text: String): Int {
+        val domains = DomainStore.normalize(text)
+        Prefs.putString(KEY_FORCE_DOMAINS, domains.joinToString("\n"))
+        return domains.size
+    }
+
+    /**
+     * Приложения для тестового режима WARP. Пока список не пуст и WARP
+     * включён, VPN захватывает только эти приложения и весь их TCP-трафик
+     * идёт через WARP (остальные приложения работают напрямую).
+     */
+    fun forceApps(): Set<String> =
+        Prefs.getString(KEY_FORCE_APPS, "")
+            .lineSequence()
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .toSet()
+
+    fun setForceApps(packages: Set<String>) {
+        Prefs.putString(
+            KEY_FORCE_APPS,
+            packages.asSequence()
+                .map { it.trim() }
+                .filter { it.isNotEmpty() }
+                .sorted()
+                .joinToString("\n")
+        )
+    }
+
+    fun isForceAllActive(): Boolean = isEnabled() && hasConfig() && forceApps().isNotEmpty()
+
     /** Секция [warp] для TOML-конфигурации нативного движка. */
     fun tomlSection(): String {
         if (!isEnabled() || !hasConfig()) return ""
@@ -72,6 +113,17 @@ object WarpManager {
             appendLine("client_cert = \"${Prefs.getString(KEY_CERT)}\"")
             appendLine("client_key = \"${Prefs.getString(KEY_KEY)}\"")
             appendLine("peer_public_key = \"${Prefs.getString(KEY_PEER)}\"")
+            val domains = forceDomains()
+            if (domains.isNotEmpty()) {
+                appendLine(
+                    "force_hosts = [" +
+                        domains.joinToString(", ") { "\"$it\"" } +
+                        "]"
+                )
+            }
+            if (forceApps().isNotEmpty()) {
+                appendLine("force_all = true")
+            }
         }
     }
 
