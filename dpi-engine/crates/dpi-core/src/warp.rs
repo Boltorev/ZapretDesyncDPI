@@ -603,7 +603,7 @@ impl MasqueService {
             let endpoint = SocketAddr::new(IpAddr::V4(ip), port);
             futures.push(Box::pin(async move {
                 let (ep, conn) = self
-                    .connect_direct(endpoint, Duration::from_millis(1200))
+                    .connect_direct(endpoint, Duration::from_millis(3000))
                     .await?;
                 Ok((ep, conn, endpoint))
             }));
@@ -778,12 +778,12 @@ fn protect_std_socket(socket: &std::net::UdpSocket) {
     }
     #[cfg(windows)]
     {
-        use std::os::windows::io::AsRawSocket;
-        let raw = socket.as_raw_socket() as usize;
-        let ok = crate::server::protect_socket_raw(raw);
-        if !ok {
-            wlog(&format!("udp socket protect failed raw={raw}"));
-        }
+        // Do NOT apply IP_UNICAST_IF to Quinn's unconnected UDP socket here:
+        // on Windows that makes the QUIC handshake packets time out whenever
+        // the desktop TUN is active. Leaving the socket on the normal system
+        // path lets the TUN's UDP relay forward it (its own egress socket is
+        // protected separately), which is verified to work with WARP.
+        let _ = socket;
     }
 }
 

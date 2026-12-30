@@ -1056,24 +1056,27 @@ if show("сеть vpn tun прокси hev warp cloudflare фолбэк эксп
                             ui.add_space(8.0);
                             w::paragraph(
                                 ui,
-                                "Домены для ручной проверки WARP (по одному на строку). Трафик к ним идёт строго через WARP: если WARP недоступен, соединение не открывается.",
+                                "Домены для ручной проверки WARP: трафик к ним идёт строго через WARP. Нажмите кнопку, чтобы открыть список и добавить домены по одному на строку.",
                                 theme::regular(11.0),
                                 theme::text_secondary(),
                             );
-                            ui.add_space(4.0);
-                            let mut domains = self.settings.warp_force_domains.clone();
-                            let domains_resp = ui.add(
-                                egui::TextEdit::multiline(&mut domains)
-                                    .hint_text("example.com\n*.example.org")
-                                    .desired_rows(3)
-                                    .desired_width(f32::INFINITY)
-                                    .font(theme::mono(12.0))
-                                    .text_color(theme::text_primary())
-                                    .margin(Margin::same(8)),
-                            );
-                            if domains_resp.changed() {
-                                self.settings.warp_force_domains = domains;
-                                self.save_settings_silent();
+                            ui.add_space(6.0);
+                            let warp_domain_count = config::normalize_domains(
+                                &self.settings.warp_force_domains,
+                            )
+                            .len();
+                            if wrap_content_button(
+                                ui,
+                                "btn_warp_domains",
+                                &format!("Домены для WARP ({warp_domain_count})"),
+                                ButtonKind::Tonal,
+                                36.0,
+                                18,
+                                true,
+                            )
+                            .clicked()
+                            {
+                                self.open_warp_domains();
                             }
                         });
                         }
@@ -2057,6 +2060,146 @@ if show("резервная копия backup экспорт импорт", &q) 
                 ui.add_space(10.0);
                 if w::filled_button(ui, "btn_domains_save", "Сохранить", 40.0, 14, true).clicked() {
                     self.save_domains();
+                }
+            });
+    }
+
+    pub(crate) fn render_warp_domains(&mut self, ui: &mut Ui) {
+        egui::Frame::new()
+            .inner_margin(Margin {
+                left: 18,
+                right: 18,
+                top: 12,
+                bottom: 16,
+            })
+            .show(ui, |ui| {
+                ui.set_width(ui.available_width());
+                let width = ui.available_width();
+
+                let sub_text = "Домены, которые всегда идут через WARP. По одному домену на строку; поддомены включаются автоматически. Если WARP недоступен, соединение не открывается.";
+                let sub_font = theme::regular(12.0);
+                let sub_h = w::measure_paragraph(ui, sub_text, sub_font.clone(), width);
+                let title_h = w::line_height(&theme::bold(22.0));
+                let header_h = (title_h + 2.0 + sub_h).max(56.0);
+                let (header_rect, _) =
+                    ui.allocate_exact_size(Vec2::new(width, header_h), Sense::hover());
+                let back_rect =
+                    Rect::from_min_size(header_rect.min, Vec2::new(44.0, header_rect.height()));
+                let back_resp = ui.interact(
+                    back_rect,
+                    ui.make_persistent_id("warp_domains_back"),
+                    Sense::click(),
+                );
+                if back_resp.hovered() {
+                    ui.painter().rect_filled(
+                        back_rect.shrink2(Vec2::new(2.0, 4.0)),
+                        CornerRadius::same(18),
+                        theme::alpha(theme::brand(), 18),
+                    );
+                    ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+                }
+                if back_resp.clicked() {
+                    self.screen = Screen::Settings;
+                }
+                w::draw_back_icon(ui.painter(), back_rect.center(), theme::brand());
+
+                let title_x = back_rect.right();
+                let y_offset = ((header_rect.height() - (title_h + 2.0 + sub_h)) * 0.5).max(0.0);
+                let title_rect = Rect::from_min_size(
+                    Pos2::new(title_x, header_rect.top() + y_offset),
+                    Vec2::new(width - 44.0, title_h),
+                );
+                w::text_in(
+                    ui,
+                    title_rect,
+                    "Домены для WARP",
+                    theme::bold(22.0),
+                    theme::text_primary(),
+                    HAlign::Left,
+                );
+                let sub_rect = Rect::from_min_size(
+                    Pos2::new(title_x, title_rect.bottom() + 2.0),
+                    Vec2::new(width - 44.0, sub_h),
+                );
+                let job = egui::text::LayoutJob::simple(
+                    sub_text.to_owned(),
+                    sub_font,
+                    theme::text_secondary(),
+                    width - 44.0,
+                );
+                let galley = ui.fonts(|f| f.layout_job(job));
+                ui.painter().galley(sub_rect.min, galley, theme::text_secondary());
+                ui.add_space(10.0);
+
+                // Поиск по доменам (как на телефоне).
+                let (search_rect, _) = ui.allocate_exact_size(
+                    Vec2::new(ui.available_width(), 40.0),
+                    Sense::hover(),
+                );
+                ui.painter().rect_filled(search_rect, CornerRadius::same(4), theme::card());
+                ui.put(
+                    search_rect.shrink2(Vec2::new(0.0, 2.0)),
+                    TextEdit::singleline(&mut self.warp_domains_search)
+                        .frame(false)
+                        .hint_text("Поиск по доменам…")
+                        .font(theme::regular(13.0))
+                        .text_color(theme::text_primary())
+                        .hint_text_font(theme::regular(13.0))
+                        .margin(Margin::symmetric(10, 8))
+                        .desired_width(search_rect.width()),
+                );
+                ui.add_space(8.0);
+
+                let query = self.warp_domains_search.trim().to_lowercase();
+                let all_domains = config::normalize_domains(&self.warp_domains_edit);
+                let total_count = all_domains.len();
+                let area_h = (ui.available_height() - 86.0).max(140.0);
+                if query.is_empty() {
+                    let mut edit = std::mem::take(&mut self.warp_domains_edit);
+                    text_area(ui, "warp_domains_edit", &mut edit, area_h);
+                    self.warp_domains_edit = edit;
+                } else {
+                    let matches: Vec<String> = all_domains
+                        .iter()
+                        .filter(|domain| domain.contains(&query))
+                        .cloned()
+                        .collect();
+                    let found = matches.len();
+                    let mut shown = matches.join("\n");
+                    ui.add_enabled_ui(false, |ui| {
+                        text_area(ui, "warp_domains_filtered", &mut shown, area_h);
+                    });
+                    ui.add_space(2.0);
+                    w::label_n(
+                        ui,
+                        &format!("Найдено: {found} из {total_count}"),
+                        theme::regular(11.0),
+                        theme::text_secondary(),
+                        HAlign::Left,
+                    );
+                }
+                if query.is_empty() {
+                    ui.add_space(2.0);
+                    w::label_n(
+                        ui,
+                        &format!("Домены для WARP: {total_count}"),
+                        theme::regular(11.0),
+                        theme::text_secondary(),
+                        HAlign::Left,
+                    );
+                }
+                ui.add_space(10.0);
+                if w::filled_button(
+                    ui,
+                    "btn_warp_domains_save",
+                    "Сохранить домены",
+                    40.0,
+                    14,
+                    true,
+                )
+                .clicked()
+                {
+                    self.save_warp_domains();
                 }
             });
     }

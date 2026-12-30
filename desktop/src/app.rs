@@ -465,6 +465,7 @@ pub enum Screen {
     Settings,
     Logs,
     Domains,
+    WarpDomains,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -533,6 +534,8 @@ pub struct App {
     pub lang_draft: String,
     pub domains_whitelist: String,
     pub domains_blacklist: String,
+    pub warp_domains_edit: String,
+    pub warp_domains_search: String,
     pub telegram: TelegramUiState,
     pub pending_start: bool,
     pub first_frame: bool,
@@ -620,6 +623,8 @@ impl App {
             lang_draft: settings.language.clone(),
             domains_whitelist: String::new(),
             domains_blacklist: String::new(),
+            warp_domains_edit: String::new(),
+            warp_domains_search: String::new(),
             telegram: TelegramUiState::new(settings.tg_secret.clone(), settings.tg_port),
             pending_start,
             first_frame: true,
@@ -906,6 +911,30 @@ impl App {
         self.domains_blacklist = self.settings.blacklist.clone();
         self.screen = Screen::Domains;
         self.log(LogLevel::Info, "Domains", "Открыт редактор списков доменов");
+    }
+
+    pub fn open_warp_domains(&mut self) {
+        self.warp_domains_edit = self.settings.warp_force_domains.clone();
+        self.warp_domains_search.clear();
+        self.screen = Screen::WarpDomains;
+        self.log(LogLevel::Info, "Warp", "Открыт список доменов для WARP");
+    }
+
+    pub fn save_warp_domains(&mut self) {
+        let domains = config::normalize_domains(&self.warp_domains_edit);
+        self.settings.warp_force_domains = domains.join("\n");
+        self.warp_domains_edit = self.settings.warp_force_domains.clone();
+        self.save_settings_silent();
+        self.log(
+            LogLevel::Info,
+            "Warp",
+            format!("Сохранён список доменов для WARP: {}", domains.len()),
+        );
+        self.toast(format!("Сохранено доменов для WARP: {}", domains.len()));
+        if self.settings.warp_enabled && warp::has_config(&self.settings) {
+            self.restart_if_running();
+        }
+        self.screen = Screen::Settings;
     }
 
     pub fn save_domains(&mut self) {
@@ -1435,7 +1464,7 @@ impl eframe::App for App {
         let status = self.worker.status();
 
         // Нижняя навигация, как в BottomNavigationView на телефоне.
-        if self.screen != Screen::Domains {
+        if !matches!(self.screen, Screen::Domains | Screen::WarpDomains) {
             egui::TopBottomPanel::bottom("phone_bottom_nav")
                 .exact_height(80.0)
                 .show_separator_line(false)
@@ -1461,6 +1490,7 @@ impl eframe::App for App {
                 Screen::Settings => self.render_settings(ui),
                 Screen::Logs => self.render_logs(ui, &status),
                 Screen::Domains => self.render_domains(ui),
+                Screen::WarpDomains => self.render_warp_domains(ui),
             });
 
         self.render_modals(ctx);
