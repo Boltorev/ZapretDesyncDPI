@@ -36,7 +36,15 @@ hev_socks5_session_run (HevSocks5Session *self)
         return;
     }
 
-    if (srv->user && srv->pass) {
+    if (HEV_SOCKS5 (self)->force_warp) {
+        /*
+         * Internal marker for the Android WARP apps list. The engine sees
+         * this username/password pair and routes the whole connection
+         * strictly through WARP while other apps keep using the normal path.
+         */
+        hev_socks5_client_set_auth (HEV_SOCKS5_CLIENT (self), "warp", "1");
+        LOG_D ("%p socks5 client app warp marker", self);
+    } else if (srv->user && srv->pass) {
         hev_socks5_client_set_auth (HEV_SOCKS5_CLIENT (self), srv->user,
                                     srv->pass);
         LOG_D ("%p socks5 client auth %s:%s", self, srv->user, srv->pass);

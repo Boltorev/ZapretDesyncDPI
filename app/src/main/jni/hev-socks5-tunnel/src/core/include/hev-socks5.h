@@ -50,6 +50,7 @@ struct _HevSocks5
     int timeout;
     unsigned int type : 2;
     unsigned int udp_associated : 1;
+    unsigned int force_warp : 1;
     HevSocks5AddrFamily addr_family;
 };
 

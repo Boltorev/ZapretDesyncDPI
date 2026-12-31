@@ -45,9 +45,11 @@ struct _HevSocks5SessionUDPClass
 HevObjectClass *hev_socks5_session_udp_class (void);
 
 int hev_socks5_session_udp_construct (HevSocks5SessionUDP *self,
-                                      struct udp_pcb *pcb, HevTaskMutex *mutex);
+                                      struct udp_pcb *pcb, HevTaskMutex *mutex,
+                                      int force_warp);
 
 HevSocks5SessionUDP *hev_socks5_session_udp_new (struct udp_pcb *pcb,
-                                                 HevTaskMutex *mutex);
+                                                 HevTaskMutex *mutex,
+                                                 int force_warp);
 
 #endif /* __HEV_SOCKS5_SESSION_UDP_H__ */

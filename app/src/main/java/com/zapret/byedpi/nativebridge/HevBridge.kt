@@ -59,4 +59,16 @@ object HevBridge {
             AppLog.w(TAG, "stop() failed: ${t.message}")
         }
     }
+
+    /** Вызывается из native hev для классификации TCP/UDP сессии по приложению. */
+    @Suppress("unused")
+    fun isWarpConnection(
+        protocol: Int,
+        localIp: Int,
+        localPort: Int,
+        remoteIp: Int,
+        remotePort: Int
+    ): Boolean = com.zapret.byedpi.core.WarpAppRouting.isWarpConnection(
+        protocol, localIp, localPort, remoteIp, remotePort
+    )
 }

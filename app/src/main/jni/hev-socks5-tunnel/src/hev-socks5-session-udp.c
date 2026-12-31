@@ -27,6 +27,7 @@
 #include "hev-compiler.h"
 #include "hev-config-const.h"
 #include "hev-socks5-tunnel.h"
+#include "hev-app-route.h"
 
 #include "hev-socks5-session-udp.h"
 
@@ -306,7 +307,8 @@ udp_recv_handler (void *arg, struct udp_pcb *pcb, struct pbuf *p,
 }
 
 HevSocks5SessionUDP *
-hev_socks5_session_udp_new (struct udp_pcb *pcb, HevTaskMutex *mutex)
+hev_socks5_session_udp_new (struct udp_pcb *pcb, HevTaskMutex *mutex,
+                            int force_warp)
 {
     HevSocks5SessionUDP *self;
     int res;
@@ -315,7 +317,7 @@ hev_socks5_session_udp_new (struct udp_pcb *pcb, HevTaskMutex *mutex)
     if (!self)
         return NULL;
 
-    res = hev_socks5_session_udp_construct (self, pcb, mutex);
+    res = hev_socks5_session_udp_construct (self, pcb, mutex, force_warp);
     if (res < 0) {
         hev_free (self);
         return NULL;
@@ -462,7 +464,8 @@ hev_socks5_session_udp_get_node (HevSocks5Session *base)
 
 int
 hev_socks5_session_udp_construct (HevSocks5SessionUDP *self,
-                                  struct udp_pcb *pcb, HevTaskMutex *mutex)
+                                  struct udp_pcb *pcb, HevTaskMutex *mutex,
+                                  int force_warp)
 {
     HevConfigServer *srv = hev_config_get_socks5_server ();
     int type;
@@ -486,6 +489,7 @@ hev_socks5_session_udp_construct (HevSocks5SessionUDP *self,
     self->pcb = pcb;
     self->mutex = mutex;
     self->data.self = self;
+    HEV_SOCKS5 (self)->force_warp = force_warp ? 1 : 0;
 
     return 0;
 }

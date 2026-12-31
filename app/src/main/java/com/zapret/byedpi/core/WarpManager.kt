@@ -36,7 +36,6 @@ object WarpManager {
     private const val KEY_PORTS = "warp.ports"
     private const val KEY_FORCE_DOMAINS = "warp.force_domains"
     private const val KEY_FORCE_APPS = "warp.force_apps"
-    private const val KEY_FORCE_APP_MODE = "warp.force_app_mode"
     private const val DEFAULT_PORTS = "443,500,1701,4500,4443,8443,8095"
 
     private const val API_BASE = "https://api.cloudflareclient.com/v0a4471"
@@ -77,10 +76,10 @@ object WarpManager {
     }
 
     /**
-     * Приложения для тестового режима WARP. Только при явно включённом
-     * isForceAppMode() и непустом списке VPN захватывает лишь эти
-     * приложения, а весь их TCP-трафик идёт через WARP (остальные
-     * приложения работают напрямую). По умолчанию режим выключен.
+     * Приложения, трафик которых всегда идёт через WARP параллельно с обычным
+     * обходом для остальных приложений. Ограничения VPN по пакетам нет:
+     * выбранные приложения получают метку WARP на уровне движка, остальные
+     * работают как обычно.
      */
     fun forceApps(): Set<String> =
         Prefs.getString(KEY_FORCE_APPS, "")
@@ -99,14 +98,6 @@ object WarpManager {
                 .joinToString("\n")
         )
     }
-
-    /** Явный, по умолчанию выключенный тестовый режим «только выбранные приложения». */
-    fun isForceAppMode(): Boolean = Prefs.getBool(KEY_FORCE_APP_MODE, false)
-
-    fun setForceAppMode(value: Boolean) = Prefs.putBool(KEY_FORCE_APP_MODE, value)
-
-    fun isForceAllActive(): Boolean =
-        isEnabled() && hasConfig() && isForceAppMode() && forceApps().isNotEmpty()
 
     /** Секция [warp] для TOML-конфигурации нативного движка. */
     fun tomlSection(): String {
@@ -128,9 +119,6 @@ object WarpManager {
                         domains.joinToString(", ") { "\"$it\"" } +
                         "]"
                 )
-            }
-            if (isForceAllActive()) {
-                appendLine("force_all = true")
             }
         }
     }

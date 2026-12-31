@@ -401,8 +401,7 @@ default = [{ type = "split", pos = 1 }]"""
             val activePreset = NativeConfig.resolvePresetName(storedPresetLabel())
             val whitelist = DomainStore.loadWhitelist(this)
             val blacklist = DomainStore.loadBlacklist(this)
-            val warpTestActive = com.zapret.byedpi.core.WarpManager.isForceAllActive()
-            val autoTuning = !warpTestActive && !AutopilotStore.isManual() &&
+            val autoTuning = !AutopilotStore.isManual() &&
                 activePreset == NativeConfig.DEFAULT_PRESET
             val autoIndices = if (autoTuning) {
                 com.zapret.byedpi.core.AutoStateStore.indices()
@@ -433,7 +432,7 @@ default = [{ type = "split", pos = 1 }]"""
             ) + com.zapret.byedpi.core.WarpManager.tomlSection()
             val warpManager = com.zapret.byedpi.core.WarpManager
             val warpStatus = if (warpManager.isEnabled()) {
-                "on(registered=${warpManager.hasConfig()},forceDomains=${warpManager.forceDomains().size},forceApps=${warpManager.forceApps().size},forceAppMode=${warpManager.isForceAppMode()})"
+                "on(registered=${warpManager.hasConfig()},forceDomains=${warpManager.forceDomains().size},forceApps=${warpManager.forceApps().size})"
             } else {
                 "off"
             }
@@ -471,6 +470,7 @@ default = [{ type = "split", pos = 1 }]"""
                 }
                 AppLog.i(TAG, "native TUN active (hev disabled)")
             } else {
+                com.zapret.byedpi.core.WarpAppRouting.refresh(this)
                 val socks = Tun2Socks()
                 socks.onStopped = { code -> onEngineFailed("hev завершился (code=$code)") }
                 socks.start(
@@ -756,31 +756,6 @@ default = [{ type = "split", pos = 1 }]"""
      * Р В Р’В Р РЋРІР‚вЂќР В Р’В Р РЋРІР‚СћР В Р Р‹Р В Р Р‰Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚СћР В Р’В Р РЋР’ВР В Р Р‹Р РЋРІР‚Сљ Р В Р’В Р В РІР‚В  Р В Р Р‹Р В Р Р‰Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚СћР В Р’В Р РЋР’В Р В Р Р‹Р В РЎвЂњР В Р’В Р вЂ™Р’В»Р В Р Р‹Р РЋРІР‚СљР В Р Р‹Р Р†Р вЂљР Р‹Р В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’Вµ Р В Р’В Р РЋРІР‚СћР В Р Р‹Р Р†Р вЂљРЎв„ўР В Р’В Р РЋРІР‚СњР В Р’В Р вЂ™Р’В°Р В Р Р‹Р Р†Р вЂљРЎв„ўР В Р Р‹Р Р†Р вЂљРІвЂћвЂ“Р В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’В°Р В Р’В Р вЂ™Р’ВµР В Р’В Р РЋР’ВР В Р Р‹Р В РЎвЂњР В Р Р‹Р В Р РЏ Р В Р’В Р РЋРІР‚Сњ Р В Р’В Р РЋРІР‚вЂќР В Р Р‹Р В РІР‚С™Р В Р’В Р вЂ™Р’ВµР В Р’В Р вЂ™Р’В¶Р В Р’В Р В РІР‚В¦Р В Р’В Р вЂ™Р’ВµР В Р’В Р РЋР’ВР В Р Р‹Р РЋРІР‚Сљ Р В Р’В Р РЋРІР‚вЂќР В Р’В Р РЋРІР‚СћР В Р’В Р В РІР‚В Р В Р’В Р вЂ™Р’ВµР В Р’В Р СћРІР‚ВР В Р’В Р вЂ™Р’ВµР В Р’В Р В РІР‚В¦Р В Р’В Р РЋРІР‚ВР В Р Р‹Р В РІР‚в„–.
      */
     private fun applyPerAppRules(builder: Builder) {
-        val warpManager = com.zapret.byedpi.core.WarpManager
-        val warpTestApps = if (warpManager.isForceAllActive()) {
-            warpManager.forceApps() - packageName
-        } else {
-            emptySet()
-        }
-        if (warpTestApps.isNotEmpty()) {
-            var warpAdded = 0
-            for (pkg in warpTestApps) {
-                try {
-                    builder.addAllowedApplication(pkg)
-                    warpAdded++
-                } catch (e: PackageManager.NameNotFoundException) {
-                    AppLog.w(TAG, "WARP app test mode: package not found: $pkg")
-                }
-            }
-            if (warpAdded > 0) {
-                AppLog.i(
-                    TAG,
-                    "WARP app test mode: only $warpAdded apps in VPN, all TCP via WARP"
-                )
-                return
-            }
-            AppLog.w(TAG, "WARP app test mode: no valid packages, falling back to Per-App rules")
-        }
         val mode = AppRules.mode()
         val selected = AppRules.packages().filter { it != packageName }
         // Telegram WS proxy must use the tunnel too; otherwise its CF/direct

@@ -24,6 +24,7 @@
 #include "hev-logger.h"
 #include "hev-config-const.h"
 #include "hev-socks5-tunnel.h"
+#include "hev-app-route.h"
 
 #include "hev-socks5-session-tcp.h"
 
@@ -339,6 +340,29 @@ hev_socks5_session_tcp_construct (HevSocks5SessionTCP *self,
     self->pcb = pcb;
     self->mutex = mutex;
     self->data.self = self;
+
+    /*
+     * lwIP sees the TUN packet in reverse: pcb->local_* is the connection
+     * destination and pcb->remote_* is the Android app's TUN source tuple.
+     */
+    HEV_SOCKS5 (self)->force_warp = 0;
+    if ((pcb->local_ip.type == IPADDR_TYPE_V4) &&
+        (pcb->remote_ip.type == IPADDR_TYPE_V4)) {
+        const ip4_addr_t *local = ip_2_ip4 (&pcb->remote_ip);
+        const ip4_addr_t *remote = ip_2_ip4 (&pcb->local_ip);
+        const unsigned char *lip = (const unsigned char *)&local->addr;
+        const unsigned char *rip = (const unsigned char *)&remote->addr;
+        unsigned int local_ip = ((unsigned int)lip[0] << 24) |
+                                ((unsigned int)lip[1] << 16) |
+                                ((unsigned int)lip[2] << 8) |
+                                (unsigned int)lip[3];
+        unsigned int remote_ip = ((unsigned int)rip[0] << 24) |
+                                 ((unsigned int)rip[1] << 16) |
+                                 ((unsigned int)rip[2] << 8) |
+                                 (unsigned int)rip[3];
+        HEV_SOCKS5 (self)->force_warp = hev_app_route_is_warp (
+            6, local_ip, pcb->remote_port, remote_ip, pcb->local_port);
+    }
 
     return 0;
 }

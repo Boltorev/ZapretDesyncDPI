@@ -1,4 +1,9 @@
-//! Minimal SOCKS5 server handshake (CONNECT, no auth).
+//! Minimal SOCKS5 server handshake (CONNECT, optional username/password).
+//!
+//! The local hev-socks5-tunnel client uses RFC 1929 username/password auth
+//! as an internal marker: `warp`/`1` means the connection belongs to an app
+//! from the Android WARP apps list and must be routed strictly through WARP.
+//! Normal local clients use no-auth.
 //!
 //! TCP relay is in `relay.rs`; this module only parses the handshake and
 //! emits a standards-compliant reply.
@@ -50,6 +55,9 @@ impl Target {
 pub struct Request {
     pub command: u8,
     pub target: Target,
+    /// Set for the local marker auth (`warp`/`1`): the app is on the
+    /// Android WARP apps list, so this flow goes strictly through WARP.
+    pub force_warp: bool,
 }
 
 pub async fn accept_handshake<R, W>(reader: &mut R, writer: &mut W) -> Result<Request, SocksError>
@@ -65,12 +73,38 @@ where
     let n = head[1] as usize;
     let mut methods = vec![0u8; n];
     reader.read_exact(&mut methods).await?;
-    if !methods.contains(&0) {
+    let mut force_warp = false;
+    if methods.contains(&0) {
+        writer.write_all(&[5, 0]).await?;
+        writer.flush().await?;
+    } else if methods.contains(&2) {
+        writer.write_all(&[5, 2]).await?;
+        writer.flush().await?;
+        let mut auth = [0u8; 2];
+        reader.read_exact(&mut auth).await?;
+        if auth[0] != 1 {
+            writer.write_all(&[1, 1]).await?;
+            writer.flush().await?;
+            return Err(SocksError::Auth);
+        }
+        let mut user = vec![0u8; auth[1] as usize];
+        reader.read_exact(&mut user).await?;
+        let pass_len = reader.read_u8().await? as usize;
+        let mut pass = vec![0u8; pass_len];
+        reader.read_exact(&mut pass).await?;
+        if user == b"warp" && pass == b"1" {
+            force_warp = true;
+            writer.write_all(&[1, 0]).await?;
+            writer.flush().await?;
+        } else {
+            writer.write_all(&[1, 1]).await?;
+            writer.flush().await?;
+            return Err(SocksError::Auth);
+        }
+    } else {
         writer.write_all(&[5, 0xff]).await?;
         return Err(SocksError::Auth);
     }
-    writer.write_all(&[5, 0]).await?;
-    writer.flush().await?;
 
     let mut req = [0u8; 4];
     reader.read_exact(&mut req).await?;
@@ -105,7 +139,11 @@ where
         }
         other => return Err(SocksError::Atyp(other)),
     };
-    Ok(Request { command, target })
+    Ok(Request {
+        command,
+        target,
+        force_warp,
+    })
 }
 
 pub async fn send_reply<W: AsyncWrite + Unpin>(
@@ -165,5 +203,39 @@ mod tests {
         assert_eq!(reply[1], 0);
         let parsed = task.await.unwrap();
         assert_eq!(parsed.target, Target::Domain("api.x.com".into(), 443));
+        assert!(!parsed.force_warp);
+    }
+
+    #[tokio::test]
+    async fn parses_warp_marker_auth() {
+        let (mut client, server) = duplex(1024);
+        let task = tokio::spawn(async move {
+            let (mut r, mut w) = tokio::io::split(server);
+            let req = accept_handshake(&mut r, &mut w).await.unwrap();
+            send_reply(&mut w, 0, Some("1.2.3.4:443".parse().unwrap()))
+                .await
+                .unwrap();
+            req
+        });
+        client.write_all(&[5, 1, 2]).await.unwrap();
+        let mut method = [0u8; 2];
+        client.read_exact(&mut method).await.unwrap();
+        assert_eq!(method, [5, 2]);
+        client
+            .write_all(&[1, 4, b'w', b'a', b'r', b'p', 1, b'1'])
+            .await
+            .unwrap();
+        let mut auth_reply = [0u8; 2];
+        client.read_exact(&mut auth_reply).await.unwrap();
+        assert_eq!(auth_reply, [1, 0]);
+        let mut req = vec![5, 1, 0, 3, 9];
+        req.extend_from_slice(b"api.x.com");
+        req.extend_from_slice(&443u16.to_be_bytes());
+        client.write_all(&req).await.unwrap();
+        let mut reply = [0u8; 10];
+        client.read_exact(&mut reply).await.unwrap();
+        let parsed = task.await.unwrap();
+        assert_eq!(parsed.target, Target::Domain("api.x.com".into(), 443));
+        assert!(parsed.force_warp);
     }
 }

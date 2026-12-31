@@ -44,6 +44,7 @@
 #include "hev-config-const.h"
 #include "hev-socks5-session-tcp.h"
 #include "hev-socks5-session-udp.h"
+#include "hev-app-route.h"
 
 #include "hev-socks5-tunnel.h"
 
@@ -329,6 +330,7 @@ udp_recv_handler (void *arg, struct udp_pcb *pcb, struct pbuf *p,
     HevListNode *node;
     HevMappedDNS *dns;
     int stack_size;
+    int force_warp = 0;
     HevTask *task;
 
     if (!READ_ONCE (run)) {
@@ -354,7 +356,30 @@ udp_recv_handler (void *arg, struct udp_pcb *pcb, struct pbuf *p,
         return;
     }
 
-    udp = hev_socks5_session_udp_new (pcb, &mutex);
+    /*
+     * A dedicated child UDP PCB keeps the Android app's TUN source tuple in
+     * remote_ip/remote_port, while the callback arguments carry the target
+     * destination (addr/port) set before the packet is replayed.
+     */
+    if ((pcb->remote_ip.type == IPADDR_TYPE_V4) &&
+        (addr->type == IPADDR_TYPE_V4)) {
+        const ip4_addr_t *local = ip_2_ip4 (&pcb->remote_ip);
+        const ip4_addr_t *remote = ip_2_ip4 (addr);
+        const unsigned char *lip = (const unsigned char *)&local->addr;
+        const unsigned char *rip = (const unsigned char *)&remote->addr;
+        unsigned int local_ip = ((unsigned int)lip[0] << 24) |
+                                ((unsigned int)lip[1] << 16) |
+                                ((unsigned int)lip[2] << 8) |
+                                (unsigned int)lip[3];
+        unsigned int remote_ip = ((unsigned int)rip[0] << 24) |
+                                 ((unsigned int)rip[1] << 16) |
+                                 ((unsigned int)rip[2] << 8) |
+                                 (unsigned int)rip[3];
+        force_warp = hev_app_route_is_warp (
+            17, local_ip, pcb->remote_port, remote_ip, port);
+    }
+
+    udp = hev_socks5_session_udp_new (pcb, &mutex, force_warp);
     if (!udp) {
         hev_task_unref (task);
         udp_recv (pcb, udp_drop_handler, NULL);

@@ -16,10 +16,51 @@
 #include <android/log.h>
 
 #include "hev-main.h"
+#include "hev-app-route.h"
 
 #define TAG "ZapretHev"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, TAG, __VA_ARGS__)
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, TAG, __VA_ARGS__)
+
+static JavaVM *g_jvm;
+static jobject g_bridge_ref;
+static jmethodID g_is_warp_method;
+
+/*
+ * Called by hev for every new TCP/UDP session. It asks Kotlin to map the
+ * original TUN 5-tuple to the Android app UID and check the WARP apps list.
+ * Returns 1 only for selected apps; any failure treats the flow as normal so
+ * other apps keep working through the regular bypass.
+ */
+static int
+hev_bridge_is_warp_connection(int protocol, unsigned int local_ip,
+                              unsigned short local_port, unsigned int remote_ip,
+                              unsigned short remote_port) {
+    JNIEnv *env = NULL;
+    jboolean result = JNI_FALSE;
+
+    if (!g_jvm || !g_bridge_ref || !g_is_warp_method)
+        return 0;
+
+    if ((*g_jvm)->GetEnv(g_jvm, (void **) &env, JNI_VERSION_1_6) != JNI_OK) {
+        JavaVMAttachArgs args;
+        args.version = JNI_VERSION_1_6;
+        args.name = "hev-route";
+        args.group = NULL;
+        if ((*g_jvm)->AttachCurrentThread(g_jvm, &env, &args) != JNI_OK)
+            return 0;
+    }
+
+    result = (*env)->CallBooleanMethod(env, g_bridge_ref, g_is_warp_method,
+                                       (jint) protocol, (jint) local_ip,
+                                       (jint) local_port, (jint) remote_ip,
+                                       (jint) remote_port);
+    if ((*env)->ExceptionCheck(env)) {
+        (*env)->ExceptionClear(env);
+        return 0;
+    }
+    return result == JNI_TRUE ? 1 : 0;
+}
 
 /*
  * Запускает tun2socks. Блокируется до hev_socks5_tunnel_quit() или ошибки.
@@ -53,8 +94,30 @@ Java_com_zapret_byedpi_nativebridge_HevBridge_run(
     LOGI("hev: starting tun2socks (fd=%d, config=%d bytes)",
          fd, (int) cfg_len);
 
+    jclass cls = (*env)->GetObjectClass(env, thiz);
+    g_is_warp_method = cls ? (*env)->GetMethodID(
+            env, cls, "isWarpConnection", "(IIIII)Z") : NULL;
+    if (cls)
+        (*env)->DeleteLocalRef(env, cls);
+    (*env)->GetJavaVM(env, &g_jvm);
+    if (g_bridge_ref)
+        (*env)->DeleteGlobalRef(env, g_bridge_ref);
+    g_bridge_ref = (*env)->NewGlobalRef(env, thiz);
+    if (g_is_warp_method && g_bridge_ref)
+        hev_app_route_set_classifier(hev_bridge_is_warp_connection);
+    else
+        LOGI("hev: app route callback unavailable");
+
     int result = hev_socks5_tunnel_main_from_str(
             (const unsigned char *) cfg, (unsigned int) cfg_len, fd);
+
+    hev_app_route_set_classifier(NULL);
+    if (g_bridge_ref) {
+        (*env)->DeleteGlobalRef(env, g_bridge_ref);
+        g_bridge_ref = NULL;
+    }
+    g_is_warp_method = NULL;
+    g_jvm = NULL;
 
     (*env)->ReleaseStringUTFChars(env, config, cfg);
 

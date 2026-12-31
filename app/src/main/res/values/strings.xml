@@ -493,8 +493,8 @@
 
     <!-- WARP: ручные списки для проверки -->
     <string name="warp_lists_title">РУЧНАЯ ПРОВЕРКА WARP</string>
-    <string name="warp_lists_hint">Отдельные списки доменов и приложений для точной проверки WARP. Домены из списка всегда идут строго через WARP. Приложения работают строго через WARP только при включённом тестовом режиме на экране приложений: если WARP недоступен, соединение не открывается — так сразу видно, работает ли WARP, а не обычный обход.</string>
-    <string name="warp_lists_status_test_on"> · тест: VPN только для выбранных приложений</string>
+    <string name="warp_lists_hint">Отдельные списки доменов и приложений для WARP. Домены из списка всегда идут строго через WARP. Приложения из списка тоже идут через WARP, а остальные приложения одновременно работают через обычный обход DPI. Если WARP недоступен для выбранного домена или приложения, соединение не открывается.</string>
+    <string name="warp_lists_status_apps_on"> · приложения через WARP</string>
     <string name="warp_lists_status">Домены: %1$d · Приложения: %2$d</string>
     <string name="warp_btn_domains">Домены для WARP</string>
     <string name="warp_btn_apps">Приложения для WARP</string>
@@ -504,13 +504,10 @@
     <string name="warp_domains_save">Сохранить домены</string>
     <string name="warp_domains_saved">Сохранено доменов для WARP: %1$d</string>
     <string name="warp_apps_title">WARP: приложения</string>
-    <string name="warp_apps_subtitle">Включите тестовый режим, чтобы пускать через WARP только отмеченные приложения</string>
-    <string name="warp_apps_hint">Список приложений для ручной проверки WARP. Пока переключатель ниже выключен, он сохраняется, но не влияет на VPN — все приложения работают как обычно. При включённом тестовом режиме и непустом списке VPN захватывает только отмеченные приложения, а весь их TCP-трафик идёт через WARP; UDP (QUIC, звонки) блокируется. Остальные приложения работают напрямую, без VPN и обхода DPI.</string>
-    <string name="warp_apps_test_mode">Тестовый режим: VPN только для выбранных приложений</string>
-    <string name="warp_apps_test_mode_hint">Осторожно: в этом режиме остальные приложения (YouTube, Twitter, Telegram и другие) не попадают в VPN и могут перестать открываться. Для обычной работы оставляйте переключатель выключенным.</string>
-    <string name="warp_apps_saved">Сохранено приложений для WARP: %1$d. Тестовый режим включён.</string>
-    <string name="warp_apps_saved_off">Сохранено приложений: %1$d. Тестовый режим выключен — список не влияет на VPN.</string>
-    <string name="warp_apps_empty_hint">Если не выбрано ни одного приложения, тестовый режим отключается и работает обычный режим WARP-фолбэка.</string>
+    <string name="warp_apps_subtitle">Выбранные приложения идут через WARP, остальные — обычным обходом</string>
+    <string name="warp_apps_hint">Отмеченные приложения работают строго через WARP, а все остальные одновременно продолжают работать через обычный обход DPI — VPN не ограничивается выбранными приложениями. UDP (QUIC, звонки) выбранных приложений блокируется, чтобы они переходили на TCP; DNS работает.</string>
+    <string name="warp_apps_saved">Сохранено приложений для WARP: %1$d</string>
+    <string name="warp_apps_empty_hint">Если не выбрано ни одного приложения, все приложения работают через обычный обход.</string>
     <string name="domains_search_hint">Поиск по доменам…</string>
     <string name="domains_search_found">Найдено: %1$d из %2$d</string>
 </resources>

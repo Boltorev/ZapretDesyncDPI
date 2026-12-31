@@ -16,10 +16,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Список приложений для тестового режима WARP.
- * Только при явно включённом переключателе тестового режима VPN
- * захватывает лишь выбранные приложения, а весь их TCP-трафик идёт
- * строго через WARP. По умолчанию список сохраняется, но не ограничивает VPN.
+ * Список приложений, трафик которых идёт строго через WARP.
+ * Остальные приложения при этом продолжают работать через обычный обход;
+ * никакого ограничения VPN по пакетам нет.
  */
 class WarpAppListActivity : ZapretActivity() {
     override fun attachBaseContext(newBase: android.content.Context) {
@@ -43,7 +42,6 @@ class WarpAppListActivity : ZapretActivity() {
         binding.rvApps.layoutManager = LinearLayoutManager(this)
         binding.rvApps.adapter = adapter
 
-        binding.swForceAppMode.isChecked = WarpManager.isForceAppMode()
         binding.btnBack.setOnClickListener { finish() }
         binding.btnSave.setOnClickListener { save() }
         binding.etSearch.addTextChangedListener(
@@ -101,21 +99,12 @@ class WarpAppListActivity : ZapretActivity() {
     }
 
     private fun save() {
-        val testMode = binding.swForceAppMode.isChecked && selected.isNotEmpty()
         WarpManager.setForceApps(selected)
-        WarpManager.setForceAppMode(testMode)
-        AppLog.i(
-            "Warp",
-            "WARP force apps saved: ${selected.size} testMode=$testMode"
-        )
+        AppLog.i("Warp", "WARP force apps saved: ${selected.size} (parallel with bypass)")
         Toast.makeText(
             this,
-            if (testMode) {
-                getString(R.string.warp_apps_saved, selected.size)
-            } else {
-                getString(R.string.warp_apps_saved_off, selected.size)
-            },
-            Toast.LENGTH_LONG
+            getString(R.string.warp_apps_saved, selected.size),
+            Toast.LENGTH_SHORT
         ).show()
         if (selected.isEmpty()) {
             Toast.makeText(this, R.string.warp_apps_empty_hint, Toast.LENGTH_LONG).show()

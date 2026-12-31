@@ -325,8 +325,11 @@ class SettingsActivity : ZapretActivity() {
             WarpManager.forceDomains().size,
             WarpManager.forceApps().size
         )
-        binding.tvWarpListsStatus.text = if (WarpManager.isForceAllActive()) {
-            listsStatus + getString(R.string.warp_lists_status_test_on)
+        binding.tvWarpListsStatus.text = if (
+            WarpManager.isEnabled() && WarpManager.hasConfig() &&
+            WarpManager.forceApps().isNotEmpty()
+        ) {
+            listsStatus + getString(R.string.warp_lists_status_apps_on)
         } else {
             listsStatus
         }

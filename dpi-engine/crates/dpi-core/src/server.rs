@@ -905,7 +905,8 @@ pub async fn serve_connection_hedged(
         .ok()
         .and_then(|h| h.sni)
         .unwrap_or_else(|| host.clone());
-    let strict_warp = crate::warp::is_strict_forced_host(&route_host);
+    let force_warp = request.force_warp && crate::warp::is_enabled();
+    let strict_warp = force_warp || crate::warp::is_strict_forced_host(&route_host);
     if crate::warp::is_enabled()
         && (strict_warp || crate::warp::is_forced_fallback_host(&route_host))
     {
@@ -1178,8 +1179,8 @@ async fn serve_udp_associate(
                 // WARP only carries TCP. In forced per-app test mode drop
                 // other UDP (QUIC, voice) so apps fall back to TCP instead of
                 // silently bypassing WARP over UDP. DNS still works.
-                if crate::warp::is_enabled()
-                    && crate::warp::is_force_all()
+                let force_warp = _request.force_warp && crate::warp::is_enabled();
+                if ((crate::warp::is_enabled() && crate::warp::is_force_all()) || force_warp)
                     && !internal_dns
                     && port != INTERNAL_DNS_PORT
                 {
@@ -2232,7 +2233,8 @@ pub async fn serve_connection_with_strategy_count(
                 .is_some_and(|st| !st.for_host(name).is_empty())
         });
         let warp_route_host = sni.clone().unwrap_or_else(|| host.clone());
-        let strict_warp = crate::warp::is_strict_forced_host(&warp_route_host);
+        let force_warp = request.force_warp && crate::warp::is_enabled();
+        let strict_warp = force_warp || crate::warp::is_strict_forced_host(&warp_route_host);
         if crate::warp::is_enabled()
             && (strict_warp || crate::warp::is_forced_fallback_host(&warp_route_host))
         {
@@ -2311,7 +2313,8 @@ pub async fn serve_connection_with_strategy_count(
             .await;
     }
 
-    let mut strict_warp_host = crate::warp::is_strict_forced_host(&host);
+    let force_warp = request.force_warp && crate::warp::is_enabled();
+    let mut strict_warp_host = force_warp || crate::warp::is_strict_forced_host(&host);
     if !strict_warp_host && crate::warp::is_enabled() {
         if let Ok(ip) = host.parse::<std::net::Ipv4Addr>() {
             if crate::warp::force_domain_for_ip(ip).await.is_some() {
