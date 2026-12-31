@@ -905,7 +905,8 @@ pub async fn serve_connection_hedged(
         .ok()
         .and_then(|h| h.sni)
         .unwrap_or_else(|| host.clone());
-    let strict_warp = crate::warp::is_strict_forced_host(&route_host);
+    let force_warp = request.force_warp && crate::warp::is_enabled();
+    let strict_warp = force_warp || crate::warp::is_strict_forced_host(&route_host);
     if crate::warp::is_enabled() && strict_warp {
         match crate::warp::connect_host(&route_host, port).await {
             Ok(stream) => {
@@ -1173,11 +1174,11 @@ async fn serve_udp_associate(
                 if port == 853 && block_dot() && host == INTERNAL_DNS_HOST {
                     continue;
                 }
-                // WARP only carries TCP. Legacy force_all still drops non-DNS
-                // UDP so apps fall back to TCP; regular app-list entries use
-                // normal bypass first and keep UDP working.
-                if crate::warp::is_enabled()
-                    && crate::warp::is_force_all()
+                // WARP only carries TCP. For apps forced through WARP (and legacy
+                // force-all) drop non-DNS UDP so apps fall back to TCP instead of
+                // silently bypassing WARP over UDP.
+                let force_warp = _request.force_warp && crate::warp::is_enabled();
+                if ((crate::warp::is_enabled() && crate::warp::is_force_all()) || force_warp)
                     && !internal_dns
                     && port != INTERNAL_DNS_PORT
                 {
@@ -2220,7 +2221,8 @@ pub async fn serve_connection_with_strategy_count(
             std::net::IpAddr::V4(ip) => Some(ip),
             std::net::IpAddr::V6(_) => None,
         });
-        let strict_warp = crate::warp::is_strict_forced_host(&warp_route_host);
+        let force_warp = request.force_warp && crate::warp::is_enabled();
+        let strict_warp = force_warp || crate::warp::is_strict_forced_host(&warp_route_host);
         if crate::warp::is_enabled() && strict_warp {
             match crate::warp::connect_host_with_target(&warp_route_host, requested_ip, port).await {
                 Ok(stream) => {
@@ -2297,7 +2299,8 @@ pub async fn serve_connection_with_strategy_count(
             .await;
     }
 
-    let mut strict_warp_host = crate::warp::is_strict_forced_host(&host);
+    let force_warp = request.force_warp && crate::warp::is_enabled();
+    let mut strict_warp_host = force_warp || crate::warp::is_strict_forced_host(&host);
     if !strict_warp_host && crate::warp::is_enabled() {
         if let Ok(ip) = host.parse::<std::net::Ipv4Addr>() {
             if crate::warp::force_domain_for_ip(ip).await.is_some() {

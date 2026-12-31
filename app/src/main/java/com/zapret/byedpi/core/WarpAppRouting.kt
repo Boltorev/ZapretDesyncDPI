@@ -14,8 +14,8 @@ import java.util.concurrent.atomic.AtomicBoolean
  * hev-socks5-tunnel вызывает [isWarpConnection] для каждой новой TCP/UDP
  * сессии. По 5-tuple из TUN-пакета через ConnectivityManager определяем UID
  * приложения и проверяем, отмечено ли оно для WARP. Отмеченные приложения
- * получают внутреннюю метку SOCKS5; движок сначала пробует обычный обход
- * DPI и использует WARP только при его сбое.
+ * получают внутреннюю метку SOCKS5 → движок пускает их строго через WARP;
+ * остальные приложения идут обычным путём (обход DPI / WARP-фолбэк).
  */
 object WarpAppRouting {
     private const val TAG = "WarpAppRoute"

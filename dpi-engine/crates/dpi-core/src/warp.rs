@@ -674,7 +674,17 @@ impl MasqueService {
             std_socket,
             Arc::new(quinn::TokioRuntime),
         )?;
-        let client_config = quinn::ClientConfig::new(Arc::new(quic_crypto));
+        // Cloudflare closes an idle MASQUE QUIC connection after ~30 seconds,
+        // which kills long-lived proxied TCP streams (for example a Twitter
+        // connection that goes quiet between refreshes). Send QUIC PINGs so
+        // the shared WARP tunnel stays alive while streams are open.
+        let mut transport = quinn::TransportConfig::default();
+        transport.keep_alive_interval(Some(Duration::from_secs(10)));
+        if let Ok(idle) = quinn::IdleTimeout::try_from(Duration::from_secs(90)) {
+            transport.max_idle_timeout(Some(idle));
+        }
+        let mut client_config = quinn::ClientConfig::new(Arc::new(quic_crypto));
+        client_config.transport_config(Arc::new(transport));
         let connecting = ep
             .connect_with(client_config, endpoint, &self.cfg.sni)
             .map_err(|e| {
@@ -766,7 +776,7 @@ impl MasqueService {
         wlog("HTTP/3 ready");
         tokio::spawn(async move {
             let error = futures::future::poll_fn(|cx| driver.poll_close(cx)).await;
-            tracing::debug!(?error, "WARP HTTP/3 connection closed");
+            wlog(&format!("WARP HTTP/3 connection closed: {error:?}"));
         });
         let client = Arc::new(H3Client {
             send,
