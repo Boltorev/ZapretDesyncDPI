@@ -1,0 +1,37 @@
+Flowseal/tg-ws-proxy v1.12.0 — local patch for ZapretDesyncDPI Windows build
+===========================================================================
+
+File patched: proxy/bridge.py
+
+Problem:
+  `do_fallback` only tried HTTP/2 media multiplexing when `cf_prefers_tls()`
+  returned true. That helper compares successful CF TLS vs plain-HTTP
+  connections. After the first CF WebSocket TLS timeout, `connect_cf_domains`
+  retries another domain over plain HTTP, and that success makes
+  `no_tls > tls`, permanently disabling the H2 media path for the rest of the
+  proxy session (stats `h2=0`, all media/stickers fall back to per-connection
+  CF WebSocket).
+
+Fix:
+  Use H2 media whenever TLS is not disabled (`not proxy_config.disable_secure`).
+  The H2 pool already has its own preflight, per-host cooldown and fallback to
+  regular CF WebSocket / TCP.
+
+Diff:
+--- a/proxy/bridge.py
++++ b/proxy/bridge.py
+@@ -162,7 +162,7 @@
+             if ok:
+                 return True
+         elif method == 'cf':
+-            if is_media and h2_pool is not None and proto_tag is not None and cf_prefers_tls():
++            if is_media and h2_pool is not None and proto_tag is not None and not proxy_config.disable_secure:
+                 with client_setup(reader, writer):
+                     channel = await h2_pool.open(dc, label)
+                 if channel is not None:
+
+Build:
+  Source: https://github.com/Flowseal/tg-ws-proxy/releases/tag/v1.12.0
+  The patched Windows executable in `desktop/runtime/windows-x64/TgWsProxy.exe`
+  was built with PyInstaller from `packaging/windows.spec` after applying this
+  patch. It is based on the MIT-licensed Flowseal/tg-ws-proxy v1.12.0 source.

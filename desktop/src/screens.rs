@@ -38,21 +38,21 @@ fn phase_gradient(phase: Phase) -> (Color32, Color32) {
 
 fn phase_label(phase: Phase) -> &'static str {
     match phase {
-        Phase::Stopped => "ВЫКЛЮЧЕНО",
-        Phase::Starting => "ЗАПУСК…",
-        Phase::Running => "РАБОТАЕТ",
-        Phase::Stopping => "ОСТАНОВКА…",
-        Phase::Error => "ОШИБКА",
+        Phase::Stopped => crate::i18n::t("ВЫКЛЮЧЕНО"),
+        Phase::Starting => crate::i18n::t("ЗАПУСК…"),
+        Phase::Running => crate::i18n::t("РАБОТАЕТ"),
+        Phase::Stopping => crate::i18n::t("ОСТАНОВКА…"),
+        Phase::Error => crate::i18n::t("ОШИБКА"),
     }
 }
 
 fn phase_vpn_value(phase: Phase) -> &'static str {
     match phase {
-        Phase::Stopped => "Остановлен",
-        Phase::Starting => "Запуск…",
-        Phase::Running => "Работает",
-        Phase::Stopping => "Остановка…",
-        Phase::Error => "Ошибка",
+        Phase::Stopped => crate::i18n::t("Остановлен"),
+        Phase::Starting => crate::i18n::t("Запуск…"),
+        Phase::Running => crate::i18n::t("Работает"),
+        Phase::Stopping => crate::i18n::t("Остановка…"),
+        Phase::Error => crate::i18n::t("Ошибка"),
     }
 }
 
@@ -61,17 +61,17 @@ fn phase_hint(phase: Phase, status: &Status) -> String {
         return status.message.clone();
     }
     match phase {
-        Phase::Stopped => "Нажмите, чтобы включить VPN".to_string(),
-        Phase::Starting => "Проверяем стратегии и создаём туннель…".to_string(),
+        Phase::Stopped => crate::i18n::t("Нажмите, чтобы включить VPN").to_string(),
+        Phase::Starting => crate::i18n::t("Проверяем стратегии и создаём туннель…").to_string(),
         Phase::Running => {
             if status.mode_tun {
-                "VPN активен · трафик идёт через RustRoute".to_string()
+                crate::i18n::t("VPN активен · трафик идёт через RustRoute").to_string()
             } else {
-                "SOCKS5-прокси активен · трафик идёт через RustRoute".to_string()
+                crate::i18n::t("SOCKS5-прокси активен · трафик идёт через RustRoute").to_string()
             }
         }
-        Phase::Stopping => "Закрываем туннель…".to_string(),
-        Phase::Error => "Не удалось запустить VPN. Подробности в журнале.".to_string(),
+        Phase::Stopping => crate::i18n::t("Закрываем туннель…").to_string(),
+        Phase::Error => crate::i18n::t("Не удалось запустить VPN. Подробности в журнале.").to_string(),
     }
 }
 
@@ -181,49 +181,48 @@ fn wrap_content_button(
 fn diagnostics_text(app: &App, status: &Status) -> String {
     let time = Local::now().format("%H:%M");
     let net = if app.net.online {
-        if app.net.dns_ok { "интернет: есть · DNS: OK" } else { "интернет: есть · DNS: проблема" }
+        if app.net.dns_ok { crate::i18n::t("интернет: есть · DNS: OK") } else { crate::i18n::t("интернет: есть · DNS: проблема") }
     } else {
-        "интернет: нет"
+        crate::i18n::t("интернет: нет")
     };
     let vpn_phase = phase_label(status.phase);
     let tun = if status.tun_name.is_empty() { "—" } else { &status.tun_name };
     let tg = match app.telegram.phase {
-        TelegramPhase::Running => "работает",
-        TelegramPhase::Starting => "запускается",
-        TelegramPhase::Error => "ошибка",
-        TelegramPhase::Stopped => "остановлен",
+        TelegramPhase::Running => crate::i18n::t("работает"),
+        TelegramPhase::Starting => crate::i18n::t("запускается"),
+        TelegramPhase::Error => crate::i18n::t("ошибка"),
+        TelegramPhase::Stopped => crate::i18n::t("остановлен"),
     };
     let mut text = String::new();
-    text.push_str("Проверка ZapretDesyncDPI\n");
-    text.push_str(&format!("Время: {}\n", Local::now().format("%d.%m.%Y %H:%M")));
-    text.push_str(&format!("Версия: {APP_VERSION}\n\n"));
-    text.push_str("СЕТЬ\n");
+    text.push_str(crate::i18n::t("Проверка ZapretDesyncDPI\n"));
+    text.push_str(&crate::trf!("Время: {}\n", "Time: {}\n", "时间：{}\n", Local::now().format("%d.%m.%Y %H:%M")));
+    text.push_str(&crate::trf!("Версия: {APP_VERSION}\n\n", "Version: {APP_VERSION}\n\n", "版本：{APP_VERSION}\n\n"));
+    text.push_str(crate::i18n::t("СЕТЬ\n"));
     text.push_str(&format!("  {net}\n\n"));
     text.push_str("VPN\n");
-    text.push_str(&format!("  Состояние: {vpn_phase}\n"));
-    text.push_str(&format!("  Пресет: {}\n", status.preset));
-    text.push_str(&format!("  Движок: {}\n", status.engine_label));
+    text.push_str(&crate::trf!("  Состояние: {vpn_phase}\n", "  Status: {vpn_phase}\n", "  状态：{vpn_phase}\n"));
+    text.push_str(&crate::trf!("  Пресет: {}\n", "  Preset: {}\n", "  预设：{}\n", status.preset));
+    text.push_str(&crate::trf!("  Движок: {}\n", "  Engine: {}\n", "  引擎：{}\n", status.engine_label));
     text.push_str(&format!("  TUN: {tun}\n\n"));
     text.push_str("WARP\n");
     if app.settings.warp_enabled && crate::warp::has_config(&app.settings) {
-        text.push_str(&format!(
-            "  Состояние: включён ({})\n",
+        text.push_str(&crate::trf!("  Состояние: включён ({})\n", "  Status: enabled ({})\n", "  状态：已启用（{}）\n",
             app.settings.warp_endpoint.trim()
         ));
-        text.push_str(&format!("  Статистика: {}\n\n", dpi_core::warp::stats()));
+        text.push_str(&crate::trf!("  Статистика: {}\n\n", "  Statistics: {}\n\n", "  统计：{}\n\n", dpi_core::warp::stats()));
     } else if app.settings.warp_enabled {
-        text.push_str("  Состояние: включён, но регистрация не завершена\n\n");
+        text.push_str(crate::i18n::t("  Состояние: включён, но регистрация не завершена\n\n"));
     } else {
-        text.push_str("  Состояние: выключен\n\n");
+        text.push_str(crate::i18n::t("  Состояние: выключен\n\n"));
     }
-    text.push_str("TELEGRAM WS-ПРОКСИ\n");
-    text.push_str(&format!("  Состояние: {tg}\n"));
-    text.push_str(&format!("  Порт: {}\n", app.telegram.port));
-    text.push_str(&format!("  Канал: {}\n", app.telegram.channel.clone().unwrap_or_else(|| "—".to_string())));
+    text.push_str(crate::i18n::t("TELEGRAM WS-ПРОКСИ\n"));
+    text.push_str(&crate::trf!("  Состояние: {tg}\n", "  Status: {tg}\n", "  状态：{tg}\n"));
+    text.push_str(&crate::trf!("  Порт: {}\n", "  Port: {}\n", "  端口：{}\n", app.telegram.port));
+    text.push_str(&crate::trf!("  Канал: {}\n", "  Channel: {}\n", "  通道：{}\n", app.telegram.channel.clone().unwrap_or_else(|| "—".to_string())));
     if let Some(err) = &app.telegram.error {
-        text.push_str(&format!("  Ошибка: {err}\n"));
+        text.push_str(&crate::trf!("  Ошибка: {err}\n", "  Error: {err}\n", "  错误：{err}\n"));
     }
-    text.push_str(&format!("\nОбновлено в {time}"));
+    text.push_str(&crate::trf!("\nОбновлено в {time}", "\nUpdated at {time}", "\n更新于 {time}"));
     text
 }
 
@@ -291,10 +290,10 @@ impl App {
             );
         }
         let items = [
-            (Screen::Home, "Главная", NavIcon::Home),
+            (Screen::Home, crate::i18n::t("Главная"), NavIcon::Home),
             (Screen::Telegram, "Telegram", NavIcon::Telegram),
-            (Screen::Settings, "Настройки", NavIcon::Settings),
-            (Screen::Logs, "Логи", NavIcon::Logs),
+            (Screen::Settings, crate::i18n::t("Настройки"), NavIcon::Settings),
+            (Screen::Logs, crate::i18n::t("Логи"), NavIcon::Logs),
         ];
         let cell_w = rect.width() / items.len() as f32;
         let painter = ui.painter().clone();
@@ -383,8 +382,7 @@ impl App {
                         w::text_in(
                             ui,
                             subtitle_rect,
-                            &format!(
-                                "Обход DPI на {} · движок RustRoute",
+                            &crate::trf!("Обход DPI на {} · движок RustRoute", "DPI bypass on {} · RustRoute engine", "在 {} 上的 DPI 绕过 · RustRoute 引擎",
                                 platform::platform_name()
                             ),
                             theme::regular(14.0),
@@ -398,7 +396,7 @@ impl App {
                         w::text_in(
                             ui,
                             version_rect,
-                            &format!("Версия {APP_VERSION}"),
+                            &crate::trf!("Версия {APP_VERSION}", "Version {APP_VERSION}", "版本 {APP_VERSION}"),
                             theme::regular(13.0),
                             theme::text_secondary(),
                             HAlign::Left,
@@ -416,12 +414,11 @@ impl App {
                         if let Some(conflict) = self.conflict.clone() {
                             ui.add_space(10.0);
                             w::card_bordered(20, 16, theme::state_busy()).show(ui, |ui| {
-                                w::section_label(ui, "СТОРОННИЙ VPN");
+                                w::section_label(ui, crate::i18n::t("СТОРОННИЙ VPN"));
                                 ui.add_space(6.0);
                                 w::paragraph(
                                     ui,
-                                    &format!(
-                                        "Обнаружен другой обход DPI: {conflict}. Пока он работает, обход и Telegram-прокси могут не работать. Отключите его и попробуйте снова."
+                                    &crate::trf!("Обнаружен другой обход DPI: {conflict}. Пока он работает, обход и Telegram-прокси могут не работать. Отключите его и попробуйте снова.", "Another DPI bypass was detected: {conflict}. While it is running, bypass and the Telegram proxy may not work. Disable it and try again.", "检测到另一个 DPI 绕过工具：{conflict}。在其运行期间，绕过和 Telegram 代理可能无法工作。请将其关闭后重试。"
                                     ),
                                     theme::regular(13.0),
                                     theme::text_secondary(),
@@ -430,7 +427,7 @@ impl App {
                                 if wrap_content_button(
                                     ui,
                                     "btn_conflict_refresh",
-                                    "Проверить снова",
+                                    crate::i18n::t("Проверить снова"),
                                     ButtonKind::Tonal,
                                     36.0,
                                     18,
@@ -442,7 +439,7 @@ impl App {
                                     self.log(
                                         LogLevel::Info,
                                         "MainActivity",
-                                        "Проверка конфликтов окружения обновлена",
+                                        crate::i18n::t("Проверка конфликтов окружения обновлена"),
                                     );
                                 }
                             });
@@ -515,27 +512,27 @@ impl App {
                         // Карточка «Состояние».
                         ui.add_space(26.0);
                         w::card_frame(20, 18).show(ui, |ui| {
-                            w::section_label(ui, "СОСТОЯНИЕ");
+                            w::section_label(ui, crate::i18n::t("СОСТОЯНИЕ"));
                             kv_row(ui, "VPN", phase_vpn_value(status.phase), 11.0);
                             let tun_value = if status.tun_name.is_empty() {
                                 "—"
                             } else {
                                 status.tun_name.as_str()
                             };
-                            kv_row(ui, "TUN-интерфейс", tun_value, 6.0);
+                            kv_row(ui, crate::i18n::t("TUN-интерфейс"), tun_value, 6.0);
                             let engine_value = if status.engine_label.is_empty() {
                                 "—"
                             } else {
                                 status.engine_label.as_str()
                             };
-                            kv_row(ui, "Движок", engine_value, 6.0);
+                            kv_row(ui, crate::i18n::t("Движок"), engine_value, 6.0);
                             let socks_value = if status.phase == Phase::Running {
                                 format!("127.0.0.1:{}", status.port)
                             } else {
                                 "—".to_string()
                             };
                             kv_row(ui, "SOCKS5", &socks_value, 6.0);
-                            kv_row(ui, "Пресет", &self.preset_display(), 6.0);
+                            kv_row(ui, crate::i18n::t("Пресет"), &self.preset_display(), 6.0);
 
                             // Кнопки «Изменить» / «Сбросить» справа.
                             let btn_h = 36.0;
@@ -543,8 +540,8 @@ impl App {
                                 Vec2::new(ui.available_width(), btn_h),
                                 Sense::hover(),
                             );
-                            let reset_text = "Сбросить";
-                            let change_text = "Изменить";
+                            let reset_text = crate::i18n::t("Сбросить");
+                            let change_text = crate::i18n::t("Изменить");
                             let reset_w = inline_text_button_width(ui, reset_text, 14.0);
                             let change_w = inline_text_button_width(ui, change_text, 14.0);
                             let reset_rect = Rect::from_min_size(
@@ -576,9 +573,9 @@ impl App {
                                 self.reset_preset();
                             }
 
-                            kv_row(ui, "Ротаций", "0", 6.0);
-                            kv_row(ui, "В работе", &format_uptime(status.started_at), 6.0);
-                            kv_row(ui, "Трафик", "—", 6.0);
+                            kv_row(ui, crate::i18n::t("Ротаций"), "0", 6.0);
+                            kv_row(ui, crate::i18n::t("В работе"), &format_uptime(status.started_at), 6.0);
+                            kv_row(ui, crate::i18n::t("Трафик"), "—", 6.0);
                         });
 
                         // Карточка журнала (превью 6 строк).
@@ -597,13 +594,13 @@ impl App {
                             w::text_in(
                                 ui,
                                 label_rect,
-                                "ЖУРНАЛ",
+                                crate::i18n::t("ЖУРНАЛ"),
                                 theme::medium(11.0),
                                 theme::text_secondary(),
                                 HAlign::Left,
                             );
-                            let clear_w = inline_text_button_width(ui, "Очистить", 12.0);
-                            let export_w = inline_text_button_width(ui, "Скачать", 12.0);
+                            let clear_w = inline_text_button_width(ui, crate::i18n::t("Очистить"), 12.0);
+                            let export_w = inline_text_button_width(ui, crate::i18n::t("Скачать"), 12.0);
                             let clear_rect = Rect::from_min_size(
                                 Pos2::new(head_rect.right() - clear_w, head_rect.top()),
                                 Vec2::new(clear_w, head_h),
@@ -616,7 +613,7 @@ impl App {
                                 ui,
                                 export_rect,
                                 "btn_home_export_log",
-                                "Скачать",
+                                crate::i18n::t("Скачать"),
                                 12.0,
                                 true,
                             ) {
@@ -626,7 +623,7 @@ impl App {
                                 ui,
                                 clear_rect,
                                 "btn_home_clear_log",
-                                "Очистить",
+                                crate::i18n::t("Очистить"),
                                 12.0,
                                 true,
                             ) {
@@ -645,7 +642,7 @@ impl App {
                                 .map(LogEntry::to_display_line)
                                 .collect();
                             let text = if visible.is_empty() {
-                                "Пока нет событий".to_string()
+                                crate::i18n::t("Пока нет событий").to_string()
                             } else {
                                 visible.join("\n")
                             };
@@ -684,11 +681,11 @@ impl App {
     fn render_personalization_card(&mut self, ui: &mut Ui) {
         let ctx = ui.ctx().clone();
         w::card_frame(18, 16).show(ui, |ui| {
-            w::section_label(ui, "ПЕРСОНАЛИЗАЦИЯ");
+            w::section_label(ui, crate::i18n::t("ПЕРСОНАЛИЗАЦИЯ"));
             ui.add_space(6.0);
             w::paragraph(
                 ui,
-                "Выберите тему оформления. Она сразу применится ко всем экранам.",
+                crate::i18n::t("Выберите тему оформления. Она сразу применится ко всем экранам."),
                 theme::regular(13.0),
                 theme::text_secondary(),
             );
@@ -704,14 +701,14 @@ impl App {
                 let w = ui.available_width();
                 let text_w = (w - 94.0).max(72.0);
                 let title_job = egui::text::LayoutJob::simple(
-                    th.title.to_owned(),
+                    crate::i18n::t(th.title).to_owned(),
                     theme::bold(14.0),
                     theme::text_primary(),
                     text_w,
                 );
                 let title_galley = ui.fonts(|f| f.layout_job(title_job));
                 let desc_job = egui::text::LayoutJob::simple(
-                    th.description.to_owned(),
+                    crate::i18n::t(th.description).to_owned(),
                     theme::regular(11.0),
                     theme::text_secondary(),
                     text_w,
@@ -799,15 +796,15 @@ impl App {
                     self.theme_pick_day = None;
                     self.save_settings_silent();
                     self.apply_theme_now(&ctx);
-                    self.toast("Тема расписания сохранена");
+                    self.toast(crate::i18n::t("Тема расписания сохранена"));
                 } else {
                     self.switch_theme_to(&id, &ctx);
-                    self.toast(format!("Тема: {}", theme::theme_title(&id)));
+                    self.toast(crate::trf!("Тема: {}", "Theme: {}", "主题：{}", theme::theme_title(&id)));
                 }
             }
             ui.add_space(8.0);
             let mut sched = self.settings.theme_schedule;
-            if w::switch_row(ui, "sw_theme_schedule", "Авто день/ночь", &mut sched) {
+            if w::switch_row(ui, "sw_theme_schedule", crate::i18n::t("Авто день/ночь"), &mut sched) {
                 self.settings.theme_schedule = sched;
                 self.theme_pick_day = None;
                 self.save_settings_silent();
@@ -816,9 +813,9 @@ impl App {
             let day_t = theme::theme_title(&self.settings.theme_day);
             let night_t = theme::theme_title(&self.settings.theme_night);
             let hint = match self.theme_pick_day {
-                Some(true) => "Нажмите на тему в списке выше — она станет дневной".to_string(),
-                Some(false) => "Нажмите на тему в списке выше — она станет ночной".to_string(),
-                None => format!("Днём: {day_t} · Ночью: {night_t}"),
+                Some(true) => crate::i18n::t("Нажмите на тему в списке выше — она станет дневной").to_string(),
+                Some(false) => crate::i18n::t("Нажмите на тему в списке выше — она станет ночной").to_string(),
+                None => crate::trf!("Днём: {day_t} · Ночью: {night_t}", "Day: {day_t} · Night: {night_t}", "日间：{day_t} · 夜间：{night_t}"),
             };
             w::paragraph(ui, &hint, theme::regular(12.0), theme::text_secondary());
             ui.add_space(6.0);
@@ -833,14 +830,14 @@ impl App {
                 Vec2::new(half, row_rect.height()),
             );
             let day_label = if self.theme_pick_day == Some(true) {
-                "День: выберите тему…".to_string()
+                crate::i18n::t("День: выберите тему…").to_string()
             } else {
-                format!("День: {day_t}")
+                crate::trf!("День: {day_t}", "Day: {day_t}", "日间：{day_t}")
             };
             let night_label = if self.theme_pick_day == Some(false) {
-                "Ночь: выберите тему…".to_string()
+                crate::i18n::t("Ночь: выберите тему…").to_string()
             } else {
-                format!("Ночь: {night_t}")
+                crate::trf!("Ночь: {night_t}", "Night: {night_t}", "夜间：{night_t}")
             };
             if w::button_in_rect(
                 ui,
@@ -896,12 +893,12 @@ impl App {
                         bottom: 24,
                     })
                     .show(ui, |ui| {
-                        screen_title(ui, "Настройки", Some("Домены и сеть"), 13.0, 0.0);
+                        screen_title(ui, crate::i18n::t("Настройки"), Some(crate::i18n::t("Домены и сеть")), 13.0, 0.0);
                         ui.add_space(12.0);
                         let (search_rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 42.0), Sense::hover());
                         ui.painter().rect_filled(search_rect, CornerRadius::same(4), theme::card());
                         ui.put(search_rect.shrink2(Vec2::new(0.0, 2.0)), TextEdit::singleline(&mut self.settings_search)
-                            .frame(false).hint_text("Поиск по настройкам…").font(theme::regular(13.0))
+                            .frame(false).hint_text(crate::i18n::t("Поиск по настройкам…")).font(theme::regular(13.0))
                             .text_color(theme::text_primary()).hint_text_font(theme::regular(13.0))
                             .margin(Margin::symmetric(10, 8)).desired_width(search_rect.width()));
                         let q = self.settings_search.trim().to_lowercase();
@@ -910,20 +907,20 @@ impl App {
 
                         // Персонализация
                         ui.add_space(16.0);
-                        if show("персонализация тема темы день ночь amoled оформление", &q) { shown_any = true; self.render_personalization_card(ui); }
+                        if show(crate::i18n::t("персонализация тема темы день ночь amoled оформление"), &q) { shown_any = true; self.render_personalization_card(ui); }
 
                         // Домены
                         ui.add_space(14.0);
-if show("домены список whitelist blacklist", &q) { shown_any = true;
+if show(crate::i18n::t("домены список whitelist blacklist"), &q) { shown_any = true;
                         w::card_frame(18, 16).show(ui, |ui| {
-                            w::section_label(ui, "СПИСКИ ДОМЕНОВ");
-                            if w::text_row_button(ui, "btn_domains", "Домены", 44.0, true).clicked() {
+                            w::section_label(ui, crate::i18n::t("СПИСКИ ДОМЕНОВ"));
+                            if w::text_row_button(ui, "btn_domains", crate::i18n::t("Домены"), 44.0, true).clicked() {
                                 self.open_domains();
                             }
                             ui.add_space(4.0);
                             w::paragraph(
                                 ui,
-                                "Фильтрация по приложениям на Windows, macOS и Linux не используется: обход применяется только к доменам из белого списка. Выбор приложений есть в Android-версии.",
+                                crate::i18n::t("Фильтрация по приложениям на Windows, macOS и Linux не используется: обход применяется только к доменам из белого списка. Выбор приложений есть в Android-версии."),
                                 theme::regular(12.0),
                                 theme::text_secondary(),
                             );
@@ -932,21 +929,21 @@ if show("домены список whitelist blacklist", &q) { shown_any = true;
 
                         // Язык
                         ui.add_space(14.0);
-if show("язык language русский english", &q) { shown_any = true;
+if show(crate::i18n::t("язык language русский english"), &q) { shown_any = true;
                         w::card_frame(18, 16).show(ui, |ui| {
-                            w::section_label(ui, "ЯЗЫК");
+                            w::section_label(ui, crate::i18n::t("ЯЗЫК"));
                             ui.add_space(6.0);
                             w::paragraph(
                                 ui,
-                                "По умолчанию — язык системы. Можно выбрать принудительно.",
+                                crate::i18n::t("По умолчанию — язык системы. Можно выбрать принудительно."),
                                 theme::regular(13.0),
                                 theme::text_secondary(),
                             );
                             ui.add_space(8.0);
                             let mut selected = Some(self.lang_draft.clone());
                             let choices = [
-                                ("system", "Как в системе"),
-                                ("ru", "Русский"),
+                                ("system", crate::i18n::t("Как в системе")),
+                                ("ru", crate::i18n::t("Русский")),
                                 ("en", "English"),
                                 ("zh", "中文"),
                             ];
@@ -958,7 +955,7 @@ if show("язык language русский english", &q) { shown_any = true;
                             if wrap_content_button(
                                 ui,
                                 "btn_lang_save",
-                                "Сохранить язык",
+                                crate::i18n::t("Сохранить язык"),
                                 ButtonKind::Tonal,
                                 36.0,
                                 18,
@@ -967,24 +964,26 @@ if show("язык language русский english", &q) { shown_any = true;
                             .clicked()
                             {
                                 self.settings.language = self.lang_draft.clone();
+                                crate::i18n::set_language(&self.settings.language);
                                 self.save_settings_silent();
-                                self.log(LogLevel::Info, "Settings", "Язык сохранён");
-                                self.toast("Язык сохранён");
+                                self.log(LogLevel::Info, "Settings", crate::i18n::t("Язык сохранён"));
+                                self.toast(crate::i18n::t("Язык сохранён"));
+                                ui.ctx().request_repaint();
                             }
                         });
                         }
 
                         // Сеть
                         ui.add_space(14.0);
-if show("сеть vpn tun прокси hev warp cloudflare фолбэк экспериментальный", &q) { shown_any = true;
+if show(crate::i18n::t("сеть vpn tun прокси hev warp cloudflare фолбэк экспериментальный"), &q) { shown_any = true;
                         w::card_frame(18, 16).show(ui, |ui| {
-                            w::section_label(ui, "СЕТЬ");
+                            w::section_label(ui, crate::i18n::t("СЕТЬ"));
                             ui.add_space(12.0);
                             let mut tun = self.settings.tun_enabled;
                             if w::switch_row(
                                 ui,
                                 "sw_tun_mode",
-                                "VPN-режим (TUN через hev-socks5-tunnel)",
+                                crate::i18n::t("VPN-режим (TUN через hev-socks5-tunnel)"),
                                 &mut tun,
                             ) {
                                 self.settings.tun_enabled = tun;
@@ -992,32 +991,31 @@ if show("сеть vpn tun прокси hev warp cloudflare фолбэк эксп
                                 self.log(
                                     LogLevel::Info,
                                     "Settings",
-                                    format!(
-                                        "VPN-режим (TUN): {}",
-                                        if tun { "включён" } else { "выключен" }
+                                    crate::trf!("VPN-режим (TUN): {}", "VPN mode (TUN): {}", "VPN 模式（TUN）：{}",
+                                        if tun { crate::i18n::t("включён") } else { crate::i18n::t("выключен") }
                                     ),
                                 );
                                 self.toast(if tun {
-                                    "VPN-режим включён. Для TUN нужны права администратора."
+                                    crate::i18n::t("VPN-режим включён. Для TUN нужны права администратора.")
                                 } else {
-                                    "VPN-режим выключен: доступен SOCKS5-прокси 127.0.0.1:1080"
+                                    crate::i18n::t("VPN-режим выключен: доступен SOCKS5-прокси 127.0.0.1:1080")
                                 });
                             }
                             ui.add_space(4.0);
                             w::paragraph(
                                 ui,
-                                "Весь трафик системы через hev-socks5-tunnel. На Windows требуются права администратора, на macOS и Linux — запуск через sudo. Если выключено — поднимается только локальный SOCKS5-прокси на 127.0.0.1.",
+                                crate::i18n::t("Весь трафик системы через hev-socks5-tunnel. На Windows требуются права администратора, на macOS и Linux — запуск через sudo. Если выключено — поднимается только локальный SOCKS5-прокси на 127.0.0.1."),
                                 theme::regular(13.0),
                                 theme::text_secondary(),
                             );
                             ui.add_space(14.0);
-                            w::section_label(ui, "WARP-ФОЛБЭК");
+                            w::section_label(ui, crate::i18n::t("WARP-ФОЛБЭК"));
                             ui.add_space(8.0);
                             let mut warp_on = self.settings.warp_enabled;
                             if w::switch_row(
                                 ui,
                                 "sw_warp",
-                                "Экспериментальный WARP-фолбэк (Cloudflare)",
+                                crate::i18n::t("Экспериментальный WARP-фолбэк (Cloudflare)"),
                                 &mut warp_on,
                             ) && !self.warp_registering
                             {
@@ -1026,20 +1024,19 @@ if show("сеть vpn tun прокси hev warp cloudflare фолбэк эксп
                             ui.add_space(4.0);
                             w::paragraph(
                                 ui,
-                                "Экспериментальная функция, по умолчанию выключена. Если сайт не открывается напрямую и обычный обход DPI не помог, подключение к нему пойдёт через Cloudflare WARP (MASQUE/HTTP/3). Ключи создаются на устройстве, регистрация выполняется напрямую в Cloudflare — без сторонних генераторов и посредников. Работает только для TCP-подключений; при блокировке QUIC/UDP в сети функция может не работать. Приватный ключ не попадает в резервную копию.",
+                                crate::i18n::t("Экспериментальная функция, по умолчанию выключена. Если сайт не открывается напрямую и обычный обход DPI не помог, подключение к нему пойдёт через Cloudflare WARP (MASQUE/HTTP/3). Ключи создаются на устройстве, регистрация выполняется напрямую в Cloudflare — без сторонних генераторов и посредников. Работает только для TCP-подключений; при блокировке QUIC/UDP в сети функция может не работать. Приватный ключ не попадает в резервную копию."),
                                 theme::regular(12.0),
                                 theme::text_secondary(),
                             );
                             ui.add_space(6.0);
                             let warp_status = if self.warp_registering {
-                                "Регистрируем устройство в Cloudflare…".to_string()
+                                crate::i18n::t("Регистрируем устройство в Cloudflare…").to_string()
                             } else if !self.settings.warp_enabled {
-                                "Выключено".to_string()
+                                crate::i18n::t("Выключено").to_string()
                             } else if !crate::warp::has_config(&self.settings) {
-                                "Включено, но регистрация не завершена — выключите и включите снова".to_string()
+                                crate::i18n::t("Включено, но регистрация не завершена — выключите и включите снова").to_string()
                             } else {
-                                format!(
-                                    "Включено • ключи созданы на устройстве ({})",
+                                crate::trf!("Включено • ключи созданы на устройстве ({})", "Enabled • keys generated on device ({})", "已启用 • 密钥已在设备上生成（{}）",
                                     self.settings.warp_endpoint.trim()
                                 )
                             };
@@ -1056,7 +1053,7 @@ if show("сеть vpn tun прокси hev warp cloudflare фолбэк эксп
                             ui.add_space(8.0);
                             w::paragraph(
                                 ui,
-                                "Домены для ручной проверки WARP: трафик к ним идёт строго через WARP. Нажмите кнопку, чтобы открыть список и добавить домены по одному на строку.",
+                                crate::i18n::t("Домены для ручной проверки WARP: трафик к ним идёт строго через WARP. Нажмите кнопку, чтобы открыть список и добавить домены по одному на строку."),
                                 theme::regular(11.0),
                                 theme::text_secondary(),
                             );
@@ -1068,7 +1065,7 @@ if show("сеть vpn tun прокси hev warp cloudflare фолбэк эксп
                             if wrap_content_button(
                                 ui,
                                 "btn_warp_domains",
-                                &format!("Домены для WARP ({warp_domain_count})"),
+                                &crate::trf!("Домены для WARP ({warp_domain_count})", "WARP domains ({warp_domain_count})", "WARP 域名（{warp_domain_count}）"),
                                 ButtonKind::Tonal,
                                 36.0,
                                 18,
@@ -1083,13 +1080,13 @@ if show("сеть vpn tun прокси hev warp cloudflare фолбэк эксп
 
                         // Автозапуск
                         ui.add_space(14.0);
-if show("автозапуск загрузка autostart", &q) { shown_any = true;
+if show(crate::i18n::t("автозапуск загрузка autostart"), &q) { shown_any = true;
                         w::card_frame(18, 16).show(ui, |ui| {
-                            w::section_label(ui, "АВТОЗАПУСК");
+                            w::section_label(ui, crate::i18n::t("АВТОЗАПУСК"));
                             ui.add_space(6.0);
                             w::paragraph(
                                 ui,
-                                "Что включать при входе в систему. По умолчанию ничего — включите только то, что нужно вам.",
+                                crate::i18n::t("Что включать при входе в систему. По умолчанию ничего — включите только то, что нужно вам."),
                                 theme::regular(13.0),
                                 theme::text_secondary(),
                             );
@@ -1098,7 +1095,7 @@ if show("автозапуск загрузка autostart", &q) { shown_any = tru
                             if w::switch_row(
                                 ui,
                                 "sw_autostart_vpn",
-                                "Обход (VPN) при загрузке",
+                                crate::i18n::t("Обход (VPN) при загрузке"),
                                 &mut vpn,
                             ) {
                                 self.settings.autostart_vpn = vpn;
@@ -1106,9 +1103,8 @@ if show("автозапуск загрузка autostart", &q) { shown_any = tru
                                 self.log(
                                     LogLevel::Info,
                                     "Settings",
-                                    format!(
-                                        "Автозапуск VPN: {}",
-                                        if vpn { "включён" } else { "выключен" }
+                                    crate::trf!("Автозапуск VPN: {}", "VPN autostart: {}", "VPN 自动启动：{}",
+                                        if vpn { crate::i18n::t("включён") } else { crate::i18n::t("выключен") }
                                     ),
                                 );
                             }
@@ -1117,7 +1113,7 @@ if show("автозапуск загрузка autostart", &q) { shown_any = tru
                             if w::switch_row(
                                 ui,
                                 "sw_autostart_proxy",
-                                "Telegram-прокси при загрузке",
+                                crate::i18n::t("Telegram-прокси при загрузке"),
                                 &mut proxy,
                             ) {
                                 self.settings.autostart_proxy = proxy;
@@ -1125,9 +1121,8 @@ if show("автозапуск загрузка autostart", &q) { shown_any = tru
                                 self.log(
                                     LogLevel::Info,
                                     "Settings",
-                                    format!(
-                                        "Автозапуск прокси: {}",
-                                        if proxy { "включён" } else { "выключен" }
+                                    crate::trf!("Автозапуск прокси: {}", "Proxy autostart: {}", "代理自动启动：{}",
+                                        if proxy { crate::i18n::t("включён") } else { crate::i18n::t("выключен") }
                                     ),
                                 );
                             }
@@ -1136,13 +1131,13 @@ if show("автозапуск загрузка autostart", &q) { shown_any = tru
 
                         // Лимит журнала
                         ui.add_space(14.0);
-if show("журнал лимит записи лог log", &q) { shown_any = true;
+if show(crate::i18n::t("журнал лимит записи лог log"), &q) { shown_any = true;
                         w::card_frame(18, 16).show(ui, |ui| {
-                            w::section_label(ui, "ЖУРНАЛ");
+                            w::section_label(ui, crate::i18n::t("ЖУРНАЛ"));
                             ui.add_space(6.0);
                             w::paragraph(
                                 ui,
-                                "Сколько последних записей хранить.",
+                                crate::i18n::t("Сколько последних записей хранить."),
                                 theme::regular(13.0),
                                 theme::text_secondary(),
                             );
@@ -1178,7 +1173,7 @@ if show("журнал лимит записи лог log", &q) { shown_any = tru
                                     self.settings.log_limit = *limit;
                                     self.worker.set_log_limit(*limit);
                                     self.save_settings_silent();
-                                    self.log(LogLevel::Info, "Settings", format!("Лимит журнала: {limit}"));
+                                    self.log(LogLevel::Info, "Settings", crate::trf!("Лимит журнала: {limit}", "Log limit: {limit}", "日志上限：{limit}"));
                                 }
                             }
                         });
@@ -1186,13 +1181,13 @@ if show("журнал лимит записи лог log", &q) { shown_any = tru
 
                         // Резервная копия
                         ui.add_space(14.0);
-if show("резервная копия backup экспорт импорт", &q) { shown_any = true;
+if show(crate::i18n::t("резервная копия backup экспорт импорт"), &q) { shown_any = true;
                         w::card_frame(18, 16).show(ui, |ui| {
-                            w::section_label(ui, "РЕЗЕРВНАЯ КОПИЯ");
+                            w::section_label(ui, crate::i18n::t("РЕЗЕРВНАЯ КОПИЯ"));
                             ui.add_space(6.0);
                             w::paragraph(
                                 ui,
-                                "Пресет, свои домены и настройки Telegram — в один файл. Пригодится при переходе на другое устройство.",
+                                crate::i18n::t("Пресет, свои домены и настройки Telegram — в один файл. Пригодится при переходе на другое устройство."),
                                 theme::regular(13.0),
                                 theme::text_secondary(),
                             );
@@ -1216,7 +1211,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                                 ui,
                                 left_rect,
                                 "btn_backup_export",
-                                "Сохранить в файл",
+                                crate::i18n::t("Сохранить в файл"),
                                 ButtonKind::Tonal,
                                 13.0,
                                 20,
@@ -1231,7 +1226,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                                 ui,
                                 right_rect,
                                 "btn_backup_import",
-                                "Загрузить из файла",
+                                crate::i18n::t("Загрузить из файла"),
                                 ButtonKind::Outlined,
                                 13.0,
                                 20,
@@ -1245,7 +1240,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                         });
                         }
 
-                        if !q.is_empty() && !shown_any { w::paragraph(ui, "Ничего не найдено", theme::regular(14.0), theme::text_secondary()); }
+                        if !q.is_empty() && !shown_any { w::paragraph(ui, crate::i18n::t("Ничего не найдено"), theme::regular(14.0), theme::text_secondary()); }
                         footer(ui);
                     });
             });
@@ -1266,8 +1261,8 @@ if show("резервная копия backup экспорт импорт", &q) 
                     .show(ui, |ui| {
                         screen_title(
                             ui,
-                            "Telegram WS-прокси",
-                            Some("Локальный MTProto → WebSocket. Применяется к Telegram на этом устройстве."),
+                            crate::i18n::t("Telegram WS-прокси"),
+                            Some(crate::i18n::t("Локальный MTProto → WebSocket. Применяется к Telegram на этом устройстве.")),
                             13.0,
                             2.0,
                         );
@@ -1275,22 +1270,21 @@ if show("резервная копия backup экспорт импорт", &q) 
                         // Состояние прокси
                         ui.add_space(16.0);
                         w::card_frame(18, 16).show(ui, |ui| {
-                            w::section_label(ui, "СОСТОЯНИЕ");
+                            w::section_label(ui, crate::i18n::t("СОСТОЯНИЕ"));
                             ui.add_space(6.0);
                             let (status_text, status_color) = match self.telegram.phase {
                                 TelegramPhase::Stopped => {
-                                    ("Остановлен".to_string(), theme::text_secondary())
+                                    (crate::i18n::t("Остановлен").to_string(), theme::text_secondary())
                                 }
                                 TelegramPhase::Starting => {
-                                    ("Запускается…".to_string(), theme::state_busy())
+                                    (crate::i18n::t("Запускается…").to_string(), theme::state_busy())
                                 }
                                 TelegramPhase::Running => (
-                                    format!("Работает на 127.0.0.1:{}", self.telegram.port),
+                                    crate::trf!("Работает на 127.0.0.1:{}", "Running on 127.0.0.1:{}", "运行于 127.0.0.1：{}", self.telegram.port),
                                     theme::active_text(),
                                 ),
                                 TelegramPhase::Error => (
-                                    format!(
-                                        "Ошибка: {}",
+                                    crate::trf!("Ошибка: {}", "Error: {}", "错误：{}",
                                         self.telegram.error.as_deref().unwrap_or("unknown")
                                     ),
                                     theme::state_off(),
@@ -1310,7 +1304,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                                 ui.add_space(4.0);
                                 w::paragraph(
                                     ui,
-                                    &format!("Секрет: {}", self.telegram.secret),
+                                    &crate::trf!("Секрет: {}", "Secret: {}", "密钥：{}", self.telegram.secret),
                                     theme::mono(11.0),
                                     theme::text_secondary(),
                                 );
@@ -1339,15 +1333,15 @@ if show("резервная копия backup экспорт импорт", &q) 
                                     "Telegram",
                                     format!(
                                         "Cloudflare fallback: {}",
-                                        if cf { "включён" } else { "выключен" }
+                                        if cf { crate::i18n::t("включён") } else { crate::i18n::t("выключен") }
                                     ),
                                 );
-                                self.toast("Перезапустите прокси, чтобы применить");
+                                self.toast(crate::i18n::t("Перезапустите прокси, чтобы применить"));
                             }
                             ui.add_space(4.0);
                             w::paragraph(
                                 ui,
-                                "Если пинг высокий, выключите fallback и перезапустите прокси. Если Telegram перестанет подключаться — включите обратно.",
+                                crate::i18n::t("Если пинг высокий, выключите fallback и перезапустите прокси. Если Telegram перестанет подключаться — включите обратно."),
                                 theme::regular(11.0),
                                 theme::text_secondary(),
                             );
@@ -1356,7 +1350,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                                 self.telegram.phase,
                                 TelegramPhase::Running | TelegramPhase::Starting
                             );
-                            let btn_text = if active { "Остановить" } else { "Запустить" };
+                            let btn_text = if active { crate::i18n::t("Остановить") } else { crate::i18n::t("Запустить") };
                             if w::filled_button(
                                 ui,
                                 "btn_tg_start_stop",
@@ -1388,7 +1382,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                                 ui,
                                 left_rect,
                                 "btn_tg_apply",
-                                "Применить в Telegram",
+                                crate::i18n::t("Применить в Telegram"),
                                 ButtonKind::Text,
                                 12.0,
                                 18,
@@ -1400,7 +1394,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                                 if !self.telegram_apply_link() {
                                     if let Some(link) = self.telegram_link() {
                                         ui.ctx().copy_text(link);
-                                        self.toast("Ссылка скопирована");
+                                        self.toast(crate::i18n::t("Ссылка скопирована"));
                                     }
                                 }
                             }
@@ -1408,7 +1402,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                                 ui,
                                 right_rect,
                                 "btn_tg_copy",
-                                "Копировать ссылку",
+                                crate::i18n::t("Копировать ссылку"),
                                 ButtonKind::Text,
                                 12.0,
                                 18,
@@ -1419,20 +1413,20 @@ if show("резервная копия backup экспорт импорт", &q) 
                             {
                                 if let Some(link) = self.telegram_link() {
                                     ui.ctx().copy_text(link);
-                                    self.toast("Ссылка скопирована");
+                                    self.toast(crate::i18n::t("Ссылка скопирована"));
                                     self.log(
                                         LogLevel::Info,
                                         "Telegram",
-                                        "Ссылка на прокси скопирована",
+                                        crate::i18n::t("Ссылка на прокси скопирована"),
                                     );
                                 } else {
-                                    self.toast("Сначала запустите WS-прокси");
+                                    self.toast(crate::i18n::t("Сначала запустите WS-прокси"));
                                 }
                             }
                             ui.add_space(8.0);
                             w::paragraph(
                                 ui,
-                                "Нажмите «Применить в Telegram» и подтвердите прокси. Если Telegram не открылся — скопируйте ссылку и добавьте вручную: Настройки → Данные и память → Прокси.",
+                                crate::i18n::t("Нажмите «Применить в Telegram» и подтвердите прокси. Если Telegram не открылся — скопируйте ссылку и добавьте вручную: Настройки → Данные и память → Прокси."),
                                 theme::regular(12.0),
                                 theme::text_secondary(),
                             );
@@ -1441,11 +1435,11 @@ if show("резервная копия backup экспорт импорт", &q) 
                         // Канал
                         ui.add_space(12.0);
                         w::card_frame(18, 16).show(ui, |ui| {
-                            w::section_label(ui, "КАНАЛ");
+                            w::section_label(ui, crate::i18n::t("КАНАЛ"));
                             ui.add_space(6.0);
                             let channel_text = match &self.telegram.channel {
-                                None => "Сейчас: канал не выбран".to_string(),
-                                Some(ch) => format!("Сейчас: {ch}"),
+                                None => crate::i18n::t("Сейчас: канал не выбран").to_string(),
+                                Some(ch) => crate::trf!("Сейчас: {ch}", "Current: {ch}", "当前：{ch}"),
                             };
                             w::paragraph(
                                 ui,
@@ -1456,7 +1450,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                             ui.add_space(8.0);
                             w::paragraph(
                                 ui,
-                                "Cloudflare fallback работает через HTTPS (TLS 443) с HTTP/2 для медиа. Если TLS недоступен, клиент сам пробует HTTP 80. Ручной выбор канала не нужен.",
+                                crate::i18n::t("Cloudflare fallback работает через HTTPS (TLS 443) с HTTP/2 для медиа. Если TLS недоступен, клиент сам пробует HTTP 80. Ручной выбор канала не нужен."),
                                 theme::regular(11.0),
                                 theme::text_secondary(),
                             );
@@ -1482,13 +1476,13 @@ if show("резервная копия backup экспорт импорт", &q) 
                 // Карточка диагностики (живая сводка)
                 let net_ok = self.net.online && self.net.dns_ok;
                 let status_color = if net_ok { theme::active_text() } else { theme::state_busy() };
-                let diag_title = if net_ok { "Всё работает" } else { "Есть замечания" };
+                let diag_title = if net_ok { crate::i18n::t("Всё работает") } else { crate::i18n::t("Есть замечания") };
                 let now_time = Local::now().format("%H:%M").to_string();
                 let tg_label = match self.telegram.phase {
-                    TelegramPhase::Running => "работает",
-                    TelegramPhase::Starting => "запускается",
-                    TelegramPhase::Error => "ошибка",
-                    TelegramPhase::Stopped => "остановлен",
+                    TelegramPhase::Running => crate::i18n::t("работает"),
+                    TelegramPhase::Starting => crate::i18n::t("запускается"),
+                    TelegramPhase::Error => crate::i18n::t("ошибка"),
+                    TelegramPhase::Stopped => crate::i18n::t("остановлен"),
                 };
                 let mut want_strategy = false;
                 let mut want_copy = false;
@@ -1498,21 +1492,20 @@ if show("резервная копия backup экспорт импорт", &q) 
                         let (dot, _) = ui.allocate_exact_size(Vec2::splat(10.0), Sense::hover());
                         ui.painter().circle_filled(dot.center(), 5.0, status_color);
                         ui.label(
-                            egui::RichText::new("Проверка и диагностика")
+                            egui::RichText::new(crate::i18n::t("Проверка и диагностика"))
                                 .font(theme::bold(14.0))
                                 .color(theme::text_primary()),
                         );
                     });
                     ui.label(
-                        egui::RichText::new(format!("{diag_title} · обновлено в {now_time}"))
+                        egui::RichText::new(crate::trf!("{diag_title} · обновлено в {now_time}", "{diag_title} · updated at {now_time}", "{diag_title} · 更新于 {now_time}"))
                             .font(theme::regular(12.0))
                             .color(status_color),
                     );
                     ui.label(
-                        egui::RichText::new(format!(
-                            "Сеть: {} · DNS: {} · VPN: {} · Telegram: {tg_label}",
-                            if self.net.online { "интернет есть" } else { "интернета нет" },
-                            if self.net.dns_ok { "OK" } else { "проблема" },
+                        egui::RichText::new(crate::trf!("Сеть: {} · DNS: {} · VPN: {} · Telegram: {tg_label}", "Network: {} · DNS: {} · VPN: {} · Telegram: {tg_label}", "网络：{} · DNS：{} · VPN：{} · Telegram：{tg_label}",
+                            if self.net.online { crate::i18n::t("интернет есть") } else { crate::i18n::t("интернета нет") },
+                            if self.net.dns_ok { "OK" } else { crate::i18n::t("проблема") },
                             phase_label(status.phase)
                         ))
                         .font(theme::regular(12.0))
@@ -1521,9 +1514,9 @@ if show("резервная копия backup экспорт импорт", &q) 
                     ui.add_space(6.0);
                     ui.horizontal(|ui| {
                         let strat_text = if self.strategy_running {
-                            "Проверяю…"
+                            crate::i18n::t("Проверяю…")
                         } else {
-                            "Проверить стратегию"
+                            crate::i18n::t("Проверить стратегию")
                         };
                         let enabled = status.phase == Phase::Running
                             && !self.strategy_running
@@ -1534,10 +1527,10 @@ if show("резервная копия backup экспорт импорт", &q) 
                         {
                             want_strategy = true;
                         }
-                        if ui.button("Копировать").clicked() {
+                        if ui.button(crate::i18n::t("Копировать")).clicked() {
                             want_copy = true;
                         }
-                        if ui.button("Подробнее").clicked() {
+                        if ui.button(crate::i18n::t("Подробнее")).clicked() {
                             want_details = true;
                         }
                     });
@@ -1547,11 +1540,11 @@ if show("резервная копия backup экспорт импорт", &q) 
                 } else if want_copy {
                     let text = diagnostics_text(self, status);
                     ui.ctx().copy_text(text);
-                    self.toast("Отчёт скопирован");
+                    self.toast(crate::i18n::t("Отчёт скопирован"));
                 } else if want_details {
                     let text = diagnostics_text(self, status);
                     self.modal = Modal::TextReport {
-                        title: "Проверка и диагностика".to_string(),
+                        title: crate::i18n::t("Проверка и диагностика").to_string(),
                         text,
                     };
                 }
@@ -1573,7 +1566,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                     })
                     .collect();
                 let count_text =
-                    format!("Записей: {} из {}", filtered.len(), status.logs.len());
+                    crate::trf!("Записей: {} из {}", "Entries: {} of {}", "条目：{} / {}", filtered.len(), status.logs.len());
 
                 // Заголовок с кнопкой «Назад».
                 let header_h = 48.0;
@@ -1626,7 +1619,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                 w::text_in(
                     ui,
                     title_rect,
-                    "Журнал",
+                    crate::i18n::t("Журнал"),
                     theme::bold(22.0),
                     theme::text_primary(),
                     HAlign::Left,
@@ -1658,7 +1651,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                     search_field_rect.shrink2(Vec2::new(0.0, 2.0)),
                     TextEdit::singleline(&mut self.log_search)
                         .frame(false)
-                        .hint_text("Поиск по журналу…")
+                        .hint_text(crate::i18n::t("Поиск по журналу…"))
                         .font(theme::regular(13.0))
                         .text_color(theme::text_primary())
                         .hint_text_font(theme::regular(13.0))
@@ -1671,7 +1664,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                     theme::card(),
                 );
                 let level_label = match self.log_filter {
-                    None => "Все уровни",
+                    None => crate::i18n::t("Все уровни"),
                     Some(level) => level.filter_label(),
                 };
                 let spinner_resp = ui.interact(
@@ -1722,7 +1715,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                                 .show(ui, |ui| {
                                     ui.set_width(spinner_w - 8.0);
                                     let options: [(&str, Option<LogLevel>); 5] = [
-                                        ("Все уровни", None),
+                                        (crate::i18n::t("Все уровни"), None),
                                         ("DEBUG", Some(LogLevel::Debug)),
                                         ("INFO", Some(LogLevel::Info)),
                                         ("WARN", Some(LogLevel::Warn)),
@@ -1788,7 +1781,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                     .show(ui, |ui| {
                         ui.horizontal(|ui| {
                             if ui
-                                .selectable_label(self.log_tag_filter.is_none(), "Все теги")
+                                .selectable_label(self.log_tag_filter.is_none(), crate::i18n::t("Все теги"))
                                 .clicked()
                             {
                                 self.log_tag_filter = None;
@@ -1826,7 +1819,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                                 if filtered.is_empty() {
                                     ui.add_space(4.0);
                                     ui.label(
-                                        egui::RichText::new("Нет записей по фильтру")
+                                        egui::RichText::new(crate::i18n::t("Нет записей по фильтру"))
                                             .font(theme::regular(12.0))
                                             .color(theme::text_secondary()),
                                     );
@@ -1869,7 +1862,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                     ui,
                     copy_rect,
                     "btn_logs_copy",
-                    "Копировать",
+                    crate::i18n::t("Копировать"),
                     ButtonKind::Text,
                     12.0,
                     18,
@@ -1879,7 +1872,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                 .clicked()
                 {
                     if filtered.is_empty() {
-                        self.toast("Нет записей по фильтру");
+                        self.toast(crate::i18n::t("Нет записей по фильтру"));
                     } else {
                         let text = filtered
                             .iter()
@@ -1887,14 +1880,14 @@ if show("резервная копия backup экспорт импорт", &q) 
                             .collect::<Vec<_>>()
                             .join("\n");
                         ui.ctx().copy_text(text);
-                        self.toast("Журнал скопирован");
+                        self.toast(crate::i18n::t("Журнал скопирован"));
                     }
                 }
                 if w::button_in_rect(
                     ui,
                     clear_rect,
                     "btn_logs_clear",
-                    "Очистить",
+                    crate::i18n::t("Очистить"),
                     ButtonKind::Text,
                     12.0,
                     18,
@@ -1909,7 +1902,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                     ui,
                     download_rect,
                     "btn_logs_download",
-                    "Скачать",
+                    crate::i18n::t("Скачать"),
                     ButtonKind::Text,
                     12.0,
                     18,
@@ -1938,7 +1931,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                 // Шапка
                 let title_h = w::line_height(&theme::bold(22.0));
                 let sub_font = theme::regular(12.0);
-                let sub_text = "Белый список — обход DPI включён, чёрный — без обхода. Остальные сайты не затрагиваются. По одному домену на строку.";
+                let sub_text = crate::i18n::t("Белый список — обход DPI включён, чёрный — без обхода. Остальные сайты не затрагиваются. По одному домену на строку.");
                 let title_w = width - 44.0;
                 let sub_h = w::measure_paragraph(ui, sub_text, sub_font.clone(), title_w);
                 let header_h = (title_h + 2.0 + sub_h).max(56.0);
@@ -1973,7 +1966,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                 w::text_in(
                     ui,
                     title_rect,
-                    "Списки доменов",
+                    crate::i18n::t("Списки доменов"),
                     theme::bold(22.0),
                     theme::text_primary(),
                     HAlign::Left,
@@ -1992,8 +1985,8 @@ if show("резервная копия backup экспорт импорт", &q) 
                 ui.painter().galley(sub_rect.min, galley, theme::text_secondary());
                 ui.add_space(10.0);
 
-                let hint_wl = "Домены, для которых применяется обход. Поддомены включаются автоматически. # — комментарий.";
-                let hint_bl = "Домены, для которых desync не применяется. Приоритетнее белого списка.";
+                let hint_wl = crate::i18n::t("Домены, для которых применяется обход. Поддомены включаются автоматически. # — комментарий.");
+                let hint_bl = crate::i18n::t("Домены, для которых desync не применяется. Приоритетнее белого списка.");
                 let font_title = theme::bold(14.0);
                 let font_hint = theme::regular(11.0);
                 let h_title = w::line_height(&font_title);
@@ -2017,7 +2010,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                 let area_h = ((ui.available_height() - fixed_other) * 0.5).max(90.0);
 
                 // Белый список
-                w::label_n(ui, "Белый список (обход DPI включён)", font_title.clone(), theme::text_primary(), HAlign::Left);
+                w::label_n(ui, crate::i18n::t("Белый список (обход DPI включён)"), font_title.clone(), theme::text_primary(), HAlign::Left);
                 w::paragraph(ui, hint_wl, font_hint.clone(), theme::text_secondary());
                 ui.add_space(4.0);
                 text_area(
@@ -2030,7 +2023,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                 let white_count = config::count_domains(&self.domains_whitelist);
                 w::label_n(
                     ui,
-                    &format!("В белом списке: {white_count}"),
+                    &crate::trf!("В белом списке: {white_count}", "Whitelist entries: {white_count}", "白名单条目：{white_count}"),
                     theme::regular(11.0),
                     theme::text_secondary(),
                     HAlign::Left,
@@ -2038,7 +2031,7 @@ if show("резервная копия backup экспорт импорт", &q) 
 
                 // Чёрный список
                 ui.add_space(8.0);
-                w::label_n(ui, "Чёрный список (без обхода)", font_title, theme::text_primary(), HAlign::Left);
+                w::label_n(ui, crate::i18n::t("Чёрный список (без обхода)"), font_title, theme::text_primary(), HAlign::Left);
                 w::paragraph(ui, hint_bl, font_hint, theme::text_secondary());
                 ui.add_space(4.0);
                 text_area(
@@ -2051,14 +2044,14 @@ if show("резервная копия backup экспорт импорт", &q) 
                 let black_count = config::count_domains(&self.domains_blacklist);
                 w::label_n(
                     ui,
-                    &format!("В чёрном списке: {black_count}"),
+                    &crate::trf!("В чёрном списке: {black_count}", "Blacklist entries: {black_count}", "黑名单条目：{black_count}"),
                     theme::regular(11.0),
                     theme::text_secondary(),
                     HAlign::Left,
                 );
 
                 ui.add_space(10.0);
-                if w::filled_button(ui, "btn_domains_save", "Сохранить", 40.0, 14, true).clicked() {
+                if w::filled_button(ui, "btn_domains_save", crate::i18n::t("Сохранить"), 40.0, 14, true).clicked() {
                     self.save_domains();
                 }
             });
@@ -2076,7 +2069,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                 ui.set_width(ui.available_width());
                 let width = ui.available_width();
 
-                let sub_text = "Домены, которые всегда идут через WARP. По одному домену на строку; поддомены включаются автоматически. Если WARP недоступен, соединение не открывается.";
+                let sub_text = crate::i18n::t("Домены, которые всегда идут через WARP. По одному домену на строку; поддомены включаются автоматически. Если WARP недоступен, соединение не открывается.");
                 let sub_font = theme::regular(12.0);
                 let sub_h = w::measure_paragraph(ui, sub_text, sub_font.clone(), width);
                 let title_h = w::line_height(&theme::bold(22.0));
@@ -2112,7 +2105,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                 w::text_in(
                     ui,
                     title_rect,
-                    "Домены для WARP",
+                    crate::i18n::t("Домены для WARP"),
                     theme::bold(22.0),
                     theme::text_primary(),
                     HAlign::Left,
@@ -2141,7 +2134,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                     search_rect.shrink2(Vec2::new(0.0, 2.0)),
                     TextEdit::singleline(&mut self.warp_domains_search)
                         .frame(false)
-                        .hint_text("Поиск по доменам…")
+                        .hint_text(crate::i18n::t("Поиск по доменам…"))
                         .font(theme::regular(13.0))
                         .text_color(theme::text_primary())
                         .hint_text_font(theme::regular(13.0))
@@ -2172,7 +2165,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                     ui.add_space(2.0);
                     w::label_n(
                         ui,
-                        &format!("Найдено: {found} из {total_count}"),
+                        &crate::trf!("Найдено: {found} из {total_count}", "Found: {found} of {total_count}", "找到：{found} / {total_count}"),
                         theme::regular(11.0),
                         theme::text_secondary(),
                         HAlign::Left,
@@ -2182,7 +2175,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                     ui.add_space(2.0);
                     w::label_n(
                         ui,
-                        &format!("Домены для WARP: {total_count}"),
+                        &crate::trf!("Домены для WARP: {total_count}", "WARP domains: {total_count}", "WARP 域名：{total_count}"),
                         theme::regular(11.0),
                         theme::text_secondary(),
                         HAlign::Left,
@@ -2192,7 +2185,7 @@ if show("резервная копия backup экспорт импорт", &q) 
                 if w::filled_button(
                     ui,
                     "btn_warp_domains_save",
-                    "Сохранить домены",
+                    crate::i18n::t("Сохранить домены"),
                     40.0,
                     14,
                     true,
@@ -2271,26 +2264,26 @@ if show("резервная копия backup экспорт импорт", &q) 
     fn modal_onboarding(&mut self, ui: &mut Ui) {
         w::label_n(
             ui,
-            "Быстрый старт",
+            crate::i18n::t("Быстрый старт"),
             theme::medium(20.0),
             theme::text_primary(),
             HAlign::Left,
         );
         ui.add_space(10.0);
         let admin = if self.is_admin {
-            "✓ Права администратора уже выданы"
+            crate::i18n::t("✓ Права администратора уже выданы")
         } else {
-            "• Права администратора запросятся при запуске VPN (TUN)"
+            crate::i18n::t("• Права администратора запросятся при запуске VPN (TUN)")
         };
         let autostart = if self.settings.autostart_vpn || self.settings.autostart_proxy {
-            "✓ Автозапуск настроен"
+            crate::i18n::t("✓ Автозапуск настроен")
         } else {
-            "• При желании включите автозапуск в Настройках"
+            crate::i18n::t("• При желании включите автозапуск в Настройках")
         };
         let proxy = if self.telegram.phase == TelegramPhase::Running {
-            "✓ Telegram-прокси работает"
+            crate::i18n::t("✓ Telegram-прокси работает")
         } else {
-            "• Telegram-прокси можно включить в разделе Telegram"
+            crate::i18n::t("• Telegram-прокси можно включить в разделе Telegram")
         };
         let text = format!("{admin}\n{autostart}\n{proxy}");
         w::paragraph(ui, &text, theme::regular(13.0), theme::text_primary());
@@ -2310,7 +2303,7 @@ if show("резервная копия backup экспорт импорт", &q) 
             ui,
             later_rect,
             "onb_later",
-            "Позже",
+            crate::i18n::t("Позже"),
             ButtonKind::Text,
             13.0,
             18,
@@ -2325,7 +2318,7 @@ if show("резервная копия backup экспорт импорт", &q) 
             ui,
             start_rect,
             "onb_start",
-            "Включить VPN",
+            crate::i18n::t("Включить VPN"),
             ButtonKind::Tonal,
             13.0,
             18,
@@ -2366,11 +2359,11 @@ if show("резервная копия backup экспорт импорт", &q) 
             Pos2::new(row_rect.right() - 90.0, row_rect.top()),
             Vec2::new(90.0, row_rect.height()),
         );
-        if small_text_button(ui, copy_rect, "report_copy", "Копировать", 14.0, true) {
+        if small_text_button(ui, copy_rect, "report_copy", crate::i18n::t("Копировать"), 14.0, true) {
             ui.ctx().copy_text(text.to_string());
-            self.toast("Отчёт скопирован");
+            self.toast(crate::i18n::t("Отчёт скопирован"));
         }
-        if small_text_button(ui, ok_rect, "report_ok", "ОК", 14.0, true) {
+        if small_text_button(ui, ok_rect, "report_ok", crate::i18n::t("ОК"), 14.0, true) {
             self.modal = Modal::None;
         }
     }
@@ -2378,7 +2371,7 @@ if show("резервная копия backup экспорт импорт", &q) 
     fn modal_preset_picker(&mut self, ui: &mut Ui) {
         w::label_n(
             ui,
-            "Пресет обхода",
+            crate::i18n::t("Пресет обхода"),
             theme::medium(20.0),
             theme::text_primary(),
             HAlign::Left,
@@ -2387,7 +2380,7 @@ if show("резервная копия backup экспорт импорт", &q) 
         let width = ui.available_width();
         let items: Vec<(String, &'static str)> = {
             let mut v = vec![(
-                "Авто (рекомендация автопилота)".to_string(),
+                crate::i18n::t("Авто (рекомендация автопилота)").to_string(),
                 "",
             )];
             for name in config::preset_names() {
@@ -2448,13 +2441,13 @@ if show("резервная копия backup экспорт импорт", &q) 
     fn modal_faq(&mut self, ui: &mut Ui) {
         w::label_n(
             ui,
-            "Что это за приложение",
+            crate::i18n::t("Что это за приложение"),
             theme::medium(20.0),
             theme::text_primary(),
             HAlign::Left,
         );
         ui.add_space(10.0);
-        let text = "Это не анониматор и не VPN-сервис.\n\n• IP-адрес не меняется: сайты, банки и сервисы видят ваш настоящий адрес и страну.\n• Трафик не идёт через чужие серверы: обход работает прямо на компьютере.\n• Приложение обходит DPI-блокировки провайдера (YouTube, Discord, Telegram и т. п.), но не запреты по IP или геолокации.\n• Обход применяется только к доменам из белого списка: остальные сайты идут без изменений.\n• Telegram-прокси тоже локальный: он переупаковывает трафик в WebSocket и не скрывает IP.\n\nНа Windows, macOS и Linux системный DNS не меняется.\n\nЧего приложение не делает: не меняет страну и IP, не обходит блокировки по IP, не защищает от слежки сайтов и не заменяет полноценный VPN.";
+        let text = crate::i18n::t("Это не анониматор и не VPN-сервис.\n\n• IP-адрес не меняется: сайты, банки и сервисы видят ваш настоящий адрес и страну.\n• Трафик не идёт через чужие серверы: обход работает прямо на компьютере.\n• Приложение обходит DPI-блокировки провайдера (YouTube, Discord, Telegram и т. п.), но не запреты по IP или геолокации.\n• Обход применяется только к доменам из белого списка: остальные сайты идут без изменений.\n• Telegram-прокси тоже локальный: он переупаковывает трафик в WebSocket и не скрывает IP.\n\nНа Windows, macOS и Linux системный DNS не меняется.\n\nЧего приложение не делает: не меняет страну и IP, не обходит блокировки по IP, не защищает от слежки сайтов и не заменяет полноценный VPN.");
         ScrollArea::vertical()
             .id_salt("faq_scroll")
             .max_height(430.0)
@@ -2470,7 +2463,7 @@ if show("резервная копия backup экспорт импорт", &q) 
             Pos2::new(row_rect.right() - btn_w, row_rect.top()),
             Vec2::new(btn_w, row_rect.height()),
         );
-        if small_text_button(ui, close_rect, "faq_close", "Закрыть", 14.0, true) {
+        if small_text_button(ui, close_rect, "faq_close", crate::i18n::t("Закрыть"), 14.0, true) {
             self.modal = Modal::None;
         }
     }
@@ -2478,7 +2471,7 @@ if show("резервная копия backup экспорт импорт", &q) 
     fn modal_clear_logs(&mut self, ui: &mut Ui) {
         w::label_n(
             ui,
-            "Очистить журнал?",
+            crate::i18n::t("Очистить журнал?"),
             theme::medium(20.0),
             theme::text_primary(),
             HAlign::Left,
@@ -2495,10 +2488,10 @@ if show("резервная копия backup экспорт импорт", &q) 
             Pos2::new(row_rect.right() - btn_w, row_rect.top()),
             Vec2::new(btn_w, row_rect.height()),
         );
-        if small_text_button(ui, cancel_rect, "clear_cancel", "Отмена", 14.0, true) {
+        if small_text_button(ui, cancel_rect, "clear_cancel", crate::i18n::t("Отмена"), 14.0, true) {
             self.modal = Modal::None;
         }
-        if small_text_button(ui, ok_rect, "clear_ok", "Очистить", 14.0, true) {
+        if small_text_button(ui, ok_rect, "clear_ok", crate::i18n::t("Очистить"), 14.0, true) {
             self.clear_logs_immediate();
             self.modal = Modal::None;
         }
@@ -2507,16 +2500,16 @@ if show("резервная копия backup экспорт импорт", &q) 
     fn modal_admin_needed(&mut self, ui: &mut Ui) {
         w::label_n(
             ui,
-            "Нужны права администратора",
+            crate::i18n::t("Нужны права администратора"),
             theme::medium(20.0),
             theme::text_primary(),
             HAlign::Left,
         );
         ui.add_space(8.0);
         #[cfg(target_os = "macos")]
-        let admin_text = "VPN-режим (TUN) создаёт сетевой адаптер и меняет маршрут и требует прав администратора. Нажмите «Перезапустить с правами администратора» — macOS сама запросит пароль (или при следующем запуске приложение предложит его автоматически). Можно также запустить из Terminal: sudo /Applications/ZapretDesyncDPI.app/Contents/MacOS/ZapretDesyncDPI. Кнопка «Только SOCKS5-прокси» поднимает локальный SOCKS5 127.0.0.1:1080 — браузер или Telegram нужно направить на него вручную.";
+        let admin_text = crate::i18n::t("VPN-режим (TUN) создаёт сетевой адаптер и меняет маршрут и требует прав администратора. Нажмите «Перезапустить с правами администратора» — macOS сама запросит пароль (или при следующем запуске приложение предложит его автоматически). Можно также запустить из Terminal: sudo /Applications/ZapretDesyncDPI.app/Contents/MacOS/ZapretDesyncDPI. Кнопка «Только SOCKS5-прокси» поднимает локальный SOCKS5 127.0.0.1:1080 — браузер или Telegram нужно направить на него вручную.");
         #[cfg(not(target_os = "macos"))]
-        let admin_text = "VPN-режим (TUN) создаёт сетевой адаптер и меняет маршрут. На Windows запустите приложение от имени администратора; на macOS и Linux — через sudo. Либо включите режим только SOCKS5-прокси.";
+        let admin_text = crate::i18n::t("VPN-режим (TUN) создаёт сетевой адаптер и меняет маршрут. На Windows запустите приложение от имени администратора; на macOS и Linux — через sudo. Либо включите режим только SOCKS5-прокси.");
         w::paragraph(
             ui,
             admin_text,
@@ -2529,7 +2522,7 @@ if show("резервная копия backup экспорт импорт", &q) 
             if w::filled_button(
                 ui,
                 "admin_relaunch",
-                "Перезапустить с правами администратора",
+                crate::i18n::t("Перезапустить с правами администратора"),
                 40.0,
                 14,
                 true,
@@ -2543,7 +2536,7 @@ if show("резервная копия backup экспорт импорт", &q) 
         if w::tonal_button(
             ui,
             "admin_proxy_only",
-            "Запустить только SOCKS5-прокси",
+            crate::i18n::t("Запустить только SOCKS5-прокси"),
             38.0,
             19,
             true,
@@ -2560,7 +2553,7 @@ if show("резервная копия backup экспорт импорт", &q) 
             Pos2::new(row_rect.right() - btn_w, row_rect.top()),
             Vec2::new(btn_w, row_rect.height()),
         );
-        if small_text_button(ui, cancel_rect, "admin_cancel", "Отмена", 14.0, true) {
+        if small_text_button(ui, cancel_rect, "admin_cancel", crate::i18n::t("Отмена"), 14.0, true) {
             self.modal = Modal::None;
         }
     }
@@ -2568,7 +2561,7 @@ if show("резервная копия backup экспорт импорт", &q) 
     fn modal_import_confirm(&mut self, ui: &mut Ui, path: &std::path::Path) {
         w::label_n(
             ui,
-            "Загрузить из файла",
+            crate::i18n::t("Загрузить из файла"),
             theme::medium(20.0),
             theme::text_primary(),
             HAlign::Left,
@@ -2576,7 +2569,7 @@ if show("резервная копия backup экспорт импорт", &q) 
         ui.add_space(10.0);
         w::paragraph(
             ui,
-            "Заменить текущие настройки содержимым файла? Свои домены тоже будут заменены.",
+            crate::i18n::t("Заменить текущие настройки содержимым файла? Свои домены тоже будут заменены."),
             theme::regular(14.0),
             theme::text_primary(),
         );
@@ -2592,10 +2585,10 @@ if show("резервная копия backup экспорт импорт", &q) 
             Pos2::new(row_rect.right() - btn_w, row_rect.top()),
             Vec2::new(btn_w, row_rect.height()),
         );
-        if small_text_button(ui, cancel_rect, "import_cancel", "Отмена", 14.0, true) {
+        if small_text_button(ui, cancel_rect, "import_cancel", crate::i18n::t("Отмена"), 14.0, true) {
             self.modal = Modal::None;
         }
-        if small_text_button(ui, ok_rect, "import_ok", "Загрузить", 14.0, true) {
+        if small_text_button(ui, ok_rect, "import_ok", crate::i18n::t("Загрузить"), 14.0, true) {
             let path = path.to_path_buf();
             self.import_backup(path);
         }

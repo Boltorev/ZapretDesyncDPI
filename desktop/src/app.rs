@@ -287,7 +287,7 @@ fn worker_loop(rx: Receiver<Cmd>, status: Arc<Mutex<Status>>, data_dir: PathBuf)
                 let preset = config::resolve_preset_name(&settings.preset);
                 if let Ok(mut st) = status.lock() {
                     st.phase = Phase::Starting;
-                    st.message = "Запуск…".to_string();
+                    st.message = crate::i18n::t("Запуск…").to_string();
                     st.preset = preset.clone();
                     st.port = settings.port;
                     st.mode_tun = settings.tun_enabled;
@@ -301,14 +301,13 @@ fn worker_loop(rx: Receiver<Cmd>, status: Arc<Mutex<Status>>, data_dir: PathBuf)
                     &status,
                     LogLevel::Info,
                     "VpnService",
-                    format!(
-                        "Запуск RustRoute (порт {}, пресет {}, режим {})",
+                    crate::trf!("Запуск RustRoute (порт {}, пресет {}, режим {})", "Starting RustRoute (port {}, preset {}, mode {})", "正在启动 RustRoute（端口 {}，预设 {}，模式 {}）",
                         settings.port,
                         preset,
                         if settings.tun_enabled {
                             "VPN (TUN)"
                         } else {
-                            "SOCKS5-прокси"
+                            crate::i18n::t("SOCKS5-прокси")
                         }
                     ),
                 );
@@ -322,8 +321,7 @@ fn worker_loop(rx: Receiver<Cmd>, status: Arc<Mutex<Status>>, data_dir: PathBuf)
                                 &status,
                                 LogLevel::Info,
                                 "VpnService",
-                                format!(
-                                    "Физический интерфейс: {} (ifIndex {})",
+                                crate::trf!("Физический интерфейс: {} (ifIndex {})", "Physical interface: {} (ifIndex {})", "物理接口：{}（ifIndex {}）",
                                     iface.name, iface.if_index
                                 ),
                             );
@@ -331,7 +329,7 @@ fn worker_loop(rx: Receiver<Cmd>, status: Arc<Mutex<Status>>, data_dir: PathBuf)
                         }
                         None => {
                             let message =
-                                "Не найден физический интерфейс по умолчанию".to_string();
+                                crate::i18n::t("Не найден физический интерфейс по умолчанию").to_string();
                             push_log(&status, LogLevel::Error, "VpnService", &message);
                             if let Ok(mut st) = status.lock() {
                                 st.phase = Phase::Error;
@@ -351,7 +349,7 @@ fn worker_loop(rx: Receiver<Cmd>, status: Arc<Mutex<Status>>, data_dir: PathBuf)
                             &status,
                             LogLevel::Info,
                             "RustRoute",
-                            format!("SOCKS5 слушает 127.0.0.1:{}", settings.port),
+                            crate::trf!("SOCKS5 слушает 127.0.0.1:{}", "SOCKS5 listening on 127.0.0.1:{}", "SOCKS5 正在监听 127.0.0.1：{}", settings.port),
                         );
                     }
                     Err(e) => {
@@ -366,7 +364,7 @@ fn worker_loop(rx: Receiver<Cmd>, status: Arc<Mutex<Status>>, data_dir: PathBuf)
                 }
 
                 if settings.tun_enabled {
-                    push_log(&status, LogLevel::Info, "Tun", "Запуск hev-socks5-tunnel…");
+                    push_log(&status, LogLevel::Info, "Tun", crate::i18n::t("Запуск hev-socks5-tunnel…"));
                     match tunnel::start_tun(&data_dir, settings.port, settings.mtu, physical_iface.as_ref()) {
                         Ok(handle) => {
                             if let Ok(mut st) = status.lock() {
@@ -379,7 +377,7 @@ fn worker_loop(rx: Receiver<Cmd>, status: Arc<Mutex<Status>>, data_dir: PathBuf)
                                 &status,
                                 LogLevel::Info,
                                 "Tun",
-                                format!("TUN-интерфейс {} поднят", handle.tun_name),
+                                crate::trf!("TUN-интерфейс {} поднят", "TUN interface {} is up", "TUN 接口 {} 已启动", handle.tun_name),
                             );
                             tun = Some(handle);
                         }
@@ -398,7 +396,7 @@ fn worker_loop(rx: Receiver<Cmd>, status: Arc<Mutex<Status>>, data_dir: PathBuf)
                     }
                 }
 
-                push_log(&status, LogLevel::Info, "VpnService", "VPN запущен");
+                push_log(&status, LogLevel::Info, "VpnService", crate::i18n::t("VPN запущен"));
                 if let Ok(mut st) = status.lock() {
                     st.phase = Phase::Running;
                     st.message.clear();
@@ -409,10 +407,10 @@ fn worker_loop(rx: Receiver<Cmd>, status: Arc<Mutex<Status>>, data_dir: PathBuf)
             Ok(Cmd::Stop) => {
                 if let Ok(mut st) = status.lock() {
                     st.phase = Phase::Stopping;
-                    st.message = "Остановка…".to_string();
+                    st.message = crate::i18n::t("Остановка…").to_string();
                 }
                 stop_all(&mut engine, &mut tun);
-                push_log(&status, LogLevel::Info, "VpnService", "VPN остановлен");
+                push_log(&status, LogLevel::Info, "VpnService", crate::i18n::t("VPN остановлен"));
                 if let Ok(mut st) = status.lock() {
                     st.phase = Phase::Stopped;
                     st.message.clear();
@@ -437,12 +435,12 @@ fn worker_loop(rx: Receiver<Cmd>, status: Arc<Mutex<Status>>, data_dir: PathBuf)
                             &status,
                             LogLevel::Error,
                             "Tun",
-                            "hev-socks5-tunnel неожиданно завершился",
+                            crate::i18n::t("hev-socks5-tunnel неожиданно завершился"),
                         );
                         stop_all(&mut engine, &mut tun);
                         if let Ok(mut st) = status.lock() {
                             st.phase = Phase::Error;
-                            st.message = "TUN-процесс hev завершился".to_string();
+                            st.message = crate::i18n::t("TUN-процесс hev завершился").to_string();
                             st.tun_name.clear();
                             st.engine_label.clear();
                             st.started_at = None;
@@ -567,6 +565,7 @@ impl App {
         let _ = std::fs::create_dir_all(&data_dir);
         init_app_log(&data_dir);
         let mut settings = config::load_settings(&data_dir);
+        crate::i18n::set_language(&settings.language);
         if !theme::valid_theme(&settings.theme) {
             settings.theme = "default".to_string();
         }
@@ -650,13 +649,13 @@ impl App {
         app.worker.log(
             LogLevel::Info,
             "MainActivity",
-            format!("Запуск приложения v{APP_VERSION} ({})", platform::platform_name()),
+            crate::trf!("Запуск приложения v{APP_VERSION} ({})", "Starting app v{APP_VERSION} ({})", "正在启动应用 v{APP_VERSION}（{}）", platform::platform_name()),
         );
         if pending_start {
             app.worker.log(
                 LogLevel::Info,
                 "MainActivity",
-                "Автозапуск: старт обхода",
+                crate::i18n::t("Автозапуск: старт обхода"),
             );
         }
         app
@@ -682,7 +681,7 @@ impl App {
                     self.strategy_rx = None;
                     self.strategy_report = Some(text.clone());
                     self.modal = Modal::TextReport {
-                        title: "Проверка стратегии".to_string(),
+                        title: crate::i18n::t("Проверка стратегии").to_string(),
                         text,
                     };
                 }
@@ -704,7 +703,7 @@ impl App {
                 Err(mpsc::TryRecvError::Empty) => {}
                 Err(mpsc::TryRecvError::Disconnected) => {
                     outcome = Some(Err(
-                        "поток регистрации WARP завершился".to_string()
+                        crate::i18n::t("поток регистрации WARP завершился").to_string()
                     ));
                 }
             }
@@ -733,8 +732,8 @@ impl App {
                         self.settings.warp_device_id, self.settings.warp_endpoint
                     ),
                 );
-                self.log(LogLevel::Info, "Warp", "WARP-фолбэк: включён");
-                self.toast("WARP включён. Перезапускаем обход…");
+                self.log(LogLevel::Info, "Warp", crate::i18n::t("WARP-фолбэк: включён"));
+                self.toast(crate::i18n::t("WARP включён. Перезапускаем обход…"));
                 self.restart_if_running();
             }
             Err(error) => {
@@ -743,10 +742,10 @@ impl App {
                 self.log(
                     LogLevel::Error,
                     "Warp",
-                    format!("Регистрация WARP не удалась: {error}"),
+                    crate::trf!("Регистрация WARP не удалась: {error}", "WARP registration failed: {error}", "WARP 注册失败：{error}"),
                 );
                 let short: String = error.chars().take(110).collect();
-                self.toast(format!("Не удалось зарегистрировать WARP: {short}"));
+                self.toast(crate::trf!("Не удалось зарегистрировать WARP: {short}", "Failed to register WARP: {short}", "无法注册 WARP：{short}"));
             }
         }
     }
@@ -758,20 +757,20 @@ impl App {
         if self.settings.warp_enabled {
             self.settings.warp_enabled = false;
             self.save_settings_silent();
-            self.log(LogLevel::Info, "Warp", "WARP-фолбэк: выключен");
-            self.toast("WARP-фолбэк выключен");
+            self.log(LogLevel::Info, "Warp", crate::i18n::t("WARP-фолбэк: выключен"));
+            self.toast(crate::i18n::t("WARP-фолбэк выключен"));
             self.restart_if_running();
             return;
         }
         if !warp::has_config(&self.settings) {
             self.warp_registering = true;
-            self.log(LogLevel::Info, "Warp", "Регистрация устройства в Cloudflare…");
+            self.log(LogLevel::Info, "Warp", crate::i18n::t("Регистрация устройства в Cloudflare…"));
             let (tx, rx) = mpsc::channel();
             self.warp_register_rx = Some(rx);
             std::thread::spawn(move || {
                 let _ = tx.send(warp::register());
             });
-            self.toast("Регистрируем устройство в Cloudflare…");
+            self.toast(crate::i18n::t("Регистрируем устройство в Cloudflare…"));
             return;
         }
         self.settings.warp_enabled = true;
@@ -779,12 +778,11 @@ impl App {
         self.log(
             LogLevel::Info,
             "Warp",
-            format!(
-                "WARP-фолбэк: включён endpoint={}",
+            crate::trf!("WARP-фолбэк: включён endpoint={}", "WARP fallback: enabled endpoint={}", "WARP 后备：已启用 endpoint={}",
                 self.settings.warp_endpoint
             ),
         );
-        self.toast("WARP включён. Перезапускаем обход…");
+        self.toast(crate::i18n::t("WARP включён. Перезапускаем обход…"));
         self.restart_if_running();
     }
 
@@ -793,7 +791,7 @@ impl App {
             return;
         }
         if status.phase != Phase::Running {
-            self.toast("Сначала включите обход (VPN), затем повторите проверку");
+            self.toast(crate::i18n::t("Сначала включите обход (VPN), затем повторите проверку"));
             return;
         }
         let (tx, rx) = mpsc::channel();
@@ -874,7 +872,7 @@ impl App {
     pub fn start_with_current_settings(&mut self) {
         self.log(LogLevel::Info, "MainActivity", "Передаём команду START");
         if self.settings.port < 1024 {
-            self.toast("Порт должен быть в диапазоне 1024–65535");
+            self.toast(crate::i18n::t("Порт должен быть в диапазоне 1024–65535"));
             return;
         }
         if !self.save_settings_silent() {
@@ -885,8 +883,7 @@ impl App {
             self.log(
                 LogLevel::Info,
                 "Warp",
-                format!(
-                    "WARP-фолбэк активен: {}",
+                crate::trf!("WARP-фолбэк активен: {}", "WARP fallback active: {}", "WARP 后备运行中：{}",
                     self.settings.warp_endpoint.trim()
                 ),
             );
@@ -928,9 +925,9 @@ impl App {
         self.log(
             LogLevel::Info,
             "Warp",
-            format!("Сохранён список доменов для WARP: {}", domains.len()),
+            crate::trf!("Сохранён список доменов для WARP: {}", "Saved WARP domain list: {}", "已保存 WARP 域名列表：{}", domains.len()),
         );
-        self.toast(format!("Сохранено доменов для WARP: {}", domains.len()));
+        self.toast(crate::trf!("Сохранено доменов для WARP: {}", "Saved WARP domains: {}", "已保存 WARP 域名数：{}", domains.len()));
         if self.settings.warp_enabled && warp::has_config(&self.settings) {
             self.restart_if_running();
         }
@@ -956,12 +953,11 @@ impl App {
         self.log(
             LogLevel::Info,
             "Domains",
-            format!("Сохранены списки: белый={} чёрный={}", white.len(), black.len()),
+            crate::trf!("Сохранены списки: белый={} чёрный={}", "Lists saved: whitelist={} blacklist={}", "列表已保存：白名单={}，黑名单={}", white.len(), black.len()),
         );
         // Применяем изменения сразу: без перезапуска движок продолжает
         // работать со старым whitelist/blacklist.
-        self.toast(format!(
-            "Сохранено: белый {}, чёрный {}",
+        self.toast(crate::trf!("Сохранено: белый {}, чёрный {}", "Saved: whitelist {}, blacklist {}", "已保存：白名单 {}，黑名单 {}",
             white.len(),
             black.len()
         ));
@@ -972,7 +968,7 @@ impl App {
         );
         self.screen = Screen::Settings;
         if active {
-            self.toast("Перезапускаем VPN…");
+            self.toast(crate::i18n::t("Перезапускаем VPN…"));
             self.restart_if_running();
         }
     }
@@ -985,9 +981,9 @@ impl App {
             self.log(
                 LogLevel::Info,
                 "Autopilot",
-                "Возвращено к автоматике: PER_HOST_YT",
+                crate::i18n::t("Возвращено к автоматике: PER_HOST_YT"),
             );
-            self.toast("Возвращено к автоматике.");
+            self.toast(crate::i18n::t("Возвращено к автоматике."));
         } else {
             self.settings.preset = config::resolve_preset_name(name);
             self.settings.preset_manual = true;
@@ -995,9 +991,9 @@ impl App {
             self.log(
                 LogLevel::Info,
                 "Autopilot",
-                format!("Выбран пресет: {}, автоподбор отключён", name),
+                crate::trf!("Выбран пресет: {}, автоподбор отключён", "Preset selected: {}, autopilot disabled", "已选择预设：{}，已关闭自动选择", name),
             );
-            self.toast(format!("Пресет: {name}"));
+            self.toast(crate::trf!("Пресет: {name}", "Preset: {name}", "预设：{name}"));
         }
         self.modal = Modal::None;
         self.restart_if_running();
@@ -1010,16 +1006,16 @@ impl App {
         self.log(
             LogLevel::Info,
             "Autopilot",
-            "Возвращено к автоматике: PER_HOST_YT",
+            crate::i18n::t("Возвращено к автоматике: PER_HOST_YT"),
         );
-        self.toast("Возвращено к автоматике.");
+        self.toast(crate::i18n::t("Возвращено к автоматике."));
         self.restart_if_running();
     }
 
     pub fn preset_display(&self) -> String {
         let base = config::resolve_preset_name(&self.settings.preset);
         if self.settings.preset_manual {
-            format!("{base} (ручной)")
+            crate::trf!("{base} (ручной)", "{base} (manual)", "{base}（手动）")
         } else {
             base
         }
@@ -1047,13 +1043,13 @@ impl App {
                     self.log(
                         LogLevel::Info,
                         "LogExporter",
-                        format!("Логи сохранены: {}", path.display()),
+                        crate::trf!("Логи сохранены: {}", "Logs saved: {}", "日志已保存：{}", path.display()),
                     );
-                    self.toast("Логи сохранены");
+                    self.toast(crate::i18n::t("Логи сохранены"));
                 }
                 Err(e) => {
-                    self.log(LogLevel::Error, "LogExporter", format!("Ошибка сохранения: {e}"));
-                    self.toast("Не удалось сохранить логи");
+                    self.log(LogLevel::Error, "LogExporter", crate::trf!("Ошибка сохранения: {e}", "Save error: {e}", "保存错误：{e}"));
+                    self.toast(crate::i18n::t("Не удалось сохранить логи"));
                 }
             }
         }
@@ -1089,13 +1085,13 @@ impl App {
                     self.log(
                         LogLevel::Info,
                         "Settings",
-                        format!("Настройки сохранены: {}", path.display()),
+                        crate::trf!("Настройки сохранены: {}", "Settings saved: {}", "设置已保存：{}", path.display()),
                     );
-                    self.toast("Настройки сохранены");
+                    self.toast(crate::i18n::t("Настройки сохранены"));
                 }
                 Err(e) => {
-                    self.log(LogLevel::Error, "Settings", format!("Ошибка экспорта: {e}"));
-                    self.toast("Не удалось сохранить настройки");
+                    self.log(LogLevel::Error, "Settings", crate::trf!("Ошибка экспорта: {e}", "Export error: {e}", "导出错误：{e}"));
+                    self.toast(crate::i18n::t("Не удалось сохранить настройки"));
                 }
             }
         }
@@ -1119,6 +1115,7 @@ impl App {
                 self.settings = new_settings;
                 self.settings.preset = config::resolve_preset_name(&self.settings.preset);
                 self.lang_draft = self.settings.language.clone();
+                crate::i18n::set_language(&self.settings.language);
                 self.telegram.port = self.settings.tg_port;
                 self.telegram.secret = self.settings.tg_secret.clone();
                 self.warp_registering = false;
@@ -1133,14 +1130,14 @@ impl App {
                     self.settings.warp_enabled = false;
                 }
                 self.save_settings_silent();
-                self.log(LogLevel::Info, "Settings", "Настройки восстановлены из копии");
-                self.toast("Настройки загружены");
+                self.log(LogLevel::Info, "Settings", crate::i18n::t("Настройки восстановлены из копии"));
+                self.toast(crate::i18n::t("Настройки загружены"));
                 self.modal = Modal::None;
                 self.restart_if_running();
             }
             Err(e) => {
-                self.log(LogLevel::Error, "Settings", format!("Импорт не удался: {e}"));
-                self.toast("Файл не подошёл или повреждён");
+                self.log(LogLevel::Error, "Settings", crate::trf!("Импорт не удался: {e}", "Import failed: {e}", "导入失败：{e}"));
+                self.toast(crate::i18n::t("Файл не подошёл или повреждён"));
                 self.modal = Modal::None;
             }
         }
@@ -1150,7 +1147,7 @@ impl App {
         self.modal = Modal::None;
         self.settings.tun_enabled = false;
         self.save_settings_silent();
-        self.toast("Запуск в режиме SOCKS5-прокси");
+        self.toast(crate::i18n::t("Запуск в режиме SOCKS5-прокси"));
         self.start_with_current_settings();
     }
 
@@ -1174,21 +1171,21 @@ impl App {
         if let Ok(mut st) = self.worker.status.lock() {
             st.logs.clear();
         }
-        self.worker.log(LogLevel::Info, "LogActivity", "Журнал очищен");
+        self.worker.log(LogLevel::Info, "LogActivity", crate::i18n::t("Журнал очищен"));
     }
 
     pub fn apply_autostart_settings(&mut self) {
         self.save_settings_silent();
         let enabled = self.settings.autostart_vpn || self.settings.autostart_proxy;
         if let Err(e) = platform::apply_autostart(enabled) {
-            self.log(LogLevel::Warn, "Autostart", format!("Автозапуск: {e}"));
-            self.toast(format!("Не удалось настроить автозапуск: {e}"));
+            self.log(LogLevel::Warn, "Autostart", crate::trf!("Автозапуск: {e}", "Autostart: {e}", "自动启动：{e}"));
+            self.toast(crate::trf!("Не удалось настроить автозапуск: {e}", "Failed to configure autostart: {e}", "无法配置自动启动：{e}"));
         }
     }
 
     pub fn telegram_channel_label(&self) -> String {
         if !self.settings.tg_cf_enabled {
-            "напрямую через WS".to_string()
+            crate::i18n::t("напрямую через WS").to_string()
         } else {
             "Cloudflare HTTPS 443 (H2 media)".to_string()
         }
@@ -1206,16 +1203,16 @@ impl App {
 
     pub fn telegram_apply_link(&mut self) -> bool {
         let Some(link) = self.telegram_link() else {
-            self.toast("Сначала запустите WS-прокси");
+            self.toast(crate::i18n::t("Сначала запустите WS-прокси"));
             return false;
         };
         match platform::open_url(&link) {
             Ok(()) => {
-                self.log(LogLevel::Info, "Telegram", "Ссылка на прокси открыта в Telegram");
+                self.log(LogLevel::Info, "Telegram", crate::i18n::t("Ссылка на прокси открыта в Telegram"));
                 true
             }
             Err(e) => {
-                self.log(LogLevel::Warn, "Telegram", format!("Не удалось открыть Telegram: {e}"));
+                self.log(LogLevel::Warn, "Telegram", crate::trf!("Не удалось открыть Telegram: {e}", "Failed to open Telegram: {e}", "无法打开 Telegram：{e}"));
                 false
             }
         }
@@ -1237,8 +1234,8 @@ impl App {
                 if self.telegram.phase == TelegramPhase::Starting {
                     return;
                 }
-                self.telegram_stop_internal(Some("Прокси остановлен"));
-                self.log(LogLevel::Info, "Telegram", "Telegram WS-прокси остановлен");
+                self.telegram_stop_internal(Some(crate::i18n::t("Прокси остановлен")));
+                self.log(LogLevel::Info, "Telegram", crate::i18n::t("Telegram WS-прокси остановлен"));
             }
             TelegramPhase::Stopped | TelegramPhase::Error => {
                 self.telegram.phase = TelegramPhase::Starting;
@@ -1248,8 +1245,7 @@ impl App {
                 self.log(
                     LogLevel::Info,
                     "Telegram",
-                    format!(
-                        "Запуск Telegram WS-прокси (канал: {})",
+                    crate::trf!("Запуск Telegram WS-прокси (канал: {})", "Starting Telegram WS proxy (channel: {})", "正在启动 Telegram WS 代理（通道：{}）",
                         self.telegram_channel_label()
                     ),
                 );
@@ -1276,7 +1272,7 @@ impl App {
                     clear = true;
                 }
                 Err(mpsc::TryRecvError::Disconnected) => {
-                    outcome = Some(Err("Поток запуска Telegram WS-прокси завершился".to_string()));
+                    outcome = Some(Err(crate::i18n::t("Поток запуска Telegram WS-прокси завершился").to_string()));
                     clear = true;
                 }
                 Err(mpsc::TryRecvError::Empty) => {}
@@ -1303,8 +1299,7 @@ impl App {
                     self.log(
                         LogLevel::Info,
                         "Telegram",
-                        format!(
-                            "Telegram WS-прокси работает: 127.0.0.1:{}, канал: {}",
+                        crate::trf!("Telegram WS-прокси работает: 127.0.0.1:{}, канал: {}", "Telegram WS proxy running: 127.0.0.1:{}, channel: {}", "Telegram WS 代理运行中：127.0.0.1：{}，通道：{}",
                             self.telegram.port,
                             self.telegram_channel_label()
                         ),
@@ -1332,8 +1327,7 @@ impl App {
             self.telegram_child = None;
             if matches!(self.telegram.phase, TelegramPhase::Running | TelegramPhase::Starting) {
                 self.telegram.phase = TelegramPhase::Error;
-                let msg = format!(
-                    "Процесс TgWsProxy завершился (код {})",
+                let msg = crate::trf!("Процесс TgWsProxy завершился (код {})", "TgWsProxy process exited (code {})", "TgWsProxy 进程已退出（代码 {}）",
                     status.code().unwrap_or(-1)
                 );
                 self.telegram.error = Some(msg.clone());
@@ -1406,7 +1400,7 @@ impl eframe::App for App {
             self.log(
                 LogLevel::Info,
                 "MainActivity",
-                "Окно свёрнуто в трей — обход продолжает работать",
+                crate::i18n::t("Окно свёрнуто в трей — обход продолжает работать"),
             );
         }
         if let Some(tray) = &self.tray {
@@ -1620,7 +1614,7 @@ pub fn run_headless(args: &[String]) -> Result<(), String> {
             std::thread::sleep(Duration::from_millis(200));
         }
     } else {
-        println!("Нажмите Enter для остановки...");
+        println!("{}", crate::i18n::t("Нажмите Enter для остановки..."));
         let mut line = String::new();
         let _ = std::io::stdin().read_line(&mut line);
     }

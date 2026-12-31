@@ -83,11 +83,13 @@ pub const THEMES: &[ThemeOption] = &[
 ];
 
 pub fn theme_title(id: &str) -> &'static str {
-    THEMES
-        .iter()
-        .find(|t| t.id == id)
-        .map(|t| t.title)
-        .unwrap_or("Изумруд")
+    crate::i18n::t(
+        THEMES
+            .iter()
+            .find(|t| t.id == id)
+            .map(|t| t.title)
+            .unwrap_or("Изумруд"),
+    )
 }
 
 pub fn valid_theme(id: &str) -> bool {

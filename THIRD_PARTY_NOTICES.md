@@ -91,3 +91,6 @@
 - Приложение использует его в portable-режиме (`--portable`) со своим JSON-конфигом
   и данными в `TgWsProxy_data/`.
 - Лицензия: MIT, текст в `desktop/assets/Flowseal-LICENSE.txt`.
+- Windows-сборка `TgWsProxy.exe` в `desktop/runtime/windows-x64/` основана на v1.12.0
+  с локальным патчем `desktop/patches/flowseal-v1.12.0-h2-media.patch` (исправляет
+  отключение HTTP/2-медиа после первого CF TLS-таймаута).

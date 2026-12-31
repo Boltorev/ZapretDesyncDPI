@@ -218,6 +218,7 @@ fn write_config(
     let language = match settings.language.as_str() {
         "en" => "en",
         "ru" => "ru",
+        "zh" => "en",
         _ => "ru",
     };
     let config = serde_json::json!({
@@ -227,8 +228,8 @@ fn write_config(
         "dc_ip": ["2:149.154.167.220", "4:149.154.167.220"],
         "verbose": false,
         "autostart": false,
-        "buf_kb": 256,
-        "pool_size": 4,
+        "buf_kb": 512,
+        "pool_size": 12,
         "log_max_mb": 5.0,
         "check_updates": false,
         "cfproxy": settings.tg_cf_enabled,

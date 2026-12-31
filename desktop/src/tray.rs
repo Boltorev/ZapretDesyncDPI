@@ -302,8 +302,8 @@ unsafe extern "system" fn tray_wndproc(
                 GetCursorPos(&mut pt);
                 let menu = CreatePopupMenu();
                 if !menu.is_null() {
-                    let open = wide("Открыть");
-                    let exit = wide("Выход");
+                    let open = wide(crate::i18n::t("Открыть"));
+                    let exit = wide(crate::i18n::t("Выход"));
                     AppendMenuW(menu, MF_STRING, TRAY_OPEN, open.as_ptr());
                     AppendMenuW(menu, MF_SEPARATOR, 0, std::ptr::null());
                     AppendMenuW(menu, MF_STRING, TRAY_EXIT, exit.as_ptr());

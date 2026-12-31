@@ -7,6 +7,8 @@ mod app;
 mod config;
 mod diagnostics;
 mod engine;
+mod i18n;
+mod i18n_data;
 mod platform;
 mod screens;
 mod theme;
