@@ -408,6 +408,16 @@ pub fn forget_preferred(host: &str) {
     }
 }
 
+/// X/Twitter hosts need a trusted DoH-resolved edge before the normal bypass
+/// because some carriers poison local DNS for api.x.com.
+pub fn is_x_twitter_host(host: &str) -> bool {
+    let host = host.trim().trim_end_matches('.').to_ascii_lowercase();
+    const SUFFIXES: [&str; 5] = ["x.com", "twitter.com", "twimg.com", "t.co", "twttr.com"];
+    SUFFIXES
+        .iter()
+        .any(|suffix| host == *suffix || host.ends_with(&format!(".{suffix}")))
+}
+
 /// Host is in the manual WARP domain list (strictly through WARP).
 pub fn is_manual_forced_host(host: &str) -> bool {
     let host = host.trim().trim_end_matches('.').to_ascii_lowercase();

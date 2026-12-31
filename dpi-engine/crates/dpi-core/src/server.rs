@@ -1785,6 +1785,27 @@ async fn relay_warp_stream(
     Ok(0)
 }
 
+async fn reconnect_target_via_doh(target: &mut TcpStream, route_host: &str, port: u16) {
+    let Ok(ips) = crate::warp::resolve_doh_cached(route_host).await else {
+        return;
+    };
+    let Some(ip) = ips.first().copied() else {
+        return;
+    };
+    let wanted = std::net::SocketAddr::new(std::net::IpAddr::V4(ip), port);
+    if target.peer_addr().ok() == Some(wanted) {
+        return;
+    }
+    match connect_protected_picking(route_host, port, Some(std::net::IpAddr::V4(ip)), None).await {
+        Ok(stream) => {
+            *target = stream;
+        }
+        Err(e) => diag_line(format!(
+            "DoH reconnect failed host={route_host} ip={ip}: {e}"
+        )),
+    }
+}
+
 async fn apply_first_flight_and_relay(
     mut client: TcpStream,
     mut target: TcpStream,
@@ -1832,6 +1853,12 @@ async fn apply_first_flight_and_relay(
                 }
             }
         }
+    }
+    if crate::warp::is_x_twitter_host(&route_hint) && pending_to_client.is_empty() {
+        // X/Twitter still needs a trusted address because some carriers poison
+        // local DNS for api.x.com. This runs before the normal bypass, whether
+        // WARP is enabled or not; WARP is not forced for X/Twitter here.
+        reconnect_target_via_doh(&mut target, &route_hint, port).await;
     }
     let preferred_ip = target.peer_addr().ok().map(|a| a.ip());
     if let Some(strategy) = strategy {
