@@ -12,7 +12,7 @@ use base64::Engine as _;
 use bytes::Bytes;
 use std::io;
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant as StdInstant};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
@@ -33,7 +33,7 @@ const ALT_ENDPOINT_IPS: [Ipv4Addr; 5] = [
     Ipv4Addr::new(162, 159, 204, 1),
 ];
 
-fn wlog(message: &str) {
+pub(crate) fn wlog(message: &str) {
     #[cfg(target_os = "android")]
     unsafe {
         use std::ffi::CString;
@@ -67,6 +67,8 @@ pub struct WarpConfig {
     pub client_key_der: Vec<u8>,
     /// Pinned SPKI DER of the Cloudflare MASQUE endpoint key.
     pub peer_public_key_der: Vec<u8>,
+    /// Client tunnel IPv4 assigned during WARP registration (CONNECT-IP).
+    pub client_ip: Ipv4Addr,
     /// Hosts that must always go through WARP (manual testing list).
     pub force_hosts: Vec<String>,
     /// Route every TCP connection through WARP (per-app test mode).
@@ -118,6 +120,7 @@ impl WarpConfig {
             client_cert_der: decode("client certificate", client_cert_b64)?,
             client_key_der: decode("client key", client_key_b64)?,
             peer_public_key_der: decode("peer public key", peer_public_key_b64)?,
+            client_ip: Ipv4Addr::new(172, 16, 0, 2),
             force_hosts: Vec::new(),
             force_all: false,
         })
@@ -343,10 +346,26 @@ pub fn stats() -> String {
         .lock()
         .map(|s| s.clone())
         .unwrap_or_default();
+    let transport_error = LAST_TRANSPORT_ERROR
+        .get_or_init(|| Mutex::new(String::new()))
+        .lock()
+        .map(|s| s.clone())
+        .unwrap_or_default();
     format!(
-        "enabled={} attempts={attempts} connected={connected} failed={failed} preferred={preferred} force_hosts={force_hosts} force_all={force_all} last={last}",
+        "enabled={} attempts={attempts} connected={connected} failed={failed} preferred={preferred} force_hosts={force_hosts} force_all={force_all} transport_error={transport_error} last={last}",
         is_enabled()
     )
+}
+
+static LAST_TRANSPORT_ERROR: OnceLock<Mutex<String>> = OnceLock::new();
+
+fn set_transport_error(text: impl Into<String>) {
+    if let Ok(mut guard) = LAST_TRANSPORT_ERROR
+        .get_or_init(|| Mutex::new(String::new()))
+        .lock()
+    {
+        *guard = text.into();
+    }
 }
 
 fn set_status(text: impl Into<String>) {
@@ -576,7 +595,10 @@ impl rustls::client::danger::ServerCertVerifier for PinnedSpkiVerifier {
     }
 }
 
-fn build_tls_config(cfg: &WarpConfig) -> Result<rustls::ClientConfig, String> {
+pub(crate) fn build_tls_config_with_alpn(
+    cfg: &WarpConfig,
+    alpn: &[u8],
+) -> Result<rustls::ClientConfig, String> {
     let verifier = Arc::new(PinnedSpkiVerifier {
         expected_spki_der: cfg.peer_public_key_der.clone(),
         provider: provider(),
@@ -592,8 +614,12 @@ fn build_tls_config(cfg: &WarpConfig) -> Result<rustls::ClientConfig, String> {
         .with_custom_certificate_verifier(verifier)
         .with_client_auth_cert(vec![cert], key)
         .map_err(|e| format!("TLS client auth: {e}"))?;
-    tls.alpn_protocols = vec![b"h3".to_vec()];
+    tls.alpn_protocols = vec![alpn.to_vec()];
     Ok(tls)
+}
+
+fn build_tls_config(cfg: &WarpConfig) -> Result<rustls::ClientConfig, String> {
+    build_tls_config_with_alpn(cfg, b"h3")
 }
 
 type H3SendRequest = h3::client::SendRequest<h3_quinn::OpenStreams, Bytes>;
@@ -608,6 +634,8 @@ struct MasqueService {
     cfg: WarpConfig,
     tls: Arc<rustls::ClientConfig>,
     client: AsyncMutex<Option<Arc<H3Client>>>,
+    h2: AsyncMutex<Option<Arc<crate::warp_h2::WarpH2Tunnel>>>,
+    prefer_h2: AtomicBool,
     active_port: std::sync::Mutex<Option<u16>>,
 }
 
@@ -617,8 +645,22 @@ impl MasqueService {
             cfg,
             tls: Arc::new(tls),
             client: AsyncMutex::new(None),
+            h2: AsyncMutex::new(None),
+            prefer_h2: AtomicBool::new(false),
             active_port: std::sync::Mutex::new(None),
         }
+    }
+
+    async fn h2_tunnel(&self) -> io::Result<Arc<crate::warp_h2::WarpH2Tunnel>> {
+        let mut guard = self.h2.lock().await;
+        if let Some(tunnel) = guard.as_ref() {
+            if tunnel.is_alive() {
+                return Ok(tunnel.clone());
+            }
+        }
+        let tunnel = crate::warp_h2::WarpH2Tunnel::connect(&self.cfg).await?;
+        *guard = Some(tunnel.clone());
+        Ok(tunnel)
     }
 
     async fn connect_direct(
@@ -900,16 +942,6 @@ pub async fn connect_host(host: &str, port: u16) -> io::Result<tokio::io::Duplex
             "WARP target is not a public IPv4 address",
         ));
     }
-    if let Some(remaining) = cooldown_remaining() {
-        wlog(&format!(
-            "WARP transport cooldown ({}ms), skipping {host}:{port}",
-            remaining.as_millis()
-        ));
-        return Err(io::Error::new(
-            io::ErrorKind::TimedOut,
-            "WARP transport is cooling down after a failure",
-        ));
-    }
     STATS.attempts.fetch_add(1, Ordering::Relaxed);
     let result = connect_host_inner(host, port).await;
     match &result {
@@ -920,11 +952,6 @@ pub async fn connect_host(host: &str, port: u16) -> io::Result<tokio::io::Duplex
         }
         Err(error) => {
             STATS.failed.fetch_add(1, Ordering::Relaxed);
-            let error_text = error.to_string();
-            if error_text.starts_with("WARP transport:") && !error_text.contains("cooldown") {
-                set_cooldown(20);
-                wlog("WARP transport unavailable, cooling down for 20s");
-            }
             wlog(&format!("failed {host}:{port}: {error}"));
             set_status(format!("failed {host}:{port}: {error}"));
         }
@@ -932,7 +959,7 @@ pub async fn connect_host(host: &str, port: u16) -> io::Result<tokio::io::Duplex
     result
 }
 
-fn protect_tcp_socket(socket: &tokio::net::TcpSocket) {
+pub(crate) fn protect_tcp_socket(socket: &tokio::net::TcpSocket) {
     #[cfg(unix)]
     {
         use std::os::fd::AsRawFd;
@@ -1124,62 +1151,126 @@ fn is_transport_error(error: &io::Error) -> bool {
 
 async fn connect_host_inner(host: &str, port: u16) -> io::Result<tokio::io::DuplexStream> {
     let service = current_service().await?;
-    let mut client = service
-        .h3_client()
-        .await
-        .map_err(|e| io::Error::new(e.kind(), format!("WARP transport: {e}")))?;
-    if let Ok(ip) = host.parse::<Ipv4Addr>() {
+    let addrs: Vec<Ipv4Addr> = if let Ok(ip) = host.parse::<Ipv4Addr>() {
         if !is_public_ipv4(ip) {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidInput,
                 "WARP target is not a public IPv4 address",
             ));
         }
-        return attempt_warp_connect(&service, &mut client, &format!("{ip}:{port}")).await;
-    }
-    let host = host.trim().trim_matches(|c| c == '[' || c == ']');
-    let mut last_error = None;
-    // Prefer trusted DoH answers over the local resolver: some carriers
-    // hijack DNS for specific hosts (for example api.x.com).
-    let mut addrs = match resolve_doh_cached(host).await {
-        Ok(ips) => ips,
-        Err(error) => {
-            wlog(&format!("DoH resolve {host} failed: {error}"));
-            Vec::new()
-        }
-    };
-    match resolve_ipv4(host, port).await {
-        Ok(local) => {
-            for ip in local {
-                if !addrs.contains(&ip) {
-                    addrs.push(ip);
+        vec![ip]
+    } else {
+        let host = host.trim().trim_matches(|c| c == '[' || c == ']');
+        // Prefer trusted DoH answers over the local resolver: some carriers
+        // hijack DNS for specific hosts (for example api.x.com).
+        let mut addrs = match resolve_doh_cached(host).await {
+            Ok(ips) => ips,
+            Err(error) => {
+                wlog(&format!("DoH resolve {host} failed: {error}"));
+                Vec::new()
+            }
+        };
+        match resolve_ipv4(host, port).await {
+            Ok(local) => {
+                for ip in local {
+                    if !addrs.contains(&ip) {
+                        addrs.push(ip);
+                    }
                 }
             }
-        }
-        Err(error) => {
-            if addrs.is_empty() {
-                return Err(error);
-            }
-        }
-    }
-    if addrs.is_empty() {
-        return Err(io::Error::new(
-            io::ErrorKind::AddrNotAvailable,
-            "no IPv4 address for WARP target",
-        ));
-    }
-    for ip in addrs.into_iter().take(4) {
-        let target = format!("{ip}:{port}");
-        match attempt_warp_connect(&service, &mut client, &target).await {
-            Ok(stream) => return Ok(stream),
             Err(error) => {
-                if is_transport_error(&error) {
+                if addrs.is_empty() {
                     return Err(error);
                 }
-                last_error = Some(error);
+            }
+        }
+        if addrs.is_empty() {
+            return Err(io::Error::new(
+                io::ErrorKind::AddrNotAvailable,
+                "no IPv4 address for WARP target",
+            ));
+        }
+        addrs.into_iter().take(4).collect()
+    };
+
+    let force_h2_env = std::env::var("ZAPRET_WARP_TRANSPORT")
+        .ok()
+        .is_some_and(|v| v.eq_ignore_ascii_case("h2"));
+    let prefer_h2 = force_h2_env || service.prefer_h2.load(Ordering::Acquire);
+    let mut last_error: Option<io::Error> = None;
+
+    if !prefer_h2 {
+        match service.h3_client().await {
+            Ok(mut client) => {
+                for &ip in &addrs {
+                    let target = format!("{ip}:{port}");
+                    match attempt_warp_connect(&service, &mut client, &target).await {
+                        Ok(stream) => return Ok(stream),
+                        Err(error) => {
+                            if is_transport_error(&error) {
+                                wlog(&format!("WARP HTTP/3 transport failed: {error}"));
+                                set_transport_error(error.to_string());
+                                set_cooldown(20);
+                                service.prefer_h2.store(true, Ordering::Release);
+                                last_error = Some(error);
+                                break;
+                            }
+                            last_error = Some(error);
+                        }
+                    }
+                }
+            }
+            Err(error) => {
+                let wrapped = io::Error::new(
+                    error.kind(),
+                    format!("WARP transport: {error}"),
+                );
+                if !error.to_string().contains("cooldown") {
+                    wlog(&format!("WARP HTTP/3 unavailable, trying HTTP/2: {error}"));
+                    set_transport_error(wrapped.to_string());
+                    set_cooldown(20);
+                    service.prefer_h2.store(true, Ordering::Release);
+                }
+                last_error = Some(wrapped);
             }
         }
     }
+
+    if prefer_h2 || last_error.is_some() || force_h2_env {
+        match service.h2_tunnel().await {
+            Ok(tunnel) => {
+                let mut h2_error = None;
+                for &ip in &addrs {
+                    match tunnel.connect_tcp(ip, port).await {
+                        Ok(stream) => return Ok(stream),
+                        Err(error) => {
+                            wlog(&format!("WARP HTTP/2 target {ip}:{port} failed: {error}"));
+                            h2_error = Some(io::Error::new(
+                                error.kind(),
+                                format!("WARP H2 target: {error}"),
+                            ));
+                            if !tunnel.is_alive() {
+                                break;
+                            }
+                        }
+                    }
+                }
+                if let Some(error) = h2_error {
+                    last_error = Some(error);
+                }
+            }
+            Err(error) => {
+                let wrapped = io::Error::new(
+                    error.kind(),
+                    format!("WARP transport: HTTP/2: {error}"),
+                );
+                set_transport_error(wrapped.to_string());
+                wlog(&format!("WARP HTTP/2 unavailable: {error}"));
+                last_error = Some(wrapped);
+            }
+        }
+    }
+
     Err(last_error.unwrap_or_else(|| {
         io::Error::new(io::ErrorKind::AddrNotAvailable, "no WARP target address")
     }))

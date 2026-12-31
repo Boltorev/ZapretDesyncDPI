@@ -94,6 +94,9 @@ pub fn toml_section(settings: &Settings) -> String {
         escape(settings.warp_client_key.trim()),
         escape(settings.warp_peer_public_key.trim()),
     );
+    if !settings.warp_addr_v4.trim().is_empty() {
+        section.push_str(&format!("addr = \"{}\"\n", escape(settings.warp_addr_v4.trim())));
+    }
     let domains = crate::config::normalize_domains(&settings.warp_force_domains);
     if !domains.is_empty() {
         let list = domains

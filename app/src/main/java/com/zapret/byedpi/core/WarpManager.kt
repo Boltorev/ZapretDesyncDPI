@@ -112,6 +112,10 @@ object WarpManager {
             appendLine("client_cert = \"${Prefs.getString(KEY_CERT)}\"")
             appendLine("client_key = \"${Prefs.getString(KEY_KEY)}\"")
             appendLine("peer_public_key = \"${Prefs.getString(KEY_PEER)}\"")
+            val addr = Prefs.getString(KEY_ADDR_V4)
+            if (addr.isNotBlank()) {
+                appendLine("addr = \"$addr\"")
+            }
             val domains = forceDomains()
             if (domains.isNotEmpty()) {
                 appendLine(

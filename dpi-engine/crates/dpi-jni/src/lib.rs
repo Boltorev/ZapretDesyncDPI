@@ -142,6 +142,10 @@ fn warp_config(cfg: &str) -> Option<dpi_core::warp::WarpConfig> {
             return None;
         }
     };
+    let addr = get("addr");
+    if let Ok(ip) = addr.parse::<std::net::Ipv4Addr>() {
+        config.client_ip = ip;
+    }
     let mut force_hosts = Vec::new();
     match table.get("force_hosts") {
         Some(toml::Value::Array(items)) => {
