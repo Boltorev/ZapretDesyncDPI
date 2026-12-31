@@ -433,7 +433,7 @@ default = [{ type = "split", pos = 1 }]"""
             ) + com.zapret.byedpi.core.WarpManager.tomlSection()
             val warpManager = com.zapret.byedpi.core.WarpManager
             val warpStatus = if (warpManager.isEnabled()) {
-                "on(registered=${warpManager.hasConfig()},forceDomains=${warpManager.forceDomains().size},forceApps=${warpManager.forceApps().size})"
+                "on(registered=${warpManager.hasConfig()},forceDomains=${warpManager.forceDomains().size},forceApps=${warpManager.forceApps().size},forceAppMode=${warpManager.isForceAppMode()})"
             } else {
                 "off"
             }
@@ -757,7 +757,7 @@ default = [{ type = "split", pos = 1 }]"""
      */
     private fun applyPerAppRules(builder: Builder) {
         val warpManager = com.zapret.byedpi.core.WarpManager
-        val warpTestApps = if (warpManager.isEnabled() && warpManager.hasConfig()) {
+        val warpTestApps = if (warpManager.isForceAllActive()) {
             warpManager.forceApps() - packageName
         } else {
             emptySet()

@@ -320,11 +320,16 @@ class SettingsActivity : ZapretActivity() {
             !WarpManager.hasConfig() -> getString(R.string.warp_status_no_key)
             else -> getString(R.string.warp_status_on)
         }
-        binding.tvWarpListsStatus.text = getString(
+        val listsStatus = getString(
             R.string.warp_lists_status,
             WarpManager.forceDomains().size,
             WarpManager.forceApps().size
         )
+        binding.tvWarpListsStatus.text = if (WarpManager.isForceAllActive()) {
+            listsStatus + getString(R.string.warp_lists_status_test_on)
+        } else {
+            listsStatus
+        }
     }
 
     private fun updateSupercellStatus() {

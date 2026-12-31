@@ -17,8 +17,9 @@ import kotlinx.coroutines.withContext
 
 /**
  * Список приложений для тестового режима WARP.
- * Пока список не пуст и WARP включён, VPN захватывает только выбранные
- * приложения, а весь их TCP-трафик идёт строго через WARP.
+ * Только при явно включённом переключателе тестового режима VPN
+ * захватывает лишь выбранные приложения, а весь их TCP-трафик идёт
+ * строго через WARP. По умолчанию список сохраняется, но не ограничивает VPN.
  */
 class WarpAppListActivity : ZapretActivity() {
     override fun attachBaseContext(newBase: android.content.Context) {
@@ -42,6 +43,7 @@ class WarpAppListActivity : ZapretActivity() {
         binding.rvApps.layoutManager = LinearLayoutManager(this)
         binding.rvApps.adapter = adapter
 
+        binding.swForceAppMode.isChecked = WarpManager.isForceAppMode()
         binding.btnBack.setOnClickListener { finish() }
         binding.btnSave.setOnClickListener { save() }
         binding.etSearch.addTextChangedListener(
@@ -99,12 +101,21 @@ class WarpAppListActivity : ZapretActivity() {
     }
 
     private fun save() {
+        val testMode = binding.swForceAppMode.isChecked && selected.isNotEmpty()
         WarpManager.setForceApps(selected)
-        AppLog.i("Warp", "WARP force apps saved: ${selected.size}")
+        WarpManager.setForceAppMode(testMode)
+        AppLog.i(
+            "Warp",
+            "WARP force apps saved: ${selected.size} testMode=$testMode"
+        )
         Toast.makeText(
             this,
-            getString(R.string.warp_apps_saved, selected.size),
-            Toast.LENGTH_SHORT
+            if (testMode) {
+                getString(R.string.warp_apps_saved, selected.size)
+            } else {
+                getString(R.string.warp_apps_saved_off, selected.size)
+            },
+            Toast.LENGTH_LONG
         ).show()
         if (selected.isEmpty()) {
             Toast.makeText(this, R.string.warp_apps_empty_hint, Toast.LENGTH_LONG).show()

@@ -489,7 +489,8 @@
 
     <!-- WARP 手动测试列表 -->
     <string name="warp_lists_title">WARP 手动测试</string>
-    <string name="warp_lists_hint">用于精确检查 WARP 的独立域名和应用列表。列表中的域名及所选应用的流量严格走 WARP：如果 WARP 不可用则无法连接，从而可确认实际生效的是 WARP 而非普通绕过。</string>
+    <string name="warp_lists_hint">用于精确检查 WARP 的独立域名和应用列表。列表中的域名始终严格走 WARP。只有在应用页面开启测试模式后，所选应用才严格走 WARP：如果 WARP 不可用则无法连接，从而可确认实际生效的是 WARP 而非普通绕过。</string>
+    <string name="warp_lists_status_test_on"> · 测试：VPN 仅用于所选应用</string>
     <string name="warp_lists_status">域名：%1$d · 应用：%2$d</string>
     <string name="warp_btn_domains">WARP 域名</string>
     <string name="warp_btn_apps">WARP 应用</string>
@@ -499,10 +500,13 @@
     <string name="warp_domains_save">保存域名</string>
     <string name="warp_domains_saved">已保存 WARP 域名：%1$d</string>
     <string name="warp_apps_title">WARP：应用</string>
-    <string name="warp_apps_subtitle">测试模式：所选应用仅通过 WARP</string>
-    <string name="warp_apps_hint">当列表非空且 WARP 已开启时，VPN 只捕获所选应用，其全部 TCP 流量经 WARP。其他应用直接联网。此模式下会阻止 UDP（QUIC、通话），使应用回退到 TCP。</string>
-    <string name="warp_apps_saved">已保存 WARP 应用：%1$d</string>
-    <string name="warp_apps_empty_hint">未选择应用时使用普通 WARP 回退模式。</string>
+    <string name="warp_apps_subtitle">开启测试模式后，仅将所选应用通过 WARP</string>
+    <string name="warp_apps_hint">用于手动测试 WARP 的应用列表。下方开关关闭时，列表会被保存但不影响 VPN——所有应用照常工作。开启测试模式且列表非空时，VPN 只捕获所选应用，其全部 TCP 流量经 WARP，并阻止 UDP（QUIC、通话）。其他应用直接联网，不经过 VPN 或 DPI 绕过。</string>
+    <string name="warp_apps_test_mode">测试模式：VPN 仅用于所选应用</string>
+    <string name="warp_apps_test_mode_hint">注意：此模式下其他应用（YouTube、Twitter、Telegram 等）不在 VPN 内，可能无法打开。日常使用请保持此开关关闭。</string>
+    <string name="warp_apps_saved">已保存 WARP 应用：%1$d。测试模式已开启。</string>
+    <string name="warp_apps_saved_off">已保存应用：%1$d。测试模式已关闭——列表不影响 VPN。</string>
+    <string name="warp_apps_empty_hint">未选择应用时测试模式会关闭并使用普通 WARP 回退模式。</string>
     <string name="domains_search_hint">搜索域名…</string>
     <string name="domains_search_found">找到：%1$d / %2$d</string>
 </resources>
