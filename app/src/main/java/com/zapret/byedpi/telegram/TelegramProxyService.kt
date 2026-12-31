@@ -44,6 +44,15 @@ class TelegramProxyService : Service() {
         private const val TAG = "TelegramProxy"
 
         /**
+         * Прямые DC2/DC4 (как в Flowseal и desktop-сборке). Раньше Android
+         * передавал пустой список, поэтому ВСЕ соединения, включая медиа и
+         * стикеры DC2/DC4, шли через CF-fallback с отдельным TLS/WS-хендшейком
+         * на каждое соединение. С прямым таргетом работает прогретый WS-пул,
+         * а CF остаётся резервом при недоступности прямого WS.
+         */
+        private const val DIRECT_DC_IPS = "2:149.154.167.220,4:149.154.167.220"
+
+        /**
          * Сколько секунд без прироста `down` считаем зависанием.
          *
          * Раньше таймер сбрасывался на каждом новом соединении, и на мобильном
@@ -611,7 +620,7 @@ class TelegramProxyService : Service() {
                 val rc = TelegramNative.startProxy(
                     host = "127.0.0.1",
                     port = port,
-                    dcIps = "",
+                    dcIps = DIRECT_DC_IPS,
                     secret = secret,
                     verbose = true
                 )
@@ -636,7 +645,7 @@ class TelegramProxyService : Service() {
                     val retry = TelegramNative.startProxy(
                         host = "127.0.0.1",
                         port = port,
-                        dcIps = "",
+                        dcIps = DIRECT_DC_IPS,
                         secret = secret,
                         verbose = true
                     )

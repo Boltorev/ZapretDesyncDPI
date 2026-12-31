@@ -98,6 +98,8 @@ object TelegramNative {
         val lib = loaded ?: return
         try {
             lib.SetPoolSize(poolSize.coerceIn(0, 16))
+            // 256 КБ — как в Flowseal/desktop-сборке; важно для медиа и стикеров.
+            lib.SetBufferSizeKb(256)
             lib.SetCfProxyCacheDir(cacheDir)
             lib.SetCfProxyConfig(if (cfEnabled) 1 else 0, 1, "")
         } catch (t: Throwable) {
