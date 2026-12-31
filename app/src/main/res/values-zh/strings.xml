@@ -489,8 +489,8 @@
 
     <!-- WARP 手动测试列表 -->
     <string name="warp_lists_title">WARP 手动测试</string>
-    <string name="warp_lists_hint">用于 WARP 的独立域名和应用列表。列表中的域名始终严格走 WARP。列表中的应用也走 WARP，同时其他应用继续使用普通 DPI 绕过。如果列表中的域名或应用无法使用 WARP，则连接不会建立。</string>
-    <string name="warp_lists_status_apps_on"> · 应用经 WARP</string>
+    <string name="warp_lists_hint">用于 WARP 的独立域名和应用列表。列表中的域名始终严格走 WARP。列表中的应用先尝试普通 DPI 绕过，只有在普通绕过失败时才走 WARP。</string>
+    <string name="warp_lists_status_apps_on"> · 应用：WARP 回退</string>
     <string name="warp_lists_status">域名：%1$d · 应用：%2$d</string>
     <string name="warp_btn_domains">WARP 域名</string>
     <string name="warp_btn_apps">WARP 应用</string>
@@ -500,8 +500,8 @@
     <string name="warp_domains_save">保存域名</string>
     <string name="warp_domains_saved">已保存 WARP 域名：%1$d</string>
     <string name="warp_apps_title">WARP：应用</string>
-    <string name="warp_apps_subtitle">所选应用经 WARP，其他应用继续普通绕过</string>
-    <string name="warp_apps_hint">所选应用严格经 WARP，同时所有其他应用继续使用普通 DPI 绕过——VPN 不会只限于所选应用。所选应用的 UDP（QUIC、通话）会被阻止以回退到 TCP；DNS 正常工作。</string>
+    <string name="warp_apps_subtitle">仅当普通绕过失败时，所选应用才使用 WARP</string>
+    <string name="warp_apps_hint">所选应用先使用普通 DPI 绕过。如果连接失败，会自动重试并通过 WARP。VPN 不限于所选应用，也不会阻止 UDP。</string>
     <string name="warp_apps_saved">已保存 WARP 应用：%1$d</string>
     <string name="warp_apps_empty_hint">未选择应用时，所有应用使用普通绕过。</string>
     <string name="domains_search_hint">搜索域名…</string>

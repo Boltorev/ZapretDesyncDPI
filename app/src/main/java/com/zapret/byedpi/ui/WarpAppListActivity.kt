@@ -16,9 +16,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Список приложений, трафик которых идёт строго через WARP.
- * Остальные приложения при этом продолжают работать через обычный обход;
- * никакого ограничения VPN по пакетам нет.
+ * Список приложений для WARP-фолбэка: приложения сначала работают через
+ * обычный обход DPI, а через WARP идут только если обычный обход не сработал.
  */
 class WarpAppListActivity : ZapretActivity() {
     override fun attachBaseContext(newBase: android.content.Context) {

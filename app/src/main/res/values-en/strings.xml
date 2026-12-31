@@ -488,8 +488,8 @@
 
     <!-- WARP manual test lists -->
     <string name="warp_lists_title">WARP MANUAL TEST</string>
-    <string name="warp_lists_hint">Separate domain and app lists for WARP. Listed domains always go strictly through WARP. Listed apps also go through WARP while all other apps keep using the regular DPI bypass at the same time. If WARP is unavailable for a listed domain or app, the connection does not open.</string>
-    <string name="warp_lists_status_apps_on"> · apps via WARP</string>
+    <string name="warp_lists_hint">Separate domain and app lists for WARP. Listed domains always go strictly through WARP. Listed apps first try the regular DPI bypass and go through WARP only if the regular bypass fails.</string>
+    <string name="warp_lists_status_apps_on"> · apps: WARP fallback</string>
     <string name="warp_lists_status">Domains: %1$d · Apps: %2$d</string>
     <string name="warp_btn_domains">WARP domains</string>
     <string name="warp_btn_apps">WARP apps</string>
@@ -499,8 +499,8 @@
     <string name="warp_domains_save">Save domains</string>
     <string name="warp_domains_saved">WARP domains saved: %1$d</string>
     <string name="warp_apps_title">WARP: apps</string>
-    <string name="warp_apps_subtitle">Selected apps go through WARP, others keep the regular bypass</string>
-    <string name="warp_apps_hint">Selected apps work strictly through WARP while all other apps keep using the regular DPI bypass at the same time — the VPN is not restricted to selected apps. UDP (QUIC, calls) of selected apps is blocked so they fall back to TCP; DNS keeps working.</string>
+    <string name="warp_apps_subtitle">Selected apps use WARP only if the regular bypass fails</string>
+    <string name="warp_apps_hint">Selected apps first use the regular DPI bypass. If the connection fails, it is automatically retried through WARP. The VPN is not restricted to selected apps and UDP is not blocked.</string>
     <string name="warp_apps_saved">WARP apps saved: %1$d</string>
     <string name="warp_apps_empty_hint">With no apps selected, all apps use the regular bypass.</string>
     <string name="domains_search_hint">Search domains…</string>

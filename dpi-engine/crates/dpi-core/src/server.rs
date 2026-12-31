@@ -905,11 +905,8 @@ pub async fn serve_connection_hedged(
         .ok()
         .and_then(|h| h.sni)
         .unwrap_or_else(|| host.clone());
-    let force_warp = request.force_warp && crate::warp::is_enabled();
-    let strict_warp = force_warp || crate::warp::is_strict_forced_host(&route_host);
-    if crate::warp::is_enabled()
-        && (strict_warp || crate::warp::is_forced_fallback_host(&route_host))
-    {
+    let strict_warp = crate::warp::is_strict_forced_host(&route_host);
+    if crate::warp::is_enabled() && strict_warp {
         match crate::warp::connect_host(&route_host, port).await {
             Ok(stream) => {
                 return relay_warp_stream(client, stream, &route_host, &first, &[])
@@ -1176,11 +1173,11 @@ async fn serve_udp_associate(
                 if port == 853 && block_dot() && host == INTERNAL_DNS_HOST {
                     continue;
                 }
-                // WARP only carries TCP. In forced per-app test mode drop
-                // other UDP (QUIC, voice) so apps fall back to TCP instead of
-                // silently bypassing WARP over UDP. DNS still works.
-                let force_warp = _request.force_warp && crate::warp::is_enabled();
-                if ((crate::warp::is_enabled() && crate::warp::is_force_all()) || force_warp)
+                // WARP only carries TCP. Legacy force_all still drops non-DNS
+                // UDP so apps fall back to TCP; regular app-list entries use
+                // normal bypass first and keep UDP working.
+                if crate::warp::is_enabled()
+                    && crate::warp::is_force_all()
                     && !internal_dns
                     && port != INTERNAL_DNS_PORT
                 {
@@ -1787,27 +1784,6 @@ async fn relay_warp_stream(
     Ok(0)
 }
 
-async fn reconnect_target_via_doh(target: &mut TcpStream, route_host: &str, port: u16) {
-    let Ok(ips) = crate::warp::resolve_doh_cached(route_host).await else {
-        return;
-    };
-    let Some(ip) = ips.first().copied() else {
-        return;
-    };
-    let wanted = std::net::SocketAddr::new(std::net::IpAddr::V4(ip), port);
-    if target.peer_addr().ok() == Some(wanted) {
-        return;
-    }
-    match connect_protected_picking(route_host, port, Some(std::net::IpAddr::V4(ip)), None).await {
-        Ok(stream) => {
-            *target = stream;
-        }
-        Err(e) => diag_line(format!(
-            "DoH reconnect failed host={route_host} ip={ip}: {e}"
-        )),
-    }
-}
-
 async fn apply_first_flight_and_relay(
     mut client: TcpStream,
     mut target: TcpStream,
@@ -1828,12 +1804,8 @@ async fn apply_first_flight_and_relay(
         std::net::IpAddr::V6(_) => None,
     });
     let strict_warp_host = crate::warp::is_strict_forced_host(&route_hint);
-    let forced_warp_host =
-        crate::warp::is_forced_fallback_host(&route_hint) || strict_warp_host;
     if crate::warp::is_enabled()
-        && (crate::warp::is_preferred(&route_hint)
-            || forced_warp_host
-            || strict_warp_host)
+        && (crate::warp::is_preferred(&route_hint) || strict_warp_host)
     {
         match crate::warp::connect_host_with_target(&route_hint, initial_target_ip, port).await {
             Ok(stream) => {
@@ -1857,15 +1829,8 @@ async fn apply_first_flight_and_relay(
                         format!("manual WARP failed host={route_hint}: {error}"),
                     ));
                 }
-                if forced_warp_host && pending_to_client.is_empty() {
-                    reconnect_target_via_doh(&mut target, &route_hint, port).await;
-                }
             }
         }
-    } else if forced_warp_host && pending_to_client.is_empty() {
-        // WARP fallback is disabled, but X/Twitter still needs a trusted
-        // address because some carriers poison local DNS for api.x.com.
-        reconnect_target_via_doh(&mut target, &route_hint, port).await;
     }
     let preferred_ip = target.peer_addr().ok().map(|a| a.ip());
     if let Some(strategy) = strategy {
@@ -2255,11 +2220,8 @@ pub async fn serve_connection_with_strategy_count(
             std::net::IpAddr::V4(ip) => Some(ip),
             std::net::IpAddr::V6(_) => None,
         });
-        let force_warp = request.force_warp && crate::warp::is_enabled();
-        let strict_warp = force_warp || crate::warp::is_strict_forced_host(&warp_route_host);
-        if crate::warp::is_enabled()
-            && (strict_warp || crate::warp::is_forced_fallback_host(&warp_route_host))
-        {
+        let strict_warp = crate::warp::is_strict_forced_host(&warp_route_host);
+        if crate::warp::is_enabled() && strict_warp {
             match crate::warp::connect_host_with_target(&warp_route_host, requested_ip, port).await {
                 Ok(stream) => {
                     return relay_warp_stream(
@@ -2335,8 +2297,7 @@ pub async fn serve_connection_with_strategy_count(
             .await;
     }
 
-    let force_warp = request.force_warp && crate::warp::is_enabled();
-    let mut strict_warp_host = force_warp || crate::warp::is_strict_forced_host(&host);
+    let mut strict_warp_host = crate::warp::is_strict_forced_host(&host);
     if !strict_warp_host && crate::warp::is_enabled() {
         if let Ok(ip) = host.parse::<std::net::Ipv4Addr>() {
             if crate::warp::force_domain_for_ip(ip).await.is_some() {
@@ -2345,9 +2306,7 @@ pub async fn serve_connection_with_strategy_count(
             }
         }
     }
-    if crate::warp::is_enabled()
-        && (strict_warp_host || crate::warp::is_forced_fallback_host(&host))
-    {
+    if crate::warp::is_enabled() && strict_warp_host {
         match crate::warp::connect_host(&host, port).await {
             Ok(stream) => {
                 send_reply(&mut writer, 0, None)
