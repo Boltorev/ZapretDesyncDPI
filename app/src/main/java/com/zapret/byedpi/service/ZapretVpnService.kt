@@ -397,6 +397,17 @@ default = [{ type = "split", pos = 1 }]"""
                 AppLog.i(TAG, "NativeEngine udpProtect=${NativeEngine.nativeUdpProtect()}")
                 AppLog.i(TAG, "NativeEngine autoTrace=${NativeEngine.nativeAutoTrace()}")
                 AppLog.i(TAG, "NativeEngine warp=${NativeEngine.nativeWarpStats()}")
+                // WARP can spend the first seconds on fallback transports; keep
+                // a short rolling trace so exported logs show the real outcome.
+                repeat(8) {
+                    try {
+                        Thread.sleep(10000)
+                    } catch (_: InterruptedException) {
+                        return@Thread
+                    }
+                    if (VpnRuntime.state.value.phase == VpnPhase.STOPPED) return@Thread
+                    AppLog.i(TAG, "NativeEngine warp=${NativeEngine.nativeWarpStats()}")
+                }
             }.start()
             val activePreset = NativeConfig.resolvePresetName(storedPresetLabel())
             val whitelist = DomainStore.loadWhitelist(this)

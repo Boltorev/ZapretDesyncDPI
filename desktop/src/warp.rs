@@ -12,7 +12,7 @@ use std::net::{SocketAddr, TcpStream, ToSocketAddrs};
 use std::sync::Arc;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-pub const DEFAULT_SNI: &str = "consumer-masque-proxy.cloudflareclient.com";
+pub const DEFAULT_SNI: &str = "cloudflare.com";
 pub const DEFAULT_PORTS: &str = "443,500,1701,4500,4443,8443,8095";
 
 const API_HOST: &str = "api.cloudflareclient.com";
@@ -80,10 +80,11 @@ pub fn toml_section(settings: &Settings) -> String {
     } else {
         settings.warp_ports.trim()
     };
-    let sni = if settings.warp_sni.trim().is_empty() {
+    let stored_sni = settings.warp_sni.trim();
+    let sni = if stored_sni.is_empty() || stored_sni.starts_with("consumer-masque") {
         DEFAULT_SNI
     } else {
-        settings.warp_sni.trim()
+        stored_sni
     };
     let mut section = format!(
         "\n[warp]\nenabled = true\nendpoint = \"{}\"\nports = \"{}\"\nsni = \"{}\"\nclient_cert = \"{}\"\nclient_key = \"{}\"\npeer_public_key = \"{}\"\n",

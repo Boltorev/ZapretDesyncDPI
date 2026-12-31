@@ -41,7 +41,7 @@ object WarpManager {
     private const val API_BASE = "https://api.cloudflareclient.com/v0a4471"
     private const val CLIENT_VERSION = "a-6.35-4471"
     private const val USER_AGENT = "WARP for Android"
-    private const val SNI = "consumer-masque-proxy.cloudflareclient.com"
+    private const val SNI = "cloudflare.com"
 
     /** Префикс ключей WARP: не экспортируется в резервную копию. */
     const val PREF_PREFIX = "warp."
@@ -108,7 +108,7 @@ object WarpManager {
             appendLine("enabled = true")
             appendLine("endpoint = \"${Prefs.getString(KEY_ENDPOINT)}\"")
             appendLine("ports = \"${Prefs.getString(KEY_PORTS, DEFAULT_PORTS)}\"")
-            appendLine("sni = \"${Prefs.getString(KEY_SNI, SNI)}\"")
+            appendLine("sni = \"$SNI\"")
             appendLine("client_cert = \"${Prefs.getString(KEY_CERT)}\"")
             appendLine("client_key = \"${Prefs.getString(KEY_KEY)}\"")
             appendLine("peer_public_key = \"${Prefs.getString(KEY_PEER)}\"")

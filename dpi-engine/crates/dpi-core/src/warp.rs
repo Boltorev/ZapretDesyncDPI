@@ -19,18 +19,23 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::sync::Mutex as AsyncMutex;
 
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(12);
-const DEFAULT_SNI: &str = "consumer-masque-proxy.cloudflareclient.com";
+// The MASQUE ingress returns the same pinned certificate for any SNI, so a
+// common Cloudflare hostname avoids filters that block WARP's own SNI.
+const DEFAULT_SNI: &str = "cloudflare.com";
 const PREFERRED_TTL: Duration = Duration::from_secs(600);
 const PREFERRED_MAX: usize = 512;
 
 /// Alternative Cloudflare WARP edge IPs tried in parallel when the primary
 /// registration endpoint does not answer on the current network.
-const ALT_ENDPOINT_IPS: [Ipv4Addr; 5] = [
+const ALT_ENDPOINT_IPS: [Ipv4Addr; 8] = [
     Ipv4Addr::new(162, 159, 192, 1),
     Ipv4Addr::new(162, 159, 195, 1),
     Ipv4Addr::new(188, 114, 96, 1),
     Ipv4Addr::new(188, 114, 97, 1),
     Ipv4Addr::new(162, 159, 204, 1),
+    Ipv4Addr::new(162, 159, 198, 3),
+    Ipv4Addr::new(162, 159, 198, 4),
+    Ipv4Addr::new(162, 159, 198, 5),
 ];
 
 pub(crate) fn wlog(message: &str) {
@@ -736,12 +741,14 @@ impl MasqueService {
             >,
         >;
         let mut futures: Vec<RaceFuture<'_>> = Vec::with_capacity(candidates.len());
+        #[cfg(target_os = "android")]
+        let race_timeout = Duration::from_millis(1800);
+        #[cfg(not(target_os = "android"))]
+        let race_timeout = Duration::from_millis(3000);
         for (ip, port) in candidates {
             let endpoint = SocketAddr::new(IpAddr::V4(ip), port);
             futures.push(Box::pin(async move {
-                let (ep, conn) = self
-                    .connect_direct(endpoint, Duration::from_millis(3000))
-                    .await?;
+                let (ep, conn) = self.connect_direct(endpoint, race_timeout).await?;
                 Ok((ep, conn, endpoint))
             }));
         }
@@ -930,20 +937,38 @@ fn protect_std_socket(socket: &std::net::UdpSocket) {
 
 /// Resolves `host` (if needed) and opens a TCP stream to it through WARP.
 pub async fn connect_host(host: &str, port: u16) -> io::Result<tokio::io::DuplexStream> {
+    connect_host_with_target(host, None, port).await
+}
+
+/// Same as [`connect_host`], but when the caller already knows the destination
+/// IPv4 (for example from a TUN TCP connection), WARP uses it directly instead
+/// of resolving the SNI host again over DoH/system DNS.
+pub(crate) async fn connect_host_with_target(
+    host: &str,
+    target_ip: Option<Ipv4Addr>,
+    port: u16,
+) -> io::Result<tokio::io::DuplexStream> {
     if !is_enabled() {
         return Err(io::Error::new(
             io::ErrorKind::NotConnected,
             "WARP is disabled",
         ));
     }
-    if host.parse::<Ipv4Addr>().is_ok_and(|ip| !is_public_ipv4(ip)) {
+    if let Some(ip) = target_ip {
+        if !is_public_ipv4(ip) {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "WARP target is not a public IPv4 address",
+            ));
+        }
+    } else if host.parse::<Ipv4Addr>().is_ok_and(|ip| !is_public_ipv4(ip)) {
         return Err(io::Error::new(
             io::ErrorKind::InvalidInput,
             "WARP target is not a public IPv4 address",
         ));
     }
     STATS.attempts.fetch_add(1, Ordering::Relaxed);
-    let result = connect_host_inner(host, port).await;
+    let result = connect_host_inner(host, target_ip, port).await;
     match &result {
         Ok(_) => {
             STATS.connected.fetch_add(1, Ordering::Relaxed);
@@ -1149,9 +1174,15 @@ fn is_transport_error(error: &io::Error) -> bool {
     error.to_string().starts_with("WARP transport:")
 }
 
-async fn connect_host_inner(host: &str, port: u16) -> io::Result<tokio::io::DuplexStream> {
+async fn connect_host_inner(
+    host: &str,
+    target_ip: Option<Ipv4Addr>,
+    port: u16,
+) -> io::Result<tokio::io::DuplexStream> {
     let service = current_service().await?;
-    let addrs: Vec<Ipv4Addr> = if let Ok(ip) = host.parse::<Ipv4Addr>() {
+    let addrs: Vec<Ipv4Addr> = if let Some(ip) = target_ip {
+        vec![ip]
+    } else if let Ok(ip) = host.parse::<Ipv4Addr>() {
         if !is_public_ipv4(ip) {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidInput,

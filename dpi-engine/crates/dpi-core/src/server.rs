@@ -1823,6 +1823,10 @@ async fn apply_first_flight_and_relay(
         .ok()
         .and_then(|hello| hello.sni)
         .unwrap_or_else(|| host.clone());
+    let initial_target_ip = target.peer_addr().ok().and_then(|addr| match addr.ip() {
+        std::net::IpAddr::V4(ip) => Some(ip),
+        std::net::IpAddr::V6(_) => None,
+    });
     let strict_warp_host = crate::warp::is_strict_forced_host(&route_hint);
     let forced_warp_host =
         crate::warp::is_forced_fallback_host(&route_hint) || strict_warp_host;
@@ -1831,7 +1835,7 @@ async fn apply_first_flight_and_relay(
             || forced_warp_host
             || strict_warp_host)
     {
-        match crate::warp::connect_host(&route_hint, port).await {
+        match crate::warp::connect_host_with_target(&route_hint, initial_target_ip, port).await {
             Ok(stream) => {
                 return relay_warp_stream(
                     client,
@@ -2058,8 +2062,10 @@ async fn apply_first_flight_and_relay(
                                         }
                                         Err(e) => {
                                             if crate::warp::is_enabled() {
-                                                match crate::warp::connect_host(
-                                                    &route_host, port,
+                                                match crate::warp::connect_host_with_target(
+                                                    &route_host,
+                                                    initial_target_ip,
+                                                    port,
                                                 )
                                                 .await
                                                 {
@@ -2084,7 +2090,13 @@ async fn apply_first_flight_and_relay(
                                 }
                                 clear_auto_pref(&route_host);
                                 if crate::warp::is_enabled() {
-                                    match crate::warp::connect_host(&route_host, port).await {
+                                    match crate::warp::connect_host_with_target(
+                                        &route_host,
+                                        initial_target_ip,
+                                        port,
+                                    )
+                                    .await
+                                    {
                                         Ok(stream) => {
                                             return relay_warp_stream(
                                                 client,
@@ -2121,7 +2133,13 @@ async fn apply_first_flight_and_relay(
                                 client.write_all(&probe[..n]).await?;
                                 client.flush().await?;
                             }
-                            _ => match crate::warp::connect_host(&route_host, port).await {
+                            _ => match crate::warp::connect_host_with_target(
+                                &route_host,
+                                initial_target_ip,
+                                port,
+                            )
+                            .await
+                            {
                                 Ok(stream) => {
                                     return relay_warp_stream(
                                         client,
@@ -2233,12 +2251,16 @@ pub async fn serve_connection_with_strategy_count(
                 .is_some_and(|st| !st.for_host(name).is_empty())
         });
         let warp_route_host = sni.clone().unwrap_or_else(|| host.clone());
+        let requested_ip = requested_addr.and_then(|a| match a.ip() {
+            std::net::IpAddr::V4(ip) => Some(ip),
+            std::net::IpAddr::V6(_) => None,
+        });
         let force_warp = request.force_warp && crate::warp::is_enabled();
         let strict_warp = force_warp || crate::warp::is_strict_forced_host(&warp_route_host);
         if crate::warp::is_enabled()
             && (strict_warp || crate::warp::is_forced_fallback_host(&warp_route_host))
         {
-            match crate::warp::connect_host(&warp_route_host, port).await {
+            match crate::warp::connect_host_with_target(&warp_route_host, requested_ip, port).await {
                 Ok(stream) => {
                     return relay_warp_stream(
                         client,
@@ -2280,7 +2302,7 @@ pub async fn serve_connection_with_strategy_count(
             Err(e) => {
                 if crate::warp::is_enabled() {
                     let route_host = sni.clone().unwrap_or_else(|| host.clone());
-                    match crate::warp::connect_host(&route_host, port).await {
+                    match crate::warp::connect_host_with_target(&route_host, requested_ip, port).await {
                         Ok(stream) => {
                             return relay_warp_stream(client, stream, &route_host, &first, &[])
                                 .await;

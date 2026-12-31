@@ -186,6 +186,10 @@ object LogExporter {
             appendLine(readTail(File(context.filesDir, "hev.log")))
             appendLine()
 
+            appendLine("=== dpi-warp (logcat, tail) ===")
+            appendLine(readNativeLog("dpi-warp", 300))
+            appendLine()
+
             /*
              * РќР°С‚РёРІРЅС‹Рµ Р»РѕРіРё libtgwsproxy. Р‘РёР±Р»РёРѕС‚РµРєР° РїРёС€РµС‚ Рё РІ stderr, Рё РІ
              * logcat СЃ С‚РµРіРѕРј TgWsProxy; Android РѕС‚РґР°С‘С‚ РїСЂРёР»РѕР¶РµРЅРёСЋ С‚РѕР»СЊРєРѕ РµРіРѕ
@@ -197,7 +201,7 @@ object LogExporter {
              * РЅРµРґРѕСЃС‚СѓРїРЅС‹В».
              */
             appendLine("=== TgWsProxy (logcat, С…РІРѕСЃС‚) ===")
-            appendLine(readNativeLog())
+            appendLine(readNativeLog("TgWsProxy", 600))
         }
     }
 
@@ -235,10 +239,10 @@ object LogExporter {
         null -> "auto"
     }
 
-    /** Best-effort С‡С‚РµРЅРёРµ РЅР°С‚РёРІРЅРѕРіРѕ Р»РѕРіР°: `logcat -d -s TgWsProxy`. */    private fun readNativeLog(maxLines: Int = 600): String {
+    /** Best-effort С‡С‚РµРЅРёРµ РЅР°С‚РёРІРЅРѕРіРѕ Р»РѕРіР°: `logcat -d -s TgWsProxy`. */    private fun readNativeLog(tag: String = "TgWsProxy", maxLines: Int = 600): String {
         return try {
             val process = ProcessBuilder(
-                "logcat", "-d", "-v", "time", "-s", "TgWsProxy"
+                "logcat", "-d", "-v", "time", "-s", tag
             ).redirectErrorStream(true).start()
             val output = process.inputStream.bufferedReader().use { it.readText() }
             process.waitFor()

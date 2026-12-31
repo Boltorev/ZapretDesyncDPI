@@ -28,9 +28,17 @@ use tokio::sync::{mpsc, oneshot};
 
 use crate::warp::{build_tls_config_with_alpn, protect_tcp_socket, wlog, WarpConfig};
 
-const H2_SNI: &str = "consumer-masque.cloudflareclient.com";
+const H2_SNI: &str = "cloudflare.com";
 const H2_CONNECT_AUTHORITY: &str = "cloudflareaccess.com:443";
-const H2_DEFAULT_ENDPOINT: Ipv4Addr = Ipv4Addr::new(162, 159, 198, 2);
+// Cloudflare serves CONNECT-IP on TCP 443 across the 162.159.198.0/24
+// WARP ingress range. Trying a few addresses avoids a single blocked IP.
+const H2_DEFAULT_ENDPOINTS: [Ipv4Addr; 5] = [
+    Ipv4Addr::new(162, 159, 198, 2),
+    Ipv4Addr::new(162, 159, 198, 3),
+    Ipv4Addr::new(162, 159, 198, 4),
+    Ipv4Addr::new(162, 159, 198, 5),
+    Ipv4Addr::new(162, 159, 198, 6),
+];
 const H2_MTU: usize = 1280;
 
 fn encode_varint(value: u64, out: &mut Vec<u8>) {
@@ -163,8 +171,10 @@ pub struct WarpH2Tunnel {
 impl WarpH2Tunnel {
     pub async fn connect(cfg: &WarpConfig) -> std::io::Result<Arc<Self>> {
         let mut endpoints = vec![cfg.endpoint_ip];
-        if cfg.endpoint_ip != H2_DEFAULT_ENDPOINT {
-            endpoints.push(H2_DEFAULT_ENDPOINT);
+        for ip in H2_DEFAULT_ENDPOINTS {
+            if !endpoints.contains(&ip) {
+                endpoints.push(ip);
+            }
         }
         let mut last_error = None;
         for ip in endpoints {
@@ -185,6 +195,7 @@ impl WarpH2Tunnel {
                     }));
                 }
                 Err(error) => {
+                    wlog(&format!("WARP H2 endpoint {ip}:443 failed: {error}"));
                     last_error = Some(error);
                 }
             }
@@ -282,7 +293,7 @@ async fn connect_endpoint(
     protect_tcp_socket(&socket);
     socket.set_nodelay(true)?;
     let addr = SocketAddr::from((ip, 443));
-    let tcp = match tokio::time::timeout(Duration::from_secs(4), socket.connect(addr)).await {
+    let tcp = match tokio::time::timeout(Duration::from_millis(1500), socket.connect(addr)).await {
         Ok(Ok(stream)) => stream,
         Ok(Err(e)) => {
             return Err(std::io::Error::new(
