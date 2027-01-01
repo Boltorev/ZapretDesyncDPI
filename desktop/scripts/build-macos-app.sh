@@ -145,11 +145,12 @@ ZapretDesyncDPI для macOS — универсальная сборка (Apple 
    • Главная — большая кнопка включения обхода, пресеты, состояние VPN/SOCKS5;
    • Настройки → Домены — списки доменов;
    • Telegram — WS-прокси TgWsProxy от Flowseal (уже внутри bundle).
-4. VPN-режим (TUN) требует прав root. Для него откройте Terminal и выполните:
+4. VPN-режим (TUN) на macOS включён по умолчанию. Нажмите кнопку питания — macOS
+   один раз запросит пароль администратора, после чего TUN запустится автоматически.
+   Для режима без TUN выключите «VPN-режим (TUN через hev-socks5-tunnel)» в Настройках
+   (тогда работает локальный SOCKS5-прокси 127.0.0.1:1080).
+   Запасной вариант через Terminal: файл «Запуск с TUN (macOS).command» или команда
      sudo env HOME="$HOME" PATH="$PATH" "/Applications/ZapretDesyncDPI.app/Contents/MacOS/ZapretDesyncDPI" --elevated-start
-   (или используйте файл «Запуск с TUN (macOS).command» из архива).
-   В окне выбора прав можно включить режим «только SOCKS5-прокси» (127.0.0.1:1080),
-   он работает без root.
 EOF
 
 # Подпись bundle: Developer ID, если задан MACOS_SIGN_IDENTITY, иначе ad-hoc.

@@ -37,6 +37,10 @@ pub struct TunnelHandle {
     state_file: PathBuf,
     #[cfg(any(target_os = "macos", target_os = "linux"))]
     routes_changed: bool,
+    #[cfg(target_os = "macos")]
+    stop_file: PathBuf,
+    #[cfg(target_os = "macos")]
+    helper_mode: bool,
 }
 
 #[cfg(windows)]
@@ -107,6 +111,28 @@ Remove-NetRoute -DestinationPrefix '128.0.0.0/1' -InterfaceIndex {if_index} -Pol
         }
         #[cfg(target_os = "macos")]
         {
+            if self.helper_mode {
+                // The root helper watches this file, kills hev and removes
+                // both /1 routes before exiting; osascript exits after it.
+                let _ = fs::write(&self.stop_file, b"stop\n");
+                let deadline = Instant::now() + Duration::from_secs(4);
+                loop {
+                    match self.child.try_wait() {
+                        Ok(Some(_)) => break,
+                        Ok(None) if Instant::now() < deadline => {
+                            std::thread::sleep(Duration::from_millis(50));
+                        }
+                        _ => {
+                            let _ = self.child.kill();
+                            let _ = self.child.wait();
+                            break;
+                        }
+                    }
+                }
+                let _ = fs::remove_file(&self.stop_file);
+                let _ = fs::remove_file(&self.state_file);
+                return;
+            }
             if self.routes_changed {
                 for route in ["0.0.0.0/1", "128.0.0.0/1"] {
                     let _ = platform::command_output(
@@ -117,6 +143,9 @@ Remove-NetRoute -DestinationPrefix '128.0.0.0/1' -InterfaceIndex {if_index} -Pol
                 self.routes_changed = false;
             }
             let _ = fs::remove_file(&self.state_file);
+            let _ = self.child.kill();
+            let _ = self.child.wait();
+            return;
         }
         let _ = self.child.kill();
         let _ = self.child.wait();
@@ -252,6 +281,67 @@ fn write_hev_config(
         .map_err(|e| format!("не удалось записать {}: {e}", path.display()))?;
     Ok(path)
 }
+
+#[cfg(target_os = "macos")]
+const MACOS_TUN_HELPER: &str = r#"#!/bin/sh
+set -u
+DATA_DIR="$1"
+HEV="$2"
+STATE="$3"
+READY="$4"
+STOP="$5"
+PARENT="$6"
+LOG="$7"
+exec >>"$LOG" 2>&1
+TUN_NAME=""
+HEV_PID=""
+cleanup() {
+  if [ -n "$HEV_PID" ] && kill -0 "$HEV_PID" 2>/dev/null; then
+    kill "$HEV_PID" 2>/dev/null || true
+    wait "$HEV_PID" 2>/dev/null || true
+  fi
+  if [ -n "$TUN_NAME" ]; then
+    /sbin/route -n delete -inet 0.0.0.0/1 -interface "$TUN_NAME" >/dev/null 2>&1 || true
+    /sbin/route -n delete -inet 128.0.0.0/1 -interface "$TUN_NAME" >/dev/null 2>&1 || true
+  fi
+  rm -f "$STATE" "$STOP" "$READY"
+}
+trap cleanup EXIT
+trap 'exit 0' INT TERM HUP
+cd "$DATA_DIR" || { echo "error: cd failed" > "$READY"; exit 1; }
+rm -f "$STATE" "$READY"
+"$HEV" hev-config.yaml &
+HEV_PID=$!
+i=0
+while [ "$i" -lt 120 ]; do
+  if ! kill -0 "$HEV_PID" 2>/dev/null; then
+    echo "error: hev exited" > "$READY"
+    exit 1
+  fi
+  if [ -s "$STATE" ]; then
+    TUN_NAME=$(/usr/bin/awk 'NR==1 {print $1}' "$STATE")
+    [ -n "$TUN_NAME" ] && break
+  fi
+  sleep 0.1
+  i=$((i + 1))
+done
+if [ -z "$TUN_NAME" ]; then
+  echo "error: TUN interface did not appear" > "$READY"
+  exit 1
+fi
+if ! /sbin/route -n add -inet 0.0.0.0/1 -interface "$TUN_NAME" >>"$LOG" 2>&1; then
+  echo "error: route 0.0.0.0/1 failed" > "$READY"
+  exit 1
+fi
+if ! /sbin/route -n add -inet 128.0.0.0/1 -interface "$TUN_NAME" >>"$LOG" 2>&1; then
+  echo "error: route 128.0.0.0/1 failed" > "$READY"
+  exit 1
+fi
+echo "ok $TUN_NAME" > "$READY"
+while kill -0 "$HEV_PID" 2>/dev/null && [ ! -f "$STOP" ] && kill -0 "$PARENT" 2>/dev/null; do
+  sleep 0.25
+done
+"#;
 
 fn log_tail(data_dir: &Path) -> String {
     fs::read_to_string(data_dir.join("hev.log"))
@@ -423,12 +513,7 @@ Clear-DnsClientCache -ErrorAction SilentlyContinue
     }
     #[cfg(target_os = "macos")]
     {
-        if !platform::is_elevated() {
-            return Err(
-                "Для VPN-режима (TUN) на macOS нужны права root: запустите приложение через sudo."
-                    .to_string(),
-            );
-        }
+        let elevated = platform::is_elevated();
         let hev = find_hev().ok_or_else(|| {
             "Не найден hev-socks5-tunnel. Запустите desktop/scripts/fetch-runtime.sh \
              или положите hev-socks5-tunnel рядом с приложением."
@@ -454,64 +539,222 @@ Clear-DnsClientCache -ErrorAction SilentlyContinue
             let _ = fs::set_permissions(&hev, fs::Permissions::from_mode(0o755));
         }
         let _ = write_hev_config(&data_dir, port, mtu, Some(&script_path))?;
-        let child = Command::new(&hev)
-            .arg("hev-config.yaml")
-            .current_dir(&data_dir)
-            .stdin(Stdio::null())
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .spawn()
-            .map_err(|e| format!("не удалось запустить hev-socks5-tunnel: {e}"))?;
-        let mut handle = TunnelHandle {
-            child,
-            note: None,
-            tun_name: String::new(),
-            state_file: state_file.clone(),
-            routes_changed: false,
-        };
-        let deadline = Instant::now() + Duration::from_secs(12);
-        let mut tun_name = None;
-        while Instant::now() < deadline {
-            if !handle.is_alive() {
+
+        if elevated {
+            let child = Command::new(&hev)
+                .arg("hev-config.yaml")
+                .current_dir(&data_dir)
+                .stdin(Stdio::null())
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .spawn()
+                .map_err(|e| format!("не удалось запустить hev-socks5-tunnel: {e}"))?;
+            let mut handle = TunnelHandle {
+                child,
+                note: None,
+                tun_name: String::new(),
+                state_file: state_file.clone(),
+                routes_changed: false,
+                stop_file: PathBuf::new(),
+                helper_mode: false,
+            };
+            let deadline = Instant::now() + Duration::from_secs(12);
+            let mut tun_name = None;
+            while Instant::now() < deadline {
+                if !handle.is_alive() {
+                    return Err(format!(
+                        "hev-socks5-tunnel завершился при запуске: {}",
+                        log_tail(&data_dir)
+                    ));
+                }
+                if let Ok(text) = fs::read_to_string(&state_file) {
+                    if let Some(first) = text.split_whitespace().next() {
+                        tun_name = Some(first.to_string());
+                        break;
+                    }
+                }
+                std::thread::sleep(Duration::from_millis(200));
+            }
+            let Some(tun_name) = tun_name else {
+                handle.stop();
+                return Err("TUN-интерфейс utun не появился за 12 секунд".to_string());
+            };
+            handle.tun_name = tun_name.clone();
+            // Два маршрута /1 перекрывают default только для обычных сокетов;
+            // исходный default через физический интерфейс остаётся в таблице,
+            // поэтому сокеты движка, привязанные к нему (IP_BOUND_IF), не петляют.
+            if let Err(e) = platform::command_output(
+                "/sbin/route",
+                &["-n", "add", "-inet", "0.0.0.0/1", "-interface", &tun_name],
+            ) {
+                handle.stop();
                 return Err(format!(
-                    "hev-socks5-tunnel завершился при запуске: {}",
-                    log_tail(&data_dir)
+                    "не удалось добавить маршрут 0.0.0.0/1 через {tun_name}: {e}"
                 ));
             }
-            if let Ok(text) = fs::read_to_string(&state_file) {
-                if let Some(first) = text.split_whitespace().next() {
-                    tun_name = Some(first.to_string());
-                    break;
+            handle.routes_changed = true;
+            if let Err(e) = platform::command_output(
+                "/sbin/route",
+                &["-n", "add", "-inet", "128.0.0.0/1", "-interface", &tun_name],
+            ) {
+                handle.stop();
+                return Err(format!(
+                    "не удалось добавить маршрут 128.0.0.0/1 через {tun_name}: {e}"
+                ));
+            }
+            // DNS не меняем: на desktop Supercell-подмена не используется,
+            // системный DNS продолжает работать через физический интерфейс/туннель.
+            return Ok(handle);
+        }
+
+        // Обычный запуск GUI от пользователя: TUN/Hев запускается небольшим
+        // root-helper'ом через системный диалог пароля macOS (osascript),
+        // без перезапуска GUI от root и без Terminal.
+        let helper_script = data_dir.join("hev-helper.sh");
+        let ready_file = data_dir.join("hev-tun.ready");
+        let stop_file = data_dir.join("hev-tun.stop");
+        let helper_log = data_dir.join("hev-helper.log");
+        let osascript_log = data_dir.join("hev-osascript.log");
+        for path in [
+            &state_file,
+            &ready_file,
+            &stop_file,
+            &helper_log,
+            &osascript_log,
+        ] {
+            let _ = fs::remove_file(path);
+        }
+        fs::write(&helper_script, MACOS_TUN_HELPER)
+            .map_err(|e| format!("не удалось записать helper TUN: {e}"))?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let _ = fs::set_permissions(
+                &helper_script,
+                fs::Permissions::from_mode(0o755),
+            );
+        }
+        let helper_cmd = format!(
+            "/bin/sh {} {} {} {} {} {} {} {}",
+            sh_quote(&helper_script.to_string_lossy()),
+            sh_quote(&data_dir.to_string_lossy()),
+            sh_quote(&hev.to_string_lossy()),
+            sh_quote(&state_file.to_string_lossy()),
+            sh_quote(&ready_file.to_string_lossy()),
+            sh_quote(&stop_file.to_string_lossy()),
+            std::process::id(),
+            sh_quote(&helper_log.to_string_lossy()),
+        );
+        let escaped = helper_cmd.replace('\\', "\\\\").replace('"', "\\\"");
+        let applescript = format!(
+            "do shell script \"{}\" with administrator privileges",
+            escaped
+        );
+        let osa_err = fs::File::create(&osascript_log)
+            .map_err(|e| format!("не удалось создать лог osascript: {e}"))?;
+        let mut child = Command::new("/usr/bin/osascript")
+            .arg("-e")
+            .arg(&applescript)
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::from(osa_err))
+            .spawn()
+            .map_err(|e| format!("не удалось вызвать osascript: {e}"))?;
+
+        let deadline = Instant::now() + Duration::from_secs(90);
+        let tun_name = loop {
+            if let Ok(text) = fs::read_to_string(&ready_file) {
+                let text = text.trim();
+                if let Some(name) = text.strip_prefix("ok ") {
+                    if !name.trim().is_empty() {
+                        break name.trim().to_string();
+                    }
+                }
+                if !text.is_empty() {
+                    let _ = fs::write(&stop_file, b"stop\n");
+                    let wait_until = Instant::now() + Duration::from_secs(2);
+                    while Instant::now() < wait_until {
+                        if matches!(child.try_wait(), Ok(Some(_))) {
+                            break;
+                        }
+                        std::thread::sleep(Duration::from_millis(50));
+                    }
+                    let _ = child.kill();
+                    let _ = child.wait();
+                    let log = fs::read_to_string(&helper_log).unwrap_or_default();
+                    let tail = log
+                        .lines()
+                        .rev()
+                        .take(5)
+                        .collect::<Vec<_>>()
+                        .into_iter()
+                        .rev()
+                        .collect::<Vec<_>>()
+                        .join(" | ");
+                    return Err(if tail.is_empty() {
+                        format!("Не удалось запустить TUN: {text}")
+                    } else {
+                        format!("Не удалось запустить TUN: {text} ({tail})")
+                    });
                 }
             }
-            std::thread::sleep(Duration::from_millis(200));
-        }
-        let Some(tun_name) = tun_name else {
-            handle.stop();
-            return Err("TUN-интерфейс utun не появился за 12 секунд".to_string());
+            match child.try_wait() {
+                Ok(Some(status)) => {
+                    let helper_log_text =
+                        fs::read_to_string(&helper_log).unwrap_or_default();
+                    let osa_text = fs::read_to_string(&osascript_log).unwrap_or_default();
+                    let detail = [helper_log_text.trim(), osa_text.trim()]
+                        .into_iter()
+                        .filter(|s| !s.is_empty())
+                        .collect::<Vec<_>>()
+                        .join(" | ");
+                    let lower = detail.to_lowercase();
+                    let _ = fs::remove_file(&ready_file);
+                    let _ = fs::remove_file(&stop_file);
+                    if lower.contains("-128")
+                        || lower.contains("cancel")
+                        || lower.contains("отмен")
+                    {
+                        return Err(
+                            "Не удалось получить права администратора: ввод пароля отменён"
+                                .to_string(),
+                        );
+                    }
+                    return Err(if detail.is_empty() {
+                        format!(
+                            "Не удалось получить права администратора (osascript завершился с кодом {:?})",
+                            status.code()
+                        )
+                    } else {
+                        format!("Не удалось запустить TUN: {detail}")
+                    });
+                }
+                Ok(None) => {}
+                Err(e) => {
+                    let _ = child.kill();
+                    return Err(format!("ошибка osascript: {e}"));
+                }
+            }
+            if Instant::now() >= deadline {
+                let _ = fs::write(&stop_file, b"stop\n");
+                let _ = child.kill();
+                let _ = child.wait();
+                return Err(
+                    "Истекло время ожидания ввода пароля администратора / запуска TUN"
+                        .to_string(),
+                );
+            }
+            std::thread::sleep(Duration::from_millis(100));
         };
-        handle.tun_name = tun_name.clone();
-        // Два маршрута /1 перекрывают default только для обычных сокетов;
-        // исходный default через физический интерфейс остаётся в таблице,
-        // поэтому сокеты движка, привязанные к нему (IP_BOUND_IF), не петляют.
-        if let Err(e) = platform::command_output(
-            "/sbin/route",
-            &["-n", "add", "-inet", "0.0.0.0/1", "-interface", &tun_name],
-        ) {
-            handle.stop();
-            return Err(format!("не удалось добавить маршрут 0.0.0.0/1 через {tun_name}: {e}"));
-        }
-        handle.routes_changed = true;
-        if let Err(e) = platform::command_output(
-            "/sbin/route",
-            &["-n", "add", "-inet", "128.0.0.0/1", "-interface", &tun_name],
-        ) {
-            handle.stop();
-            return Err(format!("не удалось добавить маршрут 128.0.0.0/1 через {tun_name}: {e}"));
-        }
-        // DNS не меняем: на desktop Supercell-подмена не используется,
-        // системный DNS продолжает работать через физический интерфейс/туннель.
-        Ok(handle)
+        return Ok(TunnelHandle {
+            child,
+            note: None,
+            tun_name,
+            state_file,
+            routes_changed: false,
+            stop_file,
+            helper_mode: true,
+        });
     }
     #[cfg(target_os = "linux")]
     {

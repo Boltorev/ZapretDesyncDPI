@@ -868,7 +868,7 @@ impl App {
     }
 
     pub fn start_flow(&mut self) {
-        if self.settings.tun_enabled && !self.is_admin {
+        if self.settings.tun_enabled && !self.is_admin && !cfg!(target_os = "macos") {
             self.modal = Modal::AdminNeeded;
             return;
         }
@@ -901,7 +901,7 @@ impl App {
         let status = self.worker.status();
         if matches!(status.phase, Phase::Running | Phase::Starting) {
             self.log(LogLevel::Info, "VpnService", "Перезапуск VPN для применения настроек");
-            if self.settings.tun_enabled && !self.is_admin {
+            if self.settings.tun_enabled && !self.is_admin && !cfg!(target_os = "macos") {
                 self.modal = Modal::AdminNeeded;
                 return;
             }
