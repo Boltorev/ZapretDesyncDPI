@@ -52,7 +52,15 @@ if (-not (Test-Path $tgwsPath)) {
     Assert-UpstreamHash $tmpPath "TgWsProxy_windows.exe"
     Move-Item -Force $tmpPath $tgwsPath
 } else {
-    Assert-UpstreamHash $tgwsPath "TgWsProxy_windows.exe"
+    # build-tgws.ps1 installs either the pinned patched binary (Windows release)
+    # or the official upstream binary; accept both pinned hashes here.
+    $actual = (Get-FileHash -LiteralPath $tgwsPath -Algorithm SHA256).Hash.ToLowerInvariant()
+    $official = Get-UpstreamHash "TgWsProxy_windows.exe"
+    $patched = Get-UpstreamHash "TgWsProxy_windows_patched.exe"
+    if ($actual -ne $official -and $actual -ne $patched) {
+        throw ("SHA-256 mismatch for TgWsProxy.exe ({0}): got {1}" -f $tgwsPath, $actual)
+    }
+    Write-Host "SHA-256 OK: TgWsProxy.exe"
 }
 if (-not (Test-Path $tgwsPath)) {
     throw "TgWsProxy.exe missing after download"

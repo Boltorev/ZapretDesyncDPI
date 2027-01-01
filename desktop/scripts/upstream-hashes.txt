@@ -14,5 +14,7 @@ e41895a668b2c1d3f80d3e84ea4f1280cd2c54dd8adfadc59d29351d1a76c528  hev-socks5-tun
 
 # Flowseal/tg-ws-proxy v1.12.0
 859575ced24c65fadfa189bef8c75611f3f0a149633e553320434625fa84d67a  TgWsProxy_windows.exe
+# Flowseal/tg-ws-proxy v1.12.0 + patches/flowseal-v1.12.0-h2-media.patch
+1017c91aaa2b2a01e5268ccd7b263787384dbc06d6c1dcef1c7b1993a75d2298  TgWsProxy_windows_patched.exe
 566c470e6eafef5c7d37dfb7d2829863c4e1666f00b888f248b619e793be334d  TgWsProxy_macos_universal.dmg
 abbd37b12cf0acadeacc893a2d5b2612545b6aa4637863f2008c8503dda29e87  TgWsProxy_linux_amd64
