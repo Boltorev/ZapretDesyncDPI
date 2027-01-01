@@ -55,8 +55,29 @@ if [ ! -d "$APP" ]; then
   APP="/Applications/ZapretDesyncDPI.app"
 fi
 xattr -dr com.apple.quarantine "$APP" 2>/dev/null || true
-echo "Запуск ZapretDesyncDPI..."
+echo "Запуск ZapretDesyncDPI (обычный режим, без прав администратора)..."
 open "$APP"
+EOF
+
+cat > "$stage/Запуск с TUN (macOS).command" <<'EOF'
+#!/bin/sh
+set -e
+DIR="$(cd "$(dirname "$0")" && pwd)"
+APP="$DIR/ZapretDesyncDPI.app"
+if [ ! -d "$APP" ]; then
+  APP="/Applications/ZapretDesyncDPI.app"
+fi
+BIN="$APP/Contents/MacOS/ZapretDesyncDPI"
+if [ ! -x "$BIN" ]; then
+  echo "Не найден $BIN. Перетащите ZapretDesyncDPI.app в Applications или положите рядом с этим файлом." >&2
+  exit 1
+fi
+xattr -dr com.apple.quarantine "$APP" 2>/dev/null || true
+echo "Запуск ZapretDesyncDPI с правами администратора (VPN/TUN)."
+echo "Введите пароль macOS в Терминале (символы пароля не отображаются)."
+echo "Окно Терминала можно свернуть; не закрывайте его, пока приложение запущено."
+echo
+exec sudo env HOME="$HOME" PATH="$PATH" "$BIN" --elevated-start
 EOF
 
 cat > "$stage/Как открыть на MAC.txt" <<EOF
@@ -66,22 +87,32 @@ ZapretDesyncDPI $VERSION для macOS — универсальная сборк�
 1. Распакуйте архив и перетащите ZapretDesyncDPI.app в папку Applications.
 2. Если macOS пишет, что приложение повреждено/не открывается, выполните в Terminal:
      xattr -dr com.apple.quarantine "/Applications/ZapretDesyncDPI.app"
-   Либо просто запустите файл «Запустить ZapretDesyncDPI.command» из этой папки —
+   Либо запустите файл «Запустить ZapretDesyncDPI.command» из этой папки —
    он снимет quarantine и откроет приложение.
-3. При обычном запуске приложение само покажет системное окно macOS с запросом
-   пароля администратора и перезапустится с нужными правами для VPN-режима (TUN) —
-   открывать Terminal и вводить sudo вручную не нужно. Если диалог отменить,
-   доступен режим «Только SOCKS5-прокси» (127.0.0.1:1080) или кнопка
-   «Перезапустить с правами администратора» в приложении.
-4. Окно можно менять по размеру и разворачивать.
-5. На вкладке «Telegram» используется официальный Flowseal TgWsProxy v1.12.0
-   (универсальный TgWsProxy.app уже входит в комплект).
-6. Системный DNS и IPv6 не изменяются; DNS-подмена Supercell на desktop не используется.
+3. Обычный запуск (рекомендуется): откройте ZapretDesyncDPI.app или двойным кликом
+   запустите «Запустить ZapretDesyncDPI.command». Приложение открывается сразу,
+   без запроса пароля. Доступен режим «Только SOCKS5-прокси» (127.0.0.1:1080)
+   и Telegram WS-прокси; VPN-режим (TUN) потребует прав root.
+4. Запуск с VPN (TUN) на macOS:
+   • Двойной клик по файлу «Запуск с TUN (macOS).command» из этой папки.
+   • Либо откройте Terminal и выполните:
+       sudo env HOME="\$HOME" PATH="\$PATH" "/Applications/ZapretDesyncDPI.app/Contents/MacOS/ZapretDesyncDPI" --elevated-start
+   Введите пароль macOS в Терминале (символы не отображаются). Приложение откроется
+   и сразу запустит VPN-режим (TUN). Окно Терминала можно свернуть; не закрывайте его,
+   пока приложение запущено.
+   Если приложение лежит не в Applications, подставьте в кавычки свой путь к файлу
+   ZapretDesyncDPI.app/Contents/MacOS/ZapretDesyncDPI.
+5. Если запустить приложение обычным способом и нажать кнопку питания при включённом
+   VPN-режиме (TUN), появится окно с объяснением, кнопкой «Скопировать команду»
+   и вариантом «Запустить только SOCKS5-прокси».
+6. Окно можно менять по размеру и разворачивать. На вкладке «Telegram» используется
+   официальный Flowseal TgWsProxy v1.12.0 (TgWsProxy.app уже входит в комплект).
+7. Системный DNS и IPv6 не изменяются; DNS-подмена Supercell на desktop не используется.
 
 Windows-версия лежит отдельным архивом, Linux-версия — отдельным tar.gz.
 EOF
 
-chmod +x "$stage/Запустить ZapretDesyncDPI.command"
+chmod +x "$stage/Запустить ZapretDesyncDPI.command" "$stage/Запуск с TUN (macOS).command"
 rm -f "$zip"
 ditto -c -k --keepParent "$stage" "$zip"
 rm -rf "$stage"

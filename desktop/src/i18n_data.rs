@@ -303,6 +303,10 @@ pub fn en(ru: &str) -> Option<&'static str> {
         "HTTP запись: {e}" => "HTTP write: {e}",
         "TLS/HTTP: пустой ответ" => "TLS/HTTP: empty response",
         "HTTP: не удалось разобрать ответ" => "HTTP: failed to parse response",
+        "Для VPN-режима (TUN) на macOS нужны права root. Приложение теперь запускается обычным способом, без запроса пароля. Чтобы включить TUN, закройте приложение и запустите файл «Запуск с TUN (macOS).command» из архива либо выполните в Терминале команду ниже (пароль вводится в Терминале). Без root доступен режим «Только SOCKS5-прокси» на 127.0.0.1:1080." => "VPN mode (TUN) on macOS requires root rights. The app now starts normally, without asking for a password. To enable TUN, quit the app and run “Запуск с TUN (macOS).command” from the archive, or run the command below in Terminal (the password is entered in Terminal). Without root, the “SOCKS5 proxy only” mode is available on 127.0.0.1:1080.",
+        "Команда для запуска TUN в Терминале:" => "Command to start TUN in Terminal:",
+        "Скопировать команду" => "Copy command",
+        "Команда скопирована" => "Command copied",
         _ => return None,
     })
 }
@@ -610,6 +614,10 @@ pub fn zh(ru: &str) -> Option<&'static str> {
         "HTTP запись: {e}" => "HTTP 写入：{e}",
         "TLS/HTTP: пустой ответ" => "TLS/HTTP：空响应",
         "HTTP: не удалось разобрать ответ" => "HTTP：无法解析响应",
+        "Для VPN-режима (TUN) на macOS нужны права root. Приложение теперь запускается обычным способом, без запроса пароля. Чтобы включить TUN, закройте приложение и запустите файл «Запуск с TUN (macOS).command» из архива либо выполните в Терминале команду ниже (пароль вводится в Терминале). Без root доступен режим «Только SOCKS5-прокси» на 127.0.0.1:1080." => "macOS 上的 VPN 模式（TUN）需要 root 权限。应用现在会以普通方式启动，不再询问密码。要启用 TUN，请退出应用并运行压缩包中的“Запуск с TUN (macOS).command”，或在终端中运行下面的命令（密码在终端中输入）。没有 root 权限时，可使用 127.0.0.1:1080 上的“仅 SOCKS5 代理”模式。",
+        "Команда для запуска TUN в Терминале:" => "在终端中启动 TUN 的命令：",
+        "Скопировать команду" => "复制命令",
+        "Команда скопирована" => "命令已复制",
         _ => return None,
     })
 }

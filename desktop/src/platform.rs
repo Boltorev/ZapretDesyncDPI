@@ -405,6 +405,17 @@ pub fn detect_conflict() -> Option<String> {
     None
 }
 
+#[cfg(target_os = "macos")]
+pub fn tun_admin_command() -> String {
+    let exe = std::env::current_exe()
+        .map(|p| p.to_string_lossy().into_owned())
+        .unwrap_or_else(|_| {
+            "/Applications/ZapretDesyncDPI.app/Contents/MacOS/ZapretDesyncDPI".to_string()
+        });
+    let quoted = format!("'{}'", exe.replace('\'', "'\\''"));
+    format!("sudo env HOME=\"$HOME\" PATH=\"$PATH\" {quoted} --elevated-start")
+}
+
 #[cfg_attr(not(any(windows, target_os = "macos")), allow(dead_code))]
 pub fn relaunch_elevated(args: &[&str]) -> Result<(), String> {
     #[cfg(windows)]

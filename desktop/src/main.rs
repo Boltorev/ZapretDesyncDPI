@@ -20,13 +20,15 @@ mod widgets;
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    #[cfg(any(windows, target_os = "macos"))]
+    #[cfg(windows)]
     {
-        // Double-clicking the app should immediately ask for administrator
-        // rights once (UAC on Windows, native password prompt on macOS),
-        // instead of opening the UI and requiring a manual relaunch from the
-        // dialog or Terminal. Headless/diagnostic and explicit opt-out modes
-        // stay non-elevated.
+        // Double-clicking the exe should immediately ask for administrator
+        // rights once (UAC on Windows), instead of opening the UI and requiring
+        // a manual relaunch from the dialog. On macOS the GUI is always started
+        // as the normal user: running the Aqua app as root from an elevated
+        // shell/AppleScript is unreliable and can exit silently. TUN on macOS
+        // is launched explicitly from Terminal via the --elevated-start helper
+        // (.command in the release archive).
         let skip_elevate = args
             .iter()
             .any(|a| a == "--headless" || a == "--no-elevate");

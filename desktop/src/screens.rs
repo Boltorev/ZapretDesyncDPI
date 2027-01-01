@@ -2507,7 +2507,7 @@ if show(crate::i18n::t("резервная копия backup экспорт им
         );
         ui.add_space(8.0);
         #[cfg(target_os = "macos")]
-        let admin_text = crate::i18n::t("VPN-режим (TUN) создаёт сетевой адаптер и меняет маршрут и требует прав администратора. Нажмите «Перезапустить с правами администратора» — macOS сама запросит пароль (или при следующем запуске приложение предложит его автоматически). Можно также запустить из Terminal: sudo /Applications/ZapretDesyncDPI.app/Contents/MacOS/ZapretDesyncDPI. Кнопка «Только SOCKS5-прокси» поднимает локальный SOCKS5 127.0.0.1:1080 — браузер или Telegram нужно направить на него вручную.");
+        let admin_text = crate::i18n::t("Для VPN-режима (TUN) на macOS нужны права root. Приложение теперь запускается обычным способом, без запроса пароля. Чтобы включить TUN, закройте приложение и запустите файл «Запуск с TUN (macOS).command» из архива либо выполните в Терминале команду ниже (пароль вводится в Терминале). Без root доступен режим «Только SOCKS5-прокси» на 127.0.0.1:1080.");
         #[cfg(not(target_os = "macos"))]
         let admin_text = crate::i18n::t("VPN-режим (TUN) создаёт сетевой адаптер и меняет маршрут. На Windows запустите приложение от имени администратора; на macOS и Linux — через sudo. Либо включите режим только SOCKS5-прокси.");
         w::paragraph(
@@ -2516,8 +2516,34 @@ if show(crate::i18n::t("резервная копия backup экспорт им
             theme::regular(13.0),
             theme::text_secondary(),
         );
+        #[cfg(target_os = "macos")]
+        {
+            ui.add_space(10.0);
+            w::paragraph(
+                ui,
+                crate::i18n::t("Команда для запуска TUN в Терминале:"),
+                theme::regular(12.0),
+                theme::text_secondary(),
+            );
+            let command = platform::tun_admin_command();
+            w::paragraph(ui, &command, theme::mono(12.0), theme::text_primary());
+            ui.add_space(8.0);
+            if w::tonal_button(
+                ui,
+                "admin_copy_tun_command",
+                crate::i18n::t("Скопировать команду"),
+                38.0,
+                19,
+                true,
+            )
+            .clicked()
+            {
+                ui.ctx().copy_text(command);
+                self.toast(crate::i18n::t("Команда скопирована"));
+            }
+        }
         ui.add_space(12.0);
-        #[cfg(any(windows, target_os = "macos"))]
+        #[cfg(windows)]
         {
             if w::filled_button(
                 ui,

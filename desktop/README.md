@@ -1,6 +1,6 @@
 # ZapretDesyncDPI для Windows, macOS и Linux
 
-Десктопный порт ZapretDesyncDPI v2.5.1: тот же движок обхода DPI RustRoute (`dpi-core`),
+Десктопный порт ZapretDesyncDPI v2.5.2: тот же движок обхода DPI RustRoute (`dpi-core`),
 телефонный интерфейс (прямоугольник 412×915, светлая тема Material 3, шрифт Roboto,
 нижние вкладки «Главная», «Telegram», «Настройки», «Логи»), пресеты, белый/чёрный списки
 доменов и локальный Telegram WS-прокси. DNS для игр Supercell на Windows, macOS и Linux не
@@ -89,6 +89,36 @@ arm64+x86_64 делается в workflow `.github/workflows/desktop.yml`. На 
 xattr -dr com.apple.quarantine "/Applications/ZapretDesyncDPI.app"
 ```
 
+#### Запуск на macOS
+
+1. Перетащите `ZapretDesyncDPI.app` в `Applications` (или запускайте из распакованной папки).
+2. Обычный запуск: двойной клик по `ZapretDesyncDPI.app` или по файлу
+   `Запустить ZapretDesyncDPI.command`. Приложение открывается сразу, **без запроса пароля
+   администратора**. В этом режиме доступны Telegram WS-прокси и режим «Только SOCKS5-прокси».
+3. Если при первом запуске macOS пишет, что приложение повреждено/не открывается, выполните
+   в Terminal:
+   ```sh
+   xattr -dr com.apple.quarantine "/Applications/ZapretDesyncDPI.app"
+   ```
+   или запустите `Запустить ZapretDesyncDPI.command` — он снимает quarantine сам.
+4. Для полного VPN-режима (TUN) нужны права root. Запустите файл
+   `Запуск с TUN (macOS).command` из архива **или** выполните в Terminal:
+   ```sh
+   sudo env HOME="$HOME" PATH="$PATH" "/Applications/ZapretDesyncDPI.app/Contents/MacOS/ZapretDesyncDPI" --elevated-start
+   ```
+   Пароль вводится в Terminal (символы не отображаются). Приложение откроется и сразу
+   запустит VPN (TUN); окно Terminal можно свернуть, но не закрывать, пока приложение работает.
+   `HOME` и `PATH` важно сохранить, чтобы root-процесс использовал те же настройки
+   пользователя (`~/Library/Application Support/ZapretDesyncDPI/`).
+5. Если открыть приложение обычным способом и нажать кнопку питания при включённом
+   VPN-режиме, появится окно с объяснением, кнопкой «Скопировать команду» и вариантом
+   «Запустить только SOCKS5-прокси» (127.0.0.1:1080).
+
+Автоперезапуск GUI через пароль macOS намеренно отключён: запуск графического приложения
+от root из `osascript`/фонового shell на macOS ненадёжен (окно может не появиться, а ошибка
+теряется). Поэтому GUI всегда работает от обычного пользователя, а root нужен только
+для явного запуска TUN из Terminal.
+
 ### Linux x64
 
 ```sh
@@ -117,8 +147,9 @@ cargo build --release
   «VPN-режим (TUN через hev-socks5-tunnel)» → на «Главной» нажать большую красную кнопку.
   Прокси слушает `127.0.0.1:1080` (порт меняется в `settings.json`).
 - **VPN (TUN):** Windows — запуск от имени администратора (кнопка в диалоге сама перезапустит
-  приложение через UAC); macOS — приложение само запросит пароль администратора через
-  системное окно macOS и перезапустится с нужными правами (также можно `sudo ./ZapretDesyncDPI`);
+  приложение через UAC); macOS — обычный запуск открывает GUI без пароля, а для TUN нужно
+  запустить `Запуск с TUN (macOS).command` или выполнить в Terminal
+  `sudo env HOME="$HOME" PATH="$PATH" "/Applications/ZapretDesyncDPI.app/Contents/MacOS/ZapretDesyncDPI" --elevated-start`;
   Linux — `./start-tun.sh` (или `sudo ./ZapretDesyncDPI`).
 - **Headless для диагностики:**
   `ZapretDesyncDPI --headless [--tun] [--port 1080] [--preset PER_HOST_YT] [--duration 30] [--config-file path]`.

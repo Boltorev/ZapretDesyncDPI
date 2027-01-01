@@ -17,7 +17,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
-pub const APP_VERSION: &str = "2.5.1";
+pub const APP_VERSION: &str = "2.5.2";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum LogLevel {
@@ -597,6 +597,12 @@ impl App {
             worker.set_log_limit(settings.log_limit);
         }
         let conflict = platform::detect_conflict();
+        if args.iter().any(|a| a == "--elevated-start") {
+            // On macOS the TUN helper (.command / Terminal sudo) passes this
+            // flag explicitly; make sure a previous SOCKS5-only choice does
+            // not prevent the elevated launch from bringing up the TUN.
+            settings.tun_enabled = true;
+        }
         let pending_start = args
             .iter()
             .any(|a| a == "--start" || a == "--elevated-start")

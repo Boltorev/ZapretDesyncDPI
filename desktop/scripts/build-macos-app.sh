@@ -140,13 +140,15 @@ ZapretDesyncDPI для macOS — универсальная сборка (Apple 
    • правый клик по «ZapretDesyncDPI.app» → «Открыть» → «Открыть»;
    • или выполните в Терминале:
      xattr -dr com.apple.quarantine "/Applications/ZapretDesyncDPI.app"
-3. Запустите «ZapretDesyncDPI». Интерфейс — телефонный (тот же, что в Android-приложении):
+3. Запустите «ZapretDesyncDPI» — приложение откроется сразу, без запроса пароля.
+   Интерфейс — телефонный (тот же, что в Android-приложении):
    • Главная — большая кнопка включения обхода, пресеты, состояние VPN/SOCKS5;
    • Настройки → Домены — списки доменов;
    • Telegram — WS-прокси TgWsProxy от Flowseal (уже внутри bundle).
-4. VPN-режим (TUN) требует прав root. Запуск из Терминала:
-     sudo "/Applications/ZapretDesyncDPI.app/Contents/MacOS/ZapretDesyncDPI"
-   Либо в окне выбора прав включите режим «только SOCKS5-прокси» (127.0.0.1:1080),
+4. VPN-режим (TUN) требует прав root. Для него откройте Terminal и выполните:
+     sudo env HOME="$HOME" PATH="$PATH" "/Applications/ZapretDesyncDPI.app/Contents/MacOS/ZapretDesyncDPI" --elevated-start
+   (или используйте файл «Запуск с TUN (macOS).command» из архива).
+   В окне выбора прав можно включить режим «только SOCKS5-прокси» (127.0.0.1:1080),
    он работает без root.
 EOF
 
