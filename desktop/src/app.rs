@@ -17,7 +17,7 @@ use std::sync::{Arc, Mutex, OnceLock};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
-pub const APP_VERSION: &str = "2.5.1";
+pub const APP_VERSION: &str = "2.5.2";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum LogLevel {
@@ -141,6 +141,19 @@ pub fn init_app_log(data_dir: &Path) {
         .append(true)
         .open(&path)
         .ok();
+    let file = match file {
+        Some(file) => Some(file),
+        None => {
+            // A root-owned app.log left by older elevated macOS launches
+            // cannot be opened for append by the regular user. Replace it.
+            let _ = std::fs::remove_file(&path);
+            std::fs::OpenOptions::new()
+                .create(true)
+                .append(true)
+                .open(&path)
+                .ok()
+        }
+    };
     let slot = APP_LOG_FILE.get_or_init(|| Mutex::new(None));
     if let Ok(mut guard) = slot.lock() {
         *guard = file;

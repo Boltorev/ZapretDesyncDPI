@@ -29,12 +29,12 @@ with no root required on Android and one-button startup.
 - **Windows, macOS and Linux** — the same engine and UI: VPN (TUN) through
   `hev-socks5-tunnel` or SOCKS5-only mode on `127.0.0.1:1080`. The desktop
   window is resizable and maximizable.
-- **macOS** — a regular launch requests administrator rights through the native
-  macOS prompt and relaunches with the required privileges; no manual `sudo`.
+- **macOS** — the app launches as the regular user; VPN (TUN) starts via the
+  native administrator password prompt, without Terminal.
 - **Telegram WS proxy** — local MTProto → WebSocket proxy with automatic
   channel selection (TLS 443 / HTTP 80), manual choice and protection against
   switching to a dead channel.
-- **UI in Russian, English and Chinese**, 9 color themes plus Material You
+- **UI in Russian, English and Chinese**, color themes plus Material You
   dynamic colors and a day/night schedule, home screen widget, logs with live
   network/DNS/proxy diagnostics and a strategy check, log filters, settings
   search, settings and preset backup.
@@ -56,7 +56,7 @@ with no root required on Android and one-button startup.
   off / on / busy states.
 - **Theme-aware accents** — active labels, status indicators, notifications and
   the home-screen widget recolor immediately without restarting services.
-- Windows, macOS and Linux include 9 themes and the auto day/night schedule.
+- Windows, macOS and Linux include 11 themes (including Graphite and Mint) and the auto day/night schedule.
 
 ## Download
 

@@ -666,8 +666,21 @@ pub fn save_settings(dir: &Path, settings: &Settings) -> Result<(), String> {
     fs::create_dir_all(dir).map_err(|e| format!("не удалось создать каталог {}: {e}", dir.display()))?;
     let text = serde_json::to_string_pretty(settings)
         .map_err(|e| format!("не удалось сериализовать настройки: {e}"))?;
-    fs::write(settings_file(dir), text)
-        .map_err(|e| format!("не удалось сохранить настройки: {e}"))
+    let path = settings_file(dir);
+    match fs::write(&path, &text) {
+        Ok(()) => Ok(()),
+        Err(first) => {
+            // A root-owned settings.json left by older elevated macOS runs
+            // cannot be truncated by the regular user; replace the file since
+            // the data directory itself is user-owned.
+            if fs::remove_file(&path).is_ok() {
+                fs::write(&path, &text)
+                    .map_err(|e| format!("не удалось сохранить настройки: {e}"))
+            } else {
+                Err(format!("не удалось сохранить настройки: {first}"))
+            }
+        }
+    }
 }
 
 #[cfg(test)]

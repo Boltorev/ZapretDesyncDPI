@@ -68,6 +68,18 @@ pub fn set_diag_log(path: &std::path::Path) {
         .append(true)
         .open(path)
         .ok();
+    let file = match file {
+        Some(file) => Some(file),
+        None => {
+            // Replace a stale root-owned log left by older elevated runs.
+            let _ = std::fs::remove_file(path);
+            std::fs::OpenOptions::new()
+                .create(true)
+                .append(true)
+                .open(path)
+                .ok()
+        }
+    };
     if let Ok(mut guard) = diag().lock() {
         *guard = file;
     }

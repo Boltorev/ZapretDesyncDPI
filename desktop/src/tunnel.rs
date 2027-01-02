@@ -41,6 +41,8 @@ pub struct TunnelHandle {
     stop_file: PathBuf,
     #[cfg(target_os = "macos")]
     helper_mode: bool,
+    #[cfg(target_os = "macos")]
+    phys_route_if: Option<String>,
 }
 
 #[cfg(windows)]
@@ -113,7 +115,8 @@ Remove-NetRoute -DestinationPrefix '128.0.0.0/1' -InterfaceIndex {if_index} -Pol
         {
             if self.helper_mode {
                 // The root helper watches this file, kills hev and removes
-                // both /1 routes before exiting; osascript exits after it.
+                // both /1 routes and the scoped physical route before exiting;
+                // osascript exits after it.
                 let _ = fs::write(&self.stop_file, b"stop\n");
                 let deadline = Instant::now() + Duration::from_secs(4);
                 loop {
@@ -141,6 +144,12 @@ Remove-NetRoute -DestinationPrefix '128.0.0.0/1' -InterfaceIndex {if_index} -Pol
                     );
                 }
                 self.routes_changed = false;
+            }
+            if let Some(iface) = self.phys_route_if.take() {
+                let _ = platform::command_output(
+                    "/sbin/route",
+                    &["-n", "delete", "-inet", "0.0.0.0/0", "-ifscope", &iface],
+                );
             }
             let _ = fs::remove_file(&self.state_file);
             let _ = self.child.kill();
@@ -234,6 +243,15 @@ pub fn find_hev() -> Option<PathBuf> {
     candidates.into_iter().find(|path| path.is_file())
 }
 
+/// Writes generated tunnel files while tolerating stale root-owned copies
+/// left by older elevated macOS launches. Unlinking needs write access to the
+/// user-owned data directory, whereas opening a root-owned 0644 file for
+/// truncation as the regular user fails with EACCES.
+fn write_replacing_file(path: &Path, contents: impl AsRef<[u8]>) -> std::io::Result<()> {
+    let _ = fs::remove_file(path);
+    fs::write(path, contents)
+}
+
 fn write_hev_config(
     data_dir: &Path,
     port: u16,
@@ -277,7 +295,7 @@ fn write_hev_config(
     cfg.push_str("  wintun-ring-capacity: 524288\n");
     cfg.push_str("  log-file: hev.log\n");
     cfg.push_str("  log-level: info\n");
-    fs::write(&path, cfg)
+    write_replacing_file(&path, cfg)
         .map_err(|e| format!("не удалось записать {}: {e}", path.display()))?;
     Ok(path)
 }
@@ -292,9 +310,12 @@ READY="$4"
 STOP="$5"
 PARENT="$6"
 LOG="$7"
+PHYS_IF="${8:-}"
+PHYS_GW="${9:-}"
 exec >>"$LOG" 2>&1
 TUN_NAME=""
 HEV_PID=""
+PHYS_ROUTE_ADDED=0
 cleanup() {
   if [ -n "$HEV_PID" ] && kill -0 "$HEV_PID" 2>/dev/null; then
     kill "$HEV_PID" 2>/dev/null || true
@@ -303,6 +324,9 @@ cleanup() {
   if [ -n "$TUN_NAME" ]; then
     /sbin/route -n delete -inet 0.0.0.0/1 -interface "$TUN_NAME" >/dev/null 2>&1 || true
     /sbin/route -n delete -inet 128.0.0.0/1 -interface "$TUN_NAME" >/dev/null 2>&1 || true
+  fi
+  if [ "$PHYS_ROUTE_ADDED" = "1" ] && [ -n "$PHYS_IF" ]; then
+    /sbin/route -n delete -inet 0.0.0.0/0 -ifscope "$PHYS_IF" >/dev/null 2>&1 || true
   fi
   rm -f "$STATE" "$STOP" "$READY"
 }
@@ -329,6 +353,29 @@ if [ -z "$TUN_NAME" ]; then
   echo "error: TUN interface did not appear" > "$READY"
   exit 1
 fi
+if [ -z "$PHYS_IF" ]; then
+  echo "error: physical interface unknown" > "$READY"
+  exit 1
+fi
+existing_route=$(/sbin/route -n get -ifscope "$PHYS_IF" default 2>/dev/null || true)
+case "$existing_route" in
+  *IFSCOPE*)
+    ;;
+  *)
+    if [ -n "$PHYS_GW" ] && [ "${PHYS_GW#link#}" = "$PHYS_GW" ]; then
+      if ! /sbin/route -n add -inet 0.0.0.0/0 -ifscope "$PHYS_IF" "$PHYS_GW" >>"$LOG" 2>&1; then
+        echo "error: scoped route via $PHYS_IF failed" > "$READY"
+        exit 1
+      fi
+    else
+      if ! /sbin/route -n add -inet 0.0.0.0/0 -ifscope "$PHYS_IF" -interface "$PHYS_IF" >>"$LOG" 2>&1; then
+        echo "error: scoped route via $PHYS_IF failed" > "$READY"
+        exit 1
+      fi
+    fi
+    PHYS_ROUTE_ADDED=1
+    ;;
+esac
 if ! /sbin/route -n add -inet 0.0.0.0/1 -interface "$TUN_NAME" >>"$LOG" 2>&1; then
   echo "error: route 0.0.0.0/1 failed" > "$READY"
   exit 1
@@ -351,6 +398,45 @@ fn log_tail(data_dir: &Path) -> String {
             lines[lines.len().saturating_sub(6)..].join(" | ")
         })
         .unwrap_or_default()
+}
+
+#[cfg(target_os = "macos")]
+fn macos_scoped_default_exists(physical_if: &platform::DefaultInterface) -> bool {
+    platform::command_output(
+        "/sbin/route",
+        &["-n", "get", "-ifscope", &physical_if.name, "default"],
+    )
+    .map(|out| out.contains("IFSCOPE"))
+    .unwrap_or(false)
+}
+
+/// On macOS `IP_BOUND_IF` route lookup does not fall back to the unscoped
+/// default route when a more specific `/1` route points at utun. Add a default
+/// route scoped to the physical interface so engine sockets bound to it keep
+/// using the physical path while ordinary sockets use the tunnel.
+#[cfg(target_os = "macos")]
+fn macos_add_scoped_physical_route(
+    physical_if: &platform::DefaultInterface,
+) -> Result<bool, String> {
+    if macos_scoped_default_exists(physical_if) {
+        return Ok(false);
+    }
+    let gateway = physical_if.gateway.trim();
+    let mut args = vec![
+        "-n",
+        "add",
+        "-inet",
+        "0.0.0.0/0",
+        "-ifscope",
+        physical_if.name.as_str(),
+    ];
+    if gateway.is_empty() || gateway.starts_with("link#") {
+        args.push("-interface");
+        args.push(physical_if.name.as_str());
+    } else {
+        args.push(gateway);
+    }
+    platform::command_output("/sbin/route", &args).map(|_| true)
 }
 
 pub fn start_tun(
@@ -520,6 +606,9 @@ Clear-DnsClientCache -ErrorAction SilentlyContinue
                 .to_string()
         })?;
         let data_dir = data_dir.to_path_buf();
+        let phys = physical_if.ok_or_else(|| {
+            "Не удалось определить физический интерфейс для TUN".to_string()
+        })?;
         fs::create_dir_all(&data_dir)
             .map_err(|e| format!("не удалось создать каталог {}: {e}", data_dir.display()))?;
         let _ = fs::remove_file(data_dir.join("hev.log"));
@@ -530,7 +619,7 @@ Clear-DnsClientCache -ErrorAction SilentlyContinue
         let script = format!(
             "#!/bin/sh\nprintf '%s %s\\n' \"$1\" \"$2\" > {state_quoted}\n"
         );
-        fs::write(&script_path, script)
+        write_replacing_file(&script_path, script)
             .map_err(|e| format!("не удалось записать post-up script: {e}"))?;
         #[cfg(unix)]
         {
@@ -557,6 +646,7 @@ Clear-DnsClientCache -ErrorAction SilentlyContinue
                 routes_changed: false,
                 stop_file: PathBuf::new(),
                 helper_mode: false,
+                phys_route_if: None,
             };
             let deadline = Instant::now() + Duration::from_secs(12);
             let mut tun_name = None;
@@ -580,9 +670,24 @@ Clear-DnsClientCache -ErrorAction SilentlyContinue
                 return Err("TUN-интерфейс utun не появился за 12 секунд".to_string());
             };
             handle.tun_name = tun_name.clone();
-            // Два маршрута /1 перекрывают default только для обычных сокетов;
-            // исходный default через физический интерфейс остаётся в таблице,
-            // поэтому сокеты движка, привязанные к нему (IP_BOUND_IF), не петляют.
+            match macos_add_scoped_physical_route(phys) {
+                Ok(added) => {
+                    if added {
+                        handle.phys_route_if = Some(phys.name.clone());
+                    }
+                }
+                Err(e) => {
+                    handle.stop();
+                    return Err(format!(
+                        "не удалось добавить маршрут физического интерфейса {}: {e}",
+                        phys.name
+                    ));
+                }
+            }
+            // Два маршрута /1 перекрывают default для обычных сокетов.
+            // На macOS IP_BOUND_IF не использует обычный default, если есть
+            // более специфичный /1 через utun: нужен default, привязанный к
+            // физическому интерфейсу через -ifscope (добавлен выше).
             if let Err(e) = platform::command_output(
                 "/sbin/route",
                 &["-n", "add", "-inet", "0.0.0.0/1", "-interface", &tun_name],
@@ -624,7 +729,7 @@ Clear-DnsClientCache -ErrorAction SilentlyContinue
         ] {
             let _ = fs::remove_file(path);
         }
-        fs::write(&helper_script, MACOS_TUN_HELPER)
+        write_replacing_file(&helper_script, MACOS_TUN_HELPER)
             .map_err(|e| format!("не удалось записать helper TUN: {e}"))?;
         #[cfg(unix)]
         {
@@ -635,7 +740,7 @@ Clear-DnsClientCache -ErrorAction SilentlyContinue
             );
         }
         let helper_cmd = format!(
-            "/bin/sh {} {} {} {} {} {} {} {}",
+            "/bin/sh {} {} {} {} {} {} {} {} {} {}",
             sh_quote(&helper_script.to_string_lossy()),
             sh_quote(&data_dir.to_string_lossy()),
             sh_quote(&hev.to_string_lossy()),
@@ -644,6 +749,8 @@ Clear-DnsClientCache -ErrorAction SilentlyContinue
             sh_quote(&stop_file.to_string_lossy()),
             std::process::id(),
             sh_quote(&helper_log.to_string_lossy()),
+            sh_quote(&phys.name),
+            sh_quote(&phys.gateway),
         );
         let escaped = helper_cmd.replace('\\', "\\\\").replace('"', "\\\"");
         let applescript = format!(
@@ -754,6 +861,7 @@ Clear-DnsClientCache -ErrorAction SilentlyContinue
             routes_changed: false,
             stop_file,
             helper_mode: true,
+            phys_route_if: None,
         });
     }
     #[cfg(target_os = "linux")]
@@ -780,7 +888,7 @@ Clear-DnsClientCache -ErrorAction SilentlyContinue
         let script = format!(
             "#!/bin/sh\nprintf '%s %s\\n' \"$1\" \"$2\" > {state_quoted}\n"
         );
-        fs::write(&script_path, script)
+        write_replacing_file(&script_path, script)
             .map_err(|e| format!("не удалось записать post-up script: {e}"))?;
         #[cfg(unix)]
         {

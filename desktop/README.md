@@ -1,6 +1,6 @@
 # ZapretDesyncDPI для Windows, macOS и Linux
 
-Десктопный порт ZapretDesyncDPI v2.5.1: тот же движок обхода DPI RustRoute (`dpi-core`),
+Десктопный порт ZapretDesyncDPI v2.5.2: тот же движок обхода DPI RustRoute (`dpi-core`),
 телефонный интерфейс (прямоугольник 412×915, светлая тема Material 3, шрифт Roboto,
 нижние вкладки «Главная», «Telegram», «Настройки», «Логи»), пресеты, белый/чёрный списки
 доменов и локальный Telegram WS-прокси. DNS для игр Supercell на Windows, macOS и Linux не

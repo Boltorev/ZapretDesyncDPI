@@ -907,7 +907,7 @@ impl App {
 
                         // Персонализация
                         ui.add_space(16.0);
-                        if show(crate::i18n::t("персонализация тема темы день ночь amoled оформление"), &q) { shown_any = true; self.render_personalization_card(ui); }
+                        if show(crate::i18n::t("персонализация тема темы день ночь amoled графит мята оформление"), &q) { shown_any = true; self.render_personalization_card(ui); }
 
                         // Домены
                         ui.add_space(14.0);
